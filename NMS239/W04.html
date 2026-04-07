@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="tr" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="depth" content="1">
+<title>NMS239 W04 — Nallıhan MYO OCW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>(function(){var t=localStorage.getItem('ocw-theme');if(t==='dark')document.documentElement.classList.replace('light','dark')})()</script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased">
+
+<header class="header print:hidden">
+    <button type="button" class="hamburger lg:hidden" onclick="toggleSidebar()" aria-label="Menü aç/kapat"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="../index.html" class="header-brand"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Nallıhan MYO <small>OCW</small></span></a>
+
+    <div class="search-wrap">
+        <div class="search-box">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Ders notlarında ara... (Ctrl+K)" autocomplete="off" oninput="doSearch(this.value)">
+        </div>
+        <div id="search-results" class="search-results hidden"></div>
+    </div>
+
+    <div class="header-tools">
+        <button type="button" onclick="toggleTheme()" aria-label="Tema değiştir">
+            <span id="icon-sun" class="hidden"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span><span id="icon-moon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></span>
+        </button>
+        <div class="zoom-group">
+            <button type="button" onclick="zoomOut()" aria-label="Küçült" class="font-mono font-bold">&minus;</button>
+            <span id="zoom-level" class="zoom-label" onclick="zoomReset()" title="Sıfırla">100%</span>
+            <button type="button" onclick="zoomIn()" aria-label="Büyüt" class="font-mono font-bold">+</button>
+        </div>
+        <button type="button" onclick="window.print()" aria-label="Yazdır"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
+    </div>
+</header>
+
+<div id="sidebar-overlay" class="sidebar-overlay hidden" onclick="closeSidebar()"></div>
+<aside class="sidebar print:hidden" id="sidebar" role="navigation" aria-label="Ders navigasyonu">
+    <div class="sidebar-inner">
+        <a href="../index.html" class="sidebar-home"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Tüm Dersler</span></a><div class="sidebar-semester">1. Dönem</div><a href="../NBP119/index.html" class="sidebar-course">NBP119 <span class="sidebar-cname">Web Tasarım Temelleri</span></a><div class="sidebar-semester">2. Dönem</div><a href="../NBP124/index.html" class="sidebar-course">NBP124 <span class="sidebar-cname">Veri Tabanı Yönetim Sistemleri</span></a><a href="../NBP134/index.html" class="sidebar-course">NBP134 <span class="sidebar-cname">Web Arayüz Tasarımı ve Programlama</span></a><div class="sidebar-semester">3. Dönem</div><a href="../NMS239/index.html" class="sidebar-course active">NMS239 <span class="sidebar-cname">Veri Tabanı Uygulamaları</span></a><div class="sidebar-weeks"><a href="W01.html" class="sidebar-week " onclick="closeSidebar()">W01 <span>Tekrar: temel VT kavramları, CRUD</span></a><a href="W02.html" class="sidebar-week " onclick="closeSidebar()">W02 <span>Normalizasyon: 1NF, 2NF, 3NF</span></a><a href="W03.html" class="sidebar-week " onclick="closeSidebar()">W03 <span>Stored procedure, indeksler</span></a><a href="W04.html" class="sidebar-week active" onclick="closeSidebar()">W04 <span>Triggers, cursors</span></a><a href="W05.html" class="sidebar-week " onclick="closeSidebar()">W05 <span>VT güvenliği: GRANT, REVOKE, SQL Injection</span></a><a href="W06.html" class="sidebar-week " onclick="closeSidebar()">W06 <span>Bağlantılı katman: PHP PDO ile DB bağlantısı</span></a><a href="W07.html" class="sidebar-week " onclick="closeSidebar()">W07 <span>Bağlantısız katman, transaction, ACID</span></a><a href="W08.html" class="sidebar-week exam" onclick="closeSidebar()">W08 <span>ARA SINAV</span></a><a href="W09.html" class="sidebar-week " onclick="closeSidebar()">W09 <span>Gelişmiş VT nesneleri: VIEW, CTE</span></a><a href="W10.html" class="sidebar-week " onclick="closeSidebar()">W10 <span>İstemci taraf: Windows Form + DB</span></a><a href="W11.html" class="sidebar-week " onclick="closeSidebar()">W11 <span>Hata yönetimi, parameterized query</span></a><a href="W12.html" class="sidebar-week " onclick="closeSidebar()">W12 <span>Web'de VT: PHP+MySQL (PDO ile CRUD)</span></a><a href="W13.html" class="sidebar-week " onclick="closeSidebar()">W13 <span>XML, JSON işleme</span></a><a href="W14.html" class="sidebar-week " onclick="closeSidebar()">W14 <span>Proje: blog backend entegrasyonu</span></a></div><a href="../NMS247/index.html" class="sidebar-course">NMS247 <span class="sidebar-cname">İstemci Tabanlı Web Programlama</span></a><a href="../NMS269/index.html" class="sidebar-course">NMS269 <span class="sidebar-cname">Sunucu Tarafı Web Programlama</span></a></div></aside>
+
+<main class="main-content" id="content-area">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Ana Sayfa</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <a href="index.html">NMS239</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <span>W04</span></nav>
+    <article class="article-content"><h1>NMS239 — Veri Tabanı Uygulamaları</h1>
+<h2>W04: Triggers, Cursors</h2>
+<h3>Giriş</h3>
+<p>Geçen hafta stored procedure ve indekslerle veri tabanımıza programlama gücü ve performans kattık. Bu hafta iki ileri veri tabanı nesnesini öğreniyoruz: trigger ve cursor. Trigger, bir tablo üzerinde belirli bir olay (INSERT, UPDATE, DELETE) gerçekleştiğinde otomatik olarak çalışan bir mekanizmadır — bir tür &quot;gözlemci&quot; gibi düşünebiliriz. Cursor ise sorgu sonuçlarını satır satır işlemeye yarayan bir yapıdır. Blog&#39;da &quot;yorum eklenince yorum sayısını güncelle&quot; trigger&#39;ı yazacağız.</p>
+<p><strong>Kazanılacak kavramlar:</strong> Trigger, BEFORE/AFTER, INSERT/UPDATE/DELETE trigger, NEW ve OLD anahtar kelimeleri, FOR EACH ROW, cursor, DECLARE CURSOR, OPEN/FETCH/CLOSE, set-based vs row-based yaklaşım.</p>
+<p><strong>Ünitenin ilerleyişi:</strong> Önce trigger yapısını ve kullanım alanlarını öğrenecek, sonra NEW/OLD anahtar kelimelerini kavrayacak, cursor ve set-based farkını anlayacak ve blog için trigger yazacağız.</p>
+<hr>
+<h3>D1: AFTER INSERT / AFTER DELETE Trigger Yazar</h3>
+<h4>Giriş</h4>
+<p>Trigger (tetikleyici), bir tablodaki veri değişikliğine otomatik tepki veren programlanabilir nesnedir. Manuel müdahaleye gerek kalmadan iş kurallarını veri tabanı seviyesinde uygular. Örneğin bir yorum eklendiğinde yazının yorum sayısını otomatik artırmak, bir trigger ile kolayca yapılabilir.</p>
+<h4>Konu Anlatımı</h4>
+<p>Trigger tanımı şu bileşenlerden oluşur (Elmasri ve Navathe, 2015):</p>
+<p><strong>Zamanlama:</strong> Olaydan önce mi sonra mı çalışacağı:</p>
+<ul>
+<li><code>BEFORE</code>: Olay gerçekleşmeden önce çalışır. Veri doğrulama ve değiştirme için kullanılır.</li>
+<li><code>AFTER</code>: Olay gerçekleştikten sonra çalışır. Loglama, sayaç güncelleme için kullanılır.</li>
+</ul>
+<p><strong>Olay:</strong> Hangi DML komutunda tetikleneceği:</p>
+<ul>
+<li><code>INSERT</code>: Yeni kayıt eklendiğinde.</li>
+<li><code>UPDATE</code>: Kayıt güncellendiğinde.</li>
+<li><code>DELETE</code>: Kayıt silindiğinde.</li>
+</ul>
+<p><strong>FOR EACH ROW:</strong> MySQL&#39;de tüm trigger&#39;lar satır seviyesindedir; etkilenen her satır için bir kez çalışır.</p>
+<p><strong>NEW ve OLD anahtar kelimeleri:</strong></p>
+<ul>
+<li><code>NEW.sutun_adi</code>: INSERT ve UPDATE trigger&#39;larında yeni değere erişir.</li>
+<li><code>OLD.sutun_adi</code>: UPDATE ve DELETE trigger&#39;larında eski değere erişir.</li>
+<li>INSERT&#39;te OLD yoktur (eski kayıt yok), DELETE&#39;te NEW yoktur (yeni kayıt yok).</li>
+</ul>
+<p><strong>Söz dizimi:</strong></p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql">DELIMITER <span class="hljs-operator">/</span><span class="hljs-operator">/</span>
+<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">TRIGGER</span> trigger_adi
+{BEFORE <span class="hljs-operator">|</span> AFTER} {<span class="hljs-keyword">INSERT</span> <span class="hljs-operator">|</span> <span class="hljs-keyword">UPDATE</span> <span class="hljs-operator">|</span> <span class="hljs-keyword">DELETE</span>}
+<span class="hljs-keyword">ON</span> tablo_adi
+<span class="hljs-keyword">FOR</span> <span class="hljs-keyword">EACH</span> <span class="hljs-type">ROW</span>
+<span class="hljs-keyword">BEGIN</span>
+    <span class="hljs-comment">-- SQL komutları</span>
+<span class="hljs-keyword">END</span> <span class="hljs-operator">/</span><span class="hljs-operator">/</span>
+DELIMITER ;</code></pre></div><h4>Örnek Kod</h4>
+<p>Temel trigger örnekleri:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql">USE blog_db;
+
+<span class="hljs-comment">-- ═══ AFTER INSERT: Yeni yazı eklendiğinde log tut ═══</span>
+
+<span class="hljs-comment">-- Önce log tablosu oluştur</span>
+<span class="hljs-keyword">CREATE TABLE</span> IF <span class="hljs-keyword">NOT</span> <span class="hljs-keyword">EXISTS</span> islem_log (
+    id <span class="hljs-type">INT</span> AUTO_INCREMENT <span class="hljs-keyword">PRIMARY KEY</span>,
+    tablo_adi <span class="hljs-type">VARCHAR</span>(<span class="hljs-number">50</span>) <span class="hljs-keyword">NOT NULL</span>,
+    islem_tipi <span class="hljs-type">VARCHAR</span>(<span class="hljs-number">20</span>) <span class="hljs-keyword">NOT NULL</span>,
+    kayit_id <span class="hljs-type">INT</span>,
+    aciklama <span class="hljs-type">VARCHAR</span>(<span class="hljs-number">500</span>),
+    islem_tarihi DATETIME <span class="hljs-keyword">DEFAULT</span> <span class="hljs-built_in">CURRENT_TIMESTAMP</span>
+);
+
+<span class="hljs-comment">-- Trigger: yazı eklenince logla</span>
+<span class="hljs-keyword">DROP</span> <span class="hljs-keyword">TRIGGER</span> IF <span class="hljs-keyword">EXISTS</span> trg_yazilar_after_insert;
+
+DELIMITER <span class="hljs-operator">/</span><span class="hljs-operator">/</span>
+<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">TRIGGER</span> trg_yazilar_after_insert
+AFTER <span class="hljs-keyword">INSERT</span> <span class="hljs-keyword">ON</span> yazilar
+<span class="hljs-keyword">FOR</span> <span class="hljs-keyword">EACH</span> <span class="hljs-type">ROW</span>
+<span class="hljs-keyword">BEGIN</span>
+    <span class="hljs-keyword">INSERT INTO</span> islem_log (tablo_adi, islem_tipi, kayit_id, aciklama)
+    <span class="hljs-keyword">VALUES</span> (<span class="hljs-string">&#x27;yazilar&#x27;</span>, <span class="hljs-string">&#x27;INSERT&#x27;</span>, NEW.id,
+            CONCAT(<span class="hljs-string">&#x27;Yeni yazı eklendi: &#x27;</span>, NEW.baslik));
+<span class="hljs-keyword">END</span> <span class="hljs-operator">/</span><span class="hljs-operator">/</span>
+DELIMITER ;
+
+<span class="hljs-comment">-- Test: yazı ekle</span>
+<span class="hljs-keyword">INSERT INTO</span> yazilar (baslik, icerik, yazar_id, kategori_id, durum)
+<span class="hljs-keyword">VALUES</span> (<span class="hljs-string">&#x27;Trigger Testi&#x27;</span>, <span class="hljs-string">&#x27;Bu yazı trigger testini tetikler.&#x27;</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>, <span class="hljs-string">&#x27;taslak&#x27;</span>);
+
+<span class="hljs-comment">-- Log kontrolü</span>
+<span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">FROM</span> islem_log <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> islem_tarihi <span class="hljs-keyword">DESC</span> LIMIT <span class="hljs-number">5</span>;
+
+<span class="hljs-comment">-- ═══ AFTER DELETE: Yazı silindiğinde logla ═══</span>
+<span class="hljs-keyword">DROP</span> <span class="hljs-keyword">TRIGGER</span> IF <span class="hljs-keyword">EXISTS</span> trg_yazilar_after_delete;
+
+DELIMITER <span class="hljs-operator">/</span><span class="hljs-operator">/</span>
+<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">TRIGGER</span> trg_yazilar_after_delete
+AFTER <span class="hljs-keyword">DELETE</span> <span class="hljs-keyword">ON</span> yazilar
+<span class="hljs-keyword">FOR</span> <span class="hljs-keyword">EACH</span> <span class="hljs-type">ROW</span>
+<span class="hljs-keyword">BEGIN</span>
+    <span class="hljs-keyword">INSERT INTO</span> islem_log (tablo_adi, islem_tipi, kayit_id, aciklama)
+    <span class="hljs-keyword">VALUES</span> (<span class="hljs-string">&#x27;yazilar&#x27;</span>, <span class="hljs-string">&#x27;DELETE&#x27;</span>, OLD.id,
+            CONCAT(<span class="hljs-string">&#x27;Yazı silindi: &#x27;</span>, OLD.baslik));
+<span class="hljs-keyword">END</span> <span class="hljs-operator">/</span><span class="hljs-operator">/</span>
+DELIMITER ;</code></pre></div><hr>
+<h3>D2: Trigger&#39;ın Ne Zaman Tetiklendiğini ve Kullanım Alanlarını Belirtir</h3>
+<h4>Giriş</h4>
+<p>Trigger güçlü bir araçtır ancak her durumda kullanılmamalıdır. Yanlış kullanım performans sorunlarına ve hata ayıklamada zorluklara yol açar. Bu davranışta trigger&#39;ların uygun kullanım senaryolarını ve dikkat edilmesi gereken noktaları öğreneceğiz.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong>Uygun kullanım alanları:</strong></p>
+<ol>
+<li><strong>Otomatik sayaç güncelleme:</strong> Yorum eklendiğinde/silindiğinde yorum sayısını güncelleme.</li>
+<li><strong>Denetim kaydı (audit log):</strong> Kim, ne zaman, hangi veriyi değiştirdi bilgisini tutma.</li>
+<li><strong>Veri doğrulama (BEFORE trigger):</strong> Eklenmeden önce veriyi kontrol etme veya dönüştürme.</li>
+<li><strong>Türetilmiş değer hesaplama:</strong> Bir alan değiştiğinde başka bir alanı otomatik güncelleme.</li>
+<li><strong>Referans bütünlüğü:</strong> FK kısıtlamalarının ötesinde özel kurallar uygulama.</li>
+</ol>
+<p><strong>Kaçınılması gereken durumlar:</strong></p>
+<ol>
+<li><strong>Karmaşık iş mantığı:</strong> Trigger&#39;lar hata ayıklamayı zorlaştırır; karmaşık iş mantığı uygulama katmanında (PHP, JS) olmalıdır.</li>
+<li><strong>Zincirleme trigger:</strong> Bir trigger başka bir trigger&#39;ı tetiklerse (cascading trigger), kontrol kaybı ve sonsuz döngü riski oluşur.</li>
+<li><strong>Ağır işlemler:</strong> Trigger her satır için çalıştığından, büyük toplu işlemlerde (bulk insert) ciddi performans kaybına neden olur.</li>
+</ol>
+<p>Trigger&#39;lar &quot;görünmez&quot; çalıştığından, diğer geliştiriciler tabloya INSERT yaparken arka planda neler olduğunu bilemez. Bu nedenle trigger&#39;lar iyi belgelenmeli ve isim kurallarına uyulmalıdır: <code>trg_tabloadi_zamanlama_olay</code> formatı önerilir (Ramakrishnan ve Gehrke, 2003).</p>
+<h4>Örnek Kod</h4>
+<p>BEFORE trigger ile veri doğrulama ve dönüştürme:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql">USE blog_db;
+
+<span class="hljs-comment">-- ═══ BEFORE INSERT: Yazı eklemeden önce doğrulama ═══</span>
+<span class="hljs-keyword">DROP</span> <span class="hljs-keyword">TRIGGER</span> IF <span class="hljs-keyword">EXISTS</span> trg_yazilar_before_insert;
+
+DELIMITER <span class="hljs-operator">/</span><span class="hljs-operator">/</span>
+<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">TRIGGER</span> trg_yazilar_before_insert
+BEFORE <span class="hljs-keyword">INSERT</span> <span class="hljs-keyword">ON</span> yazilar
+<span class="hljs-keyword">FOR</span> <span class="hljs-keyword">EACH</span> <span class="hljs-type">ROW</span>
+<span class="hljs-keyword">BEGIN</span>
+    <span class="hljs-comment">-- Başlık boşsa hata ver</span>
+    IF NEW.baslik <span class="hljs-keyword">IS</span> <span class="hljs-keyword">NULL</span> <span class="hljs-keyword">OR</span> <span class="hljs-built_in">TRIM</span>(NEW.baslik) <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;&#x27;</span> <span class="hljs-keyword">THEN</span>
+        SIGNAL <span class="hljs-keyword">SQLSTATE</span> <span class="hljs-string">&#x27;45000&#x27;</span>
+        <span class="hljs-keyword">SET</span> MESSAGE_TEXT <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;Yazı başlığı boş olamaz!&#x27;</span>;
+    <span class="hljs-keyword">END</span> IF;
+
+    <span class="hljs-comment">-- Durum belirtilmemişse varsayılan &#x27;taslak&#x27; yap</span>
+    IF NEW.durum <span class="hljs-keyword">IS</span> <span class="hljs-keyword">NULL</span> <span class="hljs-keyword">THEN</span>
+        <span class="hljs-keyword">SET</span> NEW.durum <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;taslak&#x27;</span>;
+    <span class="hljs-keyword">END</span> IF;
+
+    <span class="hljs-comment">-- Okuma süresi hesapla (her 200 kelime = 1 dakika)</span>
+    <span class="hljs-keyword">SET</span> NEW.okunma_suresi <span class="hljs-operator">=</span> <span class="hljs-built_in">CEIL</span>(
+        LENGTH(NEW.icerik) <span class="hljs-operator">-</span> LENGTH(REPLACE(NEW.icerik, <span class="hljs-string">&#x27; &#x27;</span>, <span class="hljs-string">&#x27;&#x27;</span>)) <span class="hljs-operator">+</span> <span class="hljs-number">1</span>
+    ) <span class="hljs-operator">/</span> <span class="hljs-number">200</span>;
+<span class="hljs-keyword">END</span> <span class="hljs-operator">/</span><span class="hljs-operator">/</span>
+DELIMITER ;
+
+<span class="hljs-comment">-- ═══ BEFORE UPDATE: Güncelleme öncesi kontrolü ═══</span>
+<span class="hljs-keyword">DROP</span> <span class="hljs-keyword">TRIGGER</span> IF <span class="hljs-keyword">EXISTS</span> trg_yazilar_before_update;
+
+DELIMITER <span class="hljs-operator">/</span><span class="hljs-operator">/</span>
+<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">TRIGGER</span> trg_yazilar_before_update
+BEFORE <span class="hljs-keyword">UPDATE</span> <span class="hljs-keyword">ON</span> yazilar
+<span class="hljs-keyword">FOR</span> <span class="hljs-keyword">EACH</span> <span class="hljs-type">ROW</span>
+<span class="hljs-keyword">BEGIN</span>
+    <span class="hljs-comment">-- Okuma süresini yeniden hesapla</span>
+    <span class="hljs-keyword">SET</span> NEW.okunma_suresi <span class="hljs-operator">=</span> <span class="hljs-built_in">CEIL</span>(
+        LENGTH(NEW.icerik) <span class="hljs-operator">-</span> LENGTH(REPLACE(NEW.icerik, <span class="hljs-string">&#x27; &#x27;</span>, <span class="hljs-string">&#x27;&#x27;</span>)) <span class="hljs-operator">+</span> <span class="hljs-number">1</span>
+    ) <span class="hljs-operator">/</span> <span class="hljs-number">200</span>;
+<span class="hljs-keyword">END</span> <span class="hljs-operator">/</span><span class="hljs-operator">/</span>
+DELIMITER ;</code></pre></div><hr>
+<h3>D3: Cursor Kavramını ve Set-Based Yaklaşımdaki Farkını Açıklar</h3>
+<h4>Giriş</h4>
+<p>SQL doğası gereği küme tabanlı (set-based) bir dildir: komutlar tüm sonuç kümesi üzerinde çalışır. Ancak bazen satır satır işlem yapmak gerekebilir. Cursor (imleç), sorgu sonucunu bir satır listesine dönüştürerek her satıra tek tek erişmeyi sağlar.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong>Set-based yaklaşım (önerilen):</strong> SQL&#39;in doğal çalışma biçimidir. Tek bir komutla tüm eşleşen satırları işler. Performans açısından neredeyse her zaman cursor&#39;dan üstündür.</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-comment">-- Set-based: tüm taslakları tek komutla yayına al</span>
+<span class="hljs-keyword">UPDATE</span> yazilar <span class="hljs-keyword">SET</span> durum <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;yayinda&#x27;</span> <span class="hljs-keyword">WHERE</span> durum <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;taslak&#x27;</span>;</code></pre></div><p><strong>Cursor yaklaşımı (istisnai durumlar):</strong> Her satırı tek tek alarak farklı işlemler uygulamak gerektiğinde kullanılır (W3Schools, t.y.-a).</p>
+<p>Cursor kullanım adımları:</p>
+<ol>
+<li><code>DECLARE cursor_adi CURSOR FOR SELECT ...</code> — cursor tanımla.</li>
+<li><code>DECLARE CONTINUE HANDLER FOR NOT FOUND SET ...</code> — sonuç bittiğinde davranış.</li>
+<li><code>OPEN cursor_adi</code> — cursor&#39;ı aç.</li>
+<li><code>FETCH cursor_adi INTO degisken1, degisken2</code> — bir satır oku.</li>
+<li><code>CLOSE cursor_adi</code> — cursor&#39;ı kapat.</li>
+</ol>
+<p><strong>Ne zaman cursor kullanılmalı?</strong></p>
+<ul>
+<li>Her satır için farklı bir işlem yapılması gerektiğinde.</li>
+<li>Stored procedure içinde döngüsel işlem zorunlu olduğunda.</li>
+<li>Genel kural: set-based çözüm varsa cursor kullanma (Ramakrishnan ve Gehrke, 2003).</li>
+</ul>
+<h4>Örnek Kod</h4>
+<p>Set-based ve cursor karşılaştırması:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql">USE blog_db;
+
+<span class="hljs-comment">-- ═══ Set-based yaklaşım (HER ZAMAN TERCİH ET) ═══</span>
+<span class="hljs-comment">-- Tüm yazıların okuma süresini tek komutla hesapla</span>
+<span class="hljs-keyword">UPDATE</span> yazilar
+<span class="hljs-keyword">SET</span> okunma_suresi <span class="hljs-operator">=</span> <span class="hljs-built_in">CEIL</span>(
+    (LENGTH(icerik) <span class="hljs-operator">-</span> LENGTH(REPLACE(icerik, <span class="hljs-string">&#x27; &#x27;</span>, <span class="hljs-string">&#x27;&#x27;</span>)) <span class="hljs-operator">+</span> <span class="hljs-number">1</span>) <span class="hljs-operator">/</span> <span class="hljs-number">200</span>
+);
+
+<span class="hljs-comment">-- ═══ Cursor yaklaşımı (sadece gerektiğinde) ═══</span>
+<span class="hljs-comment">-- Her yazı için farklı bir işlem yapılması gereken senaryo:</span>
+<span class="hljs-comment">-- Kategoriye göre farklı etiket atama</span>
+
+<span class="hljs-keyword">DROP</span> <span class="hljs-keyword">PROCEDURE</span> IF <span class="hljs-keyword">EXISTS</span> yazilariIsle;
+
+DELIMITER <span class="hljs-operator">/</span><span class="hljs-operator">/</span>
+<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">PROCEDURE</span> yazilariIsle()
+<span class="hljs-keyword">BEGIN</span>
+    <span class="hljs-keyword">DECLARE</span> v_bitti <span class="hljs-type">INT</span> <span class="hljs-keyword">DEFAULT</span> <span class="hljs-number">0</span>;
+    <span class="hljs-keyword">DECLARE</span> v_yazi_id <span class="hljs-type">INT</span>;
+    <span class="hljs-keyword">DECLARE</span> v_baslik <span class="hljs-type">VARCHAR</span>(<span class="hljs-number">200</span>);
+    <span class="hljs-keyword">DECLARE</span> v_kategori_id <span class="hljs-type">INT</span>;
+
+    <span class="hljs-comment">-- Cursor tanımla</span>
+    <span class="hljs-keyword">DECLARE</span> yazi_cursor <span class="hljs-keyword">CURSOR</span> <span class="hljs-keyword">FOR</span>
+        <span class="hljs-keyword">SELECT</span> id, baslik, kategori_id <span class="hljs-keyword">FROM</span> yazilar <span class="hljs-keyword">WHERE</span> durum <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;yayinda&#x27;</span>;
+
+    <span class="hljs-comment">-- Sonuç bittiğinde bayrak kaldır</span>
+    <span class="hljs-keyword">DECLARE</span> CONTINUE HANDLER <span class="hljs-keyword">FOR</span> <span class="hljs-keyword">NOT</span> FOUND <span class="hljs-keyword">SET</span> v_bitti <span class="hljs-operator">=</span> <span class="hljs-number">1</span>;
+
+    <span class="hljs-comment">-- Cursor&#x27;ı aç</span>
+    <span class="hljs-keyword">OPEN</span> yazi_cursor;
+
+    <span class="hljs-comment">-- Döngü</span>
+    okuma_dongusu: LOOP
+        <span class="hljs-keyword">FETCH</span> yazi_cursor <span class="hljs-keyword">INTO</span> v_yazi_id, v_baslik, v_kategori_id;
+
+        IF v_bitti <span class="hljs-operator">=</span> <span class="hljs-number">1</span> <span class="hljs-keyword">THEN</span>
+            LEAVE okuma_dongusu;
+        <span class="hljs-keyword">END</span> IF;
+
+        <span class="hljs-comment">-- Her satır için log yaz</span>
+        <span class="hljs-keyword">INSERT INTO</span> islem_log (tablo_adi, islem_tipi, kayit_id, aciklama)
+        <span class="hljs-keyword">VALUES</span> (<span class="hljs-string">&#x27;yazilar&#x27;</span>, <span class="hljs-string">&#x27;CURSOR_ISLE&#x27;</span>, v_yazi_id,
+                CONCAT(<span class="hljs-string">&#x27;İşlendi: &#x27;</span>, v_baslik));
+    <span class="hljs-keyword">END</span> LOOP;
+
+    <span class="hljs-comment">-- Cursor&#x27;ı kapat</span>
+    <span class="hljs-keyword">CLOSE</span> yazi_cursor;
+<span class="hljs-keyword">END</span> <span class="hljs-operator">/</span><span class="hljs-operator">/</span>
+DELIMITER ;
+
+<span class="hljs-comment">-- Çağır</span>
+<span class="hljs-keyword">CALL</span> yazilariIsle();
+<span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">FROM</span> islem_log <span class="hljs-keyword">WHERE</span> islem_tipi <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;CURSOR_ISLE&#x27;</span>;</code></pre></div><hr>
+<h3>D4: Blog&#39;da &#39;Yorum Eklenince Yorum Sayısı Güncelle&#39; Trigger&#39;ı Yazar</h3>
+<h4>Giriş</h4>
+<p>Tüm kavramları birleştirerek blog projemizin en pratik trigger&#39;ını yazıyoruz. Bir yazıya yorum eklendiğinde yorum sayısının otomatik olarak artması ve yorum silindiğinde azalması, veri tutarlılığını uygulama katmanına bırakmadan veri tabanı seviyesinde sağlar.</p>
+<h4>Konu Anlatımı</h4>
+<p>Yorum sayacı trigger&#39;ı oluşturmak için önce <code>yazilar</code> tablosuna bir <code>yorum_sayisi</code> sütunu eklememiz gerekir. Ardından iki trigger yazacağız: biri INSERT sonrası artırma, diğeri DELETE sonrası azaltma. Ayrıca mevcut verilerin tutarlılığını sağlamak için bir güncelleme scripti çalıştıracağız.</p>
+<p>Bu yaklaşım, her sayfa yüklenişinde <code>SELECT COUNT(*) FROM yorumlar WHERE yazi_id = X</code> sorgusu çalıştırmaktan çok daha performanslıdır. Sayaç sütunu bir kez güncellenir ve sonraki okumalar doğrudan bu sütundan yapılır (Elmasri ve Navathe, 2015).</p>
+<h4>Örnek Kod</h4>
+<p>Blog yorum sayacı trigger sistemi:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql">USE blog_db;
+
+<span class="hljs-comment">-- ═══ 1. Yorum sayacı sütunu ekle ═══</span>
+<span class="hljs-keyword">ALTER TABLE</span> yazilar
+<span class="hljs-keyword">ADD</span> <span class="hljs-keyword">COLUMN</span> yorum_sayisi <span class="hljs-type">INT</span> <span class="hljs-keyword">DEFAULT</span> <span class="hljs-number">0</span> AFTER okunma_suresi;
+
+<span class="hljs-comment">-- ═══ 2. Mevcut yorum sayılarını hesapla ═══</span>
+<span class="hljs-keyword">UPDATE</span> yazilar y
+<span class="hljs-keyword">SET</span> y.yorum_sayisi <span class="hljs-operator">=</span> (
+    <span class="hljs-keyword">SELECT</span> <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">FROM</span> yorumlar yr
+    <span class="hljs-keyword">WHERE</span> yr.yazi_id <span class="hljs-operator">=</span> y.id <span class="hljs-keyword">AND</span> yr.onay_durumu <span class="hljs-operator">=</span> <span class="hljs-literal">TRUE</span>
+);
+
+<span class="hljs-comment">-- ═══ 3. AFTER INSERT trigger: yorum eklenince artır ═══</span>
+<span class="hljs-keyword">DROP</span> <span class="hljs-keyword">TRIGGER</span> IF <span class="hljs-keyword">EXISTS</span> trg_yorumlar_after_insert;
+
+DELIMITER <span class="hljs-operator">/</span><span class="hljs-operator">/</span>
+<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">TRIGGER</span> trg_yorumlar_after_insert
+AFTER <span class="hljs-keyword">INSERT</span> <span class="hljs-keyword">ON</span> yorumlar
+<span class="hljs-keyword">FOR</span> <span class="hljs-keyword">EACH</span> <span class="hljs-type">ROW</span>
+<span class="hljs-keyword">BEGIN</span>
+    <span class="hljs-comment">-- Yalnızca onaylı yorumları say</span>
+    IF NEW.onay_durumu <span class="hljs-operator">=</span> <span class="hljs-literal">TRUE</span> <span class="hljs-keyword">THEN</span>
+        <span class="hljs-keyword">UPDATE</span> yazilar
+        <span class="hljs-keyword">SET</span> yorum_sayisi <span class="hljs-operator">=</span> yorum_sayisi <span class="hljs-operator">+</span> <span class="hljs-number">1</span>
+        <span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> NEW.yazi_id;
+    <span class="hljs-keyword">END</span> IF;
+<span class="hljs-keyword">END</span> <span class="hljs-operator">/</span><span class="hljs-operator">/</span>
+DELIMITER ;
+
+<span class="hljs-comment">-- ═══ 4. AFTER DELETE trigger: yorum silinince azalt ═══</span>
+<span class="hljs-keyword">DROP</span> <span class="hljs-keyword">TRIGGER</span> IF <span class="hljs-keyword">EXISTS</span> trg_yorumlar_after_delete;
+
+DELIMITER <span class="hljs-operator">/</span><span class="hljs-operator">/</span>
+<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">TRIGGER</span> trg_yorumlar_after_delete
+AFTER <span class="hljs-keyword">DELETE</span> <span class="hljs-keyword">ON</span> yorumlar
+<span class="hljs-keyword">FOR</span> <span class="hljs-keyword">EACH</span> <span class="hljs-type">ROW</span>
+<span class="hljs-keyword">BEGIN</span>
+    IF OLD.onay_durumu <span class="hljs-operator">=</span> <span class="hljs-literal">TRUE</span> <span class="hljs-keyword">THEN</span>
+        <span class="hljs-keyword">UPDATE</span> yazilar
+        <span class="hljs-keyword">SET</span> yorum_sayisi <span class="hljs-operator">=</span> yorum_sayisi <span class="hljs-operator">-</span> <span class="hljs-number">1</span>
+        <span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> OLD.yazi_id;
+    <span class="hljs-keyword">END</span> IF;
+<span class="hljs-keyword">END</span> <span class="hljs-operator">/</span><span class="hljs-operator">/</span>
+DELIMITER ;
+
+<span class="hljs-comment">-- ═══ 5. AFTER UPDATE trigger: onay durumu değişince güncelle ═══</span>
+<span class="hljs-keyword">DROP</span> <span class="hljs-keyword">TRIGGER</span> IF <span class="hljs-keyword">EXISTS</span> trg_yorumlar_after_update;
+
+DELIMITER <span class="hljs-operator">/</span><span class="hljs-operator">/</span>
+<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">TRIGGER</span> trg_yorumlar_after_update
+AFTER <span class="hljs-keyword">UPDATE</span> <span class="hljs-keyword">ON</span> yorumlar
+<span class="hljs-keyword">FOR</span> <span class="hljs-keyword">EACH</span> <span class="hljs-type">ROW</span>
+<span class="hljs-keyword">BEGIN</span>
+    <span class="hljs-comment">-- Onay durumu değiştiyse</span>
+    IF OLD.onay_durumu <span class="hljs-operator">!=</span> NEW.onay_durumu <span class="hljs-keyword">THEN</span>
+        IF NEW.onay_durumu <span class="hljs-operator">=</span> <span class="hljs-literal">TRUE</span> <span class="hljs-keyword">THEN</span>
+            <span class="hljs-comment">-- Onaylandı: artır</span>
+            <span class="hljs-keyword">UPDATE</span> yazilar <span class="hljs-keyword">SET</span> yorum_sayisi <span class="hljs-operator">=</span> yorum_sayisi <span class="hljs-operator">+</span> <span class="hljs-number">1</span>
+            <span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> NEW.yazi_id;
+        <span class="hljs-keyword">ELSE</span>
+            <span class="hljs-comment">-- Onay kaldırıldı: azalt</span>
+            <span class="hljs-keyword">UPDATE</span> yazilar <span class="hljs-keyword">SET</span> yorum_sayisi <span class="hljs-operator">=</span> yorum_sayisi <span class="hljs-operator">-</span> <span class="hljs-number">1</span>
+            <span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> NEW.yazi_id;
+        <span class="hljs-keyword">END</span> IF;
+    <span class="hljs-keyword">END</span> IF;
+<span class="hljs-keyword">END</span> <span class="hljs-operator">/</span><span class="hljs-operator">/</span>
+DELIMITER ;
+
+<span class="hljs-comment">-- ═══ 6. Test ═══</span>
+
+<span class="hljs-comment">-- Test öncesi durum</span>
+<span class="hljs-keyword">SELECT</span> id, baslik, yorum_sayisi <span class="hljs-keyword">FROM</span> yazilar;
+
+<span class="hljs-comment">-- Onaylı yorum ekle</span>
+<span class="hljs-keyword">INSERT INTO</span> yorumlar (yazi_id, yazar_adi, email, yorum, onay_durumu)
+<span class="hljs-keyword">VALUES</span> (<span class="hljs-number">1</span>, <span class="hljs-string">&#x27;Test Kullanıcı&#x27;</span>, <span class="hljs-string">&#x27;test@ornek.com&#x27;</span>, <span class="hljs-string">&#x27;Trigger testi yorumu&#x27;</span>, <span class="hljs-literal">TRUE</span>);
+
+<span class="hljs-comment">-- Sayaç kontrol</span>
+<span class="hljs-keyword">SELECT</span> id, baslik, yorum_sayisi <span class="hljs-keyword">FROM</span> yazilar <span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> <span class="hljs-number">1</span>;
+
+<span class="hljs-comment">-- Tüm trigger&#x27;ları listele</span>
+<span class="hljs-keyword">SHOW</span> TRIGGERS;</code></pre></div><hr>
+<h3>Özet</h3>
+<p>Bu hafta trigger ve cursor kavramlarını derinlemesine öğrendik. Trigger&#39;ların BEFORE/AFTER zamanlama seçeneklerini, INSERT/UPDATE/DELETE olay türlerini ve NEW/OLD anahtar kelimelerini kavradık. Trigger&#39;ların uygun kullanım alanlarını (denetim, sayaç, doğrulama) ve kaçınılması gereken durumları (karmaşık iş mantığı, zincirleme tetikleme) öğrendik. Cursor yapısını ve set-based yaklaşımla arasındaki performans farkını inceledik.</p>
+<p>Blog projemiz açısından yorum sayacı trigger sistemi kritik bir ekleme oldu. Üç trigger (INSERT, DELETE, UPDATE) ile yorum sayısı otomatik olarak güncelleniyor. Ayrıca denetim log tablosu (<code>islem_log</code>) ve veri doğrulama trigger&#39;ı eklendi.</p>
+<p><strong>Bir sonraki hafta:</strong> Veri tabanı güvenliği konusuna geçeceğiz. GRANT/REVOKE komutlarıyla kullanıcı yetkilendirmesi yapacak ve SQL Injection saldırısını örneklerle göstereceğiz.</p>
+<hr>
+<h3>Ek Kaynaklar</h3>
+<ul>
+<li>MySQL Trigger Referansı: <a href="https://dev.mysql.com/doc/refman/8.0/en/triggers.html">https://dev.mysql.com/doc/refman/8.0/en/triggers.html</a></li>
+<li>MySQL Cursor Referansı: <a href="https://dev.mysql.com/doc/refman/8.0/en/cursors.html">https://dev.mysql.com/doc/refman/8.0/en/cursors.html</a></li>
+<li>Trigger Best Practices: <a href="https://dev.mysql.com/doc/refman/8.0/en/trigger-syntax.html">https://dev.mysql.com/doc/refman/8.0/en/trigger-syntax.html</a></li>
+</ul>
+<hr>
+<h3>Kaynakça</h3>
+<p>Elmasri, R. ve Navathe, S. B. (2015). <em>Fundamentals of database systems</em> (7. baskı). Pearson.</p>
+<p>Ramakrishnan, R. ve Gehrke, J. (2003). <em>Database management systems</em> (3. baskı). McGraw-Hill.</p>
+<p>W3Schools. (t.y.-a). MySQL cursors. <a href="https://www.w3schools.com/mysql/mysql_ref_cursors.asp">https://www.w3schools.com/mysql/mysql_ref_cursors.asp</a></p>
+<hr>
+<h3>Çalışma Soruları</h3>
+<p><strong>S1 (Çoktan Seçmeli):</strong> Bir trigger&#39;da <code>NEW.baslik</code> ifadesi hangi durumlarda kullanılabilir?</p>
+<div class="choice-list"><div class="choice-item">a) Yalnızca INSERT trigger&#39;larında</div><div class="choice-item">b) Yalnızca DELETE trigger&#39;larında</div><div class="choice-item">c) INSERT ve UPDATE trigger&#39;larında</div><div class="choice-item">d) Yalnızca SELECT sorgularında</div><div class="choice-item">e) Tüm DML komutlarında</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> c — <code>NEW</code> anahtar kelimesi yeni eklenen veya güncellenmiş değere erişir. INSERT&#39;te yeni kayıt, UPDATE&#39;te güncellenmiş kayıt için geçerlidir. DELETE&#39;te yeni kayıt olmadığından <code>NEW</code> kullanılamaz.</p></div></div>
+<hr>
+<p><strong>S2 (Boşluk Doldurma):</strong> BEFORE trigger veri ______ önce çalışır ve genellikle veri ______ amacıyla kullanılır.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> eklenmeden/güncellenmeden, doğrulama (veya kontrol/dönüştürme)</p></div></div>
+<hr>
+<p><strong>S3 (Doğru/Yanlış):</strong> Cursor kullanmak, set-based SQL komutlarına göre genellikle daha performanslıdır.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Yanlış. Set-based yaklaşım neredeyse her zaman cursor&#39;dan daha performanslıdır çünkü SQL motoru küme operasyonları için optimize edilmiştir. Cursor yalnızca her satır için farklı bir işlem yapılması zorunlu olduğunda kullanılmalıdır.</p></div></div>
+<hr>
+<p><strong>S4 (Kısa Cevap):</strong> Blog&#39;daki yorum sayacı trigger&#39;ı neden <code>COUNT(*)</code> sorgusu çalıştırmaktan daha performanslıdır?</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> <code>COUNT(*)</code> sorgusu her sayfa yüklenişinde tüm yorumları sayar ve büyük tablolarda yavaşlar. Trigger ile sayaç sütunu yalnızca yorum eklendiğinde/silindiğinde/güncellendiğinde bir kez güncellenir; sonraki okumalar doğrudan bu sütundan yapılır. Bu yaklaşım okuma ağırlıklı blog sitelerinde çok daha verimlidir.</p></div></div>
+<hr>
+<p><strong>S5 (Çoktan Seçmeli):</strong> Aşağıdakilerden hangisi trigger kullanımı için uygun bir senaryo <strong><em>değildir</em></strong>?</p>
+<div class="choice-list"><div class="choice-item">a) Yorum eklendiğinde sayacı güncelleme</div><div class="choice-item">b) Veri değişikliklerini log tablosuna kaydetme</div><div class="choice-item">c) Eklenmeden önce veriyi doğrulama</div><div class="choice-item">d) Karmaşık iş mantığı ve koşullu e-posta gönderme</div><div class="choice-item">e) Silinen kaydın yedeğini tutma</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> d — Karmaşık iş mantığı (e-posta gönderme, harici API çağrısı) trigger&#39;da yapılmamalıdır. Trigger&#39;lar hata ayıklamayı zorlaştırır ve bu tür işlemler uygulama katmanında (PHP, JS) yönetilmelidir.</p></div></div>
+</article>
+    <div class="week-nav"><a href="W03.html" class="week-nav-link">&larr; W03: Stored procedure, indeksler</a><a href="W05.html" class="week-nav-link">W05: VT güvenliği: GRANT, REVOKE, SQL Injection &rarr;</a></div>
+</main>
+
+<script>
+// Theme
+function toggleTheme(){var d=document.documentElement.classList.toggle('dark');document.documentElement.classList.toggle('light',!d);localStorage.setItem('ocw-theme',d?'dark':'light');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)}
+(function(){var d=document.documentElement.classList.contains('dark');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)})();
+
+// Zoom — CSS zoom property, 80%-200%, step 20%
+var _z=parseInt(localStorage.getItem('ocw-zoom')||'100',10);
+function applyZoom(){var m=document.getElementById('content-area');if(!m)return;m.style.zoom=(_z/100);var l=document.getElementById('zoom-level');if(l)l.textContent=_z+'%'}
+function zoomIn(){_z=Math.min(200,_z+20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomOut(){_z=Math.max(80,_z-20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomReset(){_z=100;localStorage.setItem('ocw-zoom','100');applyZoom()}
+applyZoom();
+
+// Copy code
+function copyCode(btn){try{var c=btn.closest('.code-block').querySelector('code');navigator.clipboard.writeText(c.textContent).then(function(){btn.textContent='Kopyalandi';setTimeout(function(){btn.innerHTML='<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala'},1200)})}catch(e){}}
+
+// Sidebar toggle
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebar-overlay').classList.toggle('hidden')}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.add('hidden')}
+
+// Search
+var _si=null;
+function loadSearchIndex(cb){
+    if(_si)return cb(_si);
+    var depth=document.querySelector('meta[name="depth"]');
+    var prefix=(depth&&depth.content==='1')?'../':'';
+    var s=document.createElement('script');
+    s.src=prefix+'search-index.js';
+    s.onload=function(){_si=window.SEARCH_INDEX;cb(_si)};
+    document.head.appendChild(s);
+}
+function doSearch(q){
+    var box=document.getElementById('search-results');
+    if(!q||q.length<2){box.classList.add('hidden');return}
+    loadSearchIndex(function(idx){
+        var terms=q.toLowerCase().split(/\s+/);
+        var hits=idx.filter(function(item){
+            var hay=(item.code+' '+item.week+' '+item.title+' '+item.text).toLowerCase();
+            return terms.every(function(t){return hay.indexOf(t)!==-1});
+        }).slice(0,12);
+        if(!hits.length){box.innerHTML='<div class="search-empty">Sonuç bulunamadı</div>';box.classList.remove('hidden');return}
+        box.innerHTML=hits.map(function(h){
+            return '<a href="'+h.url+'" class="search-hit" onclick="closeSearch()"><span class="search-hit-badge">'+h.code+' W'+h.week+'</span><span class="search-hit-title">'+h.title+'</span><span class="search-hit-text">'+h.text.substring(0,100)+'...</span></a>'
+        }).join('');
+        box.classList.remove('hidden');
+    });
+}
+function closeSearch(){document.getElementById('search-results').classList.add('hidden');document.getElementById('search-input').value=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSearch();if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();document.getElementById('search-input').focus()}});
+</script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="tr" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="depth" content="1">
+<title>NMS269 W05 — Nallıhan MYO OCW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>(function(){var t=localStorage.getItem('ocw-theme');if(t==='dark')document.documentElement.classList.replace('light','dark')})()</script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased">
+
+<header class="header print:hidden">
+    <button type="button" class="hamburger lg:hidden" onclick="toggleSidebar()" aria-label="Menü aç/kapat"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="../index.html" class="header-brand"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Nallıhan MYO <small>OCW</small></span></a>
+
+    <div class="search-wrap">
+        <div class="search-box">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Ders notlarında ara... (Ctrl+K)" autocomplete="off" oninput="doSearch(this.value)">
+        </div>
+        <div id="search-results" class="search-results hidden"></div>
+    </div>
+
+    <div class="header-tools">
+        <button type="button" onclick="toggleTheme()" aria-label="Tema değiştir">
+            <span id="icon-sun" class="hidden"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span><span id="icon-moon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></span>
+        </button>
+        <div class="zoom-group">
+            <button type="button" onclick="zoomOut()" aria-label="Küçült" class="font-mono font-bold">&minus;</button>
+            <span id="zoom-level" class="zoom-label" onclick="zoomReset()" title="Sıfırla">100%</span>
+            <button type="button" onclick="zoomIn()" aria-label="Büyüt" class="font-mono font-bold">+</button>
+        </div>
+        <button type="button" onclick="window.print()" aria-label="Yazdır"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
+    </div>
+</header>
+
+<div id="sidebar-overlay" class="sidebar-overlay hidden" onclick="closeSidebar()"></div>
+<aside class="sidebar print:hidden" id="sidebar" role="navigation" aria-label="Ders navigasyonu">
+    <div class="sidebar-inner">
+        <a href="../index.html" class="sidebar-home"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Tüm Dersler</span></a><div class="sidebar-semester">1. Dönem</div><a href="../NBP119/index.html" class="sidebar-course">NBP119 <span class="sidebar-cname">Web Tasarım Temelleri</span></a><div class="sidebar-semester">2. Dönem</div><a href="../NBP124/index.html" class="sidebar-course">NBP124 <span class="sidebar-cname">Veri Tabanı Yönetim Sistemleri</span></a><a href="../NBP134/index.html" class="sidebar-course">NBP134 <span class="sidebar-cname">Web Arayüz Tasarımı ve Programlama</span></a><div class="sidebar-semester">3. Dönem</div><a href="../NMS239/index.html" class="sidebar-course">NMS239 <span class="sidebar-cname">Veri Tabanı Uygulamaları</span></a><a href="../NMS247/index.html" class="sidebar-course">NMS247 <span class="sidebar-cname">İstemci Tabanlı Web Programlama</span></a><a href="../NMS269/index.html" class="sidebar-course active">NMS269 <span class="sidebar-cname">Sunucu Tarafı Web Programlama</span></a><div class="sidebar-weeks"><a href="W01.html" class="sidebar-week " onclick="closeSidebar()">W01 <span>PHP'ye giriş: söz dizimi, değişkenler, veri tipleri</span></a><a href="W02.html" class="sidebar-week " onclick="closeSidebar()">W02 <span>Koşullar, döngüler, fonksiyonlar</span></a><a href="W03.html" class="sidebar-week " onclick="closeSidebar()">W03 <span>Diziler, string işlemleri, tarih/saat</span></a><a href="W04.html" class="sidebar-week " onclick="closeSidebar()">W04 <span>Form işleme: GET/POST, süper globaller</span></a><a href="W05.html" class="sidebar-week active" onclick="closeSidebar()">W05 <span>Dosya işlemleri, include/require</span></a><a href="W06.html" class="sidebar-week " onclick="closeSidebar()">W06 <span>Oturum yönetimi: session, cookie</span></a><a href="W07.html" class="sidebar-week exam" onclick="closeSidebar()">W07 <span>ARA SINAV</span></a><a href="W08.html" class="sidebar-week " onclick="closeSidebar()">W08 <span>MySQL + PHP (PDO): bağlantı, SELECT</span></a><a href="W09.html" class="sidebar-week " onclick="closeSidebar()">W09 <span>CRUD işlemleri: INSERT, UPDATE, DELETE</span></a><a href="W10.html" class="sidebar-week " onclick="closeSidebar()">W10 <span>Güvenlik: SQL Injection, XSS, CSRF önleme</span></a><a href="W11.html" class="sidebar-week " onclick="closeSidebar()">W11 <span>Dosya yükleme, görsel işleme</span></a><a href="W12.html" class="sidebar-week " onclick="closeSidebar()">W12 <span>MVC temelleri, proje yapılandırma</span></a><a href="W13.html" class="sidebar-week " onclick="closeSidebar()">W13 <span>Final projesi: blog backend kodlama</span></a><a href="W14.html" class="sidebar-week " onclick="closeSidebar()">W14 <span>Final projesi: tamamlama, deploy, sunum</span></a></div></div></aside>
+
+<main class="main-content" id="content-area">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Ana Sayfa</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <a href="index.html">NMS269</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <span>W05</span></nav>
+    <article class="article-content"><h1>NMS269 — Sunucu Tarafı Web Programlama</h1>
+<h2>W05: Dosya İşlemleri, include/require</h2>
+<h3>Giriş</h3>
+<p>Geçen hafta form işleme öğrendik. Bu hafta PHP ile dosya okuma/yazma ve kod modülerleştirmeyi (include/require) öğreniyoruz. Blog&#39;da header/footer&#39;ı include ile modülerleştireceğiz.</p>
+<p><strong>Kazanılacak kavramlar:</strong> fopen, fread, fwrite, fclose, file_get_contents, file_put_contents, FILE_APPEND, include, require, include_once, require_once, <strong>DIR</strong>, dosya yolu.</p>
+<p><strong>Ünitenin ilerleyişi:</strong> Dosya okuma/yazma → include/require farkı → blog modülerleştirme.</p>
+<hr>
+<h3>D1: fopen, fread, fwrite, fclose ile Dosya İşlemi Yapar</h3>
+<h4>Giriş</h4>
+<p>PHP ile sunucudaki dosyaları okuyabilir, yazabilir ve değiştirebiliriz. Log tutma, ayar dosyası okuma ve veri dışa aktarma gibi işlemler dosya fonksiyonlarıyla yapılır.</p>
+<h4>Konu Anlatımı</h4>
+<p>PHP&#39;de dosya işlemleri iki yaklaşımla yapılır (PHP Manual, t.y.-a):</p>
+<p><strong>1. Detaylı kontrol (fopen/fwrite/fclose):</strong></p>
+<div class="code-block"><div class="code-header"><span class="code-lang">php</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-php"><span class="hljs-variable">$dosya</span> = <span class="hljs-title function_ invoke__">fopen</span>(<span class="hljs-string">&quot;dosya.txt&quot;</span>, <span class="hljs-string">&quot;w&quot;</span>); <span class="hljs-comment">// w=yaz, r=oku, a=ekle</span>
+<span class="hljs-title function_ invoke__">fwrite</span>(<span class="hljs-variable">$dosya</span>, <span class="hljs-string">&quot;İçerik&quot;</span>);
+<span class="hljs-title function_ invoke__">fclose</span>(<span class="hljs-variable">$dosya</span>);</code></pre></div><p><strong>2. Kısa yol (file_get_contents/file_put_contents):</strong></p>
+<div class="code-block"><div class="code-header"><span class="code-lang">php</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-php"><span class="hljs-variable">$icerik</span> = <span class="hljs-title function_ invoke__">file_get_contents</span>(<span class="hljs-string">&quot;dosya.txt&quot;</span>);
+<span class="hljs-title function_ invoke__">file_put_contents</span>(<span class="hljs-string">&quot;dosya.txt&quot;</span>, <span class="hljs-string">&quot;Yeni içerik&quot;</span>);
+<span class="hljs-title function_ invoke__">file_put_contents</span>(<span class="hljs-string">&quot;log.txt&quot;</span>, <span class="hljs-string">&quot;Satır\n&quot;</span>, FILE_APPEND); <span class="hljs-comment">// Sonuna ekle</span></code></pre></div><h4>Örnek Kod</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">php</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-php"><span class="hljs-meta">&lt;?php</span>
+<span class="hljs-comment">// Ziyaret loglama</span>
+<span class="hljs-variable">$logSatir</span> = <span class="hljs-title function_ invoke__">date</span>(<span class="hljs-string">&quot;Y-m-d H:i:s&quot;</span>) . <span class="hljs-string">&quot; | &quot;</span> . <span class="hljs-variable">$_SERVER</span>[<span class="hljs-string">&#x27;REMOTE_ADDR&#x27;</span>] . <span class="hljs-string">&quot; | &quot;</span> . <span class="hljs-variable">$_SERVER</span>[<span class="hljs-string">&#x27;REQUEST_URI&#x27;</span>] . <span class="hljs-string">&quot;\n&quot;</span>;
+<span class="hljs-title function_ invoke__">file_put_contents</span>(<span class="hljs-string">&quot;logs/ziyaret.log&quot;</span>, <span class="hljs-variable">$logSatir</span>, FILE_APPEND);
+
+<span class="hljs-comment">// JSON ayar dosyası okuma</span>
+<span class="hljs-variable">$ayarJson</span> = <span class="hljs-title function_ invoke__">file_get_contents</span>(<span class="hljs-string">&quot;config/ayarlar.json&quot;</span>);
+<span class="hljs-variable">$ayarlar</span> = <span class="hljs-title function_ invoke__">json_decode</span>(<span class="hljs-variable">$ayarJson</span>, <span class="hljs-literal">true</span>);
+<span class="hljs-keyword">echo</span> <span class="hljs-variable">$ayarlar</span>[<span class="hljs-string">&#x27;blog_adi&#x27;</span>] ?? <span class="hljs-string">&#x27;Kişisel Blog&#x27;</span>;
+
+<span class="hljs-comment">// Satır satır okuma</span>
+<span class="hljs-variable">$dosya</span> = <span class="hljs-title function_ invoke__">fopen</span>(<span class="hljs-string">&quot;logs/ziyaret.log&quot;</span>, <span class="hljs-string">&quot;r&quot;</span>);
+<span class="hljs-keyword">if</span> (<span class="hljs-variable">$dosya</span>) {
+    <span class="hljs-keyword">while</span> ((<span class="hljs-variable">$satir</span> = <span class="hljs-title function_ invoke__">fgets</span>(<span class="hljs-variable">$dosya</span>)) !== <span class="hljs-literal">false</span>) {
+        <span class="hljs-keyword">echo</span> <span class="hljs-title function_ invoke__">htmlspecialchars</span>(<span class="hljs-variable">$satir</span>) . <span class="hljs-string">&quot;&lt;br&gt;&quot;</span>;
+    }
+    <span class="hljs-title function_ invoke__">fclose</span>(<span class="hljs-variable">$dosya</span>);
+}
+<span class="hljs-meta">?&gt;</span></code></pre></div><hr>
+<h3>D2: include ve require Farkını Açıklar, _once Varyantlarını Bilir</h3>
+<h4>Giriş</h4>
+<p>Büyük projelerde aynı kodun her sayfada tekrarlanması bakımı zorlaştırır. include/require ile ortak dosyaları dahil ederek kod tekrarını önleriz.</p>
+<h4>Konu Anlatımı</h4>
+<table>
+<thead>
+<tr>
+<th>Komut</th>
+<th>Dosya yoksa</th>
+<th>Tekrar dahil eder mi?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>include</code></td>
+<td>Warning verir, devam eder</td>
+<td>Evet</td>
+</tr>
+<tr>
+<td><code>require</code></td>
+<td>Fatal error, durur</td>
+<td>Evet</td>
+</tr>
+<tr>
+<td><code>include_once</code></td>
+<td>Warning verir</td>
+<td>Hayır</td>
+</tr>
+<tr>
+<td><code>require_once</code></td>
+<td>Fatal error</td>
+<td>Hayır</td>
+</tr>
+</tbody></table>
+<p><strong>Kullanım kuralı:</strong> Kritik dosyalar (db.php, auth.php) için <code>require_once</code>, opsiyonel parçalar (sidebar, widget) için <code>include</code> kullanılır (W3Schools, t.y.-a).</p>
+<p><strong><code>__DIR__</code> sabiti:</strong> Dosyanın bulunduğu dizinin mutlak yolunu verir — göreli yol sorunlarını önler.</p>
+<h4>Örnek Kod</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">php</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-php"><span class="hljs-meta">&lt;?php</span>
+<span class="hljs-comment">// Zorunlu dosyalar</span>
+<span class="hljs-keyword">require_once</span> <span class="hljs-keyword">__DIR__</span> . <span class="hljs-string">&#x27;/config/db.php&#x27;</span>;
+<span class="hljs-keyword">require_once</span> <span class="hljs-keyword">__DIR__</span> . <span class="hljs-string">&#x27;/includes/auth.php&#x27;</span>;
+
+<span class="hljs-comment">// Opsiyonel bileşenler</span>
+<span class="hljs-keyword">include</span> <span class="hljs-keyword">__DIR__</span> . <span class="hljs-string">&#x27;/includes/header.php&#x27;</span>;
+<span class="hljs-keyword">include</span> <span class="hljs-keyword">__DIR__</span> . <span class="hljs-string">&#x27;/includes/sidebar.php&#x27;</span>;
+<span class="hljs-meta">?&gt;</span></code></pre></div><hr>
+<h3>D3: Blog&#39;da header.php ve footer.php&#39;yi include ile Modülerleştirir</h3>
+<h4>Giriş</h4>
+<p>Blog projesinin her sayfasında tekrarlanan header (üst menü) ve footer (alt bilgi) bölümlerini ayrı dosyalara çıkararak modülerleştiriyoruz.</p>
+<h4>Konu Anlatımı</h4>
+<p>Modülerleştirme avantajları:</p>
+<ul>
+<li>Menüye yeni sayfa eklemek tek dosyada yapılır.</li>
+<li>CSS/JS değişikliği tek noktadan yapılır.</li>
+<li>Kod tekrarı ortadan kalkar.</li>
+<li>Bakım kolaylaşır.</li>
+</ul>
+<h4>Örnek Kod</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">php</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-php"><span class="hljs-meta">&lt;?php</span> <span class="hljs-comment">// includes/header.php ?&gt;</span>
+&lt;!DOCTYPE html&gt;
+&lt;html lang=<span class="hljs-string">&quot;tr&quot;</span>&gt;
+&lt;head&gt;
+    &lt;meta charset=<span class="hljs-string">&quot;UTF-8&quot;</span>&gt;
+    &lt;meta name=<span class="hljs-string">&quot;viewport&quot;</span> content=<span class="hljs-string">&quot;width=device-width, initial-scale=1.0&quot;</span>&gt;
+    &lt;title&gt;<span class="hljs-meta">&lt;?=</span> <span class="hljs-title function_ invoke__">htmlspecialchars</span>(<span class="hljs-variable">$sayfaBasligi</span> ?? <span class="hljs-string">&#x27;Kişisel Blog&#x27;</span>) <span class="hljs-meta">?&gt;</span>&lt;/title&gt;
+    &lt;link rel=<span class="hljs-string">&quot;stylesheet&quot;</span> href=<span class="hljs-string">&quot;/blog/css/style.css&quot;</span>&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;header&gt;
+        &lt;h1&gt;&lt;a href=<span class="hljs-string">&quot;/blog/&quot;</span>&gt;Kişisel Blog&lt;/a&gt;&lt;/h1&gt;
+        &lt;nav&gt;
+            &lt;a href=<span class="hljs-string">&quot;/blog/&quot;</span>&gt;Ana Sayfa&lt;/a&gt;
+            &lt;a href=<span class="hljs-string">&quot;/blog/pages/hakkimda.php&quot;</span>&gt;Hakkımda&lt;/a&gt;
+            &lt;a href=<span class="hljs-string">&quot;/blog/pages/iletisim.php&quot;</span>&gt;İletişim&lt;/a&gt;
+            <span class="hljs-meta">&lt;?php</span> <span class="hljs-keyword">if</span> (<span class="hljs-keyword">isset</span>(<span class="hljs-variable">$_SESSION</span>[<span class="hljs-string">&#x27;kullanici_id&#x27;</span>])): <span class="hljs-meta">?&gt;</span>
+                &lt;a href=<span class="hljs-string">&quot;/blog/admin/&quot;</span>&gt;Admin&lt;/a&gt;
+                &lt;a href=<span class="hljs-string">&quot;/blog/admin/logout.php&quot;</span>&gt;Çıkış&lt;/a&gt;
+            <span class="hljs-meta">&lt;?php</span> <span class="hljs-keyword">endif</span>; <span class="hljs-meta">?&gt;</span>
+        &lt;/nav&gt;
+    &lt;/header&gt;
+    &lt;main&gt;</code></pre></div><div class="code-block"><div class="code-header"><span class="code-lang">php</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-php"><span class="hljs-meta">&lt;?php</span> <span class="hljs-comment">// includes/footer.php ?&gt;</span>
+    &lt;/main&gt;
+    &lt;footer&gt;
+        &lt;p&gt;&amp;copy; <span class="hljs-meta">&lt;?=</span> <span class="hljs-title function_ invoke__">date</span>(<span class="hljs-string">&quot;Y&quot;</span>) <span class="hljs-meta">?&gt;</span> Kişisel Blog — Nallıhan MYO&lt;/p&gt;
+    &lt;/footer&gt;
+    &lt;script src=<span class="hljs-string">&quot;/blog/js/main.js&quot;</span>&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div><div class="code-block"><div class="code-header"><span class="code-lang">php</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-php"><span class="hljs-meta">&lt;?php</span>
+<span class="hljs-comment">// index.php — Kullanım</span>
+<span class="hljs-title function_ invoke__">session_start</span>();
+<span class="hljs-variable">$sayfaBasligi</span> = <span class="hljs-string">&quot;Ana Sayfa — Kişisel Blog&quot;</span>;
+<span class="hljs-keyword">require_once</span> <span class="hljs-string">&#x27;includes/header.php&#x27;</span>;
+<span class="hljs-meta">?&gt;</span>
+
+&lt;h2&gt;Hoş Geldiniz!&lt;/h2&gt;
+&lt;p&gt;Blog yazılarımıza göz atın.&lt;/p&gt;
+
+<span class="hljs-meta">&lt;?php</span> <span class="hljs-keyword">require_once</span> <span class="hljs-string">&#x27;includes/footer.php&#x27;</span>; <span class="hljs-meta">?&gt;</span></code></pre></div><hr>
+<h3>Özet</h3>
+<p>Bu hafta PHP ile dosya okuma/yazma (file_get_contents, file_put_contents, fopen/fclose), include/require sistemi ve blog modülerleştirmesini öğrendik. Header ve footer dosyalarını ayırarak kod tekrarını ortadan kaldırdık.</p>
+<p><strong>Bir sonraki hafta:</strong> Oturum yönetimi — session ve cookie.</p>
+<hr>
+<h3>Ek Kaynaklar</h3>
+<ul>
+<li>PHP File Handling: <a href="https://www.php.net/manual/en/ref.filesystem.php">https://www.php.net/manual/en/ref.filesystem.php</a></li>
+<li>PHP Include: <a href="https://www.w3schools.com/php/php_includes.asp">https://www.w3schools.com/php/php_includes.asp</a></li>
+</ul>
+<hr>
+<h3>Kaynakça</h3>
+<p>PHP Manual. (t.y.-a). Filesystem Functions. <a href="https://www.php.net/manual/en/ref.filesystem.php">https://www.php.net/manual/en/ref.filesystem.php</a></p>
+<p>W3Schools. (t.y.-a). PHP Include Files. <a href="https://www.w3schools.com/php/php_includes.asp">https://www.w3schools.com/php/php_includes.asp</a></p>
+<hr>
+<h3>Çalışma Soruları</h3>
+<p><strong>S1 (Çoktan Seçmeli):</strong> <code>require</code> ve <code>include</code> arasındaki fark nedir?</p>
+<div class="choice-list"><div class="choice-item">a) Hiç fark yoktur</div><div class="choice-item">b) require dosya yoksa fatal error verir, include warning verir ve devam eder</div><div class="choice-item">c) include daha hızlıdır</div><div class="choice-item">d) require yalnızca PHP dosyaları dahil eder</div><div class="choice-item">e) include yalnızca HTML dosyaları dahil eder</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> b — <code>require</code> dosya bulunamazsa programı durdurur (fatal error). <code>include</code> ise warning verir ama çalışmaya devam eder.</p></div></div>
+<hr>
+<p><strong>S2 (Doğru/Yanlış):</strong> <code>file_put_contents()</code> fonksiyonu varsayılan olarak dosyanın mevcut içeriğini silerek üzerine yazar.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Doğru. Mevcut içeriğin sonuna eklemek için üçüncü parametre olarak <code>FILE_APPEND</code> bayrağı kullanılmalıdır.</p></div></div>
+<hr>
+<p><strong>S3 (Boşluk Doldurma):</strong> Bir dosyayı yalnızca bir kez dahil etmek ve dosya yoksa fatal error almak için ______ kullanılır.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> require_once</p></div></div>
+</article>
+    <div class="week-nav"><a href="W04.html" class="week-nav-link">&larr; W04: Form işleme: GET/POST, süper globaller</a><a href="W06.html" class="week-nav-link">W06: Oturum yönetimi: session, cookie &rarr;</a></div>
+</main>
+
+<script>
+// Theme
+function toggleTheme(){var d=document.documentElement.classList.toggle('dark');document.documentElement.classList.toggle('light',!d);localStorage.setItem('ocw-theme',d?'dark':'light');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)}
+(function(){var d=document.documentElement.classList.contains('dark');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)})();
+
+// Zoom — CSS zoom property, 80%-200%, step 20%
+var _z=parseInt(localStorage.getItem('ocw-zoom')||'100',10);
+function applyZoom(){var m=document.getElementById('content-area');if(!m)return;m.style.zoom=(_z/100);var l=document.getElementById('zoom-level');if(l)l.textContent=_z+'%'}
+function zoomIn(){_z=Math.min(200,_z+20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomOut(){_z=Math.max(80,_z-20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomReset(){_z=100;localStorage.setItem('ocw-zoom','100');applyZoom()}
+applyZoom();
+
+// Copy code
+function copyCode(btn){try{var c=btn.closest('.code-block').querySelector('code');navigator.clipboard.writeText(c.textContent).then(function(){btn.textContent='Kopyalandi';setTimeout(function(){btn.innerHTML='<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala'},1200)})}catch(e){}}
+
+// Sidebar toggle
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebar-overlay').classList.toggle('hidden')}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.add('hidden')}
+
+// Search
+var _si=null;
+function loadSearchIndex(cb){
+    if(_si)return cb(_si);
+    var depth=document.querySelector('meta[name="depth"]');
+    var prefix=(depth&&depth.content==='1')?'../':'';
+    var s=document.createElement('script');
+    s.src=prefix+'search-index.js';
+    s.onload=function(){_si=window.SEARCH_INDEX;cb(_si)};
+    document.head.appendChild(s);
+}
+function doSearch(q){
+    var box=document.getElementById('search-results');
+    if(!q||q.length<2){box.classList.add('hidden');return}
+    loadSearchIndex(function(idx){
+        var terms=q.toLowerCase().split(/\s+/);
+        var hits=idx.filter(function(item){
+            var hay=(item.code+' '+item.week+' '+item.title+' '+item.text).toLowerCase();
+            return terms.every(function(t){return hay.indexOf(t)!==-1});
+        }).slice(0,12);
+        if(!hits.length){box.innerHTML='<div class="search-empty">Sonuç bulunamadı</div>';box.classList.remove('hidden');return}
+        box.innerHTML=hits.map(function(h){
+            return '<a href="'+h.url+'" class="search-hit" onclick="closeSearch()"><span class="search-hit-badge">'+h.code+' W'+h.week+'</span><span class="search-hit-title">'+h.title+'</span><span class="search-hit-text">'+h.text.substring(0,100)+'...</span></a>'
+        }).join('');
+        box.classList.remove('hidden');
+    });
+}
+function closeSearch(){document.getElementById('search-results').classList.add('hidden');document.getElementById('search-input').value=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSearch();if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();document.getElementById('search-input').focus()}});
+</script>
+</body>
+</html>

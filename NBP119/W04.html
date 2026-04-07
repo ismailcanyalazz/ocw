@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="tr" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="depth" content="1">
+<title>NBP119 W04 — Nallıhan MYO OCW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>(function(){var t=localStorage.getItem('ocw-theme');if(t==='dark')document.documentElement.classList.replace('light','dark')})()</script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased">
+
+<header class="header print:hidden">
+    <button type="button" class="hamburger lg:hidden" onclick="toggleSidebar()" aria-label="Menü aç/kapat"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="../index.html" class="header-brand"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Nallıhan MYO <small>OCW</small></span></a>
+
+    <div class="search-wrap">
+        <div class="search-box">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Ders notlarında ara... (Ctrl+K)" autocomplete="off" oninput="doSearch(this.value)">
+        </div>
+        <div id="search-results" class="search-results hidden"></div>
+    </div>
+
+    <div class="header-tools">
+        <button type="button" onclick="toggleTheme()" aria-label="Tema değiştir">
+            <span id="icon-sun" class="hidden"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span><span id="icon-moon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></span>
+        </button>
+        <div class="zoom-group">
+            <button type="button" onclick="zoomOut()" aria-label="Küçült" class="font-mono font-bold">&minus;</button>
+            <span id="zoom-level" class="zoom-label" onclick="zoomReset()" title="Sıfırla">100%</span>
+            <button type="button" onclick="zoomIn()" aria-label="Büyüt" class="font-mono font-bold">+</button>
+        </div>
+        <button type="button" onclick="window.print()" aria-label="Yazdır"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
+    </div>
+</header>
+
+<div id="sidebar-overlay" class="sidebar-overlay hidden" onclick="closeSidebar()"></div>
+<aside class="sidebar print:hidden" id="sidebar" role="navigation" aria-label="Ders navigasyonu">
+    <div class="sidebar-inner">
+        <a href="../index.html" class="sidebar-home"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Tüm Dersler</span></a><div class="sidebar-semester">1. Dönem</div><a href="../NBP119/index.html" class="sidebar-course active">NBP119 <span class="sidebar-cname">Web Tasarım Temelleri</span></a><div class="sidebar-weeks"><a href="W01.html" class="sidebar-week " onclick="closeSidebar()">W01 <span>HTML'ye giriş, VS Code, ilk HTML sayfası</span></a><a href="W02.html" class="sidebar-week " onclick="closeSidebar()">W02 <span>Elementler, nitelikler, başlıklar, paragraflar</span></a><a href="W03.html" class="sidebar-week " onclick="closeSidebar()">W03 <span>Metin biçimlendirme, semantik etiketler</span></a><a href="W04.html" class="sidebar-week active" onclick="closeSidebar()">W04 <span>Bağlantılar, görseller, dosya yolları</span></a><a href="W05.html" class="sidebar-week " onclick="closeSidebar()">W05 <span>Listeler, tablolar</span></a><a href="W06.html" class="sidebar-week " onclick="closeSidebar()">W06 <span>Formlar: input, label, select, textarea</span></a><a href="W07.html" class="sidebar-week " onclick="closeSidebar()">W07 <span>Bloklar, sınıflar, id, semantik sayfa iskeleti</span></a><a href="W08.html" class="sidebar-week exam" onclick="closeSidebar()">W08 <span>ARA SINAV</span></a><a href="W09.html" class="sidebar-week " onclick="closeSidebar()">W09 <span>CSS giriş: söz dizimi, seçiciler, renkler</span></a><a href="W10.html" class="sidebar-week " onclick="closeSidebar()">W10 <span>Kutu modeli: margin, padding, border</span></a><a href="W11.html" class="sidebar-week " onclick="closeSidebar()">W11 <span>Metin/font stilleri, bağlantı stillendirme</span></a><a href="W12.html" class="sidebar-week " onclick="closeSidebar()">W12 <span>iframe, multimedya, erişilebilirlik</span></a><a href="W13.html" class="sidebar-week " onclick="closeSidebar()">W13 <span>Mini proje: blog HTML+CSS yapısı</span></a><a href="W14.html" class="sidebar-week " onclick="closeSidebar()">W14 <span>Mini proje: tamamlama, sunum</span></a></div><div class="sidebar-semester">2. Dönem</div><a href="../NBP124/index.html" class="sidebar-course">NBP124 <span class="sidebar-cname">Veri Tabanı Yönetim Sistemleri</span></a><a href="../NBP134/index.html" class="sidebar-course">NBP134 <span class="sidebar-cname">Web Arayüz Tasarımı ve Programlama</span></a><div class="sidebar-semester">3. Dönem</div><a href="../NMS239/index.html" class="sidebar-course">NMS239 <span class="sidebar-cname">Veri Tabanı Uygulamaları</span></a><a href="../NMS247/index.html" class="sidebar-course">NMS247 <span class="sidebar-cname">İstemci Tabanlı Web Programlama</span></a><a href="../NMS269/index.html" class="sidebar-course">NMS269 <span class="sidebar-cname">Sunucu Tarafı Web Programlama</span></a></div></aside>
+
+<main class="main-content" id="content-area">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Ana Sayfa</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <a href="index.html">NBP119</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <span>W04</span></nav>
+    <article class="article-content"><h1>NBP119 — Web Tasarım Temelleri</h1>
+<h2>W04: Bağlantılar, Görseller, Dosya Yolları</h2>
+<h3>Giriş</h3>
+<p>Web&#39;i &quot;web&quot; yapan şey bağlantılardır. Sayfalar arası geçiş yapabilmek, görselleri dahil edebilmek ve farklı kaynaklara erişmek bağlantı ve dosya yolu kavramlarının doğru anlaşılmasına bağlıdır. Bu hafta HTML&#39;in en temel iki elemanını — bağlantılar (<code>&lt;a&gt;</code>) ve görseller (<code>&lt;img&gt;</code>) — öğreniyoruz. Dosya yollarının (göreli ve mutlak) nasıl çalıştığını kavramak, blog projemizde sayfalar arası gezinmeyi ve görsel yönetimini sorunsuz hale getirecektir.</p>
+<p><strong>Kazanılacak kavramlar:</strong> Anchor (<a>) etiketi, href niteliği, target niteliği, sayfa içi bağlantı (anchor link), <img> etiketi, src, alt, width, height nitelikleri, göreli yol, mutlak yol, klasör yapısı.</p>
+<p><strong>Ünitenin ilerleyişi:</strong> Önce bağlantı türlerini öğrenecek, ardından görselleri sayfaya eklemeyi uygulayacak ve dosya yollarının mantığını kavrayarak blog sayfaları arası navigasyonu kuracağız.</p>
+<hr>
+<h3>D1: <a> Etiketiyle İç, Dış ve Sayfa İçi Bağlantı Oluşturur</h3>
+<h4>Giriş</h4>
+<p>Hyperlink (köprü) kavramı web&#39;in temelini oluşturur. Tim Berners-Lee&#39;nin 1989&#39;da önerdiği hipermetin sistemi, belgelerin birbirine bağlanması fikrine dayanır. HTML&#39;de bağlantılar <code>&lt;a&gt;</code> (anchor) etiketi ile oluşturulur.</p>
+<h4>Konu Anlatımı</h4>
+<p><code>&lt;a&gt;</code> etiketi, <code>href</code> (hypertext reference) niteliği ile hedef adresi belirtir. Üç temel bağlantı türü vardır (W3Schools, t.y.-a):</p>
+<p><strong>1. Dış bağlantı:</strong> Başka bir web sitesine yönlendirme yapar. Tam URL (protocol + domain + path) yazılır. <code>target=&quot;_blank&quot;</code> niteliği bağlantıyı yeni sekmede açar. Güvenlik için <code>rel=&quot;noopener noreferrer&quot;</code> eklenmesi önerilir.</p>
+<p><strong>2. İç bağlantı:</strong> Aynı site içindeki başka bir sayfaya yönlendirme yapar. Göreli dosya yolu kullanılır.</p>
+<p><strong>3. Sayfa içi bağlantı (anchor link):</strong> Aynı sayfa içinde belirli bir bölüme atlar. Hedef elemana <code>id</code> niteliği verilir, bağlantıda <code>#id</code> yazılır (MDN, 2025a).</p>
+<p><code>href</code> niteliğinin özel değerleri de vardır:</p>
+<ul>
+<li><code>href=&quot;mailto:email@ornek.com&quot;</code> — E-posta istemcisini açar.</li>
+<li><code>href=&quot;tel:+905551234567&quot;</code> — Telefon uygulamasını açar (mobilde).</li>
+<li><code>href=&quot;#&quot;</code> — Sayfanın başına döner (geçici yer tutucu olarak kullanılır).</li>
+</ul>
+<h4>Örnek Kod</h4>
+<p>Blog projemizde üç bağlantı türünü uygulayalım:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">html</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-html"><span class="hljs-tag">&lt;<span class="hljs-name">nav</span>&gt;</span>
+    <span class="hljs-comment">&lt;!-- İç bağlantılar (site içi gezinme) --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;index.html&quot;</span>&gt;</span>Ana Sayfa<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;pages/hakkimda.html&quot;</span>&gt;</span>Hakkımda<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;pages/iletisim.html&quot;</span>&gt;</span>İletişim<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">nav</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">main</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>Son Yazılar<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+    <span class="hljs-comment">&lt;!-- Sayfa içi bağlantı --&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Hızlı erişim: <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#html-yazisi&quot;</span>&gt;</span>HTML Yazısı<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span> |
+       <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#css-yazisi&quot;</span>&gt;</span>CSS Yazısı<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+
+    <span class="hljs-tag">&lt;<span class="hljs-name">article</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;html-yazisi&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">h3</span>&gt;</span>HTML Nedir?<span class="hljs-tag">&lt;/<span class="hljs-name">h3</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>HTML hakkında detaylı bilgi için
+           <span class="hljs-comment">&lt;!-- Dış bağlantı (yeni sekmede açılır) --&gt;</span>
+           <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://developer.mozilla.org/tr/docs/Web/HTML&quot;</span>
+              <span class="hljs-attr">target</span>=<span class="hljs-string">&quot;_blank&quot;</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;noopener noreferrer&quot;</span>&gt;</span>
+              MDN Web Docs<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span> sitesini ziyaret edebilirsiniz.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">article</span>&gt;</span>
+
+    <span class="hljs-tag">&lt;<span class="hljs-name">article</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;css-yazisi&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">h3</span>&gt;</span>CSS ile Stillendirme<span class="hljs-tag">&lt;/<span class="hljs-name">h3</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Yakında yayınlanacak...<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">article</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">main</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">footer</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Bana ulaşın: <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;mailto:ogrenci@nallihan.edu.tr&quot;</span>&gt;</span>
+       ogrenci@nallihan.edu.tr<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">footer</span>&gt;</span></code></pre></div><hr>
+<h3>D2: <img> Etiketini src, alt, width, height Nitelikleriyle Kullanır</h3>
+<h4>Giriş</h4>
+<p>Görseller, web sayfalarını zenginleştiren en temel öğelerden biridir. HTML&#39;de görseller <code>&lt;img&gt;</code> etiketi ile sayfaya dahil edilir. Bu etiket boş (void) bir etikettir; kapanış etiketi yoktur ve tüm bilgi nitelikler aracılığıyla aktarılır.</p>
+<h4>Konu Anlatımı</h4>
+<p><code>&lt;img&gt;</code> etiketinin temel nitelikleri şunlardır (W3Schools, t.y.-b):</p>
+<p><strong><code>src</code> (source):</strong> Görselin dosya yolunu veya URL&#39;sini belirtir. Zorunlu niteliktir.</p>
+<p><strong><code>alt</code> (alternative text):</strong> Görsel yüklenemediğinde veya ekran okuyucu tarafından okunduğunda gösterilecek açıklayıcı metni belirtir. Erişilebilirlik açısından zorunludur. Dekoratif görsellerde <code>alt=&quot;&quot;</code> (boş alt) kullanılır (W3C, 2023).</p>
+<p><strong><code>width</code> ve <code>height</code>:</strong> Görselin piksel cinsinden genişliğini ve yüksekliğini belirtir. Bu niteliklerin belirtilmesi, sayfa yüklenirken düzen kaymasını (layout shift) önler. Boyutlandırma tercihen CSS ile yapılmalıdır, ancak HTML nitelikleri tarayıcıya görselin yer kaplamasını önceden bildirir (MDN, 2025b).</p>
+<p>Desteklenen görsel formatları: JPEG (.jpg — fotoğraflar için), PNG (.png — şeffaflık gereken görseller için), GIF (.gif — basit animasyonlar), SVG (.svg — vektör grafikler), WebP (.webp — modern, sıkıştırılmış format).</p>
+<h4>Örnek Kod</h4>
+<p>Blog projemize profil görseli ve yazı görselleri ekleyelim:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">html</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-html"><span class="hljs-comment">&lt;!-- Hakkımda sayfasında profil görseli --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">section</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>Hakkımda<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;../img/profil.jpg&quot;</span>
+         <span class="hljs-attr">alt</span>=<span class="hljs-string">&quot;Blog sahibinin profil fotoğrafı&quot;</span>
+         <span class="hljs-attr">width</span>=<span class="hljs-string">&quot;200&quot;</span> <span class="hljs-attr">height</span>=<span class="hljs-string">&quot;200&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Merhaba! Ben bir bilgisayar programcılığı öğrencisiyim.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">section</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- Blog yazısında içerik görseli --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">article</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">h3</span>&gt;</span>İlk Web Sayfamı Oluşturdum<span class="hljs-tag">&lt;/<span class="hljs-name">h3</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;../img/ilk-sayfa-ekran-goruntusu.png&quot;</span>
+         <span class="hljs-attr">alt</span>=<span class="hljs-string">&quot;VS Code editöründe yazılan ilk HTML sayfasının ekran görüntüsü&quot;</span>
+         <span class="hljs-attr">width</span>=<span class="hljs-string">&quot;600&quot;</span> <span class="hljs-attr">height</span>=<span class="hljs-string">&quot;400&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>VS Code ile ilk HTML dosyamı oluşturdum ve
+       Live Server ile tarayıcıda görüntüledim.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">article</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- Dekoratif görsel: alt boş bırakılır --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;../img/ayrac-cizgi.png&quot;</span> <span class="hljs-attr">alt</span>=<span class="hljs-string">&quot;&quot;</span> <span class="hljs-attr">width</span>=<span class="hljs-string">&quot;400&quot;</span> <span class="hljs-attr">height</span>=<span class="hljs-string">&quot;2&quot;</span>&gt;</span></code></pre></div><hr>
+<h3>D3: Göreli ve Mutlak Dosya Yollarını Ayırt Eder</h3>
+<h4>Giriş</h4>
+<p>Bağlantılar ve görseller eklerken en sık yapılan hata yanlış dosya yolu yazmaktır. &quot;Resim neden görünmüyor?&quot; sorusunun cevabı genellikle dosya yolundadır. Göreli ve mutlak yolları doğru anlamak, bu sorunları önlemenin anahtarıdır.</p>
+<h4>Konu Anlatımı</h4>
+<p>İki tür dosya yolu vardır (MDN, 2025c):</p>
+<p><strong>Mutlak yol (Absolute path):</strong> Tam adresi belirtir. İki biçimi vardır:</p>
+<ul>
+<li>URL: <code>https://www.ornek.com/img/logo.png</code> — internetteki tam adres.</li>
+<li>Kök yol: <code>/img/logo.png</code> — sitenin kök dizininden itibaren yol.</li>
+</ul>
+<p><strong>Göreli yol (Relative path):</strong> Mevcut dosyanın konumuna göre hedefi belirtir:</p>
+<ul>
+<li>Aynı dizin: <code>dosya.html</code> veya <code>./dosya.html</code></li>
+<li>Alt dizin: <code>img/logo.png</code></li>
+<li>Üst dizin: <code>../index.html</code> (iki nokta üst dizine çıkar)</li>
+<li>İki üst dizin: <code>../../dosya.html</code></li>
+</ul>
+<p>Blog projemizdeki klasör yapısını hatırlayalım:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-text">kisisel-blog/
+├── index<span class="hljs-selector-class">.html</span>
+├── css/
+│   └── style<span class="hljs-selector-class">.css</span>
+├── img/
+│   ├── profil<span class="hljs-selector-class">.jpg</span>
+│   └── logo<span class="hljs-selector-class">.png</span>
+└── pages/
+    ├── hakkimda<span class="hljs-selector-class">.html</span>
+    └── iletisim.html</code></pre></div><p>Bu yapıda <code>pages/hakkimda.html</code> dosyasından <code>img/profil.jpg</code> dosyasına ulaşmak için: önce bir üst dizine çıkmamız (<code>..</code>), sonra <code>img</code> klasörüne girmemiz gerekir → <code>../img/profil.jpg</code>.</p>
+<p><code>index.html</code> dosyasından aynı görsele ulaşmak için üst dizine çıkmaya gerek yoktur → <code>img/profil.jpg</code>.</p>
+<h4>Örnek Kod</h4>
+<p>Blog projemizde farklı dosyalardan farklı yollar kullanalım:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">html</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-html"><span class="hljs-comment">&lt;!-- index.html dosyasından (kök dizinde) --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;img/logo.png&quot;</span> <span class="hljs-attr">alt</span>=<span class="hljs-string">&quot;Blog logosu&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;pages/hakkimda.html&quot;</span>&gt;</span>Hakkımda<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;css/style.css&quot;</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- pages/hakkimda.html dosyasından (alt dizinde) --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;../img/profil.jpg&quot;</span> <span class="hljs-attr">alt</span>=<span class="hljs-string">&quot;Profil fotoğrafı&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;../index.html&quot;</span>&gt;</span>Ana Sayfa<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;iletisim.html&quot;</span>&gt;</span>İletişim<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;../css/style.css&quot;</span>&gt;</span></code></pre></div><hr>
+<h3>D4: Blog Sayfaları Arası Navigasyon Bağlantılarını Kurar</h3>
+<h4>Giriş</h4>
+<p>Tüm öğrendiğimiz kavramları birleştirerek blog projemizin sayfaları arasında tutarlı ve çalışan bir gezinme sistemi kuruyoruz. Her sayfada aynı navigasyon menüsü olacak, bağlantılar ve görseller doğru dosya yollarıyla çalışacaktır.</p>
+<h4>Konu Anlatımı</h4>
+<p>Tutarlı bir navigasyon sistemi için şu kurallara uyulmalıdır:</p>
+<ol>
+<li>Her sayfada aynı <code>&lt;nav&gt;</code> yapısı bulunmalıdır. Bu, kullanıcının nerede olursa olsun her sayfaya erişebilmesini sağlar.</li>
+<li>Aktif sayfa bağlantısı görsel olarak ayırt edilmelidir (ileriki haftalarda CSS ile yapacağız).</li>
+<li>Logo veya site başlığı ana sayfaya bağlantı olmalıdır.</li>
+<li>Dosya yolları, her sayfanın kendi konumuna göre ayarlanmalıdır.</li>
+</ol>
+<p>Navigasyonu yazarken en sık yapılan hata, bir sayfadaki menüyü değiştirip diğer sayfalardakini unutmaktır. Bu sorunu ileride PHP <code>include</code> veya JavaScript ile çözeceğiz, ancak şimdilik her sayfayı manuel olarak güncellemeliyiz (W3Schools, t.y.-c).</p>
+<h4>Örnek Kod</h4>
+<p>Blog projemizdeki tüm sayfaların navigasyonunu düzenleyelim:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">html</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-html"><span class="hljs-comment">&lt;!-- index.html (kök dizinde) --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">header</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;index.html&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;img/logo.png&quot;</span> <span class="hljs-attr">alt</span>=<span class="hljs-string">&quot;Blog logosu&quot;</span> <span class="hljs-attr">width</span>=<span class="hljs-string">&quot;50&quot;</span> <span class="hljs-attr">height</span>=<span class="hljs-string">&quot;50&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>Benim Kişisel Blogum<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">nav</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;index.html&quot;</span>&gt;</span>Ana Sayfa<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;pages/hakkimda.html&quot;</span>&gt;</span>Hakkımda<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;pages/iletisim.html&quot;</span>&gt;</span>İletişim<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">nav</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">header</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- pages/hakkimda.html (pages/ dizininde) --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">header</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;../index.html&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;../img/logo.png&quot;</span> <span class="hljs-attr">alt</span>=<span class="hljs-string">&quot;Blog logosu&quot;</span> <span class="hljs-attr">width</span>=<span class="hljs-string">&quot;50&quot;</span> <span class="hljs-attr">height</span>=<span class="hljs-string">&quot;50&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>Benim Kişisel Blogum<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">nav</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;../index.html&quot;</span>&gt;</span>Ana Sayfa<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;hakkimda.html&quot;</span>&gt;</span>Hakkımda<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;iletisim.html&quot;</span>&gt;</span>İletişim<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">nav</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">header</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- pages/iletisim.html (pages/ dizininde) --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">header</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;../index.html&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;../img/logo.png&quot;</span> <span class="hljs-attr">alt</span>=<span class="hljs-string">&quot;Blog logosu&quot;</span> <span class="hljs-attr">width</span>=<span class="hljs-string">&quot;50&quot;</span> <span class="hljs-attr">height</span>=<span class="hljs-string">&quot;50&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>Benim Kişisel Blogum<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">nav</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;../index.html&quot;</span>&gt;</span>Ana Sayfa<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;hakkimda.html&quot;</span>&gt;</span>Hakkımda<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;iletisim.html&quot;</span>&gt;</span>İletişim<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">nav</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">header</span>&gt;</span></code></pre></div><hr>
+<h3>Özet</h3>
+<p>Bu hafta web&#39;in temelini oluşturan bağlantıları (<code>&lt;a&gt;</code>) üç türüyle (dış, iç, sayfa içi) öğrendik. Görselleri (<code>&lt;img&gt;</code>) src, alt, width, height nitelikleriyle sayfaya ekledik; alt metninin erişilebilirlik açısından zorunluluğunu kavradık. Göreli ve mutlak dosya yolları arasındaki farkı anladık ve <code>..</code> ile üst dizine çıkma mantığını uyguladık.</p>
+<p>Blog projemiz açısından bu hafta büyük bir ilerleme kaydettik: artık tüm sayfalarımız birbirine bağlı, navigasyon menüsü çalışıyor ve görseller doğru yollarla yükleniyor. Proje artık tek sayfalık bir dosya değil, çoklu sayfadan oluşan bir web sitesi.</p>
+<p><strong>Bir sonraki hafta:</strong> Listeler (ul, ol, li) ve tablolar (table, tr, th, td, colspan, rowspan) konularına geçeceğiz. Blog&#39;un &quot;Hakkımda&quot; sayfasına beceri tablosu ekleyeceğiz.</p>
+<hr>
+<h3>Ek Kaynaklar</h3>
+<ul>
+<li>HTML Bağlantılar: <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a">https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a</a></li>
+<li>Görsel Erişilebilirlik Rehberi: <a href="https://www.w3.org/WAI/tutorials/images/">https://www.w3.org/WAI/tutorials/images/</a></li>
+<li>Dosya Yolları Etkileşimli Alıştırma: <a href="https://www.w3schools.com/html/html_filepaths.asp">https://www.w3schools.com/html/html_filepaths.asp</a></li>
+</ul>
+<hr>
+<h3>Kaynakça</h3>
+<p>Mozilla Developer Network [MDN]. (2025a). <code>&lt;a&gt;</code>: The anchor element. <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a">https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a</a></p>
+<p>Mozilla Developer Network [MDN]. (2025b). <code>&lt;img&gt;</code>: The image embed element. <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img">https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img</a></p>
+<p>Mozilla Developer Network [MDN]. (2025c). Dealing with files. <a href="https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/Dealing_with_files">https://developer.mozilla.org/en-US/docs/Learn/Getting_started_with_the_web/Dealing_with_files</a></p>
+<p>W3C. (2023). Images tutorial. <a href="https://www.w3.org/WAI/tutorials/images/">https://www.w3.org/WAI/tutorials/images/</a></p>
+<p>W3Schools. (t.y.-a). HTML links. <a href="https://www.w3schools.com/html/html_links.asp">https://www.w3schools.com/html/html_links.asp</a></p>
+<p>W3Schools. (t.y.-b). HTML images. <a href="https://www.w3schools.com/html/html_images.asp">https://www.w3schools.com/html/html_images.asp</a></p>
+<p>W3Schools. (t.y.-c). HTML file paths. <a href="https://www.w3schools.com/html/html_filepaths.asp">https://www.w3schools.com/html/html_filepaths.asp</a></p>
+<hr>
+<h3>Çalışma Soruları</h3>
+<p><strong>S1 (Çoktan Seçmeli):</strong> <code>pages/hakkimda.html</code> dosyasından kök dizindeki <code>index.html</code> dosyasına bağlantı vermek için hangi yol kullanılmalıdır?</p>
+<div class="choice-list"><div class="choice-item">a) <code>index.html</code></div><div class="choice-item">b) <code>/index.html</code></div><div class="choice-item">c) <code>../index.html</code></div><div class="choice-item">d) <code>pages/index.html</code></div><div class="choice-item">e) <code>../../index.html</code></div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> c — <code>pages/</code> klasöründen bir üst dizine çıkmak için <code>../</code> kullanılır.</p></div></div>
+<hr>
+<p><strong>S2 (Doğru/Yanlış):</strong> <code>&lt;img&gt;</code> etiketinin <code>alt</code> niteliği isteğe bağlıdır ve yalnızca SEO için kullanılır.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Yanlış. <code>alt</code> niteliği erişilebilirlik açısından zorunludur; ekran okuyucular bu metni okur ve görsel yüklenemediğinde tarayıcı bu metni gösterir.</p></div></div>
+<hr>
+<p><strong>S3 (Boşluk Doldurma):</strong> Bir bağlantının yeni sekmede açılması için <code>&lt;a&gt;</code> etiketine <code>target=&quot;______&quot;</code> niteliği eklenir.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> _blank</p></div></div>
+<hr>
+<p><strong>S4 (Çoktan Seçmeli):</strong> Aşağıdaki kodda hata nedir?</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">html</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-html"><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;pages/iletisim.html&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;img/email-ikon.png&quot;</span>&gt;</span>
+    İletişim
+<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span></code></pre></div><div class="choice-list"><div class="choice-item">a) <code>&lt;a&gt;</code> etiketinin içinde <code>&lt;img&gt;</code> kullanılamaz</div><div class="choice-item">b) <code>&lt;img&gt;</code> etiketinde <code>alt</code> niteliği eksik</div><div class="choice-item">c) <code>href</code> yolu yanlış yazılmış</div><div class="choice-item">d) <code>&lt;a&gt;</code> etiketinde <code>target</code> niteliği eksik</div><div class="choice-item">e) Kodda herhangi bir hata yoktur</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> b — <code>&lt;img&gt;</code> etiketinde <code>alt</code> niteliği eksiktir. Erişilebilirlik kurallarına göre her görselin <code>alt</code> niteliği olmalıdır.</p></div></div>
+<hr>
+<p><strong>S5 (Kısa Cevap):</strong> Sayfa içi bağlantı (anchor link) oluşturmak için hedef elemana hangi nitelik verilir ve bağlantıda bu hedefe nasıl atıfta bulunulur?</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Hedef elemana <code>id</code> niteliği verilir (örneğin <code>id=&quot;bolum1&quot;</code>), bağlantıda <code>href=&quot;#bolum1&quot;</code> şeklinde <code>#</code> işaretiyle atıfta bulunulur.</p></div></div>
+</article>
+    <div class="week-nav"><a href="W03.html" class="week-nav-link">&larr; W03: Metin biçimlendirme, semantik etiketler</a><a href="W05.html" class="week-nav-link">W05: Listeler, tablolar &rarr;</a></div>
+</main>
+
+<script>
+// Theme
+function toggleTheme(){var d=document.documentElement.classList.toggle('dark');document.documentElement.classList.toggle('light',!d);localStorage.setItem('ocw-theme',d?'dark':'light');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)}
+(function(){var d=document.documentElement.classList.contains('dark');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)})();
+
+// Zoom — CSS zoom property, 80%-200%, step 20%
+var _z=parseInt(localStorage.getItem('ocw-zoom')||'100',10);
+function applyZoom(){var m=document.getElementById('content-area');if(!m)return;m.style.zoom=(_z/100);var l=document.getElementById('zoom-level');if(l)l.textContent=_z+'%'}
+function zoomIn(){_z=Math.min(200,_z+20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomOut(){_z=Math.max(80,_z-20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomReset(){_z=100;localStorage.setItem('ocw-zoom','100');applyZoom()}
+applyZoom();
+
+// Copy code
+function copyCode(btn){try{var c=btn.closest('.code-block').querySelector('code');navigator.clipboard.writeText(c.textContent).then(function(){btn.textContent='Kopyalandi';setTimeout(function(){btn.innerHTML='<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala'},1200)})}catch(e){}}
+
+// Sidebar toggle
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebar-overlay').classList.toggle('hidden')}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.add('hidden')}
+
+// Search
+var _si=null;
+function loadSearchIndex(cb){
+    if(_si)return cb(_si);
+    var depth=document.querySelector('meta[name="depth"]');
+    var prefix=(depth&&depth.content==='1')?'../':'';
+    var s=document.createElement('script');
+    s.src=prefix+'search-index.js';
+    s.onload=function(){_si=window.SEARCH_INDEX;cb(_si)};
+    document.head.appendChild(s);
+}
+function doSearch(q){
+    var box=document.getElementById('search-results');
+    if(!q||q.length<2){box.classList.add('hidden');return}
+    loadSearchIndex(function(idx){
+        var terms=q.toLowerCase().split(/\s+/);
+        var hits=idx.filter(function(item){
+            var hay=(item.code+' '+item.week+' '+item.title+' '+item.text).toLowerCase();
+            return terms.every(function(t){return hay.indexOf(t)!==-1});
+        }).slice(0,12);
+        if(!hits.length){box.innerHTML='<div class="search-empty">Sonuç bulunamadı</div>';box.classList.remove('hidden');return}
+        box.innerHTML=hits.map(function(h){
+            return '<a href="'+h.url+'" class="search-hit" onclick="closeSearch()"><span class="search-hit-badge">'+h.code+' W'+h.week+'</span><span class="search-hit-title">'+h.title+'</span><span class="search-hit-text">'+h.text.substring(0,100)+'...</span></a>'
+        }).join('');
+        box.classList.remove('hidden');
+    });
+}
+function closeSearch(){document.getElementById('search-results').classList.add('hidden');document.getElementById('search-input').value=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSearch();if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();document.getElementById('search-input').focus()}});
+</script>
+</body>
+</html>

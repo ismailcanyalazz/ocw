@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="tr" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="depth" content="1">
+<title>NBP134 W03 — Nallıhan MYO OCW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>(function(){var t=localStorage.getItem('ocw-theme');if(t==='dark')document.documentElement.classList.replace('light','dark')})()</script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased">
+
+<header class="header print:hidden">
+    <button type="button" class="hamburger lg:hidden" onclick="toggleSidebar()" aria-label="Menü aç/kapat"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="../index.html" class="header-brand"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Nallıhan MYO <small>OCW</small></span></a>
+
+    <div class="search-wrap">
+        <div class="search-box">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Ders notlarında ara... (Ctrl+K)" autocomplete="off" oninput="doSearch(this.value)">
+        </div>
+        <div id="search-results" class="search-results hidden"></div>
+    </div>
+
+    <div class="header-tools">
+        <button type="button" onclick="toggleTheme()" aria-label="Tema değiştir">
+            <span id="icon-sun" class="hidden"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span><span id="icon-moon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></span>
+        </button>
+        <div class="zoom-group">
+            <button type="button" onclick="zoomOut()" aria-label="Küçült" class="font-mono font-bold">&minus;</button>
+            <span id="zoom-level" class="zoom-label" onclick="zoomReset()" title="Sıfırla">100%</span>
+            <button type="button" onclick="zoomIn()" aria-label="Büyüt" class="font-mono font-bold">+</button>
+        </div>
+        <button type="button" onclick="window.print()" aria-label="Yazdır"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
+    </div>
+</header>
+
+<div id="sidebar-overlay" class="sidebar-overlay hidden" onclick="closeSidebar()"></div>
+<aside class="sidebar print:hidden" id="sidebar" role="navigation" aria-label="Ders navigasyonu">
+    <div class="sidebar-inner">
+        <a href="../index.html" class="sidebar-home"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Tüm Dersler</span></a><div class="sidebar-semester">1. Dönem</div><a href="../NBP119/index.html" class="sidebar-course">NBP119 <span class="sidebar-cname">Web Tasarım Temelleri</span></a><div class="sidebar-semester">2. Dönem</div><a href="../NBP124/index.html" class="sidebar-course">NBP124 <span class="sidebar-cname">Veri Tabanı Yönetim Sistemleri</span></a><a href="../NBP134/index.html" class="sidebar-course active">NBP134 <span class="sidebar-cname">Web Arayüz Tasarımı ve Programlama</span></a><div class="sidebar-weeks"><a href="W01.html" class="sidebar-week " onclick="closeSidebar()">W01 <span>Gelişmiş CSS seçiciler, CSS değişkenleri</span></a><a href="W02.html" class="sidebar-week " onclick="closeSidebar()">W02 <span>Flexbox: yön, hizalama, sarmalama</span></a><a href="W03.html" class="sidebar-week active" onclick="closeSidebar()">W03 <span>CSS Grid: template, gap, area</span></a><a href="W04.html" class="sidebar-week " onclick="closeSidebar()">W04 <span>Responsive tasarım: media queries, mobile-first</span></a><a href="W05.html" class="sidebar-week " onclick="closeSidebar()">W05 <span>Geçişler, animasyonlar, transform</span></a><a href="W06.html" class="sidebar-week " onclick="closeSidebar()">W06 <span>Bileşen tasarımı: navbar, card, hero</span></a><a href="W07.html" class="sidebar-week exam" onclick="closeSidebar()">W07 <span>ARA SINAV</span></a><a href="W08.html" class="sidebar-week " onclick="closeSidebar()">W08 <span>JavaScript giriş: değişkenler, veri tipleri</span></a><a href="W09.html" class="sidebar-week " onclick="closeSidebar()">W09 <span>Koşullar, döngüler, fonksiyonlar</span></a><a href="W10.html" class="sidebar-week " onclick="closeSidebar()">W10 <span>DOM: querySelector, createElement, removeChild</span></a><a href="W11.html" class="sidebar-week " onclick="closeSidebar()">W11 <span>Olay yönetimi: addEventListener, click, submit</span></a><a href="W12.html" class="sidebar-week " onclick="closeSidebar()">W12 <span>Form doğrulama, Bootstrap/Tailwind giriş</span></a><a href="W13.html" class="sidebar-week " onclick="closeSidebar()">W13 <span>Mini proje: responsive blog tasarım + kodlama</span></a><a href="W14.html" class="sidebar-week " onclick="closeSidebar()">W14 <span>Mini proje: tamamlama, test, sunum</span></a></div><div class="sidebar-semester">3. Dönem</div><a href="../NMS239/index.html" class="sidebar-course">NMS239 <span class="sidebar-cname">Veri Tabanı Uygulamaları</span></a><a href="../NMS247/index.html" class="sidebar-course">NMS247 <span class="sidebar-cname">İstemci Tabanlı Web Programlama</span></a><a href="../NMS269/index.html" class="sidebar-course">NMS269 <span class="sidebar-cname">Sunucu Tarafı Web Programlama</span></a></div></aside>
+
+<main class="main-content" id="content-area">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Ana Sayfa</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <a href="index.html">NBP134</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <span>W03</span></nav>
+    <article class="article-content"><h1>NBP134 — Web Arayüz Tasarımı ve Programlama</h1>
+<h2>W03: CSS Grid — Template, Gap, Area</h2>
+<h3>Giriş</h3>
+<p>Geçen hafta Flexbox ile tek eksenli düzenler oluşturduk. Bu hafta CSS Grid ile iki boyutlu (satır ve sütun) düzenler yapmayı öğreniyoruz. Grid, sayfa düzeni (layout) için tasarlanmış en güçlü CSS aracıdır. Flexbox bileşen içi düzen için idealken, Grid sayfa geneli düzen için mükemmeldir. Blog ana sayfasının tam grid yapısını oluşturacağız.</p>
+<p><strong>Kazanılacak kavramlar:</strong> display:grid, grid-template-columns, grid-template-rows, fr birimi, gap, grid-column, grid-row, grid-area, grid-template-areas, minmax(), repeat(), auto-fill, auto-fit.</p>
+<p><strong>Ünitenin ilerleyişi:</strong> Önce Grid temellerini ve template tanımlamayı, ardından fr birimini ve gap&#39;i, alan isimlendirmeyi öğrenecek ve blog ana sayfa grid düzenini oluşturacağız.</p>
+<hr>
+<h3>D1: display:grid ve grid-template-columns/rows Yazar</h3>
+<h4>Giriş</h4>
+<p>CSS Grid, bir container&#39;ı satır ve sütunlardan oluşan bir ızgaraya böler. Flexbox&#39;tan farklı olarak her iki ekseni (yatay ve dikey) aynı anda kontrol eder.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong>Grid container oluşturma:</strong> <code>display: grid</code> ile. Doğrudan çocuklar otomatik olarak grid item olur (MDN, 2025a).</p>
+<p><strong>grid-template-columns:</strong> Sütun sayısını ve genişliklerini tanımlar:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">css</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-css"><span class="hljs-attribute">grid-template-columns</span>: <span class="hljs-number">200px</span> <span class="hljs-number">1</span>fr <span class="hljs-number">200px</span>;  <span class="hljs-comment">/* 3 sütun: sabit, esnek, sabit */</span>
+<span class="hljs-attribute">grid-template-columns</span>: <span class="hljs-number">1</span>fr <span class="hljs-number">1</span>fr <span class="hljs-number">1</span>fr;      <span class="hljs-comment">/* 3 eşit sütun */</span>
+<span class="hljs-attribute">grid-template-columns</span>: <span class="hljs-built_in">repeat</span>(<span class="hljs-number">3</span>, <span class="hljs-number">1</span>fr);   <span class="hljs-comment">/* üsttekiyle aynı, kısa yazım */</span></code></pre></div><p><strong>grid-template-rows:</strong> Satır sayısını ve yüksekliklerini tanımlar:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">css</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-css"><span class="hljs-attribute">grid-template-rows</span>: auto <span class="hljs-number">1</span>fr auto;  <span class="hljs-comment">/* header: içeriğe göre, main: esnek, footer: içeriğe göre */</span></code></pre></div><p><strong>repeat() fonksiyonu:</strong> Tekrarlayan tanımları kısaltır:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">css</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-css">repeat(<span class="hljs-number">3</span>, <span class="hljs-number">1</span>fr)        <span class="hljs-comment">/* 1fr 1fr 1fr */</span>
+repeat(<span class="hljs-number">4</span>, <span class="hljs-number">200px</span>)      <span class="hljs-comment">/* 200px 200px 200px 200px */</span>
+repeat(<span class="hljs-number">3</span>, <span class="hljs-number">1</span>fr <span class="hljs-number">2</span>fr)    <span class="hljs-comment">/* 1fr 2fr 1fr 2fr 1fr 2fr */</span></code></pre></div><p><strong>minmax() fonksiyonu:</strong> Minimum ve maksimum boyut tanımlar:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">css</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-css"><span class="hljs-attribute">grid-template-columns</span>: <span class="hljs-built_in">repeat</span>(<span class="hljs-number">3</span>, <span class="hljs-built_in">minmax</span>(<span class="hljs-number">250px</span>, <span class="hljs-number">1</span>fr));
+<span class="hljs-comment">/* Her sütun en az 250px, en fazla eşit dağılım */</span></code></pre></div><p><strong>auto-fill ve auto-fit:</strong> Container genişliğine göre otomatik sütun sayısı (W3Schools, t.y.-a):</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">css</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-css"><span class="hljs-attribute">grid-template-columns</span>: <span class="hljs-built_in">repeat</span>(auto-fill, <span class="hljs-built_in">minmax</span>(<span class="hljs-number">280px</span>, <span class="hljs-number">1</span>fr));
+<span class="hljs-comment">/* 280px&#x27;lik sütunlarla, kaç tane sığarsa o kadar */</span></code></pre></div><h4>Örnek Kod</h4>
+<p>Blog&#39;da grid tanımları:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">css</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-css"><span class="hljs-comment">/* 3 sütunlu kart düzeni */</span>
+<span class="hljs-selector-class">.yazi-grid</span> {
+    <span class="hljs-attribute">display</span>: grid;
+    <span class="hljs-attribute">grid-template-columns</span>: <span class="hljs-built_in">repeat</span>(<span class="hljs-number">3</span>, <span class="hljs-number">1</span>fr);
+}
+
+<span class="hljs-comment">/* Otomatik sütun sayısı (responsive) */</span>
+<span class="hljs-selector-class">.yazi-grid-responsive</span> {
+    <span class="hljs-attribute">display</span>: grid;
+    <span class="hljs-attribute">grid-template-columns</span>: <span class="hljs-built_in">repeat</span>(auto-fill, <span class="hljs-built_in">minmax</span>(<span class="hljs-number">280px</span>, <span class="hljs-number">1</span>fr));
+}
+
+<span class="hljs-comment">/* Sayfa düzeni: sidebar + ana içerik */</span>
+<span class="hljs-selector-class">.sayfa-duzeni</span> {
+    <span class="hljs-attribute">display</span>: grid;
+    <span class="hljs-attribute">grid-template-columns</span>: <span class="hljs-number">280px</span> <span class="hljs-number">1</span>fr;
+}
+
+<span class="hljs-comment">/* Tam sayfa iskeleti */</span>
+<span class="hljs-selector-class">.sayfa</span> {
+    <span class="hljs-attribute">display</span>: grid;
+    <span class="hljs-attribute">grid-template-rows</span>: auto <span class="hljs-number">1</span>fr auto;
+    <span class="hljs-attribute">min-height</span>: <span class="hljs-number">100vh</span>;
+}</code></pre></div><hr>
+<h3>D2: gap Özelliğini Uygular, fr Birimini Kullanır</h3>
+<h4>Giriş</h4>
+<p>Grid item&#39;lar arasındaki boşluğu <code>gap</code> ile, esnek boyutlandırmayı <code>fr</code> birimi ile kontrol ediyoruz. Bu iki özellik Grid düzenlerinin temelini oluşturur.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong>fr (fraction) birimi:</strong> Kullanılabilir alanı orantılı böler. <code>1fr 2fr</code> ifadesinde alan 3 eşit parçaya bölünür; birinci sütun 1 parça, ikinci sütun 2 parça alır (MDN, 2025b).</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">css</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-css"><span class="hljs-attribute">grid-template-columns</span>: <span class="hljs-number">1</span>fr <span class="hljs-number">3</span>fr;      <span class="hljs-comment">/* 1:3 oranı — sidebar:main */</span>
+<span class="hljs-attribute">grid-template-columns</span>: <span class="hljs-number">200px</span> <span class="hljs-number">1</span>fr;    <span class="hljs-comment">/* 200px sabit, kalan alan 1fr */</span>
+<span class="hljs-attribute">grid-template-columns</span>: <span class="hljs-number">1</span>fr <span class="hljs-number">1</span>fr <span class="hljs-number">1</span>fr;  <span class="hljs-comment">/* 3 eşit parça */</span></code></pre></div><p>fr ile px/% birlikte kullanılabilir: sabit alanlar ayrıldıktan sonra kalan alan fr&#39;ler arasında dağıtılır.</p>
+<p><strong>gap:</strong> Grid item&#39;lar arasındaki boşluk (W3Schools, t.y.-b):</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">css</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-css"><span class="hljs-attribute">gap</span>: <span class="hljs-number">24px</span>;            <span class="hljs-comment">/* satır ve sütun boşluğu eşit */</span>
+<span class="hljs-attribute">gap</span>: <span class="hljs-number">16px</span> <span class="hljs-number">24px</span>;       <span class="hljs-comment">/* satır: 16px, sütun: 24px */</span>
+<span class="hljs-attribute">row-gap</span>: <span class="hljs-number">16px</span>;        <span class="hljs-comment">/* sadece satır boşluğu */</span>
+<span class="hljs-attribute">column-gap</span>: <span class="hljs-number">24px</span>;     <span class="hljs-comment">/* sadece sütun boşluğu */</span></code></pre></div><p>gap, margin&#39;den farklı olarak yalnızca item&#39;lar arasında boşluk oluşturur; kenarları etkilemez. Bu, düzeni daha öngörülebilir kılar.</p>
+<h4>Örnek Kod</h4>
+<p>Blog&#39;da fr ve gap kullanımı:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">css</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-css"><span class="hljs-comment">/* Blog ana sayfa düzeni */</span>
+<span class="hljs-selector-class">.sayfa-duzeni</span> {
+    <span class="hljs-attribute">display</span>: grid;
+    <span class="hljs-attribute">grid-template-columns</span>: <span class="hljs-number">1</span>fr <span class="hljs-number">280px</span>;  <span class="hljs-comment">/* ana içerik esnek, sidebar sabit */</span>
+    <span class="hljs-attribute">gap</span>: <span class="hljs-built_in">var</span>(--bosluk-xl);
+    <span class="hljs-attribute">padding</span>: <span class="hljs-built_in">var</span>(--bosluk-xl) <span class="hljs-number">0</span>;
+}
+
+<span class="hljs-comment">/* Yazı kartları: eşit 3 sütun, aralarında boşluk */</span>
+<span class="hljs-selector-class">.yazi-grid</span> {
+    <span class="hljs-attribute">display</span>: grid;
+    <span class="hljs-attribute">grid-template-columns</span>: <span class="hljs-built_in">repeat</span>(auto-fill, <span class="hljs-built_in">minmax</span>(<span class="hljs-number">280px</span>, <span class="hljs-number">1</span>fr));
+    <span class="hljs-attribute">gap</span>: <span class="hljs-built_in">var</span>(--bosluk-lg);
+}
+
+<span class="hljs-comment">/* Footer: 3 eşit sütun */</span>
+<span class="hljs-selector-class">.footer-grid</span> {
+    <span class="hljs-attribute">display</span>: grid;
+    <span class="hljs-attribute">grid-template-columns</span>: <span class="hljs-built_in">repeat</span>(<span class="hljs-number">3</span>, <span class="hljs-number">1</span>fr);
+    <span class="hljs-attribute">gap</span>: <span class="hljs-built_in">var</span>(--bosluk-lg);
+}</code></pre></div><hr>
+<h3>D3: grid-area ile Alan İsimlendirme Yapar, grid-template-areas Kullanır</h3>
+<h4>Giriş</h4>
+<p>Grid&#39;in en güçlü özelliklerinden biri alan isimlendirmedir. Sayfa düzenini metin tabanlı bir harita olarak tanımlayabilirsiniz. Bu, düzenin görselleştirilmesini ve değiştirilmesini son derece kolaylaştırır.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong>grid-template-areas:</strong> Satır ve sütunları isimlendirerek görsel bir düzen haritası oluşturur. Her string bir satırı, her kelime bir hücreyi temsil eder (MDN, 2025c):</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">css</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-css"><span class="hljs-selector-class">.sayfa</span> {
+    <span class="hljs-attribute">display</span>: grid;
+    <span class="hljs-attribute">grid-template-areas</span>:
+        <span class="hljs-string">&quot;header  header&quot;</span>
+        <span class="hljs-string">&quot;main    sidebar&quot;</span>
+        <span class="hljs-string">&quot;footer  footer&quot;</span>;
+    <span class="hljs-attribute">grid-template-columns</span>: <span class="hljs-number">1</span>fr <span class="hljs-number">280px</span>;
+    <span class="hljs-attribute">grid-template-rows</span>: auto <span class="hljs-number">1</span>fr auto;
+}</code></pre></div><p><strong>grid-area:</strong> Item&#39;a alan ismi atar:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">css</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-css"><span class="hljs-selector-class">.site-header</span>  { <span class="hljs-attribute">grid-area</span>: header; }
+<span class="hljs-selector-class">.ana-icerik</span>   { <span class="hljs-attribute">grid-area</span>: main; }
+<span class="hljs-selector-class">.kenar-cubugu</span> { <span class="hljs-attribute">grid-area</span>: sidebar; }
+<span class="hljs-selector-class">.site-footer</span>  { <span class="hljs-attribute">grid-area</span>: footer; }</code></pre></div><p>Nokta (<code>.</code>) boş hücreyi temsil eder:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">css</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-css"><span class="hljs-attribute">grid-template-areas</span>:
+    <span class="hljs-string">&quot;header header header&quot;</span>
+    <span class="hljs-string">&quot;main   .      sidebar&quot;</span>
+    <span class="hljs-string">&quot;footer footer footer&quot;</span>;</code></pre></div><p>Alan isimleri dikdörtgen şekilde olmalıdır; L veya T şekilleri geçersizdir. Her alan adı bitişik hücrelerde bulunmalıdır (W3Schools, t.y.-c).</p>
+<h4>Örnek Kod</h4>
+<p>Blog tam sayfa düzeni grid-template-areas ile:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">css</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-css"><span class="hljs-comment">/* ═══ BLOG SAYFA İSKELETİ — CSS GRID AREAS ═══ */</span>
+
+<span class="hljs-selector-class">.sayfa</span> {
+    <span class="hljs-attribute">display</span>: grid;
+    <span class="hljs-attribute">grid-template-areas</span>:
+        <span class="hljs-string">&quot;header  header&quot;</span>
+        <span class="hljs-string">&quot;main    sidebar&quot;</span>
+        <span class="hljs-string">&quot;footer  footer&quot;</span>;
+    <span class="hljs-attribute">grid-template-columns</span>: <span class="hljs-number">1</span>fr <span class="hljs-number">280px</span>;
+    <span class="hljs-attribute">grid-template-rows</span>: auto <span class="hljs-number">1</span>fr auto;
+    <span class="hljs-attribute">gap</span>: <span class="hljs-number">0</span> <span class="hljs-built_in">var</span>(--bosluk-xl);
+    <span class="hljs-attribute">min-height</span>: <span class="hljs-number">100vh</span>;
+}
+
+<span class="hljs-selector-id">#site-header</span>   { <span class="hljs-attribute">grid-area</span>: header; }
+<span class="hljs-selector-class">.ana-icerik</span>    { <span class="hljs-attribute">grid-area</span>: main; <span class="hljs-attribute">padding</span>: <span class="hljs-built_in">var</span>(--bosluk-xl) <span class="hljs-number">0</span>; }
+<span class="hljs-selector-class">.kenar-cubugu</span>  { <span class="hljs-attribute">grid-area</span>: sidebar; <span class="hljs-attribute">padding</span>: <span class="hljs-built_in">var</span>(--bosluk-xl) <span class="hljs-number">0</span>; }
+<span class="hljs-selector-id">#site-footer</span>   { <span class="hljs-attribute">grid-area</span>: footer; }</code></pre></div><div class="code-block"><div class="code-header"><span class="code-lang">html</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-html"><span class="hljs-tag">&lt;<span class="hljs-name">body</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;sayfa&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">header</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;site-header&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">nav</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;navbar container&quot;</span>&gt;</span>...<span class="hljs-tag">&lt;/<span class="hljs-name">nav</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">header</span>&gt;</span>
+    
+    <span class="hljs-tag">&lt;<span class="hljs-name">main</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;ana-icerik container&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">section</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;yazi-grid&quot;</span>&gt;</span>...<span class="hljs-tag">&lt;/<span class="hljs-name">section</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">main</span>&gt;</span>
+    
+    <span class="hljs-tag">&lt;<span class="hljs-name">aside</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;kenar-cubugu&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;sidebar-widget&quot;</span>&gt;</span>...<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">aside</span>&gt;</span>
+    
+    <span class="hljs-tag">&lt;<span class="hljs-name">footer</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;site-footer&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;container&quot;</span>&gt;</span>...<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">footer</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span></code></pre></div><hr>
+<h3>D4: Blog Ana Sayfa Grid Düzenini Oluşturur</h3>
+<h4>Giriş</h4>
+<p>Haftanın tüm Grid bilgisini birleştirerek blog ana sayfasının tam düzenini oluşturuyoruz: header (tam genişlik), ana içerik + sidebar (iki sütun), yazı kartları grid&#39;i ve footer (tam genişlik).</p>
+<h4>Konu Anlatımı</h4>
+<p>Blog ana sayfası düzen gereksinimleri:</p>
+<ul>
+<li>Header: tam genişlik, navbar içerir.</li>
+<li>Ana alan: iki sütunlu — sol taraf yazı kartları, sağ taraf sidebar.</li>
+<li>Yazı kartları: otomatik sütun sayısı (ekran genişliğine göre 1-3 sütun).</li>
+<li>Sidebar: sabit genişlik (280px), yapışkan (sticky) olabilir.</li>
+<li>Footer: tam genişlik.</li>
+</ul>
+<p>Grid ve Flexbox birlikte kullanılır: sayfa düzeni Grid ile, bileşen içi düzen (navbar, kart içi) Flexbox ile (MDN, 2025a).</p>
+<h4>Örnek Kod</h4>
+<p>Blog ana sayfa tam Grid + Flexbox düzeni:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">css</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-css"><span class="hljs-comment">/* ═══ SAYFA DÜZENİ — GRID ═══ */</span>
+
+<span class="hljs-selector-class">.sayfa</span> {
+    <span class="hljs-attribute">display</span>: grid;
+    <span class="hljs-attribute">grid-template-areas</span>:
+        <span class="hljs-string">&quot;header  header&quot;</span>
+        <span class="hljs-string">&quot;main    sidebar&quot;</span>
+        <span class="hljs-string">&quot;footer  footer&quot;</span>;
+    <span class="hljs-attribute">grid-template-columns</span>: <span class="hljs-number">1</span>fr <span class="hljs-number">280px</span>;
+    <span class="hljs-attribute">grid-template-rows</span>: auto <span class="hljs-number">1</span>fr auto;
+    <span class="hljs-attribute">min-height</span>: <span class="hljs-number">100vh</span>;
+    <span class="hljs-attribute">max-width</span>: <span class="hljs-number">1200px</span>;
+    <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span> auto;
+    <span class="hljs-attribute">padding</span>: <span class="hljs-number">0</span> <span class="hljs-built_in">var</span>(--bosluk-md);
+}
+
+<span class="hljs-selector-id">#site-header</span>  { <span class="hljs-attribute">grid-area</span>: header; }
+<span class="hljs-selector-class">.ana-icerik</span>   { <span class="hljs-attribute">grid-area</span>: main; <span class="hljs-attribute">padding</span>: <span class="hljs-built_in">var</span>(--bosluk-xl) <span class="hljs-built_in">var</span>(--bosluk-lg) <span class="hljs-built_in">var</span>(--bosluk-xl) <span class="hljs-number">0</span>; }
+<span class="hljs-selector-class">.kenar-cubugu</span> { <span class="hljs-attribute">grid-area</span>: sidebar; <span class="hljs-attribute">padding</span>: <span class="hljs-built_in">var</span>(--bosluk-xl) <span class="hljs-number">0</span>; }
+<span class="hljs-selector-id">#site-footer</span>  { <span class="hljs-attribute">grid-area</span>: footer; }
+
+<span class="hljs-comment">/* ═══ YAZI KARTLARI — GRID ═══ */</span>
+
+<span class="hljs-selector-class">.yazi-grid</span> {
+    <span class="hljs-attribute">display</span>: grid;
+    <span class="hljs-attribute">grid-template-columns</span>: <span class="hljs-built_in">repeat</span>(auto-fill, <span class="hljs-built_in">minmax</span>(<span class="hljs-number">280px</span>, <span class="hljs-number">1</span>fr));
+    <span class="hljs-attribute">gap</span>: <span class="hljs-built_in">var</span>(--bosluk-lg);
+}
+
+<span class="hljs-comment">/* ═══ KART İÇİ — FLEXBOX ═══ */</span>
+
+<span class="hljs-selector-class">.yazi-karti</span> {
+    <span class="hljs-attribute">display</span>: flex;
+    <span class="hljs-attribute">flex-direction</span>: column;
+    <span class="hljs-attribute">background-color</span>: <span class="hljs-built_in">var</span>(--renk-yuzey);
+    <span class="hljs-attribute">border</span>: <span class="hljs-number">1px</span> solid <span class="hljs-built_in">var</span>(--renk-sinir);
+    <span class="hljs-attribute">border-radius</span>: <span class="hljs-built_in">var</span>(--yuvarlaklık);
+    <span class="hljs-attribute">overflow</span>: hidden;
+    <span class="hljs-attribute">box-shadow</span>: <span class="hljs-built_in">var</span>(--golge);
+    <span class="hljs-attribute">transition</span>: box-shadow <span class="hljs-built_in">var</span>(--gecis);
+}
+
+<span class="hljs-selector-class">.yazi-karti</span><span class="hljs-selector-pseudo">:hover</span> {
+    <span class="hljs-attribute">box-shadow</span>: <span class="hljs-number">0</span> <span class="hljs-number">4px</span> <span class="hljs-number">12px</span> <span class="hljs-built_in">rgba</span>(<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0.1</span>);
+}
+
+<span class="hljs-selector-class">.yazi-karti-icerik</span> {
+    <span class="hljs-attribute">padding</span>: <span class="hljs-built_in">var</span>(--bosluk-md);
+    <span class="hljs-attribute">flex</span>: <span class="hljs-number">1</span>;
+    <span class="hljs-attribute">display</span>: flex;
+    <span class="hljs-attribute">flex-direction</span>: column;
+}
+
+<span class="hljs-selector-class">.yazi-karti-icerik</span> <span class="hljs-selector-class">.devamini-oku</span> {
+    <span class="hljs-attribute">margin-top</span>: auto; <span class="hljs-comment">/* bağlantıyı her zaman kart altına it */</span>
+}
+
+<span class="hljs-comment">/* ═══ SİDEBAR — FLEXBOX ═══ */</span>
+
+<span class="hljs-selector-class">.kenar-cubugu</span> {
+    <span class="hljs-attribute">display</span>: flex;
+    <span class="hljs-attribute">flex-direction</span>: column;
+    <span class="hljs-attribute">gap</span>: <span class="hljs-built_in">var</span>(--bosluk-lg);
+}
+
+<span class="hljs-selector-class">.sidebar-widget</span> {
+    <span class="hljs-attribute">background-color</span>: <span class="hljs-built_in">var</span>(--renk-yuzey);
+    <span class="hljs-attribute">border</span>: <span class="hljs-number">1px</span> solid <span class="hljs-built_in">var</span>(--renk-sinir);
+    <span class="hljs-attribute">border-radius</span>: <span class="hljs-built_in">var</span>(--yuvarlaklık);
+    <span class="hljs-attribute">padding</span>: <span class="hljs-built_in">var</span>(--bosluk-md);
+}
+
+<span class="hljs-comment">/* ═══ FOOTER — GRID ═══ */</span>
+
+<span class="hljs-selector-class">.footer-grid</span> {
+    <span class="hljs-attribute">display</span>: grid;
+    <span class="hljs-attribute">grid-template-columns</span>: <span class="hljs-built_in">repeat</span>(<span class="hljs-number">3</span>, <span class="hljs-number">1</span>fr);
+    <span class="hljs-attribute">gap</span>: <span class="hljs-built_in">var</span>(--bosluk-lg);
+    <span class="hljs-attribute">padding</span>: <span class="hljs-built_in">var</span>(--bosluk-xl) <span class="hljs-number">0</span>;
+}</code></pre></div><hr>
+<h3>Özet</h3>
+<p>Bu hafta CSS Grid ile iki boyutlu düzen oluşturmayı öğrendik. <code>grid-template-columns/rows</code> ile satır ve sütun tanımladık, <code>fr</code> birimi ile esnek boyutlandırma yaptık, <code>gap</code> ile item boşluklarını kontrol ettik. <code>grid-template-areas</code> ile görsel düzen haritası oluşturduk. <code>repeat()</code>, <code>minmax()</code>, <code>auto-fill</code> fonksiyonlarıyla responsive grid yapıları kurdum.</p>
+<p>Blog projemiz açısından ana sayfa düzenini tamamen Grid ile yapılandırdık: header ve footer tam genişlik, ana içerik + sidebar iki sütunlu, yazı kartları otomatik sütun sayılı. Grid (sayfa düzeni) ve Flexbox (bileşen düzeni) birlikte kullanıldı.</p>
+<p><strong>Bir sonraki hafta:</strong> Responsive tasarım konusuna geçeceğiz. Media queries, mobile-first yaklaşım ve viewport ile blog&#39;u tüm ekran boyutlarına uyumlu hale getireceğiz.</p>
+<hr>
+<h3>Ek Kaynaklar</h3>
+<ul>
+<li>CSS Grid Rehberi: <a href="https://css-tricks.com/snippets/css/complete-guide-grid/">https://css-tricks.com/snippets/css/complete-guide-grid/</a></li>
+<li>Grid Garden (interaktif öğrenme): <a href="https://cssgridgarden.com">https://cssgridgarden.com</a></li>
+<li>Grid Referansı: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout">https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout</a></li>
+</ul>
+<hr>
+<h3>Kaynakça</h3>
+<p>Mozilla Developer Network [MDN]. (2025a). CSS Grid Layout. <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout">https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout</a></p>
+<p>Mozilla Developer Network [MDN]. (2025b). fr unit. <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout/Basic_concepts_of_grid_layout">https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout/Basic_concepts_of_grid_layout</a></p>
+<p>Mozilla Developer Network [MDN]. (2025c). grid-template-areas. <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/grid-template-areas">https://developer.mozilla.org/en-US/docs/Web/CSS/grid-template-areas</a></p>
+<p>W3Schools. (t.y.-a). CSS Grid Layout. <a href="https://www.w3schools.com/css/css_grid.asp">https://www.w3schools.com/css/css_grid.asp</a></p>
+<p>W3Schools. (t.y.-b). CSS Grid Container. <a href="https://www.w3schools.com/css/css_grid_container.asp">https://www.w3schools.com/css/css_grid_container.asp</a></p>
+<p>W3Schools. (t.y.-c). CSS Grid Item. <a href="https://www.w3schools.com/css/css_grid_item.asp">https://www.w3schools.com/css/css_grid_item.asp</a></p>
+<hr>
+<h3>Çalışma Soruları</h3>
+<p><strong>S1 (Çoktan Seçmeli):</strong> <code>grid-template-columns: 1fr 3fr</code> ifadesinde alan nasıl dağılır?</p>
+<div class="choice-list"><div class="choice-item">a) İlk sütun 1px, ikinci sütun 3px</div><div class="choice-item">b) İlk sütun toplam alanın %25&#39;i, ikinci sütun %75&#39;i</div><div class="choice-item">c) İlk sütun 100px, ikinci sütun 300px</div><div class="choice-item">d) İki sütun eşit dağılır</div><div class="choice-item">e) İlk sütun %33, ikinci sütun %67</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> b — Toplam 4fr; 1fr = %25, 3fr = %75.</p></div></div>
+<hr>
+<p><strong>S2 (Boşluk Doldurma):</strong> <code>repeat(auto-fill, minmax(280px, 1fr))</code> ifadesi, her sütunun en az ______ genişliğinde olacağı ve container&#39;a kaç sütun ______ o kadar sütun oluşturacağı anlamına gelir.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> 280px, sığarsa</p></div></div>
+<hr>
+<p><strong>S3 (Doğru/Yanlış):</strong> CSS Grid yalnızca yatay (tek eksenli) düzen oluşturabilir.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Yanlış. CSS Grid iki boyutlu düzen aracıdır; satır ve sütunları aynı anda kontrol eder. Tek eksenli düzen Flexbox&#39;a aittir.</p></div></div>
+<hr>
+<p><strong>S4 (Çoktan Seçmeli):</strong> <code>grid-template-areas</code> tanımında nokta (<code>.</code>) neyi temsil eder?</p>
+<div class="choice-list"><div class="choice-item">a) Hata — geçersiz karakter</div><div class="choice-item">b) Tüm alanı kaplayan bir item</div><div class="choice-item">c) Boş hücre</div><div class="choice-item">d) Gizli bir item</div><div class="choice-item">e) Otomatik boyutlandırma</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> c</p></div></div>
+<hr>
+<p><strong>S5 (Kısa Cevap):</strong> CSS Grid ve Flexbox ne zaman birlikte kullanılır? Blog projesinden örnek veriniz.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Grid sayfa geneli düzen (header, main+sidebar, footer gibi iki boyutlu yapı) için, Flexbox bileşen içi düzen (navbar&#39;da logo+menü hizalama, kart içinde içerik sıralama gibi tek eksenli yapı) için kullanılır. Blog&#39;da sayfa iskeleti Grid ile, navbar ve kart içi düzen Flexbox ile yapılır.</p></div></div>
+</article>
+    <div class="week-nav"><a href="W02.html" class="week-nav-link">&larr; W02: Flexbox: yön, hizalama, sarmalama</a><a href="W04.html" class="week-nav-link">W04: Responsive tasarım: media queries, mobile-first &rarr;</a></div>
+</main>
+
+<script>
+// Theme
+function toggleTheme(){var d=document.documentElement.classList.toggle('dark');document.documentElement.classList.toggle('light',!d);localStorage.setItem('ocw-theme',d?'dark':'light');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)}
+(function(){var d=document.documentElement.classList.contains('dark');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)})();
+
+// Zoom — CSS zoom property, 80%-200%, step 20%
+var _z=parseInt(localStorage.getItem('ocw-zoom')||'100',10);
+function applyZoom(){var m=document.getElementById('content-area');if(!m)return;m.style.zoom=(_z/100);var l=document.getElementById('zoom-level');if(l)l.textContent=_z+'%'}
+function zoomIn(){_z=Math.min(200,_z+20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomOut(){_z=Math.max(80,_z-20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomReset(){_z=100;localStorage.setItem('ocw-zoom','100');applyZoom()}
+applyZoom();
+
+// Copy code
+function copyCode(btn){try{var c=btn.closest('.code-block').querySelector('code');navigator.clipboard.writeText(c.textContent).then(function(){btn.textContent='Kopyalandi';setTimeout(function(){btn.innerHTML='<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala'},1200)})}catch(e){}}
+
+// Sidebar toggle
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebar-overlay').classList.toggle('hidden')}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.add('hidden')}
+
+// Search
+var _si=null;
+function loadSearchIndex(cb){
+    if(_si)return cb(_si);
+    var depth=document.querySelector('meta[name="depth"]');
+    var prefix=(depth&&depth.content==='1')?'../':'';
+    var s=document.createElement('script');
+    s.src=prefix+'search-index.js';
+    s.onload=function(){_si=window.SEARCH_INDEX;cb(_si)};
+    document.head.appendChild(s);
+}
+function doSearch(q){
+    var box=document.getElementById('search-results');
+    if(!q||q.length<2){box.classList.add('hidden');return}
+    loadSearchIndex(function(idx){
+        var terms=q.toLowerCase().split(/\s+/);
+        var hits=idx.filter(function(item){
+            var hay=(item.code+' '+item.week+' '+item.title+' '+item.text).toLowerCase();
+            return terms.every(function(t){return hay.indexOf(t)!==-1});
+        }).slice(0,12);
+        if(!hits.length){box.innerHTML='<div class="search-empty">Sonuç bulunamadı</div>';box.classList.remove('hidden');return}
+        box.innerHTML=hits.map(function(h){
+            return '<a href="'+h.url+'" class="search-hit" onclick="closeSearch()"><span class="search-hit-badge">'+h.code+' W'+h.week+'</span><span class="search-hit-title">'+h.title+'</span><span class="search-hit-text">'+h.text.substring(0,100)+'...</span></a>'
+        }).join('');
+        box.classList.remove('hidden');
+    });
+}
+function closeSearch(){document.getElementById('search-results').classList.add('hidden');document.getElementById('search-input').value=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSearch();if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();document.getElementById('search-input').focus()}});
+</script>
+</body>
+</html>

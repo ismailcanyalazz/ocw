@@ -1,0 +1,215 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base { html { scroll-behavior: smooth; } }
+
+/* ====================== Header ====================== */
+.header {
+    @apply fixed top-0 left-0 right-0 z-50 h-14 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center gap-2 sm:gap-3 px-3 sm:px-4;
+}
+.header-brand {
+    @apply flex items-center gap-2 no-underline text-slate-800 dark:text-white text-sm font-bold tracking-wide shrink-0;
+}
+.header-brand small { @apply font-normal text-slate-400; }
+.header-brand span { @apply hidden sm:inline; }
+.hamburger { @apply p-1.5 -ml-1 rounded hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 cursor-pointer; }
+.header-tools { @apply ml-auto flex items-center gap-0.5 shrink-0; }
+.header-tools button { @apply p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 dark:text-slate-400 cursor-pointer transition-colors text-sm; }
+.zoom-group { @apply hidden sm:flex items-center gap-0 bg-slate-100 dark:bg-slate-800 rounded-lg; }
+.zoom-group button { @apply hover:bg-slate-200 dark:hover:bg-slate-700 rounded-lg; }
+.zoom-label { @apply text-xs font-mono text-slate-500 dark:text-slate-400 min-w-[2.5rem] text-center select-none tabular-nums cursor-pointer hover:text-brand-600 dark:hover:text-brand-400 transition-colors; }
+
+/* ====================== Search ====================== */
+.search-wrap { @apply flex-1 max-w-md relative mx-2; }
+.search-box {
+    @apply flex items-center gap-2 bg-slate-100 dark:bg-slate-800 rounded-lg px-3 py-1.5 text-slate-400 dark:text-slate-500 border border-transparent focus-within:border-brand-400 dark:focus-within:border-brand-500 focus-within:bg-white dark:focus-within:bg-slate-900 transition-all;
+}
+.search-box svg { @apply w-4 h-4 shrink-0; }
+.search-input {
+    @apply bg-transparent border-0 outline-none text-sm text-slate-700 dark:text-slate-200 placeholder-slate-400 dark:placeholder-slate-500 w-full;
+}
+.search-results {
+    @apply absolute top-full left-0 right-0 mt-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl max-h-[70vh] overflow-y-auto z-50;
+}
+.search-hit {
+    @apply block px-4 py-3 no-underline border-b border-slate-100 dark:border-slate-800 hover:bg-brand-50 dark:hover:bg-brand-950/50 transition-colors;
+}
+.search-hit:last-child { @apply border-b-0; }
+.search-hit-badge { @apply inline-block text-xs font-bold text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-950 px-1.5 py-0.5 rounded mr-2; }
+.search-hit-title { @apply text-sm font-medium text-slate-800 dark:text-slate-100; }
+.search-hit-text { @apply block text-xs text-slate-400 dark:text-slate-500 mt-1 leading-relaxed line-clamp-2; }
+.search-empty { @apply px-4 py-6 text-center text-sm text-slate-400 dark:text-slate-500; }
+
+/* ====================== Sidebar ====================== */
+.sidebar {
+    @apply fixed top-14 left-0 bottom-0 w-64 bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 overflow-y-auto z-40;
+    @apply -translate-x-full lg:translate-x-0 transition-transform duration-200;
+}
+.sidebar.open { @apply translate-x-0; }
+.sidebar-overlay { @apply fixed inset-0 bg-black/30 z-30 lg:hidden; }
+.sidebar-inner { @apply p-3 pb-8; }
+.sidebar-home {
+    @apply flex items-center gap-2 px-2.5 py-2 rounded-lg text-sm font-semibold text-slate-600 dark:text-slate-300 no-underline hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors mb-3;
+}
+.sidebar-home.active { @apply bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300; }
+.sidebar-semester { @apply text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-slate-600 px-2.5 pt-4 pb-1; }
+.sidebar-course {
+    @apply block px-2.5 py-1.5 rounded-md text-sm text-slate-500 dark:text-slate-400 no-underline hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-700 dark:hover:text-slate-200 transition-colors truncate;
+}
+.sidebar-course.active { @apply bg-brand-50 dark:bg-brand-950 text-brand-700 dark:text-brand-300 font-semibold; }
+.sidebar-cname { @apply text-slate-400 dark:text-slate-500 font-normal ml-1 hidden xl:inline; }
+.sidebar-course.active .sidebar-cname { @apply text-brand-500 dark:text-brand-400; }
+.sidebar-weeks { @apply pl-3 border-l-2 border-slate-200 dark:border-slate-800 ml-4 my-1; }
+.sidebar-week {
+    @apply block px-2 py-1.5 rounded text-xs text-slate-500 dark:text-slate-400 no-underline hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-700 dark:hover:text-slate-300 transition-colors leading-snug;
+}
+.sidebar-week span { @apply text-slate-400 dark:text-slate-600 ml-0.5; }
+.sidebar-week.active { @apply bg-brand-600 text-white font-semibold; }
+.sidebar-week.active span { @apply text-brand-200; }
+.sidebar-week.exam { @apply italic text-amber-600 dark:text-amber-500; }
+
+/* ====================== Main ====================== */
+.main-content { @apply mt-14 lg:ml-64 min-h-screen p-5 sm:p-6 md:p-8 transition-all; }
+.content-wrap { @apply max-w-3xl; }
+.breadcrumb { @apply flex items-center gap-2 text-sm text-slate-400 dark:text-slate-500 mb-6; }
+.breadcrumb a { @apply text-brand-600 dark:text-brand-400 no-underline hover:underline font-medium; }
+.breadcrumb span:last-child { @apply text-slate-600 dark:text-slate-300 font-semibold; }
+.week-nav { @apply flex justify-between mt-8 pt-6 border-t border-slate-200 dark:border-slate-800 gap-4; }
+.week-nav-link { @apply text-sm text-brand-600 dark:text-brand-400 no-underline hover:underline; }
+
+/* ====================== Cards ====================== */
+.card-course {
+    @apply flex items-start gap-4 bg-white dark:bg-slate-900 rounded-lg p-4 border border-slate-200 dark:border-slate-800 hover:border-brand-300 dark:hover:border-brand-600 transition-colors no-underline;
+}
+.card-week {
+    @apply flex items-center gap-3 bg-white dark:bg-slate-900 rounded-lg px-4 py-3 border border-slate-200 dark:border-slate-800 hover:border-brand-300 dark:hover:border-brand-600 transition-colors no-underline;
+}
+.badge { @apply inline-block shrink-0 text-xs font-bold tracking-widest text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-950 px-2 py-0.5 rounded uppercase; }
+.badge-sm { @apply shrink-0 text-xs font-bold text-brand-500 dark:text-brand-400 tracking-wider w-8; }
+
+/* ====================== Code Blocks ====================== */
+.code-block { @apply relative rounded-lg border border-slate-200 dark:border-slate-700 overflow-hidden mb-5; }
+.code-header { @apply flex items-center justify-between px-3 py-1.5 bg-slate-100 dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700; }
+.code-lang { @apply text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500; }
+.copy-btn { @apply flex items-center gap-1.5 text-xs text-slate-400 hover:text-brand-600 dark:hover:text-brand-400 cursor-pointer bg-transparent border-0 p-0 transition-colors; }
+.code-block pre { @apply m-0 rounded-none border-0; }
+.code-block pre code.hljs { @apply text-sm leading-relaxed; }
+
+/* ====================== Answer Toggle ====================== */
+.answer-block { @apply my-4; }
+.answer-btn {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-semibold rounded-md cursor-pointer transition-colors;
+    @apply bg-brand-50 text-brand-700 border border-brand-200 hover:bg-brand-100;
+    @apply dark:bg-brand-950 dark:text-brand-300 dark:border-brand-800 dark:hover:bg-brand-900;
+}
+.answer-content { @apply hidden mt-3 pl-4 border-l-2 border-brand-300 dark:border-brand-700; }
+.answer-block.open .answer-content { @apply block; }
+
+/* ====================== Choices ====================== */
+.choice-list { @apply my-3 space-y-1.5; }
+.choice-item { @apply pl-1 text-sm text-slate-600 dark:text-slate-300 leading-relaxed; }
+
+/* ====================== Article — Light ====================== */
+.article-content { @apply max-w-3xl; }
+.article-content h1 { @apply text-xl md:text-2xl font-bold text-slate-800 mb-3 pb-3 border-b-2 border-slate-200; }
+.article-content h2 { @apply text-lg md:text-xl font-bold text-slate-800 mt-10 mb-3; }
+.article-content h3 { @apply text-base md:text-lg font-semibold text-brand-700 mt-8 mb-2; }
+.article-content h4 { @apply text-base font-semibold text-slate-700 mt-6 mb-2; }
+.article-content p { @apply text-base text-slate-600 leading-relaxed mb-4; }
+.article-content li { @apply text-base text-slate-600 mb-1.5; }
+.article-content a { @apply text-brand-600 underline decoration-brand-300 hover:decoration-brand-500 transition-colors; }
+.article-content strong { @apply text-slate-800 font-semibold; }
+.article-content ul, .article-content ol { @apply mb-4 pl-6; }
+.article-content pre { @apply bg-slate-50 text-slate-700 rounded-lg font-mono text-sm leading-relaxed mb-4 p-4 overflow-x-auto; }
+.article-content pre code { @apply bg-transparent p-0 border-0 text-inherit text-sm; }
+.article-content code { @apply font-mono text-sm bg-brand-50 text-brand-700 border border-brand-200 rounded px-1.5 py-0.5; }
+.article-content blockquote { @apply border-l-4 border-brand-400 bg-brand-50/60 rounded-r-lg py-3 px-4 mb-4 text-slate-600 italic; }
+.article-content hr { @apply border-0 border-t-2 border-slate-200 my-8; }
+.article-content img { @apply max-w-full rounded-lg; }
+
+.article-content table { @apply w-full text-sm mb-5 border border-slate-200 rounded-lg overflow-hidden; border-collapse: separate; border-spacing: 0; }
+.article-content th, .article-content td { @apply px-3 py-2.5 text-left; }
+.article-content th { @apply bg-brand-50 text-brand-900 font-semibold text-xs uppercase tracking-wider border-b-2 border-brand-200; }
+.article-content td { @apply border-b border-slate-100 text-slate-600; }
+.article-content tr:last-child td { @apply border-b-0; }
+.article-content tbody tr:nth-child(even) td { @apply bg-slate-50/60; }
+.article-content tbody tr:hover td { @apply bg-brand-50/50; }
+
+/* ====================== Article — Dark ====================== */
+.dark .article-content pre { @apply bg-slate-900 text-slate-300; }
+.dark .article-content code { @apply bg-brand-950 text-brand-300 border-brand-800; }
+.dark .article-content pre code { @apply bg-transparent border-0 text-inherit; }
+.dark .article-content table { @apply border-slate-700; }
+.dark .article-content th { @apply bg-slate-800 text-slate-200 border-b-slate-600; }
+.dark .article-content td { @apply border-b-slate-700/50 text-slate-300; }
+.dark .article-content tbody tr:nth-child(even) td { @apply bg-slate-800/40; }
+.dark .article-content tbody tr:nth-child(odd) td { @apply bg-slate-900/30; }
+.dark .article-content tbody tr:hover td { @apply bg-brand-950/40; }
+.dark .article-content blockquote { @apply bg-brand-950/30 border-brand-500 text-brand-200; }
+.dark .article-content hr { @apply border-t-slate-700; }
+.dark .article-content h1 { @apply text-white border-b-slate-700; }
+.dark .article-content h2 { @apply text-white; }
+.dark .article-content h3 { @apply text-brand-300; }
+.dark .article-content h4 { @apply text-slate-200; }
+.dark .article-content p, .dark .article-content li { @apply text-slate-300; }
+.dark .article-content a { @apply text-brand-400 decoration-brand-600 hover:decoration-brand-400; }
+.dark .article-content strong { @apply text-white; }
+
+/* ====================== Highlight.js — Light ====================== */
+pre code.hljs{display:block;overflow-x:auto;padding:1em}code.hljs{padding:3px 5px}
+.hljs{color:#383a42}.hljs-comment,.hljs-quote{color:#a0a1a7;font-style:italic}.hljs-doctag,.hljs-formula,.hljs-keyword{color:#a626a4}.hljs-deletion,.hljs-name,.hljs-section,.hljs-selector-tag,.hljs-subst{color:#e45649}.hljs-literal{color:#0184bb}.hljs-addition,.hljs-attribute,.hljs-meta .hljs-string,.hljs-regexp,.hljs-string{color:#50a14f}.hljs-attr,.hljs-number,.hljs-selector-attr,.hljs-selector-class,.hljs-selector-pseudo,.hljs-template-variable,.hljs-type,.hljs-variable{color:#986801}.hljs-bullet,.hljs-link,.hljs-meta,.hljs-selector-id,.hljs-symbol,.hljs-title{color:#4078f2}.hljs-built_in,.hljs-class .hljs-title,.hljs-title.class_{color:#c18401}.hljs-emphasis{font-style:italic}.hljs-strong{font-weight:700}.hljs-link{text-decoration:underline}
+
+/* ====================== Highlight.js — Dark ====================== */
+.dark .hljs{color:#abb2bf}.dark .hljs-comment,.dark .hljs-quote{color:#5c6370;font-style:italic}.dark .hljs-doctag,.dark .hljs-formula,.dark .hljs-keyword{color:#c678dd}.dark .hljs-deletion,.dark .hljs-name,.dark .hljs-section,.dark .hljs-selector-tag,.dark .hljs-subst{color:#e06c75}.dark .hljs-literal{color:#56b6c2}.dark .hljs-addition,.dark .hljs-attribute,.dark .hljs-meta .dark .hljs-string,.dark .hljs-regexp,.dark .hljs-string{color:#98c379}.dark .hljs-attr,.dark .hljs-number,.dark .hljs-selector-attr,.dark .hljs-selector-class,.dark .hljs-selector-pseudo,.dark .hljs-template-variable,.dark .hljs-type,.dark .hljs-variable{color:#d19a66}.dark .hljs-bullet,.dark .hljs-link,.dark .hljs-meta,.dark .hljs-selector-id,.dark .hljs-symbol,.dark .hljs-title{color:#61aeee}.dark .hljs-built_in,.dark .hljs-class .dark .hljs-title,.dark .hljs-title.class_{color:#e6c07b}.dark .hljs-emphasis{font-style:italic}.dark .hljs-strong{font-weight:700}.dark .hljs-link{text-decoration:underline}
+
+/* ====================== Curriculum Table ====================== */
+.curriculum-table {
+    @apply w-full text-xs border-collapse;
+    min-width: 900px;
+}
+.curriculum-table th {
+    @apply bg-brand-50 dark:bg-slate-800 text-brand-900 dark:text-slate-200 font-semibold text-xs px-2.5 py-2.5 text-left border-b-2 border-brand-200 dark:border-slate-600 sticky top-0;
+}
+.curriculum-table th a {
+    @apply text-brand-700 dark:text-brand-300 no-underline hover:underline;
+}
+.curriculum-table th small {
+    @apply font-normal text-slate-400 dark:text-slate-500 block text-[10px] leading-tight mt-0.5;
+}
+.curriculum-table td {
+    @apply px-2.5 py-2 border-b border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 align-top;
+}
+.curriculum-table td a {
+    @apply text-slate-600 dark:text-slate-300 no-underline hover:text-brand-600 dark:hover:text-brand-400 hover:underline transition-colors;
+}
+.curriculum-table .week-num {
+    @apply font-bold text-brand-500 dark:text-brand-400 text-center tabular-nums;
+}
+.curriculum-table tbody tr:nth-child(even) td {
+    @apply bg-slate-50/60 dark:bg-slate-800/40;
+}
+.curriculum-table tbody tr:hover td {
+    @apply bg-brand-50/50 dark:bg-brand-950/40;
+}
+.curriculum-table .exam-cell {
+    @apply italic text-amber-600 dark:text-amber-400 font-semibold text-center bg-amber-50/50 dark:bg-amber-950/20;
+}
+.curriculum-table .exam-row .exam-cell {
+    @apply italic text-amber-600 dark:text-amber-400 font-semibold text-center bg-amber-50/50 dark:bg-amber-950/20;
+}
+
+/* ====================== Force Graph ====================== */
+#graph-container {
+    min-height: 480px;
+    position: relative;
+}
+
+/* ====================== Print ====================== */
+@media print {
+    body { background: white !important; color: black !important; font-size: 12pt; }
+    .header, .sidebar, .sidebar-overlay, .week-nav, .copy-btn, .answer-btn, .search-wrap { display: none !important; }
+    .main-content { margin: 0 !important; padding: 0 !important; }
+    .answer-content { display: block !important; }
+    .article-content pre { white-space: pre-wrap; word-wrap: break-word; }
+}

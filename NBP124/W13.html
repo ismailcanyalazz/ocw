@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="tr" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="depth" content="1">
+<title>NBP124 W13 — Nallıhan MYO OCW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>(function(){var t=localStorage.getItem('ocw-theme');if(t==='dark')document.documentElement.classList.replace('light','dark')})()</script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased">
+
+<header class="header print:hidden">
+    <button type="button" class="hamburger lg:hidden" onclick="toggleSidebar()" aria-label="Menü aç/kapat"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="../index.html" class="header-brand"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Nallıhan MYO <small>OCW</small></span></a>
+
+    <div class="search-wrap">
+        <div class="search-box">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Ders notlarında ara... (Ctrl+K)" autocomplete="off" oninput="doSearch(this.value)">
+        </div>
+        <div id="search-results" class="search-results hidden"></div>
+    </div>
+
+    <div class="header-tools">
+        <button type="button" onclick="toggleTheme()" aria-label="Tema değiştir">
+            <span id="icon-sun" class="hidden"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span><span id="icon-moon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></span>
+        </button>
+        <div class="zoom-group">
+            <button type="button" onclick="zoomOut()" aria-label="Küçült" class="font-mono font-bold">&minus;</button>
+            <span id="zoom-level" class="zoom-label" onclick="zoomReset()" title="Sıfırla">100%</span>
+            <button type="button" onclick="zoomIn()" aria-label="Büyüt" class="font-mono font-bold">+</button>
+        </div>
+        <button type="button" onclick="window.print()" aria-label="Yazdır"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
+    </div>
+</header>
+
+<div id="sidebar-overlay" class="sidebar-overlay hidden" onclick="closeSidebar()"></div>
+<aside class="sidebar print:hidden" id="sidebar" role="navigation" aria-label="Ders navigasyonu">
+    <div class="sidebar-inner">
+        <a href="../index.html" class="sidebar-home"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Tüm Dersler</span></a><div class="sidebar-semester">1. Dönem</div><a href="../NBP119/index.html" class="sidebar-course">NBP119 <span class="sidebar-cname">Web Tasarım Temelleri</span></a><div class="sidebar-semester">2. Dönem</div><a href="../NBP124/index.html" class="sidebar-course active">NBP124 <span class="sidebar-cname">Veri Tabanı Yönetim Sistemleri</span></a><div class="sidebar-weeks"><a href="W01.html" class="sidebar-week " onclick="closeSidebar()">W01 <span>Veri tabanına giriş, dosya sistemi vs VTYS</span></a><a href="W02.html" class="sidebar-week " onclick="closeSidebar()">W02 <span>Temel kavramlar: tablo, alan, kayıt, anahtar</span></a><a href="W03.html" class="sidebar-week " onclick="closeSidebar()">W03 <span>Varlık-Bağıntı (ER) diyagramı</span></a><a href="W04.html" class="sidebar-week " onclick="closeSidebar()">W04 <span>CREATE DATABASE, CREATE TABLE, kısıtlamalar</span></a><a href="W05.html" class="sidebar-week " onclick="closeSidebar()">W05 <span>DML: INSERT, UPDATE, DELETE</span></a><a href="W06.html" class="sidebar-week " onclick="closeSidebar()">W06 <span>Temel sorgulama: SELECT, WHERE, ORDER BY</span></a><a href="W07.html" class="sidebar-week " onclick="closeSidebar()">W07 <span>SELECT: LIKE, IN, NOT IN, BETWEEN</span></a><a href="W08.html" class="sidebar-week exam" onclick="closeSidebar()">W08 <span>ARA SINAV</span></a><a href="W09.html" class="sidebar-week " onclick="closeSidebar()">W09 <span>SELECT: DISTINCT, TOP/LIMIT, AS</span></a><a href="W10.html" class="sidebar-week " onclick="closeSidebar()">W10 <span>JOIN I: INNER JOIN</span></a><a href="W11.html" class="sidebar-week " onclick="closeSidebar()">W11 <span>JOIN II: LEFT/RIGHT JOIN</span></a><a href="W12.html" class="sidebar-week " onclick="closeSidebar()">W12 <span>Aggregate: COUNT, SUM, AVG</span></a><a href="W13.html" class="sidebar-week active" onclick="closeSidebar()">W13 <span>GROUP BY ve HAVING</span></a><a href="W14.html" class="sidebar-week " onclick="closeSidebar()">W14 <span>Genel tekrar ve kapsamlı uygulama</span></a></div><a href="../NBP134/index.html" class="sidebar-course">NBP134 <span class="sidebar-cname">Web Arayüz Tasarımı ve Programlama</span></a><div class="sidebar-semester">3. Dönem</div><a href="../NMS239/index.html" class="sidebar-course">NMS239 <span class="sidebar-cname">Veri Tabanı Uygulamaları</span></a><a href="../NMS247/index.html" class="sidebar-course">NMS247 <span class="sidebar-cname">İstemci Tabanlı Web Programlama</span></a><a href="../NMS269/index.html" class="sidebar-course">NMS269 <span class="sidebar-cname">Sunucu Tarafı Web Programlama</span></a></div></aside>
+
+<main class="main-content" id="content-area">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Ana Sayfa</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <a href="index.html">NBP124</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <span>W13</span></nav>
+    <article class="article-content"><h1>NBP124 — Veri Tabanı Yönetim Sistemleri</h1>
+<h2>W13: GROUP BY ve HAVING</h2>
+<h3>Giriş</h3>
+<p>Aggregate fonksiyonları tek bir toplam değer döndürüyordu. Peki kategorilere göre ayrı ayrı yazı sayıları istiyorsak? Veya 3&#39;ten fazla yazısı olan kategorileri filtrelemek istiyorsak? GROUP BY verileri gruplara ayırarak her grup için ayrı hesaplama yapar; HAVING ise grupları filtreler. Bu hafta blog&#39;un kategori raporu ve istatistik sorgularını tamamlayacağız.</p>
+<p><strong>Kazanılacak kavramlar:</strong> GROUP BY, HAVING, GROUP BY + aggregate, HAVING vs WHERE farkı, çoklu sütunla gruplama, gruplama sonrası sıralama.</p>
+<p><strong>Ünitenin ilerleyişi:</strong> Önce GROUP BY ile gruplama yapmayı, ardından HAVING ile grup filtrelemeyi öğrenecek ve blog kategori raporu çıkaracağız.</p>
+<hr>
+<h3>D1: GROUP BY ile Gruplama Yapar, Gruplu Sonuçları Yorumlar</h3>
+<h4>Giriş</h4>
+<p>GROUP BY, belirtilen sütundaki aynı değere sahip satırları gruplar ve her grup için aggregate fonksiyonları ayrı ayrı hesaplar. &quot;Her kategoride kaç yazı var?&quot; sorusu GROUP BY olmadan yanıtlanamaz.</p>
+<h4>Konu Anlatımı</h4>
+<p>GROUP BY söz dizimi (W3Schools, t.y.-a):</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> gruplama_sutunu, AGGREGATE(sutun)
+<span class="hljs-keyword">FROM</span> tablo
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> gruplama_sutunu;</code></pre></div><p>Kurallar:</p>
+<ul>
+<li>SELECT&#39;te yer alan aggregate olmayan sütunlar, GROUP BY&#39;da da yer almalıdır.</li>
+<li>GROUP BY, WHERE&#39;den sonra, ORDER BY&#39;dan önce çalışır.</li>
+<li>Birden fazla sütunla gruplama yapılabilir: <code>GROUP BY sutun1, sutun2</code>.</li>
+</ul>
+<p>SQL sorgu çalışma sırası (Elmasri ve Navathe, 2015):</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-text"><span class="hljs-keyword">FROM</span> → <span class="hljs-keyword">WHERE</span> → <span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> → <span class="hljs-keyword">HAVING</span> → <span class="hljs-keyword">SELECT</span> → <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> → <span class="hljs-keyword">LIMIT</span></code></pre></div><p>GROUP BY olmadan aggregate fonksiyonu tüm tabloyu tek grup olarak işler. GROUP BY ile her benzersiz değer bir grup olur.</p>
+<h4>Örnek Kod</h4>
+<p>Blog&#39;da GROUP BY kullanımı:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-comment">-- Kategorilere göre yazı sayısı</span>
+<span class="hljs-keyword">SELECT</span>
+    kategori_id,
+    <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">AS</span> yazi_sayisi
+<span class="hljs-keyword">FROM</span> yazilar
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> kategori_id;
+
+<span class="hljs-comment">-- Kategori adıyla birlikte (JOIN + GROUP BY)</span>
+<span class="hljs-keyword">SELECT</span>
+    k.kategori_adi,
+    <span class="hljs-built_in">COUNT</span>(y.id) <span class="hljs-keyword">AS</span> yazi_sayisi
+<span class="hljs-keyword">FROM</span> kategoriler k
+<span class="hljs-keyword">LEFT</span> <span class="hljs-keyword">JOIN</span> yazilar y <span class="hljs-keyword">ON</span> k.id <span class="hljs-operator">=</span> y.kategori_id
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> k.id, k.kategori_adi
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> yazi_sayisi <span class="hljs-keyword">DESC</span>;
+
+<span class="hljs-comment">-- Duruma göre yazı sayısı</span>
+<span class="hljs-keyword">SELECT</span>
+    durum,
+    <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">AS</span> sayi
+<span class="hljs-keyword">FROM</span> yazilar
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> durum;
+
+<span class="hljs-comment">-- Aylara göre yazı sayısı</span>
+<span class="hljs-keyword">SELECT</span>
+    DATE_FORMAT(tarih, <span class="hljs-string">&#x27;%Y-%m&#x27;</span>) <span class="hljs-keyword">AS</span> ay,
+    <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">AS</span> yazi_sayisi
+<span class="hljs-keyword">FROM</span> yazilar
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> DATE_FORMAT(tarih, <span class="hljs-string">&#x27;%Y-%m&#x27;</span>)
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> ay;
+
+<span class="hljs-comment">-- Yazılara göre yorum sayısı</span>
+<span class="hljs-keyword">SELECT</span>
+    y.baslik,
+    <span class="hljs-built_in">COUNT</span>(yr.id) <span class="hljs-keyword">AS</span> yorum_sayisi
+<span class="hljs-keyword">FROM</span> yazilar y
+<span class="hljs-keyword">LEFT</span> <span class="hljs-keyword">JOIN</span> yorumlar yr <span class="hljs-keyword">ON</span> y.id <span class="hljs-operator">=</span> yr.yazi_id
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> y.id, y.baslik
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> yorum_sayisi <span class="hljs-keyword">DESC</span>;</code></pre></div><hr>
+<h3>D2: HAVING ile Grup Filtreleme Uygular, WHERE ile Farkını Açıklar</h3>
+<h4>Giriş</h4>
+<p>WHERE bireysel satırları filtreler, HAVING ise grupları filtreler. &quot;3&#39;ten fazla yazısı olan kategoriler&quot; gibi sorgularda HAVING zorunludur çünkü WHERE aggregate fonksiyonları içeremez.</p>
+<h4>Konu Anlatımı</h4>
+<p>HAVING söz dizimi (W3Schools, t.y.-b):</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> gruplama_sutunu, AGGREGATE(sutun)
+<span class="hljs-keyword">FROM</span> tablo
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> gruplama_sutunu
+<span class="hljs-keyword">HAVING</span> AGGREGATE(sutun) kosul;</code></pre></div><p><strong>WHERE vs HAVING karşılaştırması:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Özellik</th>
+<th>WHERE</th>
+<th>HAVING</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Filtreleme zamanı</td>
+<td>Gruplama öncesi</td>
+<td>Gruplama sonrası</td>
+</tr>
+<tr>
+<td>Aggregate kullanımı</td>
+<td>Kullanamaz</td>
+<td>Kullanabilir</td>
+</tr>
+<tr>
+<td>Bireysel satır</td>
+<td>Evet</td>
+<td>Hayır</td>
+</tr>
+<tr>
+<td>Grup</td>
+<td>Hayır</td>
+<td>Evet</td>
+</tr>
+</tbody></table>
+<p>WHERE ve HAVING birlikte kullanılabilir:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> kategori_id, <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">AS</span> sayi
+<span class="hljs-keyword">FROM</span> yazilar
+<span class="hljs-keyword">WHERE</span> durum <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;yayinda&#x27;</span>      <span class="hljs-comment">-- önce yayında olanları filtrele</span>
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> kategori_id
+<span class="hljs-keyword">HAVING</span> <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-operator">&gt;=</span> <span class="hljs-number">2</span>;         <span class="hljs-comment">-- sonra 2+ yazısı olan grupları filtrele</span></code></pre></div><p>Bu sorguda: önce WHERE ile yalnızca yayında yazılar seçilir, sonra GROUP BY ile kategorilere gruplanır, sonra HAVING ile 2 veya daha fazla yazısı olan kategoriler filtrelenir (Ramakrishnan ve Gehrke, 2003).</p>
+<h4>Örnek Kod</h4>
+<p>Blog&#39;da HAVING kullanımı:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-comment">-- 2&#x27;den fazla yazısı olan kategoriler</span>
+<span class="hljs-keyword">SELECT</span>
+    k.kategori_adi,
+    <span class="hljs-built_in">COUNT</span>(y.id) <span class="hljs-keyword">AS</span> yazi_sayisi
+<span class="hljs-keyword">FROM</span> kategoriler k
+<span class="hljs-keyword">INNER</span> <span class="hljs-keyword">JOIN</span> yazilar y <span class="hljs-keyword">ON</span> k.id <span class="hljs-operator">=</span> y.kategori_id
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> k.id, k.kategori_adi
+<span class="hljs-keyword">HAVING</span> <span class="hljs-built_in">COUNT</span>(y.id) <span class="hljs-operator">&gt;</span> <span class="hljs-number">2</span>;
+
+<span class="hljs-comment">-- En az 1 yoruma sahip yazılar</span>
+<span class="hljs-keyword">SELECT</span>
+    y.baslik,
+    <span class="hljs-built_in">COUNT</span>(yr.id) <span class="hljs-keyword">AS</span> yorum_sayisi
+<span class="hljs-keyword">FROM</span> yazilar y
+<span class="hljs-keyword">INNER</span> <span class="hljs-keyword">JOIN</span> yorumlar yr <span class="hljs-keyword">ON</span> y.id <span class="hljs-operator">=</span> yr.yazi_id
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> y.id, y.baslik
+<span class="hljs-keyword">HAVING</span> <span class="hljs-built_in">COUNT</span>(yr.id) <span class="hljs-operator">&gt;=</span> <span class="hljs-number">1</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> yorum_sayisi <span class="hljs-keyword">DESC</span>;
+
+<span class="hljs-comment">-- Yayında olup 2+ yorum alan yazılar</span>
+<span class="hljs-keyword">SELECT</span>
+    y.baslik,
+    <span class="hljs-built_in">COUNT</span>(yr.id) <span class="hljs-keyword">AS</span> yorum_sayisi
+<span class="hljs-keyword">FROM</span> yazilar y
+<span class="hljs-keyword">INNER</span> <span class="hljs-keyword">JOIN</span> yorumlar yr <span class="hljs-keyword">ON</span> y.id <span class="hljs-operator">=</span> yr.yazi_id
+<span class="hljs-keyword">WHERE</span> y.durum <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;yayinda&#x27;</span>          <span class="hljs-comment">-- satır filtresi</span>
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> y.id, y.baslik
+<span class="hljs-keyword">HAVING</span> <span class="hljs-built_in">COUNT</span>(yr.id) <span class="hljs-operator">&gt;=</span> <span class="hljs-number">2</span>           <span class="hljs-comment">-- grup filtresi</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> yorum_sayisi <span class="hljs-keyword">DESC</span>;
+
+<span class="hljs-comment">-- Hiç onaysız yorumu olmayan yazılar</span>
+<span class="hljs-keyword">SELECT</span>
+    y.baslik,
+    <span class="hljs-built_in">COUNT</span>(yr.id) <span class="hljs-keyword">AS</span> bekleyen_yorum
+<span class="hljs-keyword">FROM</span> yazilar y
+<span class="hljs-keyword">LEFT</span> <span class="hljs-keyword">JOIN</span> yorumlar yr <span class="hljs-keyword">ON</span> y.id <span class="hljs-operator">=</span> yr.yazi_id <span class="hljs-keyword">AND</span> yr.onay_durumu <span class="hljs-operator">=</span> <span class="hljs-literal">FALSE</span>
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> y.id, y.baslik
+<span class="hljs-keyword">HAVING</span> <span class="hljs-built_in">COUNT</span>(yr.id) <span class="hljs-operator">=</span> <span class="hljs-number">0</span>;</code></pre></div><hr>
+<h3>D3: Kategorilere Göre Yazı Sayısı Raporu Çıkarır</h3>
+<h4>Giriş</h4>
+<p>Haftanın tüm kavramlarını birleştirerek blog&#39;un kategori raporu ve detaylı istatistik sorgularını yazıyoruz. Bu sorgular admin panelinin raporlama bölümünde kullanılacak.</p>
+<h4>Konu Anlatımı</h4>
+<p>Blog raporlama senaryoları:</p>
+<ul>
+<li>Kategori bazlı: yazı sayısı, yorum sayısı, son yazı tarihi.</li>
+<li>Zaman bazlı: aylık yazı üretimi, haftalık yorum artışı.</li>
+<li>Durum bazlı: taslak/yayında/arşiv dağılımı.</li>
+<li>Performans: en çok yorum alan yazılar, en aktif kategoriler.</li>
+</ul>
+<p>Çoklu sütunla gruplama, daha detaylı raporlar üretir:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> kategori_id, durum  <span class="hljs-comment">-- her kategori-durum çifti ayrı grup</span></code></pre></div><h4>Örnek Kod</h4>
+<p>Blog rapor sorguları:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-comment">-- ═══ KATEGORİ RAPORU ═══</span>
+<span class="hljs-keyword">SELECT</span>
+    k.kategori_adi <span class="hljs-keyword">AS</span> &quot;Kategori&quot;,
+    <span class="hljs-built_in">COUNT</span>(y.id) <span class="hljs-keyword">AS</span> &quot;Yazi Sayisi&quot;,
+    <span class="hljs-built_in">COUNT</span>(<span class="hljs-keyword">DISTINCT</span> <span class="hljs-keyword">CASE</span> <span class="hljs-keyword">WHEN</span> y.durum <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;yayinda&#x27;</span> <span class="hljs-keyword">THEN</span> y.id <span class="hljs-keyword">END</span>) <span class="hljs-keyword">AS</span> &quot;Yayinda&quot;,
+    <span class="hljs-built_in">COUNT</span>(<span class="hljs-keyword">DISTINCT</span> <span class="hljs-keyword">CASE</span> <span class="hljs-keyword">WHEN</span> y.durum <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;taslak&#x27;</span> <span class="hljs-keyword">THEN</span> y.id <span class="hljs-keyword">END</span>) <span class="hljs-keyword">AS</span> &quot;Taslak&quot;,
+    <span class="hljs-built_in">COALESCE</span>(<span class="hljs-built_in">MAX</span>(DATE_FORMAT(y.tarih, <span class="hljs-string">&#x27;%d.%m.%Y&#x27;</span>)), <span class="hljs-string">&#x27;-&#x27;</span>) <span class="hljs-keyword">AS</span> &quot;Son Yazi&quot;
+<span class="hljs-keyword">FROM</span> kategoriler k
+<span class="hljs-keyword">LEFT</span> <span class="hljs-keyword">JOIN</span> yazilar y <span class="hljs-keyword">ON</span> k.id <span class="hljs-operator">=</span> y.kategori_id
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> k.id, k.kategori_adi
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> <span class="hljs-built_in">COUNT</span>(y.id) <span class="hljs-keyword">DESC</span>;
+
+
+<span class="hljs-comment">-- ═══ KATEGORİ + YORUM İSTATİSTİĞİ ═══</span>
+<span class="hljs-keyword">SELECT</span>
+    k.kategori_adi,
+    <span class="hljs-built_in">COUNT</span>(<span class="hljs-keyword">DISTINCT</span> y.id) <span class="hljs-keyword">AS</span> yazi_sayisi,
+    <span class="hljs-built_in">COUNT</span>(yr.id) <span class="hljs-keyword">AS</span> toplam_yorum
+<span class="hljs-keyword">FROM</span> kategoriler k
+<span class="hljs-keyword">LEFT</span> <span class="hljs-keyword">JOIN</span> yazilar y <span class="hljs-keyword">ON</span> k.id <span class="hljs-operator">=</span> y.kategori_id
+<span class="hljs-keyword">LEFT</span> <span class="hljs-keyword">JOIN</span> yorumlar yr <span class="hljs-keyword">ON</span> y.id <span class="hljs-operator">=</span> yr.yazi_id
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> k.id, k.kategori_adi
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> toplam_yorum <span class="hljs-keyword">DESC</span>;
+
+
+<span class="hljs-comment">-- ═══ AYLIK RAPOR ═══</span>
+<span class="hljs-keyword">SELECT</span>
+    DATE_FORMAT(tarih, <span class="hljs-string">&#x27;%Y-%m&#x27;</span>) <span class="hljs-keyword">AS</span> ay,
+    <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">AS</span> yazi_sayisi,
+    <span class="hljs-built_in">SUM</span>(<span class="hljs-keyword">CASE</span> <span class="hljs-keyword">WHEN</span> durum <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;yayinda&#x27;</span> <span class="hljs-keyword">THEN</span> <span class="hljs-number">1</span> <span class="hljs-keyword">ELSE</span> <span class="hljs-number">0</span> <span class="hljs-keyword">END</span>) <span class="hljs-keyword">AS</span> yayinda,
+    <span class="hljs-built_in">SUM</span>(<span class="hljs-keyword">CASE</span> <span class="hljs-keyword">WHEN</span> durum <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;taslak&#x27;</span> <span class="hljs-keyword">THEN</span> <span class="hljs-number">1</span> <span class="hljs-keyword">ELSE</span> <span class="hljs-number">0</span> <span class="hljs-keyword">END</span>) <span class="hljs-keyword">AS</span> taslak
+<span class="hljs-keyword">FROM</span> yazilar
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> DATE_FORMAT(tarih, <span class="hljs-string">&#x27;%Y-%m&#x27;</span>)
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> ay <span class="hljs-keyword">DESC</span>;
+
+
+<span class="hljs-comment">-- ═══ EN AKTİF KATEGORİLER (2+ yayında yazı) ═══</span>
+<span class="hljs-keyword">SELECT</span>
+    k.kategori_adi,
+    <span class="hljs-built_in">COUNT</span>(y.id) <span class="hljs-keyword">AS</span> yayinda_yazi
+<span class="hljs-keyword">FROM</span> kategoriler k
+<span class="hljs-keyword">INNER</span> <span class="hljs-keyword">JOIN</span> yazilar y <span class="hljs-keyword">ON</span> k.id <span class="hljs-operator">=</span> y.kategori_id
+<span class="hljs-keyword">WHERE</span> y.durum <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;yayinda&#x27;</span>
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> k.id, k.kategori_adi
+<span class="hljs-keyword">HAVING</span> <span class="hljs-built_in">COUNT</span>(y.id) <span class="hljs-operator">&gt;=</span> <span class="hljs-number">2</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> yayinda_yazi <span class="hljs-keyword">DESC</span>;</code></pre></div><hr>
+<h3>Özet</h3>
+<p>Bu hafta GROUP BY ile verileri gruplara ayırmayı ve her grup için ayrı aggregate hesaplamayı öğrendik. HAVING ile grupları filtrelemeyi, WHERE ile HAVING arasındaki temel farkı (satır filtresi vs grup filtresi) kavradık. SQL sorgu çalışma sırasını (FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT) inceledik.</p>
+<p>Blog projemiz açısından kategori raporu, aylık yazı dağılımı, en çok yorum alan yazılar ve aktif kategori istatistikleri gibi kapsamlı raporlama sorgularını yazdık. Bu sorgular admin panelinin raporlama bölümünün veri kaynağıdır.</p>
+<p><strong>Bir sonraki hafta:</strong> Dönemin son haftası. Tüm SQL konularını birleştiren karmaşık sorgular yazacak, blog veri tabanı üzerinde kapsamlı uygulama yapacak ve sınav hazırlığı için soru çözeceğiz.</p>
+<hr>
+<h3>Ek Kaynaklar</h3>
+<ul>
+<li>SQL GROUP BY: <a href="https://www.w3schools.com/sql/sql_groupby.asp">https://www.w3schools.com/sql/sql_groupby.asp</a></li>
+<li>SQL HAVING: <a href="https://www.w3schools.com/sql/sql_having.asp">https://www.w3schools.com/sql/sql_having.asp</a></li>
+<li>SQL CASE: <a href="https://www.w3schools.com/sql/sql_case.asp">https://www.w3schools.com/sql/sql_case.asp</a></li>
+</ul>
+<hr>
+<h3>Kaynakça</h3>
+<p>Elmasri, R. ve Navathe, S. B. (2015). <em>Fundamentals of database systems</em> (7. baskı). Pearson.</p>
+<p>Ramakrishnan, R. ve Gehrke, J. (2003). <em>Database management systems</em> (3. baskı). McGraw-Hill.</p>
+<p>W3Schools. (t.y.-a). SQL GROUP BY. <a href="https://www.w3schools.com/sql/sql_groupby.asp">https://www.w3schools.com/sql/sql_groupby.asp</a></p>
+<p>W3Schools. (t.y.-b). SQL HAVING. <a href="https://www.w3schools.com/sql/sql_having.asp">https://www.w3schools.com/sql/sql_having.asp</a></p>
+<hr>
+<h3>Çalışma Soruları</h3>
+<p><strong>S1 (Çoktan Seçmeli):</strong> <code>WHERE</code> ve <code>HAVING</code> arasındaki temel fark nedir?</p>
+<div class="choice-list"><div class="choice-item">a) WHERE daha hızlı çalışır</div><div class="choice-item">b) WHERE satırları filtreler (gruplama öncesi), HAVING grupları filtreler (gruplama sonrası)</div><div class="choice-item">c) HAVING yalnızca sayısal sütunlarda çalışır</div><div class="choice-item">d) WHERE yalnızca SELECT ile, HAVING yalnızca DELETE ile kullanılır</div><div class="choice-item">e) Hiç fark yoktur, birbirinin yerine kullanılabilir</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> b</p></div></div>
+<hr>
+<p><strong>S2 (Boşluk Doldurma):</strong> SELECT&#39;te yer alan aggregate olmayan sütunlar, ______ ifadesinde de yer almalıdır.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> GROUP BY</p></div></div>
+<hr>
+<p><strong>S3 (Doğru/Yanlış):</strong> <code>HAVING COUNT(*) &gt; 5</code> ifadesi WHERE yerine kullanılabilir.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Doğru — HAVING WHERE&#39;in yerini almaz ama aggregate koşulları yalnızca HAVING&#39;de yazılabilir. <code>WHERE COUNT(*) &gt; 5</code> hata verir; <code>HAVING COUNT(*) &gt; 5</code> doğru söz dizimidir.</p></div></div>
+<hr>
+<p><strong>S4 (Çoktan Seçmeli):</strong> SQL sorgu çalışma sırasında GROUP BY hangi adımdan sonra uygulanır?</p>
+<div class="choice-list"><div class="choice-item">a) SELECT&#39;ten sonra</div><div class="choice-item">b) ORDER BY&#39;dan sonra</div><div class="choice-item">c) WHERE&#39;den sonra</div><div class="choice-item">d) HAVING&#39;den sonra</div><div class="choice-item">e) LIMIT&#39;ten sonra</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> c — Sıra: FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY → LIMIT</p></div></div>
+<hr>
+<p><strong>S5 (Kısa Cevap):</strong> Aşağıdaki sorgunun amacını açıklayınız:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> kategori_id, <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">AS</span> sayi
+<span class="hljs-keyword">FROM</span> yazilar
+<span class="hljs-keyword">WHERE</span> durum <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;yayinda&#x27;</span>
+<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> kategori_id
+<span class="hljs-keyword">HAVING</span> <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-operator">&gt;=</span> <span class="hljs-number">2</span>;</code></pre></div><div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Yayında olan yazıları kategorilere göre gruplar ve yalnızca 2 veya daha fazla yayında yazısı olan kategorileri listeler. Önce WHERE ile yayında olmayanlar elenir, sonra GROUP BY ile kategorilere gruplanır, sonra HAVING ile 2&#39;den az yazısı olan gruplar filtrelenir.</p></div></div>
+</article>
+    <div class="week-nav"><a href="W12.html" class="week-nav-link">&larr; W12: Aggregate: COUNT, SUM, AVG</a><a href="W14.html" class="week-nav-link">W14: Genel tekrar ve kapsamlı uygulama &rarr;</a></div>
+</main>
+
+<script>
+// Theme
+function toggleTheme(){var d=document.documentElement.classList.toggle('dark');document.documentElement.classList.toggle('light',!d);localStorage.setItem('ocw-theme',d?'dark':'light');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)}
+(function(){var d=document.documentElement.classList.contains('dark');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)})();
+
+// Zoom — CSS zoom property, 80%-200%, step 20%
+var _z=parseInt(localStorage.getItem('ocw-zoom')||'100',10);
+function applyZoom(){var m=document.getElementById('content-area');if(!m)return;m.style.zoom=(_z/100);var l=document.getElementById('zoom-level');if(l)l.textContent=_z+'%'}
+function zoomIn(){_z=Math.min(200,_z+20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomOut(){_z=Math.max(80,_z-20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomReset(){_z=100;localStorage.setItem('ocw-zoom','100');applyZoom()}
+applyZoom();
+
+// Copy code
+function copyCode(btn){try{var c=btn.closest('.code-block').querySelector('code');navigator.clipboard.writeText(c.textContent).then(function(){btn.textContent='Kopyalandi';setTimeout(function(){btn.innerHTML='<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala'},1200)})}catch(e){}}
+
+// Sidebar toggle
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebar-overlay').classList.toggle('hidden')}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.add('hidden')}
+
+// Search
+var _si=null;
+function loadSearchIndex(cb){
+    if(_si)return cb(_si);
+    var depth=document.querySelector('meta[name="depth"]');
+    var prefix=(depth&&depth.content==='1')?'../':'';
+    var s=document.createElement('script');
+    s.src=prefix+'search-index.js';
+    s.onload=function(){_si=window.SEARCH_INDEX;cb(_si)};
+    document.head.appendChild(s);
+}
+function doSearch(q){
+    var box=document.getElementById('search-results');
+    if(!q||q.length<2){box.classList.add('hidden');return}
+    loadSearchIndex(function(idx){
+        var terms=q.toLowerCase().split(/\s+/);
+        var hits=idx.filter(function(item){
+            var hay=(item.code+' '+item.week+' '+item.title+' '+item.text).toLowerCase();
+            return terms.every(function(t){return hay.indexOf(t)!==-1});
+        }).slice(0,12);
+        if(!hits.length){box.innerHTML='<div class="search-empty">Sonuç bulunamadı</div>';box.classList.remove('hidden');return}
+        box.innerHTML=hits.map(function(h){
+            return '<a href="'+h.url+'" class="search-hit" onclick="closeSearch()"><span class="search-hit-badge">'+h.code+' W'+h.week+'</span><span class="search-hit-title">'+h.title+'</span><span class="search-hit-text">'+h.text.substring(0,100)+'...</span></a>'
+        }).join('');
+        box.classList.remove('hidden');
+    });
+}
+function closeSearch(){document.getElementById('search-results').classList.add('hidden');document.getElementById('search-input').value=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSearch();if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();document.getElementById('search-input').focus()}});
+</script>
+</body>
+</html>

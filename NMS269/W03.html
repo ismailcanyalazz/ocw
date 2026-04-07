@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="tr" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="depth" content="1">
+<title>NMS269 W03 — Nallıhan MYO OCW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>(function(){var t=localStorage.getItem('ocw-theme');if(t==='dark')document.documentElement.classList.replace('light','dark')})()</script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased">
+
+<header class="header print:hidden">
+    <button type="button" class="hamburger lg:hidden" onclick="toggleSidebar()" aria-label="Menü aç/kapat"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="../index.html" class="header-brand"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Nallıhan MYO <small>OCW</small></span></a>
+
+    <div class="search-wrap">
+        <div class="search-box">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Ders notlarında ara... (Ctrl+K)" autocomplete="off" oninput="doSearch(this.value)">
+        </div>
+        <div id="search-results" class="search-results hidden"></div>
+    </div>
+
+    <div class="header-tools">
+        <button type="button" onclick="toggleTheme()" aria-label="Tema değiştir">
+            <span id="icon-sun" class="hidden"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span><span id="icon-moon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></span>
+        </button>
+        <div class="zoom-group">
+            <button type="button" onclick="zoomOut()" aria-label="Küçült" class="font-mono font-bold">&minus;</button>
+            <span id="zoom-level" class="zoom-label" onclick="zoomReset()" title="Sıfırla">100%</span>
+            <button type="button" onclick="zoomIn()" aria-label="Büyüt" class="font-mono font-bold">+</button>
+        </div>
+        <button type="button" onclick="window.print()" aria-label="Yazdır"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
+    </div>
+</header>
+
+<div id="sidebar-overlay" class="sidebar-overlay hidden" onclick="closeSidebar()"></div>
+<aside class="sidebar print:hidden" id="sidebar" role="navigation" aria-label="Ders navigasyonu">
+    <div class="sidebar-inner">
+        <a href="../index.html" class="sidebar-home"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Tüm Dersler</span></a><div class="sidebar-semester">1. Dönem</div><a href="../NBP119/index.html" class="sidebar-course">NBP119 <span class="sidebar-cname">Web Tasarım Temelleri</span></a><div class="sidebar-semester">2. Dönem</div><a href="../NBP124/index.html" class="sidebar-course">NBP124 <span class="sidebar-cname">Veri Tabanı Yönetim Sistemleri</span></a><a href="../NBP134/index.html" class="sidebar-course">NBP134 <span class="sidebar-cname">Web Arayüz Tasarımı ve Programlama</span></a><div class="sidebar-semester">3. Dönem</div><a href="../NMS239/index.html" class="sidebar-course">NMS239 <span class="sidebar-cname">Veri Tabanı Uygulamaları</span></a><a href="../NMS247/index.html" class="sidebar-course">NMS247 <span class="sidebar-cname">İstemci Tabanlı Web Programlama</span></a><a href="../NMS269/index.html" class="sidebar-course active">NMS269 <span class="sidebar-cname">Sunucu Tarafı Web Programlama</span></a><div class="sidebar-weeks"><a href="W01.html" class="sidebar-week " onclick="closeSidebar()">W01 <span>PHP'ye giriş: söz dizimi, değişkenler, veri tipleri</span></a><a href="W02.html" class="sidebar-week " onclick="closeSidebar()">W02 <span>Koşullar, döngüler, fonksiyonlar</span></a><a href="W03.html" class="sidebar-week active" onclick="closeSidebar()">W03 <span>Diziler, string işlemleri, tarih/saat</span></a><a href="W04.html" class="sidebar-week " onclick="closeSidebar()">W04 <span>Form işleme: GET/POST, süper globaller</span></a><a href="W05.html" class="sidebar-week " onclick="closeSidebar()">W05 <span>Dosya işlemleri, include/require</span></a><a href="W06.html" class="sidebar-week " onclick="closeSidebar()">W06 <span>Oturum yönetimi: session, cookie</span></a><a href="W07.html" class="sidebar-week exam" onclick="closeSidebar()">W07 <span>ARA SINAV</span></a><a href="W08.html" class="sidebar-week " onclick="closeSidebar()">W08 <span>MySQL + PHP (PDO): bağlantı, SELECT</span></a><a href="W09.html" class="sidebar-week " onclick="closeSidebar()">W09 <span>CRUD işlemleri: INSERT, UPDATE, DELETE</span></a><a href="W10.html" class="sidebar-week " onclick="closeSidebar()">W10 <span>Güvenlik: SQL Injection, XSS, CSRF önleme</span></a><a href="W11.html" class="sidebar-week " onclick="closeSidebar()">W11 <span>Dosya yükleme, görsel işleme</span></a><a href="W12.html" class="sidebar-week " onclick="closeSidebar()">W12 <span>MVC temelleri, proje yapılandırma</span></a><a href="W13.html" class="sidebar-week " onclick="closeSidebar()">W13 <span>Final projesi: blog backend kodlama</span></a><a href="W14.html" class="sidebar-week " onclick="closeSidebar()">W14 <span>Final projesi: tamamlama, deploy, sunum</span></a></div></div></aside>
+
+<main class="main-content" id="content-area">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Ana Sayfa</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <a href="index.html">NMS269</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <span>W03</span></nav>
+    <article class="article-content"><h1>NMS269 — Sunucu Tarafı Web Programlama</h1>
+<h2>W03: Diziler, String İşlemleri, Tarih/Saat</h2>
+<h3>Giriş</h3>
+<p>Geçen hafta koşullar, döngüler ve fonksiyonları öğrendik. Bu hafta PHP&#39;nin veri işleme araçlarını derinleştiriyoruz: indexed ve associative diziler, string fonksiyonları ve tarih/saat işlemleri. Blog projemizde yazı verileri, metin işleme ve tarih formatlama sürekli kullanılacak.</p>
+<p><strong>Kazanılacak kavramlar:</strong> Indexed array, associative array, array_push, array_pop, array_merge, array_map, array_filter, count, in_array, strlen, strpos, substr, str_replace, explode, implode, mb_* fonksiyonlar, date(), time(), strtotime().</p>
+<p><strong>Ünitenin ilerleyişi:</strong> Diziler → string fonksiyonları → tarih/saat.</p>
+<hr>
+<h3>D1: Indexed ve Associative Dizileri Oluşturur, Array Fonksiyonlarını Kullanır</h3>
+<h4>Giriş</h4>
+<p>PHP&#39;de iki temel dizi türü vardır: sıralı (indexed) ve ilişkisel (associative).</p>
+<h4>Konu Anlatımı</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">php</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-php"><span class="hljs-comment">// Indexed</span>
+<span class="hljs-variable">$renkler</span> = [<span class="hljs-string">&quot;kırmızı&quot;</span>, <span class="hljs-string">&quot;mavi&quot;</span>, <span class="hljs-string">&quot;yeşil&quot;</span>];
+<span class="hljs-keyword">echo</span> <span class="hljs-variable">$renkler</span>[<span class="hljs-number">0</span>]; <span class="hljs-comment">// kırmızı</span>
+
+<span class="hljs-comment">// Associative</span>
+<span class="hljs-variable">$yazi</span> = [<span class="hljs-string">&quot;baslik&quot;</span> =&gt; <span class="hljs-string">&quot;PHP Giriş&quot;</span>, <span class="hljs-string">&quot;yazar&quot;</span> =&gt; <span class="hljs-string">&quot;Ahmet&quot;</span>, <span class="hljs-string">&quot;tarih&quot;</span> =&gt; <span class="hljs-string">&quot;2025-03-15&quot;</span>];
+<span class="hljs-keyword">echo</span> <span class="hljs-variable">$yazi</span>[<span class="hljs-string">&#x27;baslik&#x27;</span>]; <span class="hljs-comment">// PHP Giriş</span></code></pre></div><p><strong>Önemli dizi fonksiyonları</strong> (PHP Manual, t.y.-a): <code>count()</code>, <code>array_push()</code>, <code>array_pop()</code>, <code>array_merge()</code>, <code>in_array()</code>, <code>array_key_exists()</code>, <code>array_map()</code>, <code>array_filter()</code>, <code>sort()</code>, <code>usort()</code>.</p>
+<h4>Örnek Kod</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">php</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-php"><span class="hljs-meta">&lt;?php</span>
+<span class="hljs-variable">$yazilar</span> = [
+    [<span class="hljs-string">&quot;id&quot;</span> =&gt; <span class="hljs-number">1</span>, <span class="hljs-string">&quot;baslik&quot;</span> =&gt; <span class="hljs-string">&quot;PHP Giriş&quot;</span>, <span class="hljs-string">&quot;kategori&quot;</span> =&gt; <span class="hljs-string">&quot;Teknoloji&quot;</span>],
+    [<span class="hljs-string">&quot;id&quot;</span> =&gt; <span class="hljs-number">2</span>, <span class="hljs-string">&quot;baslik&quot;</span> =&gt; <span class="hljs-string">&quot;Günlük&quot;</span>, <span class="hljs-string">&quot;kategori&quot;</span> =&gt; <span class="hljs-string">&quot;Günlük&quot;</span>],
+    [<span class="hljs-string">&quot;id&quot;</span> =&gt; <span class="hljs-number">3</span>, <span class="hljs-string">&quot;baslik&quot;</span> =&gt; <span class="hljs-string">&quot;CSS Grid&quot;</span>, <span class="hljs-string">&quot;kategori&quot;</span> =&gt; <span class="hljs-string">&quot;Eğitim&quot;</span>]
+];
+
+<span class="hljs-comment">// Başlıkları al</span>
+<span class="hljs-variable">$basliklar</span> = <span class="hljs-title function_ invoke__">array_map</span>(fn(<span class="hljs-variable">$y</span>) =&gt; <span class="hljs-variable">$y</span>[<span class="hljs-string">&#x27;baslik&#x27;</span>], <span class="hljs-variable">$yazilar</span>);
+
+<span class="hljs-comment">// Teknoloji kategorisini filtrele</span>
+<span class="hljs-variable">$tekYazilar</span> = <span class="hljs-title function_ invoke__">array_filter</span>(<span class="hljs-variable">$yazilar</span>, fn(<span class="hljs-variable">$y</span>) =&gt; <span class="hljs-variable">$y</span>[<span class="hljs-string">&#x27;kategori&#x27;</span>] === <span class="hljs-string">&quot;Teknoloji&quot;</span>);
+
+<span class="hljs-comment">// Sayı</span>
+<span class="hljs-keyword">echo</span> <span class="hljs-title function_ invoke__">count</span>(<span class="hljs-variable">$yazilar</span>); <span class="hljs-comment">// 3</span>
+
+<span class="hljs-comment">// Arama</span>
+<span class="hljs-variable">$var</span> = <span class="hljs-title function_ invoke__">in_array</span>(<span class="hljs-string">&quot;Günlük&quot;</span>, <span class="hljs-title function_ invoke__">array_column</span>(<span class="hljs-variable">$yazilar</span>, <span class="hljs-string">&#x27;kategori&#x27;</span>)); <span class="hljs-comment">// true</span>
+<span class="hljs-meta">?&gt;</span></code></pre></div><hr>
+<h3>D2: String Fonksiyonlarını (strlen, strpos, substr, str_replace, explode) Uygular</h3>
+<h4>Giriş</h4>
+<p>Blog projemizde başlık kısaltma, slug oluşturma, arama ve metin temizleme gibi işlemler string fonksiyonlarını gerektirir.</p>
+<h4>Konu Anlatımı</h4>
+<table>
+<thead>
+<tr>
+<th>Fonksiyon</th>
+<th>İşlev</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>strlen($s)</code></td>
+<td>Uzunluk</td>
+</tr>
+<tr>
+<td><code>strpos($s, $ara)</code></td>
+<td>Konum bulma</td>
+</tr>
+<tr>
+<td><code>substr($s, $bas, $uz)</code></td>
+<td>Alt string</td>
+</tr>
+<tr>
+<td><code>str_replace($ara, $yeni, $s)</code></td>
+<td>Değiştirme</td>
+</tr>
+<tr>
+<td><code>explode($ayirici, $s)</code></td>
+<td>String&#39;i diziye bölme</td>
+</tr>
+<tr>
+<td><code>implode($birlestirici, $dizi)</code></td>
+<td>Diziyi string&#39;e birleştirme</td>
+</tr>
+<tr>
+<td><code>trim($s)</code></td>
+<td>Baş/son boşlukları temizleme</td>
+</tr>
+<tr>
+<td><code>strtolower($s)</code> / <code>strtoupper($s)</code></td>
+<td>Büyük/küçük harf</td>
+</tr>
+</tbody></table>
+<p><strong>Türkçe karakter:</strong> <code>mb_*</code> fonksiyonları kullanılmalıdır: <code>mb_strlen()</code>, <code>mb_strtolower()</code>, <code>mb_substr()</code> (W3Schools, t.y.-a).</p>
+<h4>Örnek Kod</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">php</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-php"><span class="hljs-meta">&lt;?php</span>
+<span class="hljs-variable">$baslik</span> = <span class="hljs-string">&quot;PHP ile Web Programlama Dersleri&quot;</span>;
+
+<span class="hljs-keyword">echo</span> <span class="hljs-title function_ invoke__">mb_strlen</span>(<span class="hljs-variable">$baslik</span>);           <span class="hljs-comment">// 33</span>
+<span class="hljs-keyword">echo</span> <span class="hljs-title function_ invoke__">mb_substr</span>(<span class="hljs-variable">$baslik</span>, <span class="hljs-number">0</span>, <span class="hljs-number">15</span>);    <span class="hljs-comment">// &quot;PHP ile Web Pro&quot;</span>
+<span class="hljs-keyword">echo</span> <span class="hljs-title function_ invoke__">str_replace</span>(<span class="hljs-string">&quot;PHP&quot;</span>, <span class="hljs-string">&quot;Python&quot;</span>, <span class="hljs-variable">$baslik</span>); <span class="hljs-comment">// &quot;Python ile Web...&quot;</span>
+
+<span class="hljs-comment">// Etiketleri ayırma</span>
+<span class="hljs-variable">$etiketStr</span> = <span class="hljs-string">&quot;php, mysql, web, css&quot;</span>;
+<span class="hljs-variable">$etiketler</span> = <span class="hljs-title function_ invoke__">array_map</span>(<span class="hljs-string">&#x27;trim&#x27;</span>, <span class="hljs-title function_ invoke__">explode</span>(<span class="hljs-string">&quot;,&quot;</span>, <span class="hljs-variable">$etiketStr</span>));
+<span class="hljs-comment">// [&quot;php&quot;, &quot;mysql&quot;, &quot;web&quot;, &quot;css&quot;]</span>
+
+<span class="hljs-comment">// Geri birleştirme</span>
+<span class="hljs-keyword">echo</span> <span class="hljs-title function_ invoke__">implode</span>(<span class="hljs-string">&quot; | &quot;</span>, <span class="hljs-variable">$etiketler</span>); <span class="hljs-comment">// &quot;php | mysql | web | css&quot;</span>
+<span class="hljs-meta">?&gt;</span></code></pre></div><hr>
+<h3>D3: date() ve time() Fonksiyonlarını Kullanır, Tarih Formatlama Yapar</h3>
+<h4>Giriş</h4>
+<p>Blog yazıları tarih bilgisi içerir. PHP&#39;nin tarih fonksiyonları ile formatlama, karşılaştırma ve hesaplama yapılır.</p>
+<h4>Konu Anlatımı</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">php</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-php"><span class="hljs-keyword">echo</span> <span class="hljs-title function_ invoke__">date</span>(<span class="hljs-string">&quot;d.m.Y&quot;</span>);        <span class="hljs-comment">// 15.03.2025</span>
+<span class="hljs-keyword">echo</span> <span class="hljs-title function_ invoke__">date</span>(<span class="hljs-string">&quot;H:i:s&quot;</span>);        <span class="hljs-comment">// 14:30:00</span>
+<span class="hljs-keyword">echo</span> <span class="hljs-title function_ invoke__">date</span>(<span class="hljs-string">&quot;l, d F Y&quot;</span>);     <span class="hljs-comment">// Saturday, 15 March 2025</span>
+<span class="hljs-keyword">echo</span> <span class="hljs-title function_ invoke__">time</span>();                <span class="hljs-comment">// Unix timestamp</span>
+<span class="hljs-keyword">echo</span> <span class="hljs-title function_ invoke__">strtotime</span>(<span class="hljs-string">&quot;2025-03-15&quot;</span>); <span class="hljs-comment">// Tarih string&#x27;i → timestamp</span>
+<span class="hljs-keyword">echo</span> <span class="hljs-title function_ invoke__">date</span>(<span class="hljs-string">&quot;d.m.Y&quot;</span>, <span class="hljs-title function_ invoke__">strtotime</span>(<span class="hljs-string">&quot;+7 days&quot;</span>)); <span class="hljs-comment">// 1 hafta sonra</span></code></pre></div><h4>Örnek Kod</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">php</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-php"><span class="hljs-meta">&lt;?php</span>
+<span class="hljs-comment">// Blog yazı tarihi formatlama</span>
+<span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">blogTarihFormatla</span>(<span class="hljs-params"><span class="hljs-keyword">string</span> <span class="hljs-variable">$tarih</span></span>): <span class="hljs-title">string</span> </span>{
+    <span class="hljs-variable">$timestamp</span> = <span class="hljs-title function_ invoke__">strtotime</span>(<span class="hljs-variable">$tarih</span>);
+    <span class="hljs-variable">$fark</span> = <span class="hljs-title function_ invoke__">time</span>() - <span class="hljs-variable">$timestamp</span>;
+
+    <span class="hljs-keyword">if</span> (<span class="hljs-variable">$fark</span> &lt; <span class="hljs-number">60</span>) <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;Az önce&quot;</span>;
+    <span class="hljs-keyword">if</span> (<span class="hljs-variable">$fark</span> &lt; <span class="hljs-number">3600</span>) <span class="hljs-keyword">return</span> <span class="hljs-title function_ invoke__">floor</span>(<span class="hljs-variable">$fark</span> / <span class="hljs-number">60</span>) . <span class="hljs-string">&quot; dakika önce&quot;</span>;
+    <span class="hljs-keyword">if</span> (<span class="hljs-variable">$fark</span> &lt; <span class="hljs-number">86400</span>) <span class="hljs-keyword">return</span> <span class="hljs-title function_ invoke__">floor</span>(<span class="hljs-variable">$fark</span> / <span class="hljs-number">3600</span>) . <span class="hljs-string">&quot; saat önce&quot;</span>;
+    <span class="hljs-keyword">if</span> (<span class="hljs-variable">$fark</span> &lt; <span class="hljs-number">604800</span>) <span class="hljs-keyword">return</span> <span class="hljs-title function_ invoke__">floor</span>(<span class="hljs-variable">$fark</span> / <span class="hljs-number">86400</span>) . <span class="hljs-string">&quot; gün önce&quot;</span>;
+    <span class="hljs-keyword">return</span> <span class="hljs-title function_ invoke__">date</span>(<span class="hljs-string">&quot;d.m.Y&quot;</span>, <span class="hljs-variable">$timestamp</span>);
+}
+
+<span class="hljs-keyword">echo</span> <span class="hljs-title function_ invoke__">blogTarihFormatla</span>(<span class="hljs-string">&quot;2025-03-15 10:30:00&quot;</span>);
+<span class="hljs-meta">?&gt;</span></code></pre></div><hr>
+<h3>Özet</h3>
+<p>Bu hafta PHP&#39;nin veri işleme araçlarını öğrendik: diziler (indexed/associative), array fonksiyonları (map, filter, count), string fonksiyonları (strlen, strpos, substr, str_replace, explode) ve tarih/saat işlemleri (date, time, strtotime). Blog projemiz için yardımcı fonksiyonlar geliştirdik.</p>
+<p><strong>Bir sonraki hafta:</strong> Form işleme — GET/POST ve süper globaller.</p>
+<hr>
+<h3>Ek Kaynaklar</h3>
+<ul>
+<li>PHP Array Functions: <a href="https://www.php.net/manual/en/ref.array.php">https://www.php.net/manual/en/ref.array.php</a></li>
+<li>PHP String Functions: <a href="https://www.php.net/manual/en/ref.strings.php">https://www.php.net/manual/en/ref.strings.php</a></li>
+<li>PHP Date/Time: <a href="https://www.php.net/manual/en/ref.datetime.php">https://www.php.net/manual/en/ref.datetime.php</a></li>
+</ul>
+<hr>
+<h3>Kaynakça</h3>
+<p>PHP Manual. (t.y.-a). Array Functions. <a href="https://www.php.net/manual/en/ref.array.php">https://www.php.net/manual/en/ref.array.php</a>
+W3Schools. (t.y.-a). PHP String Functions. <a href="https://www.w3schools.com/php/php_ref_string.asp">https://www.w3schools.com/php/php_ref_string.asp</a></p>
+<hr>
+<h3>Çalışma Soruları</h3>
+<p><strong>S1 (Çoktan Seçmeli):</strong> <code>explode(&quot;,&quot;, &quot;a,b,c&quot;)</code> ifadesi ne döndürür?</p>
+<div class="choice-list"><div class="choice-item">a) &quot;abc&quot;</div><div class="choice-item">b) [&quot;a&quot;, &quot;b&quot;, &quot;c&quot;]</div><div class="choice-item">c) 3</div><div class="choice-item">d) &quot;a,b,c&quot;</div><div class="choice-item">e) Hata verir</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> b — <code>explode()</code> string&#39;i ayırıcı karaktere göre diziye böler.</p></div></div>
+<hr>
+<p><strong>S2 (Doğru/Yanlış):</strong> Türkçe karakterlerle çalışırken <code>strlen()</code> yerine <code>mb_strlen()</code> kullanılmalıdır.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Doğru. <code>strlen()</code> byte sayısını döndürür, Türkçe karakterler (ş, ç, ğ vb.) UTF-8&#39;de 2 byte olduğundan yanlış sonuç verir. <code>mb_strlen()</code> karakter sayısını doğru döndürür.</p></div></div>
+<hr>
+<p><strong>S3 (Boşluk Doldurma):</strong> <code>date(&quot;d.m.Y&quot;)</code> fonksiyonu bugünün tarihini ______ formatında döndürür.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> gün.ay.yıl (örn: 15.03.2025)</p></div></div>
+</article>
+    <div class="week-nav"><a href="W02.html" class="week-nav-link">&larr; W02: Koşullar, döngüler, fonksiyonlar</a><a href="W04.html" class="week-nav-link">W04: Form işleme: GET/POST, süper globaller &rarr;</a></div>
+</main>
+
+<script>
+// Theme
+function toggleTheme(){var d=document.documentElement.classList.toggle('dark');document.documentElement.classList.toggle('light',!d);localStorage.setItem('ocw-theme',d?'dark':'light');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)}
+(function(){var d=document.documentElement.classList.contains('dark');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)})();
+
+// Zoom — CSS zoom property, 80%-200%, step 20%
+var _z=parseInt(localStorage.getItem('ocw-zoom')||'100',10);
+function applyZoom(){var m=document.getElementById('content-area');if(!m)return;m.style.zoom=(_z/100);var l=document.getElementById('zoom-level');if(l)l.textContent=_z+'%'}
+function zoomIn(){_z=Math.min(200,_z+20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomOut(){_z=Math.max(80,_z-20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomReset(){_z=100;localStorage.setItem('ocw-zoom','100');applyZoom()}
+applyZoom();
+
+// Copy code
+function copyCode(btn){try{var c=btn.closest('.code-block').querySelector('code');navigator.clipboard.writeText(c.textContent).then(function(){btn.textContent='Kopyalandi';setTimeout(function(){btn.innerHTML='<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala'},1200)})}catch(e){}}
+
+// Sidebar toggle
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebar-overlay').classList.toggle('hidden')}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.add('hidden')}
+
+// Search
+var _si=null;
+function loadSearchIndex(cb){
+    if(_si)return cb(_si);
+    var depth=document.querySelector('meta[name="depth"]');
+    var prefix=(depth&&depth.content==='1')?'../':'';
+    var s=document.createElement('script');
+    s.src=prefix+'search-index.js';
+    s.onload=function(){_si=window.SEARCH_INDEX;cb(_si)};
+    document.head.appendChild(s);
+}
+function doSearch(q){
+    var box=document.getElementById('search-results');
+    if(!q||q.length<2){box.classList.add('hidden');return}
+    loadSearchIndex(function(idx){
+        var terms=q.toLowerCase().split(/\s+/);
+        var hits=idx.filter(function(item){
+            var hay=(item.code+' '+item.week+' '+item.title+' '+item.text).toLowerCase();
+            return terms.every(function(t){return hay.indexOf(t)!==-1});
+        }).slice(0,12);
+        if(!hits.length){box.innerHTML='<div class="search-empty">Sonuç bulunamadı</div>';box.classList.remove('hidden');return}
+        box.innerHTML=hits.map(function(h){
+            return '<a href="'+h.url+'" class="search-hit" onclick="closeSearch()"><span class="search-hit-badge">'+h.code+' W'+h.week+'</span><span class="search-hit-title">'+h.title+'</span><span class="search-hit-text">'+h.text.substring(0,100)+'...</span></a>'
+        }).join('');
+        box.classList.remove('hidden');
+    });
+}
+function closeSearch(){document.getElementById('search-results').classList.add('hidden');document.getElementById('search-input').value=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSearch();if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();document.getElementById('search-input').focus()}});
+</script>
+</body>
+</html>

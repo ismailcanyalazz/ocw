@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="tr" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="depth" content="1">
+<title>NBP119 W13 — Nallıhan MYO OCW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>(function(){var t=localStorage.getItem('ocw-theme');if(t==='dark')document.documentElement.classList.replace('light','dark')})()</script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased">
+
+<header class="header print:hidden">
+    <button type="button" class="hamburger lg:hidden" onclick="toggleSidebar()" aria-label="Menü aç/kapat"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="../index.html" class="header-brand"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Nallıhan MYO <small>OCW</small></span></a>
+
+    <div class="search-wrap">
+        <div class="search-box">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Ders notlarında ara... (Ctrl+K)" autocomplete="off" oninput="doSearch(this.value)">
+        </div>
+        <div id="search-results" class="search-results hidden"></div>
+    </div>
+
+    <div class="header-tools">
+        <button type="button" onclick="toggleTheme()" aria-label="Tema değiştir">
+            <span id="icon-sun" class="hidden"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span><span id="icon-moon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></span>
+        </button>
+        <div class="zoom-group">
+            <button type="button" onclick="zoomOut()" aria-label="Küçült" class="font-mono font-bold">&minus;</button>
+            <span id="zoom-level" class="zoom-label" onclick="zoomReset()" title="Sıfırla">100%</span>
+            <button type="button" onclick="zoomIn()" aria-label="Büyüt" class="font-mono font-bold">+</button>
+        </div>
+        <button type="button" onclick="window.print()" aria-label="Yazdır"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
+    </div>
+</header>
+
+<div id="sidebar-overlay" class="sidebar-overlay hidden" onclick="closeSidebar()"></div>
+<aside class="sidebar print:hidden" id="sidebar" role="navigation" aria-label="Ders navigasyonu">
+    <div class="sidebar-inner">
+        <a href="../index.html" class="sidebar-home"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Tüm Dersler</span></a><div class="sidebar-semester">1. Dönem</div><a href="../NBP119/index.html" class="sidebar-course active">NBP119 <span class="sidebar-cname">Web Tasarım Temelleri</span></a><div class="sidebar-weeks"><a href="W01.html" class="sidebar-week " onclick="closeSidebar()">W01 <span>HTML'ye giriş, VS Code, ilk HTML sayfası</span></a><a href="W02.html" class="sidebar-week " onclick="closeSidebar()">W02 <span>Elementler, nitelikler, başlıklar, paragraflar</span></a><a href="W03.html" class="sidebar-week " onclick="closeSidebar()">W03 <span>Metin biçimlendirme, semantik etiketler</span></a><a href="W04.html" class="sidebar-week " onclick="closeSidebar()">W04 <span>Bağlantılar, görseller, dosya yolları</span></a><a href="W05.html" class="sidebar-week " onclick="closeSidebar()">W05 <span>Listeler, tablolar</span></a><a href="W06.html" class="sidebar-week " onclick="closeSidebar()">W06 <span>Formlar: input, label, select, textarea</span></a><a href="W07.html" class="sidebar-week " onclick="closeSidebar()">W07 <span>Bloklar, sınıflar, id, semantik sayfa iskeleti</span></a><a href="W08.html" class="sidebar-week exam" onclick="closeSidebar()">W08 <span>ARA SINAV</span></a><a href="W09.html" class="sidebar-week " onclick="closeSidebar()">W09 <span>CSS giriş: söz dizimi, seçiciler, renkler</span></a><a href="W10.html" class="sidebar-week " onclick="closeSidebar()">W10 <span>Kutu modeli: margin, padding, border</span></a><a href="W11.html" class="sidebar-week " onclick="closeSidebar()">W11 <span>Metin/font stilleri, bağlantı stillendirme</span></a><a href="W12.html" class="sidebar-week " onclick="closeSidebar()">W12 <span>iframe, multimedya, erişilebilirlik</span></a><a href="W13.html" class="sidebar-week active" onclick="closeSidebar()">W13 <span>Mini proje: blog HTML+CSS yapısı</span></a><a href="W14.html" class="sidebar-week " onclick="closeSidebar()">W14 <span>Mini proje: tamamlama, sunum</span></a></div><div class="sidebar-semester">2. Dönem</div><a href="../NBP124/index.html" class="sidebar-course">NBP124 <span class="sidebar-cname">Veri Tabanı Yönetim Sistemleri</span></a><a href="../NBP134/index.html" class="sidebar-course">NBP134 <span class="sidebar-cname">Web Arayüz Tasarımı ve Programlama</span></a><div class="sidebar-semester">3. Dönem</div><a href="../NMS239/index.html" class="sidebar-course">NMS239 <span class="sidebar-cname">Veri Tabanı Uygulamaları</span></a><a href="../NMS247/index.html" class="sidebar-course">NMS247 <span class="sidebar-cname">İstemci Tabanlı Web Programlama</span></a><a href="../NMS269/index.html" class="sidebar-course">NMS269 <span class="sidebar-cname">Sunucu Tarafı Web Programlama</span></a></div></aside>
+
+<main class="main-content" id="content-area">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Ana Sayfa</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <a href="index.html">NBP119</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <span>W13</span></nav>
+    <article class="article-content"><h1>NBP119 — Web Tasarım Temelleri</h1>
+<h2>W13: Mini Proje — Kişisel Blog HTML+CSS Yapısı</h2>
+<h3>Giriş</h3>
+<p>Dönem boyunca öğrendiğimiz tüm HTML ve CSS bilgilerini bu hafta gerçek bir projeye dönüştürüyoruz. Blog projemizin tüm sayfalarını bir araya getirerek çoklu sayfalı, stillendirilmiş ve tutarlı bir web sitesi oluşturacağız. Ayrıca Git ile versiyon kontrolüne başlayarak projemizi GitHub&#39;a yükleyeceğiz.</p>
+<p><strong>Kazanılacak kavramlar:</strong> Proje planlama, çoklu sayfa yapısı, CSS tutarlılığı, Git temel komutları (init, add, commit, remote, push), GitHub repo oluşturma, GitHub Pages.</p>
+<p><strong>Ünitenin ilerleyişi:</strong> Önce çoklu sayfa yapısını tamamlayacak, ardından tutarlı CSS dosyasını gözden geçirecek, Git ile versiyon kontrolüne başlayacak ve projeyi GitHub Pages ile yayına alacağız.</p>
+<hr>
+<h3>D1: Çoklu Sayfa Blog Yapısını Oluşturur</h3>
+<h4>Giriş</h4>
+<p>Blog projemiz şu ana kadar ayrı ayrı geliştirdiğimiz sayfaları içeriyor. Bu adımda tüm sayfaları bir araya getirerek tutarlı bir yapı oluşturuyoruz. Her sayfada aynı navigasyon, aynı header ve aynı footer bulunacak.</p>
+<h4>Konu Anlatımı</h4>
+<p>Blog projemizin final yapısında şu sayfalar yer alır:</p>
+<ul>
+<li><code>index.html</code> — Ana sayfa: son yazılar, blog hakkında özet.</li>
+<li><code>pages/hakkimda.html</code> — Hakkımda: biyografi, beceri tablosu, ilgi alanları.</li>
+<li><code>pages/iletisim.html</code> — İletişim: form ve iletişim bilgileri.</li>
+<li><code>yazilar/html-nedir.html</code> — Örnek blog yazısı.</li>
+</ul>
+<p>Her sayfada ortak bileşenler:</p>
+<ul>
+<li>Aynı <code>&lt;header&gt;</code> yapısı (logo, başlık, navigasyon).</li>
+<li>Aynı <code>&lt;footer&gt;</code> yapısı (telif, bağlantılar).</li>
+<li>Aynı CSS dosyası bağlantısı (<code>css/style.css</code>).</li>
+<li>Doğru göreli yollar (sayfa konumuna göre <code>../</code> kullanımı) (W3Schools, t.y.-a).</li>
+</ul>
+<p>Tutarlılık kontrolü: bir sayfada menüye yeni bağlantı eklendiğinde diğer sayfalarda da aynı değişiklik yapılmalıdır. Bu manuel süreç, ileriki dönemlerde PHP <code>include</code> ile otomatikleştirilecektir.</p>
+<h4>Örnek Kod</h4>
+<p>Ana sayfa yapısının son hali (<code>index.html</code>):</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">html</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-html"><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span> <span class="hljs-attr">lang</span>=<span class="hljs-string">&quot;tr&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">&quot;UTF-8&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;viewport&quot;</span> <span class="hljs-attr">content</span>=<span class="hljs-string">&quot;width=device-width, initial-scale=1.0&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">title</span>&gt;</span>Benim Kişisel Blogum<span class="hljs-tag">&lt;/<span class="hljs-name">title</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&amp;family=Open+Sans:wght@400;600;700&amp;display=swap&quot;</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;css/style.css&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#ana-icerik&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;skip-link&quot;</span>&gt;</span>Ana içeriğe atla<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+
+    <span class="hljs-tag">&lt;<span class="hljs-name">header</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;site-header&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;container&quot;</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>Benim Kişisel Blogum<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Web geliştirme yolculuğum<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">nav</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;ana-menu&quot;</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;index.html&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;menu-link aktif&quot;</span>&gt;</span>Ana Sayfa<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;pages/hakkimda.html&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;menu-link&quot;</span>&gt;</span>Hakkımda<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;pages/iletisim.html&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;menu-link&quot;</span>&gt;</span>İletişim<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-name">nav</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">header</span>&gt;</span>
+
+    <span class="hljs-tag">&lt;<span class="hljs-name">main</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;ana-icerik&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;container&quot;</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">section</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;son-yazilar&quot;</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>Son Yazılar<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+                <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;yazi-grid&quot;</span>&gt;</span>
+                    <span class="hljs-tag">&lt;<span class="hljs-name">article</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;yazi-karti&quot;</span>&gt;</span>
+                        <span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;img/html-kapak.jpg&quot;</span>
+                             <span class="hljs-attr">alt</span>=<span class="hljs-string">&quot;HTML konulu yazı kapak görseli&quot;</span>&gt;</span>
+                        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;yazi-karti-icerik&quot;</span>&gt;</span>
+                            <span class="hljs-tag">&lt;<span class="hljs-name">h3</span>&gt;</span>HTML Nedir ve Neden Önemlidir?<span class="hljs-tag">&lt;/<span class="hljs-name">h3</span>&gt;</span>
+                            <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;meta-bilgi&quot;</span>&gt;</span>15 Eylül 2025<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+                            <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;yazi-ozet&quot;</span>&gt;</span>HTML, web sayfalarının
+                               iskeletini oluşturan biçimlendirme dilidir...<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+                            <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;etiket&quot;</span>&gt;</span>HTML<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+                            <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;yazilar/html-nedir.html&quot;</span>
+                               <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;devamini-oku&quot;</span>&gt;</span>Devamını Oku<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+                        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+                    <span class="hljs-tag">&lt;/<span class="hljs-name">article</span>&gt;</span>
+                <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+            <span class="hljs-tag">&lt;/<span class="hljs-name">section</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">main</span>&gt;</span>
+
+    <span class="hljs-tag">&lt;<span class="hljs-name">footer</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;site-footer&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;container&quot;</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>2025 Benim Kişisel Blogum. Nallıhan MYO.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">footer</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></div><hr>
+<h3>D2: Tutarlı CSS Stil Dosyasını Tamamlar</h3>
+<h4>Giriş</h4>
+<p>Tüm sayfalar aynı CSS dosyasını paylaştığı için, bu dosyanın eksiksiz ve tutarlı olması gerekir. W09-W11 arasında yazdığımız CSS kurallarını birleştirerek final dosyasını kontrol ediyoruz.</p>
+<h4>Konu Anlatımı</h4>
+<p>CSS dosyasını organize etmenin standart bir yolu vardır (MDN, 2025a):</p>
+<ol>
+<li>Sıfırlama ve genel kurallar (reset, box-sizing, body).</li>
+<li>Tipografi (font, başlıklar, paragraflar).</li>
+<li>Bağlantılar (link durumları).</li>
+<li>Düzen bileşenleri (container, grid).</li>
+<li>Header ve navigasyon.</li>
+<li>Ana içerik bileşenleri (kartlar, listeler, tablolar).</li>
+<li>Formlar.</li>
+<li>Footer.</li>
+<li>Yardımcı sınıflar (skip-link, etiketler).</li>
+</ol>
+<p>Her bölüm yorum satırlarıyla ayrılmalıdır. Bu, kodun okunabilirliğini ve bakımını kolaylaştırır.</p>
+<h4>Örnek Kod</h4>
+<p>CSS dosyasının son halinin bölüm başlıkları:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">css</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-css"><span class="hljs-comment">/* ═══════════════════════════════════════════════
+   BLOG PROJESİ — ANA STİL DOSYASI
+   NBP119 Web Tasarım Temelleri — Final
+   ═══════════════════════════════════════════════ */</span>
+
+<span class="hljs-comment">/* --- 1. Sıfırlama --- */</span>
+<span class="hljs-comment">/* --- 2. Genel Tipografi --- */</span>
+<span class="hljs-comment">/* --- 3. Bağlantılar --- */</span>
+<span class="hljs-comment">/* --- 4. Düzen (Container) --- */</span>
+<span class="hljs-comment">/* --- 5. Header ve Navigasyon --- */</span>
+<span class="hljs-comment">/* --- 6. Yazı Kartları --- */</span>
+<span class="hljs-comment">/* --- 7. Tablolar --- */</span>
+<span class="hljs-comment">/* --- 8. Formlar --- */</span>
+<span class="hljs-comment">/* --- 9. Footer --- */</span>
+<span class="hljs-comment">/* --- 10. Yardımcı Sınıflar --- */</span></code></pre></div><hr>
+<h3>D3: GitHub&#39;da Repo Oluşturur, git init / git add / git commit Yapar</h3>
+<h4>Giriş</h4>
+<p>Git, yazılım projelerinde versiyon kontrolü sağlayan bir araçtır. GitHub ise Git repolarını barındıran, paylaşmayı ve iş birliğini kolaylaştıran bir platformdur. Blog projemizi Git ile takip etmeye başlayacak ve GitHub&#39;a yükleyeceğiz.</p>
+<h4>Konu Anlatımı</h4>
+<p>Temel Git komutları (Git, t.y.):</p>
+<ul>
+<li><code>git init</code>: Mevcut klasörü Git deposuna dönüştürür.</li>
+<li><code>git add .</code>: Tüm değişiklikleri sahneye (staging area) ekler.</li>
+<li><code>git commit -m &quot;mesaj&quot;</code>: Sahnedeki değişiklikleri kaydeder.</li>
+<li><code>git remote add origin URL</code>: Uzak depo (GitHub) bağlantısı ekler.</li>
+<li><code>git push -u origin main</code>: Değişiklikleri GitHub&#39;a gönderir.</li>
+</ul>
+<p>GitHub&#39;da repo oluşturma:</p>
+<ol>
+<li>github.com adresinde hesap oluşturun (varsa giriş yapın).</li>
+<li>&quot;New Repository&quot; butonuna tıklayın.</li>
+<li>İsim: <code>kisisel-blog</code>, açıklama ekleyin, Public seçin.</li>
+<li>&quot;Add .gitignore&quot; seçeneğinden gitignore şablonu ekleyebilirsiniz.</li>
+<li>&quot;Create repository&quot; ile oluşturun.</li>
+</ol>
+<h4>Örnek Kod</h4>
+<p>Terminal komutları:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">bash</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># 1. Proje klasörüne git</span>
+<span class="hljs-built_in">cd</span> kisisel-blog
+
+<span class="hljs-comment"># 2. Git deposu başlat</span>
+git init
+
+<span class="hljs-comment"># 3. Tüm dosyaları sahneye ekle</span>
+git add .
+
+<span class="hljs-comment"># 4. İlk commit</span>
+git commit -m <span class="hljs-string">&quot;ilk commit: blog HTML ve CSS yapisi tamamlandi&quot;</span>
+
+<span class="hljs-comment"># 5. GitHub bağlantısı (kendi URL&#x27;nizi yazın)</span>
+git remote add origin https://github.com/KULLANICIADI/kisisel-blog.git
+
+<span class="hljs-comment"># 6. GitHub&#x27;a gönder</span>
+git push -u origin main</code></pre></div><hr>
+<h3>D4: Blog&#39;u GitHub Pages ile Yayına Alır</h3>
+<h4>Giriş</h4>
+<p>GitHub Pages, GitHub repolarını ücretsiz olarak statik web sitesi olarak yayınlama imkanı sunar. Blog projemizi internetten erişilebilir hale getiriyoruz.</p>
+<h4>Konu Anlatımı</h4>
+<p>GitHub Pages etkinleştirme adımları (GitHub Docs, t.y.):</p>
+<ol>
+<li>GitHub&#39;da repo sayfanıza gidin.</li>
+<li>Settings (Ayarlar) sekmesine tıklayın.</li>
+<li>Sol menüden &quot;Pages&quot; bölümüne gidin.</li>
+<li>Source olarak &quot;Deploy from a branch&quot; seçin.</li>
+<li>Branch olarak &quot;main&quot; ve klasör olarak &quot;/ (root)&quot; seçin.</li>
+<li>Save butonuna tıklayın.</li>
+<li>Birkaç dakika içinde siteniz <code>https://KULLANICIADI.github.io/kisisel-blog/</code> adresinde yayına alınır.</li>
+</ol>
+<h4>Örnek Kod</h4>
+<p>Yayın sonrası kontrol listesi:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-text">[ ] Tü<span class="hljs-keyword">m</span> sayfalar <span class="hljs-keyword">a</span>çı<span class="hljs-keyword">l</span>ıyor mu? (<span class="hljs-built_in">index</span>, hakkimda, iletisim)
+[ ] Görseller <span class="hljs-keyword">y</span>ükleniyor mu? (dosya yolları <span class="hljs-keyword">do</span>ğ<span class="hljs-keyword">ru</span> mu?)
+[ ] CSS stilleri uygulanıyor mu? (link href <span class="hljs-keyword">do</span>ğ<span class="hljs-keyword">ru</span> mu?)
+[ ] Navigasyon <span class="hljs-keyword">ba</span>ğlantıları ç<span class="hljs-keyword">al</span>ışıyor mu?
+[ ] Mobilde düzgün görünüyor mu?
+[ ] GitHub Pages URL<span class="hljs-string">&#x27;si çalışıyor mu?</span></code></pre></div><hr>
+<h3>Özet</h3>
+<p>Bu hafta dönem boyunca öğrendiğimiz tüm HTML ve CSS bilgilerini bir araya getirerek blog projemizi tamamladık. Çoklu sayfa yapısını oluşturduk, CSS dosyasını organize ettik. Git ile versiyon kontrolüne başladık ve projemizi GitHub&#39;a yükledik. GitHub Pages ile blog&#39;umuzu internette yayına aldık.</p>
+<p><strong>Bir sonraki hafta:</strong> Projenin son düzeltmelerini yapacak, tutarlılık kontrolü gerçekleştirecek ve sınıf önünde sunum yapacağız.</p>
+<hr>
+<h3>Ek Kaynaklar</h3>
+<ul>
+<li>Git Başlangıç Rehberi: <a href="https://git-scm.com/book/tr/v2">https://git-scm.com/book/tr/v2</a></li>
+<li>GitHub Pages Dokümantasyonu: <a href="https://docs.github.com/en/pages">https://docs.github.com/en/pages</a></li>
+<li>Git Cheat Sheet: <a href="https://education.github.com/git-cheat-sheet-education.pdf">https://education.github.com/git-cheat-sheet-education.pdf</a></li>
+</ul>
+<hr>
+<h3>Kaynakça</h3>
+<p>Git. (t.y.). Git documentation. <a href="https://git-scm.com/doc">https://git-scm.com/doc</a></p>
+<p>GitHub Docs. (t.y.). Getting started with GitHub Pages. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages">https://docs.github.com/en/pages/getting-started-with-github-pages</a></p>
+<p>Mozilla Developer Network [MDN]. (2025a). Organizing your CSS. <a href="https://developer.mozilla.org/en-US/docs/Learn/CSS/Building_blocks/Organizing">https://developer.mozilla.org/en-US/docs/Learn/CSS/Building_blocks/Organizing</a></p>
+<p>W3Schools. (t.y.-a). HTML file paths. <a href="https://www.w3schools.com/html/html_filepaths.asp">https://www.w3schools.com/html/html_filepaths.asp</a></p>
+<hr>
+<h3>Çalışma Soruları</h3>
+<p><strong>S1 (Çoktan Seçmeli):</strong> <code>git add .</code> komutunun işlevi nedir?</p>
+<div class="choice-list"><div class="choice-item">a) Yeni bir Git deposu oluşturur</div><div class="choice-item">b) Tüm değişiklikleri sahneye (staging area) ekler</div><div class="choice-item">c) Değişiklikleri GitHub&#39;a gönderir</div><div class="choice-item">d) Önceki commit&#39;e geri döner</div><div class="choice-item">e) Git deposunu siler</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> b</p></div></div>
+<hr>
+<p><strong>S2 (Boşluk Doldurma):</strong> GitHub Pages ile yayınlanan bir sitenin URL formatı: <code>https://_______.github.io/repo-adi/</code></p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> kullaniciadi (GitHub kullanıcı adı)</p></div></div>
+<hr>
+<p><strong>S3 (Doğru/Yanlış):</strong> <code>git commit -m &quot;mesaj&quot;</code> komutu değişiklikleri doğrudan GitHub&#39;a gönderir.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Yanlış. <code>git commit</code> değişiklikleri yerel depoya kaydeder. GitHub&#39;a göndermek için <code>git push</code> komutu gereklidir.</p></div></div>
+<hr>
+<p><strong>S4 (Kısa Cevap):</strong> Blog projesinde tüm sayfalarda aynı CSS dosyasının kullanılmasının iki avantajını yazınız.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> 1) Tutarlılık: Tüm sayfalar aynı görünüme sahip olur, tek yerden değişiklik yapılır. 2) Performans: Tarayıcı CSS dosyasını önbelleğe alır, her sayfa için tekrar indirmez.</p></div></div>
+</article>
+    <div class="week-nav"><a href="W12.html" class="week-nav-link">&larr; W12: iframe, multimedya, erişilebilirlik</a><a href="W14.html" class="week-nav-link">W14: Mini proje: tamamlama, sunum &rarr;</a></div>
+</main>
+
+<script>
+// Theme
+function toggleTheme(){var d=document.documentElement.classList.toggle('dark');document.documentElement.classList.toggle('light',!d);localStorage.setItem('ocw-theme',d?'dark':'light');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)}
+(function(){var d=document.documentElement.classList.contains('dark');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)})();
+
+// Zoom — CSS zoom property, 80%-200%, step 20%
+var _z=parseInt(localStorage.getItem('ocw-zoom')||'100',10);
+function applyZoom(){var m=document.getElementById('content-area');if(!m)return;m.style.zoom=(_z/100);var l=document.getElementById('zoom-level');if(l)l.textContent=_z+'%'}
+function zoomIn(){_z=Math.min(200,_z+20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomOut(){_z=Math.max(80,_z-20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomReset(){_z=100;localStorage.setItem('ocw-zoom','100');applyZoom()}
+applyZoom();
+
+// Copy code
+function copyCode(btn){try{var c=btn.closest('.code-block').querySelector('code');navigator.clipboard.writeText(c.textContent).then(function(){btn.textContent='Kopyalandi';setTimeout(function(){btn.innerHTML='<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala'},1200)})}catch(e){}}
+
+// Sidebar toggle
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebar-overlay').classList.toggle('hidden')}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.add('hidden')}
+
+// Search
+var _si=null;
+function loadSearchIndex(cb){
+    if(_si)return cb(_si);
+    var depth=document.querySelector('meta[name="depth"]');
+    var prefix=(depth&&depth.content==='1')?'../':'';
+    var s=document.createElement('script');
+    s.src=prefix+'search-index.js';
+    s.onload=function(){_si=window.SEARCH_INDEX;cb(_si)};
+    document.head.appendChild(s);
+}
+function doSearch(q){
+    var box=document.getElementById('search-results');
+    if(!q||q.length<2){box.classList.add('hidden');return}
+    loadSearchIndex(function(idx){
+        var terms=q.toLowerCase().split(/\s+/);
+        var hits=idx.filter(function(item){
+            var hay=(item.code+' '+item.week+' '+item.title+' '+item.text).toLowerCase();
+            return terms.every(function(t){return hay.indexOf(t)!==-1});
+        }).slice(0,12);
+        if(!hits.length){box.innerHTML='<div class="search-empty">Sonuç bulunamadı</div>';box.classList.remove('hidden');return}
+        box.innerHTML=hits.map(function(h){
+            return '<a href="'+h.url+'" class="search-hit" onclick="closeSearch()"><span class="search-hit-badge">'+h.code+' W'+h.week+'</span><span class="search-hit-title">'+h.title+'</span><span class="search-hit-text">'+h.text.substring(0,100)+'...</span></a>'
+        }).join('');
+        box.classList.remove('hidden');
+    });
+}
+function closeSearch(){document.getElementById('search-results').classList.add('hidden');document.getElementById('search-input').value=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSearch();if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();document.getElementById('search-input').focus()}});
+</script>
+</body>
+</html>

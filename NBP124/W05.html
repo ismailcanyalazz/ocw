@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="tr" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="depth" content="1">
+<title>NBP124 W05 — Nallıhan MYO OCW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>(function(){var t=localStorage.getItem('ocw-theme');if(t==='dark')document.documentElement.classList.replace('light','dark')})()</script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased">
+
+<header class="header print:hidden">
+    <button type="button" class="hamburger lg:hidden" onclick="toggleSidebar()" aria-label="Menü aç/kapat"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="../index.html" class="header-brand"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Nallıhan MYO <small>OCW</small></span></a>
+
+    <div class="search-wrap">
+        <div class="search-box">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Ders notlarında ara... (Ctrl+K)" autocomplete="off" oninput="doSearch(this.value)">
+        </div>
+        <div id="search-results" class="search-results hidden"></div>
+    </div>
+
+    <div class="header-tools">
+        <button type="button" onclick="toggleTheme()" aria-label="Tema değiştir">
+            <span id="icon-sun" class="hidden"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span><span id="icon-moon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></span>
+        </button>
+        <div class="zoom-group">
+            <button type="button" onclick="zoomOut()" aria-label="Küçült" class="font-mono font-bold">&minus;</button>
+            <span id="zoom-level" class="zoom-label" onclick="zoomReset()" title="Sıfırla">100%</span>
+            <button type="button" onclick="zoomIn()" aria-label="Büyüt" class="font-mono font-bold">+</button>
+        </div>
+        <button type="button" onclick="window.print()" aria-label="Yazdır"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
+    </div>
+</header>
+
+<div id="sidebar-overlay" class="sidebar-overlay hidden" onclick="closeSidebar()"></div>
+<aside class="sidebar print:hidden" id="sidebar" role="navigation" aria-label="Ders navigasyonu">
+    <div class="sidebar-inner">
+        <a href="../index.html" class="sidebar-home"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Tüm Dersler</span></a><div class="sidebar-semester">1. Dönem</div><a href="../NBP119/index.html" class="sidebar-course">NBP119 <span class="sidebar-cname">Web Tasarım Temelleri</span></a><div class="sidebar-semester">2. Dönem</div><a href="../NBP124/index.html" class="sidebar-course active">NBP124 <span class="sidebar-cname">Veri Tabanı Yönetim Sistemleri</span></a><div class="sidebar-weeks"><a href="W01.html" class="sidebar-week " onclick="closeSidebar()">W01 <span>Veri tabanına giriş, dosya sistemi vs VTYS</span></a><a href="W02.html" class="sidebar-week " onclick="closeSidebar()">W02 <span>Temel kavramlar: tablo, alan, kayıt, anahtar</span></a><a href="W03.html" class="sidebar-week " onclick="closeSidebar()">W03 <span>Varlık-Bağıntı (ER) diyagramı</span></a><a href="W04.html" class="sidebar-week " onclick="closeSidebar()">W04 <span>CREATE DATABASE, CREATE TABLE, kısıtlamalar</span></a><a href="W05.html" class="sidebar-week active" onclick="closeSidebar()">W05 <span>DML: INSERT, UPDATE, DELETE</span></a><a href="W06.html" class="sidebar-week " onclick="closeSidebar()">W06 <span>Temel sorgulama: SELECT, WHERE, ORDER BY</span></a><a href="W07.html" class="sidebar-week " onclick="closeSidebar()">W07 <span>SELECT: LIKE, IN, NOT IN, BETWEEN</span></a><a href="W08.html" class="sidebar-week exam" onclick="closeSidebar()">W08 <span>ARA SINAV</span></a><a href="W09.html" class="sidebar-week " onclick="closeSidebar()">W09 <span>SELECT: DISTINCT, TOP/LIMIT, AS</span></a><a href="W10.html" class="sidebar-week " onclick="closeSidebar()">W10 <span>JOIN I: INNER JOIN</span></a><a href="W11.html" class="sidebar-week " onclick="closeSidebar()">W11 <span>JOIN II: LEFT/RIGHT JOIN</span></a><a href="W12.html" class="sidebar-week " onclick="closeSidebar()">W12 <span>Aggregate: COUNT, SUM, AVG</span></a><a href="W13.html" class="sidebar-week " onclick="closeSidebar()">W13 <span>GROUP BY ve HAVING</span></a><a href="W14.html" class="sidebar-week " onclick="closeSidebar()">W14 <span>Genel tekrar ve kapsamlı uygulama</span></a></div><a href="../NBP134/index.html" class="sidebar-course">NBP134 <span class="sidebar-cname">Web Arayüz Tasarımı ve Programlama</span></a><div class="sidebar-semester">3. Dönem</div><a href="../NMS239/index.html" class="sidebar-course">NMS239 <span class="sidebar-cname">Veri Tabanı Uygulamaları</span></a><a href="../NMS247/index.html" class="sidebar-course">NMS247 <span class="sidebar-cname">İstemci Tabanlı Web Programlama</span></a><a href="../NMS269/index.html" class="sidebar-course">NMS269 <span class="sidebar-cname">Sunucu Tarafı Web Programlama</span></a></div></aside>
+
+<main class="main-content" id="content-area">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Ana Sayfa</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <a href="index.html">NBP124</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <span>W05</span></nav>
+    <article class="article-content"><h1>NBP124 — Veri Tabanı Yönetim Sistemleri</h1>
+<h2>W05: Veri Ekleme, Güncelleme, Silme (DML)</h2>
+<h3>Giriş</h3>
+<p>Geçen hafta DDL komutlarıyla veri tabanı yapısını oluşturduk. Bu hafta DML (Data Manipulation Language — Veri İşleme Dili) komutlarına geçiyoruz: INSERT, UPDATE ve DELETE. Bu üç komut verinin yaşam döngüsünü yönetir — oluşturma, güncelleme ve silme. Blog projemize örnek veriler ekleyerek tablolarımızı dolduracağız.</p>
+<p><strong>Kazanılacak kavramlar:</strong> INSERT INTO, VALUES, çoklu kayıt ekleme, UPDATE SET WHERE, DELETE FROM WHERE, WHERE olmadan silmenin tehlikesi, TRUNCATE, koşullu güncelleme.</p>
+<p><strong>Ünitenin ilerleyişi:</strong> Önce INSERT ile veri eklemeyi, ardından UPDATE ile güncellemeyi, son olarak DELETE ile silmeyi öğrenecek ve blog&#39;a örnek veriler ekleyeceğiz.</p>
+<hr>
+<h3>D1: INSERT INTO ile Tek ve Çoklu Veri Ekler</h3>
+<h4>Giriş</h4>
+<p>Boş tablolara veri eklemek, veri tabanı çalışmasının ilk pratik adımıdır. INSERT INTO komutu, tabloya yeni kayıtlar ekler.</p>
+<h4>Konu Anlatımı</h4>
+<p>INSERT INTO komutunun iki kullanım biçimi vardır (W3Schools, t.y.-a):</p>
+<p><strong>1. Tüm sütunları belirterek:</strong></p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-keyword">INSERT INTO</span> tablo_adi (sutun1, sutun2, sutun3)
+<span class="hljs-keyword">VALUES</span> (deger1, deger2, deger3);</code></pre></div><p><strong>2. Tüm sütunlara sırasıyla (sütun adları belirtilmeden):</strong></p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-keyword">INSERT INTO</span> tablo_adi
+<span class="hljs-keyword">VALUES</span> (deger1, deger2, deger3, ...);</code></pre></div><p>İlk yöntem daha güvenlidir çünkü sütun sırası değişse bile doğru çalışır. AUTO_INCREMENT sütunları INSERT&#39;te belirtilmez veya NULL/0 verilir (Elmasri ve Navathe, 2015).</p>
+<p><strong>Çoklu kayıt ekleme:</strong> Tek INSERT ile birden fazla satır eklenebilir:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-keyword">INSERT INTO</span> tablo (sutun1, sutun2)
+<span class="hljs-keyword">VALUES</span> (d1, d2), (d3, d4), (d5, d6);</code></pre></div><p>Metin değerler tek tırnak (<code>&#39;</code>) içinde yazılır. Sayısal değerler tırnak gerektirmez. NULL değer, alanın boş olduğunu belirtir (Ramakrishnan ve Gehrke, 2003).</p>
+<h4>Örnek Kod</h4>
+<p>Blog veri tabanına örnek veriler ekleyelim:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql">USE blog_db;
+
+<span class="hljs-comment">-- Kategoriler</span>
+<span class="hljs-keyword">INSERT INTO</span> kategoriler (kategori_adi, aciklama) <span class="hljs-keyword">VALUES</span>
+(<span class="hljs-string">&#x27;Web Tasarim&#x27;</span>, <span class="hljs-string">&#x27;HTML, CSS ve temel web teknolojileri&#x27;</span>),
+(<span class="hljs-string">&#x27;Veritabani&#x27;</span>, <span class="hljs-string">&#x27;SQL, MySQL ve veritabani yonetimi&#x27;</span>),
+(<span class="hljs-string">&#x27;JavaScript&#x27;</span>, <span class="hljs-string">&#x27;JS temelleri ve ileri konular&#x27;</span>),
+(<span class="hljs-string">&#x27;PHP&#x27;</span>, <span class="hljs-string">&#x27;Sunucu tarafi programlama&#x27;</span>),
+(<span class="hljs-string">&#x27;Genel&#x27;</span>, <span class="hljs-string">&#x27;Genel programlama ve kariyer yazilari&#x27;</span>);
+
+<span class="hljs-comment">-- Kullanıcılar</span>
+<span class="hljs-keyword">INSERT INTO</span> kullanicilar (ad, soyad, email, sifre) <span class="hljs-keyword">VALUES</span>
+(<span class="hljs-string">&#x27;Ogrenci&#x27;</span>, <span class="hljs-string">&#x27;Blog&#x27;</span>, <span class="hljs-string">&#x27;ogrenci@nallihan.edu.tr&#x27;</span>, <span class="hljs-string">&#x27;hashed_sifre_123&#x27;</span>);
+
+<span class="hljs-comment">-- Yazılar</span>
+<span class="hljs-keyword">INSERT INTO</span> yazilar (baslik, icerik, yazar_id, kategori_id, durum) <span class="hljs-keyword">VALUES</span>
+(<span class="hljs-string">&#x27;HTML Nedir ve Neden Onemlidir&#x27;</span>,
+ <span class="hljs-string">&#x27;HTML, web sayfalarinin iskeletini olusturan bicimlendirme dilidir...&#x27;</span>,
+ <span class="hljs-number">1</span>, <span class="hljs-number">1</span>, <span class="hljs-string">&#x27;yayinda&#x27;</span>),
+(<span class="hljs-string">&#x27;CSS ile Ilk Adimlar&#x27;</span>,
+ <span class="hljs-string">&#x27;CSS, sayfalara stil katan teknolojidir...&#x27;</span>,
+ <span class="hljs-number">1</span>, <span class="hljs-number">1</span>, <span class="hljs-string">&#x27;yayinda&#x27;</span>),
+(<span class="hljs-string">&#x27;SQL&#x27;&#x27;e Giris&#x27;</span>,
+ <span class="hljs-string">&#x27;SQL, veritabanlariyla iletisim kurmak icin kullanilan dildir...&#x27;</span>,
+ <span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-string">&#x27;taslak&#x27;</span>);
+
+<span class="hljs-comment">-- Yorumlar</span>
+<span class="hljs-keyword">INSERT INTO</span> yorumlar (yazi_id, yazar_adi, email, yorum, onay_durumu) <span class="hljs-keyword">VALUES</span>
+(<span class="hljs-number">1</span>, <span class="hljs-string">&#x27;Ali&#x27;</span>, <span class="hljs-string">&#x27;ali@mail.com&#x27;</span>, <span class="hljs-string">&#x27;Cok faydali bir yazi, tesekkurler!&#x27;</span>, <span class="hljs-literal">TRUE</span>),
+(<span class="hljs-number">1</span>, <span class="hljs-string">&#x27;Ayse&#x27;</span>, <span class="hljs-string">&#x27;ayse@mail.com&#x27;</span>, <span class="hljs-string">&#x27;HTML ogrenmeye basladim, ilham verdi.&#x27;</span>, <span class="hljs-literal">TRUE</span>),
+(<span class="hljs-number">2</span>, <span class="hljs-string">&#x27;Mehmet&#x27;</span>, <span class="hljs-string">&#x27;mehmet@mail.com&#x27;</span>, <span class="hljs-string">&#x27;CSS cok eglenceli gorunuyor.&#x27;</span>, <span class="hljs-literal">FALSE</span>);</code></pre></div><p>Not: <code>SQL&#39;e</code> ifadesindeki tek tırnak, SQL&#39;de <code>&#39;&#39;</code> (iki tek tırnak) ile kaçırılır.</p>
+<hr>
+<h3>D2: UPDATE ... SET ... WHERE ile Koşullu Güncelleme Yapar</h3>
+<h4>Giriş</h4>
+<p>Veriler zamanla değişir: bir yazının başlığı düzeltilir, durumu &quot;taslak&quot;tan &quot;yayında&quot;ya çevrilir, bir kullanıcının e-postası güncellenir. UPDATE komutu mevcut kayıtları değiştirir.</p>
+<h4>Konu Anlatımı</h4>
+<p>UPDATE komutunun söz dizimi (W3Schools, t.y.-b):</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-keyword">UPDATE</span> tablo_adi
+<span class="hljs-keyword">SET</span> sutun1 <span class="hljs-operator">=</span> yeni_deger1, sutun2 <span class="hljs-operator">=</span> yeni_deger2
+<span class="hljs-keyword">WHERE</span> kosul;</code></pre></div><p>WHERE koşulu, hangi satırların güncelleneceğini belirler. WHERE kullanılmazsa tablodaki <strong>tüm satırlar</strong> güncellenir — bu genellikle bir hatadır.</p>
+<p>Güncelleme örnekleri:</p>
+<ul>
+<li>Tek sütun güncelleme: <code>SET durum = &#39;yayinda&#39;</code></li>
+<li>Birden fazla sütun: <code>SET baslik = &#39;Yeni Baslik&#39;, durum = &#39;yayinda&#39;</code></li>
+<li>Hesaplamalı güncelleme: <code>SET fiyat = fiyat * 1.10</code> (fiyatı %10 artır)</li>
+</ul>
+<p>Güvenlik kuralı: Canlı ortamda UPDATE çalıştırmadan önce aynı WHERE koşuluyla SELECT yaparak hangi kayıtların etkileneceğini kontrol edin (Elmasri ve Navathe, 2015).</p>
+<h4>Örnek Kod</h4>
+<p>Blog verilerini güncelleyelim:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-comment">-- Yazının durumunu taslaktan yayındaya çevir</span>
+<span class="hljs-keyword">UPDATE</span> yazilar
+<span class="hljs-keyword">SET</span> durum <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;yayinda&#x27;</span>
+<span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> <span class="hljs-number">3</span>;
+
+<span class="hljs-comment">-- Yazı başlığını düzelt</span>
+<span class="hljs-keyword">UPDATE</span> yazilar
+<span class="hljs-keyword">SET</span> baslik <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;SQL&#x27;&#x27;e Giris: Temel Kavramlar&#x27;</span>
+<span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> <span class="hljs-number">3</span>;
+
+<span class="hljs-comment">-- Tüm onaysız yorumları onayla (dikkatli kullanın!)</span>
+<span class="hljs-keyword">UPDATE</span> yorumlar
+<span class="hljs-keyword">SET</span> onay_durumu <span class="hljs-operator">=</span> <span class="hljs-literal">TRUE</span>
+<span class="hljs-keyword">WHERE</span> onay_durumu <span class="hljs-operator">=</span> <span class="hljs-literal">FALSE</span>;
+
+<span class="hljs-comment">-- Kullanıcı email güncelle</span>
+<span class="hljs-keyword">UPDATE</span> kullanicilar
+<span class="hljs-keyword">SET</span> email <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;yeni_email@nallihan.edu.tr&#x27;</span>
+<span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> <span class="hljs-number">1</span>;
+
+<span class="hljs-comment">-- TEHLIKE: WHERE olmadan — TÜM yazıları arsivler!</span>
+<span class="hljs-comment">-- UPDATE yazilar SET durum = &#x27;arsiv&#x27;;</span>
+<span class="hljs-comment">-- Bu komutu ÇALIŞTIRMAYIN, örnek olarak gösterilmiştir.</span></code></pre></div><hr>
+<h3>D3: DELETE FROM ... WHERE ile Koşullu Silme Yapar</h3>
+<h4>Giriş</h4>
+<p>Bazı veriler zamanla gereksiz hale gelir: spam yorumlar, test verileri veya eski taslaklar silinmek istenebilir. DELETE komutu tablodaki kayıtları kalıcı olarak siler.</p>
+<h4>Konu Anlatımı</h4>
+<p>DELETE komutunun söz dizimi (W3Schools, t.y.-c):</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-keyword">DELETE</span> <span class="hljs-keyword">FROM</span> tablo_adi
+<span class="hljs-keyword">WHERE</span> kosul;</code></pre></div><p>WHERE koşulu olmadan DELETE çalıştırmak, tablodaki <strong>tüm kayıtları</strong> siler. Bu, geri alınamaz bir işlemdir (ROLLBACK kullanılmadıysa).</p>
+<p>DELETE ile TRUNCATE farkı:</p>
+<ul>
+<li><code>DELETE FROM tablo</code>: Kayıtları tek tek siler, WHERE ile filtrelenebilir, AUTO_INCREMENT sıfırlanmaz.</li>
+<li><code>TRUNCATE TABLE tablo</code>: Tüm kayıtları toplu siler, WHERE kullanılamaz, AUTO_INCREMENT sıfırlanır, daha hızlıdır.</li>
+</ul>
+<p>Foreign key kısıtlamaları DELETE davranışını etkiler:</p>
+<ul>
+<li><code>ON DELETE CASCADE</code>: Üst kayıt silindiğinde bağlı kayıtlar da silinir. Blog&#39;da bir yazı silindiğinde o yazının yorumları da silinir.</li>
+<li><code>ON DELETE RESTRICT</code>: Bağlı kayıt varsa silmeyi engeller. Bir kategori silinmek istendiğinde o kategoride yazı varsa hata verir (Ramakrishnan ve Gehrke, 2003).</li>
+</ul>
+<h4>Örnek Kod</h4>
+<p>Blog verilerinde silme işlemleri:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-comment">-- Belirli bir yorumu sil</span>
+<span class="hljs-keyword">DELETE</span> <span class="hljs-keyword">FROM</span> yorumlar
+<span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> <span class="hljs-number">3</span>;
+
+<span class="hljs-comment">-- Bir yazının tüm yorumlarını sil</span>
+<span class="hljs-keyword">DELETE</span> <span class="hljs-keyword">FROM</span> yorumlar
+<span class="hljs-keyword">WHERE</span> yazi_id <span class="hljs-operator">=</span> <span class="hljs-number">2</span>;
+
+<span class="hljs-comment">-- Taslak durumundaki yazıları sil</span>
+<span class="hljs-keyword">DELETE</span> <span class="hljs-keyword">FROM</span> yazilar
+<span class="hljs-keyword">WHERE</span> durum <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;taslak&#x27;</span>;
+
+<span class="hljs-comment">-- GÜVENLI YAKLAŞIM: önce SELECT ile kontrol et</span>
+<span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">FROM</span> yorumlar <span class="hljs-keyword">WHERE</span> onay_durumu <span class="hljs-operator">=</span> <span class="hljs-literal">FALSE</span>;
+<span class="hljs-comment">-- Sonucu incele, sonra sil:</span>
+<span class="hljs-keyword">DELETE</span> <span class="hljs-keyword">FROM</span> yorumlar <span class="hljs-keyword">WHERE</span> onay_durumu <span class="hljs-operator">=</span> <span class="hljs-literal">FALSE</span>;
+
+<span class="hljs-comment">-- TEHLIKE: WHERE olmadan — TÜM yorumları siler!</span>
+<span class="hljs-comment">-- DELETE FROM yorumlar;</span>
+<span class="hljs-comment">-- Bu komutu ÇALIŞTIRMAYIN.</span>
+
+<span class="hljs-comment">-- Tüm tabloyu temizle (AUTO_INCREMENT sıfırlanır)</span>
+<span class="hljs-comment">-- TRUNCATE TABLE yorumlar;</span></code></pre></div><hr>
+<h3>D4: Blog&#39;a Örnek Yazı, Kategori ve Kullanıcı Verileri Ekler</h3>
+<h4>Giriş</h4>
+<p>Tüm DML komutlarını birleştirerek blog veri tabanını gerçekçi örnek verilerle dolduruyoruz. Bu veriler, önümüzdeki haftalarda SELECT sorguları yazarken kullanacağımız test verileridir.</p>
+<h4>Konu Anlatımı</h4>
+<p>Test verisi oluştururken dikkat edilecek noktalar:</p>
+<ul>
+<li>Farklı kategorilerde yazılar olmalı (sorgulama çeşitliliği için).</li>
+<li>Farklı durumlarda (taslak, yayında, arşiv) yazılar olmalı.</li>
+<li>Bazı yazılarda yorum olmalı, bazılarında olmamalı.</li>
+<li>Tarihler farklı olmalı (sıralama testleri için) (Elmasri ve Navathe, 2015).</li>
+</ul>
+<p><code>LAST_INSERT_ID()</code> fonksiyonu, son eklenen kaydın AUTO_INCREMENT değerini döndürür. FK değerlerini dinamik olarak almak için kullanılabilir.</p>
+<h4>Örnek Kod</h4>
+<p>Blog&#39;un zengin test verisi:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql">USE blog_db;
+
+<span class="hljs-comment">-- Önce mevcut verileri temizle (geliştirme ortamında)</span>
+<span class="hljs-keyword">SET</span> FOREIGN_KEY_CHECKS <span class="hljs-operator">=</span> <span class="hljs-number">0</span>;
+<span class="hljs-keyword">TRUNCATE</span> <span class="hljs-keyword">TABLE</span> yorumlar;
+<span class="hljs-keyword">TRUNCATE</span> <span class="hljs-keyword">TABLE</span> yazilar;
+<span class="hljs-keyword">TRUNCATE</span> <span class="hljs-keyword">TABLE</span> kullanicilar;
+<span class="hljs-keyword">TRUNCATE</span> <span class="hljs-keyword">TABLE</span> kategoriler;
+<span class="hljs-keyword">SET</span> FOREIGN_KEY_CHECKS <span class="hljs-operator">=</span> <span class="hljs-number">1</span>;
+
+<span class="hljs-comment">-- Kategoriler (5 adet)</span>
+<span class="hljs-keyword">INSERT INTO</span> kategoriler (kategori_adi, aciklama) <span class="hljs-keyword">VALUES</span>
+(<span class="hljs-string">&#x27;Web Tasarim&#x27;</span>, <span class="hljs-string">&#x27;HTML, CSS ve temel web teknolojileri&#x27;</span>),
+(<span class="hljs-string">&#x27;Veritabani&#x27;</span>, <span class="hljs-string">&#x27;SQL, MySQL ve veritabani yonetimi&#x27;</span>),
+(<span class="hljs-string">&#x27;JavaScript&#x27;</span>, <span class="hljs-string">&#x27;JS temelleri ve ileri konular&#x27;</span>),
+(<span class="hljs-string">&#x27;PHP&#x27;</span>, <span class="hljs-string">&#x27;Sunucu tarafi programlama&#x27;</span>),
+(<span class="hljs-string">&#x27;Genel&#x27;</span>, <span class="hljs-string">&#x27;Genel programlama ve kariyer yazilari&#x27;</span>);
+
+<span class="hljs-comment">-- Kullanıcı</span>
+<span class="hljs-keyword">INSERT INTO</span> kullanicilar (ad, soyad, email, sifre) <span class="hljs-keyword">VALUES</span>
+(<span class="hljs-string">&#x27;Ogrenci&#x27;</span>, <span class="hljs-string">&#x27;Blogger&#x27;</span>, <span class="hljs-string">&#x27;ogrenci@nallihan.edu.tr&#x27;</span>, <span class="hljs-string">&#x27;hashed_pw_001&#x27;</span>);
+
+<span class="hljs-comment">-- Yazılar (8 adet, farklı kategoriler ve durumlar)</span>
+<span class="hljs-keyword">INSERT INTO</span> yazilar (baslik, icerik, yazar_id, kategori_id, tarih, durum) <span class="hljs-keyword">VALUES</span>
+(<span class="hljs-string">&#x27;HTML Nedir ve Neden Onemlidir&#x27;</span>,
+ <span class="hljs-string">&#x27;HTML, web sayfalarinin temelini olusturur. Bu yazida HTML in tarihcesini ve onemini inceliyoruz.&#x27;</span>,
+ <span class="hljs-number">1</span>, <span class="hljs-number">1</span>, <span class="hljs-string">&#x27;2025-09-15 10:00:00&#x27;</span>, <span class="hljs-string">&#x27;yayinda&#x27;</span>),
+
+(<span class="hljs-string">&#x27;CSS ile Sayfalara Stil Katmak&#x27;</span>,
+ <span class="hljs-string">&#x27;CSS, HTML ile olusturulmus sayfalara gorsel kimlik kazandirir.&#x27;</span>,
+ <span class="hljs-number">1</span>, <span class="hljs-number">1</span>, <span class="hljs-string">&#x27;2025-09-22 10:00:00&#x27;</span>, <span class="hljs-string">&#x27;yayinda&#x27;</span>),
+
+(<span class="hljs-string">&#x27;Kutu Modeli: Web Tasarimin Temeli&#x27;</span>,
+ <span class="hljs-string">&#x27;CSS kutu modeli, her elemanin margin, padding, border ve content katmanlarindan olusur.&#x27;</span>,
+ <span class="hljs-number">1</span>, <span class="hljs-number">1</span>, <span class="hljs-string">&#x27;2025-09-29 10:00:00&#x27;</span>, <span class="hljs-string">&#x27;yayinda&#x27;</span>),
+
+(<span class="hljs-string">&#x27;SQL ile Tanisin&#x27;</span>,
+ <span class="hljs-string">&#x27;SQL, veritabanlariyla iletisim kurmak icin kullanilan standart dildir.&#x27;</span>,
+ <span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-string">&#x27;2025-10-06 10:00:00&#x27;</span>, <span class="hljs-string">&#x27;yayinda&#x27;</span>),
+
+(<span class="hljs-string">&#x27;SELECT Komutu ile Sorgulama&#x27;</span>,
+ <span class="hljs-string">&#x27;SELECT komutu, veritabanindan veri cekmek icin kullanilir.&#x27;</span>,
+ <span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-string">&#x27;2025-10-13 10:00:00&#x27;</span>, <span class="hljs-string">&#x27;yayinda&#x27;</span>),
+
+(<span class="hljs-string">&#x27;JavaScript Temelleri&#x27;</span>,
+ <span class="hljs-string">&#x27;JavaScript, web sayfalarinda etkilesim ve dinamizm saglayan programlama dilidir.&#x27;</span>,
+ <span class="hljs-number">1</span>, <span class="hljs-number">3</span>, <span class="hljs-string">&#x27;2025-10-20 10:00:00&#x27;</span>, <span class="hljs-string">&#x27;taslak&#x27;</span>),
+
+(<span class="hljs-string">&#x27;PHP ile Backend Gelistirme&#x27;</span>,
+ <span class="hljs-string">&#x27;PHP, sunucu tarafinda calisan ve web uygulamalari gelistirmek icin kullanilan bir dildir.&#x27;</span>,
+ <span class="hljs-number">1</span>, <span class="hljs-number">4</span>, <span class="hljs-string">&#x27;2025-10-27 10:00:00&#x27;</span>, <span class="hljs-string">&#x27;taslak&#x27;</span>),
+
+(<span class="hljs-string">&#x27;Yazilimcinin Kariyer Yolculugu&#x27;</span>,
+ <span class="hljs-string">&#x27;Yazilim gelistirme alaninda kariyer planlamasi ve ogrenme stratejileri.&#x27;</span>,
+ <span class="hljs-number">1</span>, <span class="hljs-number">5</span>, <span class="hljs-string">&#x27;2025-11-03 10:00:00&#x27;</span>, <span class="hljs-string">&#x27;arsiv&#x27;</span>);
+
+<span class="hljs-comment">-- Yorumlar (6 adet, farklı yazılara)</span>
+<span class="hljs-keyword">INSERT INTO</span> yorumlar (yazi_id, yazar_adi, email, yorum, onay_durumu) <span class="hljs-keyword">VALUES</span>
+(<span class="hljs-number">1</span>, <span class="hljs-string">&#x27;Ali Veli&#x27;</span>, <span class="hljs-string">&#x27;ali@mail.com&#x27;</span>,
+ <span class="hljs-string">&#x27;Cok faydali bir giris yazisi olmus, tesekkurler!&#x27;</span>, <span class="hljs-literal">TRUE</span>),
+(<span class="hljs-number">1</span>, <span class="hljs-string">&#x27;Ayse Kaya&#x27;</span>, <span class="hljs-string">&#x27;ayse@mail.com&#x27;</span>,
+ <span class="hljs-string">&#x27;HTML ogrenmeye bu yaziyla basladim.&#x27;</span>, <span class="hljs-literal">TRUE</span>),
+(<span class="hljs-number">2</span>, <span class="hljs-string">&#x27;Mehmet Can&#x27;</span>, <span class="hljs-string">&#x27;mehmet@mail.com&#x27;</span>,
+ <span class="hljs-string">&#x27;CSS gercekten eglenceli bir konu.&#x27;</span>, <span class="hljs-literal">TRUE</span>),
+(<span class="hljs-number">4</span>, <span class="hljs-string">&#x27;Zeynep Ak&#x27;</span>, <span class="hljs-string">&#x27;zeynep@mail.com&#x27;</span>,
+ <span class="hljs-string">&#x27;SQL ogrenmeye basliyorum, iyi bir kaynak.&#x27;</span>, <span class="hljs-literal">TRUE</span>),
+(<span class="hljs-number">4</span>, <span class="hljs-string">&#x27;Burak Yilmaz&#x27;</span>, <span class="hljs-string">&#x27;burak@mail.com&#x27;</span>,
+ <span class="hljs-string">&#x27;Daha fazla SQL ornegi olsa iyi olurdu.&#x27;</span>, <span class="hljs-literal">FALSE</span>),
+(<span class="hljs-number">5</span>, <span class="hljs-string">&#x27;Elif Demir&#x27;</span>, <span class="hljs-string">&#x27;elif@mail.com&#x27;</span>,
+ <span class="hljs-string">&#x27;SELECT komutunu cok iyi anladim.&#x27;</span>, <span class="hljs-literal">FALSE</span>);
+
+<span class="hljs-comment">-- Kontrol sorguları</span>
+<span class="hljs-keyword">SELECT</span> <span class="hljs-string">&#x27;kategoriler&#x27;</span> <span class="hljs-keyword">AS</span> tablo, <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">AS</span> kayit_sayisi <span class="hljs-keyword">FROM</span> kategoriler
+<span class="hljs-keyword">UNION</span> <span class="hljs-keyword">ALL</span>
+<span class="hljs-keyword">SELECT</span> <span class="hljs-string">&#x27;kullanicilar&#x27;</span>, <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">FROM</span> kullanicilar
+<span class="hljs-keyword">UNION</span> <span class="hljs-keyword">ALL</span>
+<span class="hljs-keyword">SELECT</span> <span class="hljs-string">&#x27;yazilar&#x27;</span>, <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">FROM</span> yazilar
+<span class="hljs-keyword">UNION</span> <span class="hljs-keyword">ALL</span>
+<span class="hljs-keyword">SELECT</span> <span class="hljs-string">&#x27;yorumlar&#x27;</span>, <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">FROM</span> yorumlar;</code></pre></div><hr>
+<h3>Özet</h3>
+<p>Bu hafta DML komutlarıyla veri işlemeyi öğrendik. INSERT INTO ile tek ve çoklu kayıt eklemeyi, UPDATE SET WHERE ile koşullu güncellemeyi, DELETE FROM WHERE ile koşullu silmeyi uyguladık. WHERE koşulu olmadan UPDATE ve DELETE çalıştırmanın tehlikesini kavradık. TRUNCATE ile DELETE arasındaki farkı öğrendik.</p>
+<p>Blog projemiz açısından veri tabanımızı gerçekçi test verileriyle doldurduk: 5 kategori, 1 kullanıcı, 8 yazı (farklı durumlar ve tarihler) ve 6 yorum (farklı onay durumları). Bu veriler önümüzdeki haftalarda SELECT sorgularını pratik yapmak için kullanılacak.</p>
+<p><strong>Bir sonraki hafta:</strong> SELECT, WHERE ve ORDER BY komutlarıyla veri sorgulama konusuna geçeceğiz. Blog yazılarını tarihe göre sıralayan sorgular yazacağız.</p>
+<hr>
+<h3>Ek Kaynaklar</h3>
+<ul>
+<li>SQL INSERT: <a href="https://www.w3schools.com/sql/sql_insert.asp">https://www.w3schools.com/sql/sql_insert.asp</a></li>
+<li>SQL UPDATE: <a href="https://www.w3schools.com/sql/sql_update.asp">https://www.w3schools.com/sql/sql_update.asp</a></li>
+<li>SQL DELETE: <a href="https://www.w3schools.com/sql/sql_delete.asp">https://www.w3schools.com/sql/sql_delete.asp</a></li>
+</ul>
+<hr>
+<h3>Kaynakça</h3>
+<p>Elmasri, R. ve Navathe, S. B. (2015). <em>Fundamentals of database systems</em> (7. baskı). Pearson.</p>
+<p>Ramakrishnan, R. ve Gehrke, J. (2003). <em>Database management systems</em> (3. baskı). McGraw-Hill.</p>
+<p>W3Schools. (t.y.-a). SQL INSERT INTO. <a href="https://www.w3schools.com/sql/sql_insert.asp">https://www.w3schools.com/sql/sql_insert.asp</a></p>
+<p>W3Schools. (t.y.-b). SQL UPDATE. <a href="https://www.w3schools.com/sql/sql_update.asp">https://www.w3schools.com/sql/sql_update.asp</a></p>
+<p>W3Schools. (t.y.-c). SQL DELETE. <a href="https://www.w3schools.com/sql/sql_delete.asp">https://www.w3schools.com/sql/sql_delete.asp</a></p>
+<hr>
+<h3>Çalışma Soruları</h3>
+<p><strong>S1 (Çoktan Seçmeli):</strong> Aşağıdaki SQL komutlarından hangisi tablodaki tüm kayıtları siler?</p>
+<div class="choice-list"><div class="choice-item">a) <code>DELETE FROM yazilar WHERE id = 1;</code></div><div class="choice-item">b) <code>DELETE FROM yazilar;</code></div><div class="choice-item">c) <code>DROP TABLE yazilar;</code></div><div class="choice-item">d) <code>UPDATE yazilar SET durum = NULL;</code></div><div class="choice-item">e) <code>TRUNCATE TABLE yazilar;</code></div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> b ve e — İkisi de tüm kayıtları siler, ancak <code>DELETE FROM</code> AUTO_INCREMENT&#39;ı sıfırlamaz, <code>TRUNCATE</code> sıfırlar. <code>DROP TABLE</code> ise tabloyu tamamen kaldırır (yapısıyla birlikte).</p></div></div>
+<hr>
+<p><strong>S2 (Boşluk Doldurma):</strong> SQL&#39;de metin değerler ______ tırnak içinde yazılır, sayısal değerler ise tırnak ______.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> tek, gerektirmez</p></div></div>
+<hr>
+<p><strong>S3 (Doğru/Yanlış):</strong> <code>UPDATE yazilar SET durum = &#39;arsiv&#39;;</code> komutu yalnızca taslak yazıları arşivler.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Yanlış. WHERE koşulu olmadığı için tablodaki <strong>tüm</strong> yazıların durumunu &#39;arsiv&#39; olarak değiştirir.</p></div></div>
+<hr>
+<p><strong>S4 (Çoktan Seçmeli):</strong> Blog veri tabanına yeni bir yazı eklerken <code>id</code> sütununa değer verilmemesinin nedeni nedir?</p>
+<div class="choice-list"><div class="choice-item">a) id sütunu metin tipindedir</div><div class="choice-item">b) id sütunu AUTO_INCREMENT olarak tanımlanmıştır ve otomatik artar</div><div class="choice-item">c) id sütunu NULL değer kabul eder</div><div class="choice-item">d) INSERT komutunda id belirtmek yasaktır</div><div class="choice-item">e) id sütunu tabloda yoktur</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> b</p></div></div>
+<hr>
+<p><strong>S5 (Kısa Cevap):</strong> Neden UPDATE veya DELETE çalıştırmadan önce aynı WHERE koşuluyla SELECT yapmak önerilir?</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> SELECT ile hangi kayıtların etkileneceğini önceden görmek, hatalı güncelleme veya silme riskini azaltır. Yanlış WHERE koşulu tüm tabloyu etkileyebilir ve geri alınamayabilir.</p></div></div>
+</article>
+    <div class="week-nav"><a href="W04.html" class="week-nav-link">&larr; W04: CREATE DATABASE, CREATE TABLE, kısıtlamalar</a><a href="W06.html" class="week-nav-link">W06: Temel sorgulama: SELECT, WHERE, ORDER BY &rarr;</a></div>
+</main>
+
+<script>
+// Theme
+function toggleTheme(){var d=document.documentElement.classList.toggle('dark');document.documentElement.classList.toggle('light',!d);localStorage.setItem('ocw-theme',d?'dark':'light');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)}
+(function(){var d=document.documentElement.classList.contains('dark');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)})();
+
+// Zoom — CSS zoom property, 80%-200%, step 20%
+var _z=parseInt(localStorage.getItem('ocw-zoom')||'100',10);
+function applyZoom(){var m=document.getElementById('content-area');if(!m)return;m.style.zoom=(_z/100);var l=document.getElementById('zoom-level');if(l)l.textContent=_z+'%'}
+function zoomIn(){_z=Math.min(200,_z+20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomOut(){_z=Math.max(80,_z-20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomReset(){_z=100;localStorage.setItem('ocw-zoom','100');applyZoom()}
+applyZoom();
+
+// Copy code
+function copyCode(btn){try{var c=btn.closest('.code-block').querySelector('code');navigator.clipboard.writeText(c.textContent).then(function(){btn.textContent='Kopyalandi';setTimeout(function(){btn.innerHTML='<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala'},1200)})}catch(e){}}
+
+// Sidebar toggle
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebar-overlay').classList.toggle('hidden')}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.add('hidden')}
+
+// Search
+var _si=null;
+function loadSearchIndex(cb){
+    if(_si)return cb(_si);
+    var depth=document.querySelector('meta[name="depth"]');
+    var prefix=(depth&&depth.content==='1')?'../':'';
+    var s=document.createElement('script');
+    s.src=prefix+'search-index.js';
+    s.onload=function(){_si=window.SEARCH_INDEX;cb(_si)};
+    document.head.appendChild(s);
+}
+function doSearch(q){
+    var box=document.getElementById('search-results');
+    if(!q||q.length<2){box.classList.add('hidden');return}
+    loadSearchIndex(function(idx){
+        var terms=q.toLowerCase().split(/\s+/);
+        var hits=idx.filter(function(item){
+            var hay=(item.code+' '+item.week+' '+item.title+' '+item.text).toLowerCase();
+            return terms.every(function(t){return hay.indexOf(t)!==-1});
+        }).slice(0,12);
+        if(!hits.length){box.innerHTML='<div class="search-empty">Sonuç bulunamadı</div>';box.classList.remove('hidden');return}
+        box.innerHTML=hits.map(function(h){
+            return '<a href="'+h.url+'" class="search-hit" onclick="closeSearch()"><span class="search-hit-badge">'+h.code+' W'+h.week+'</span><span class="search-hit-title">'+h.title+'</span><span class="search-hit-text">'+h.text.substring(0,100)+'...</span></a>'
+        }).join('');
+        box.classList.remove('hidden');
+    });
+}
+function closeSearch(){document.getElementById('search-results').classList.add('hidden');document.getElementById('search-input').value=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSearch();if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();document.getElementById('search-input').focus()}});
+</script>
+</body>
+</html>

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="tr" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="depth" content="1">
+<title>NMS239 W07 — Nallıhan MYO OCW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>(function(){var t=localStorage.getItem('ocw-theme');if(t==='dark')document.documentElement.classList.replace('light','dark')})()</script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased">
+
+<header class="header print:hidden">
+    <button type="button" class="hamburger lg:hidden" onclick="toggleSidebar()" aria-label="Menü aç/kapat"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="../index.html" class="header-brand"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Nallıhan MYO <small>OCW</small></span></a>
+
+    <div class="search-wrap">
+        <div class="search-box">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Ders notlarında ara... (Ctrl+K)" autocomplete="off" oninput="doSearch(this.value)">
+        </div>
+        <div id="search-results" class="search-results hidden"></div>
+    </div>
+
+    <div class="header-tools">
+        <button type="button" onclick="toggleTheme()" aria-label="Tema değiştir">
+            <span id="icon-sun" class="hidden"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span><span id="icon-moon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></span>
+        </button>
+        <div class="zoom-group">
+            <button type="button" onclick="zoomOut()" aria-label="Küçült" class="font-mono font-bold">&minus;</button>
+            <span id="zoom-level" class="zoom-label" onclick="zoomReset()" title="Sıfırla">100%</span>
+            <button type="button" onclick="zoomIn()" aria-label="Büyüt" class="font-mono font-bold">+</button>
+        </div>
+        <button type="button" onclick="window.print()" aria-label="Yazdır"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
+    </div>
+</header>
+
+<div id="sidebar-overlay" class="sidebar-overlay hidden" onclick="closeSidebar()"></div>
+<aside class="sidebar print:hidden" id="sidebar" role="navigation" aria-label="Ders navigasyonu">
+    <div class="sidebar-inner">
+        <a href="../index.html" class="sidebar-home"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Tüm Dersler</span></a><div class="sidebar-semester">1. Dönem</div><a href="../NBP119/index.html" class="sidebar-course">NBP119 <span class="sidebar-cname">Web Tasarım Temelleri</span></a><div class="sidebar-semester">2. Dönem</div><a href="../NBP124/index.html" class="sidebar-course">NBP124 <span class="sidebar-cname">Veri Tabanı Yönetim Sistemleri</span></a><a href="../NBP134/index.html" class="sidebar-course">NBP134 <span class="sidebar-cname">Web Arayüz Tasarımı ve Programlama</span></a><div class="sidebar-semester">3. Dönem</div><a href="../NMS239/index.html" class="sidebar-course active">NMS239 <span class="sidebar-cname">Veri Tabanı Uygulamaları</span></a><div class="sidebar-weeks"><a href="W01.html" class="sidebar-week " onclick="closeSidebar()">W01 <span>Tekrar: temel VT kavramları, CRUD</span></a><a href="W02.html" class="sidebar-week " onclick="closeSidebar()">W02 <span>Normalizasyon: 1NF, 2NF, 3NF</span></a><a href="W03.html" class="sidebar-week " onclick="closeSidebar()">W03 <span>Stored procedure, indeksler</span></a><a href="W04.html" class="sidebar-week " onclick="closeSidebar()">W04 <span>Triggers, cursors</span></a><a href="W05.html" class="sidebar-week " onclick="closeSidebar()">W05 <span>VT güvenliği: GRANT, REVOKE, SQL Injection</span></a><a href="W06.html" class="sidebar-week " onclick="closeSidebar()">W06 <span>Bağlantılı katman: PHP PDO ile DB bağlantısı</span></a><a href="W07.html" class="sidebar-week active" onclick="closeSidebar()">W07 <span>Bağlantısız katman, transaction, ACID</span></a><a href="W08.html" class="sidebar-week exam" onclick="closeSidebar()">W08 <span>ARA SINAV</span></a><a href="W09.html" class="sidebar-week " onclick="closeSidebar()">W09 <span>Gelişmiş VT nesneleri: VIEW, CTE</span></a><a href="W10.html" class="sidebar-week " onclick="closeSidebar()">W10 <span>İstemci taraf: Windows Form + DB</span></a><a href="W11.html" class="sidebar-week " onclick="closeSidebar()">W11 <span>Hata yönetimi, parameterized query</span></a><a href="W12.html" class="sidebar-week " onclick="closeSidebar()">W12 <span>Web'de VT: PHP+MySQL (PDO ile CRUD)</span></a><a href="W13.html" class="sidebar-week " onclick="closeSidebar()">W13 <span>XML, JSON işleme</span></a><a href="W14.html" class="sidebar-week " onclick="closeSidebar()">W14 <span>Proje: blog backend entegrasyonu</span></a></div><a href="../NMS247/index.html" class="sidebar-course">NMS247 <span class="sidebar-cname">İstemci Tabanlı Web Programlama</span></a><a href="../NMS269/index.html" class="sidebar-course">NMS269 <span class="sidebar-cname">Sunucu Tarafı Web Programlama</span></a></div></aside>
+
+<main class="main-content" id="content-area">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Ana Sayfa</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <a href="index.html">NMS239</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <span>W07</span></nav>
+    <article class="article-content"><h1>NMS239 — Veri Tabanı Uygulamaları</h1>
+<h2>W07: Bağlantısız Katman, Transaction, ACID</h2>
+<h3>Giriş</h3>
+<p>Geçen hafta PHP PDO ile MySQL bağlantısı kurarak blog yazılarını dinamik olarak listeledik. Bu hafta veri tabanı işlemlerinin güvenilirliğini sağlayan en önemli konuyu öğreniyoruz: transaction. Bir banka havalesi düşünün: paranın bir hesaptan çekilip diğerine eklenmesi iki ayrı işlemdir ve ikisinin de başarılı olması gerekir. Birinde hata olursa her ikisi de geri alınmalıdır. Transaction tam olarak bunu sağlar. Ayrıca bağlantısız katman kavramı ve ACID prensiplerini öğreneceğiz.</p>
+<p><strong>Kazanılacak kavramlar:</strong> Transaction, BEGIN/START TRANSACTION, COMMIT, ROLLBACK, ACID (Atomicity, Consistency, Isolation, Durability), bağlantılı katman (connected layer), bağlantısız katman (disconnected layer), auto-commit, savepoint.</p>
+<p><strong>Ünitenin ilerleyişi:</strong> Önce transaction kavramını ve komutlarını öğrenecek, ardından ACID özelliklerini kavrayacak ve blog yazı ekleme işlemini transaction ile güvenli hale getireceğiz.</p>
+<hr>
+<h3>D1: Transaction (BEGIN, COMMIT, ROLLBACK) Kavramını Açıklar</h3>
+<h4>Giriş</h4>
+<p>Veri tabanı işlemleri bazen birbirine bağlı birden fazla adımdan oluşur. Bir blog yazısı eklenirken hem <code>yazilar</code> tablosuna kayıt eklenmeli hem de ilişkili etiketler <code>yazi_etiketleri</code> tablosuna yazılmalıdır. Bu adımlardan biri başarısız olursa, diğerinin de geri alınması gerekir. Transaction bu &quot;ya hep ya hiç&quot; mantığını sağlar.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong>Transaction nedir?</strong> Bir veya birden fazla SQL komutunu tek bir mantıksal birim olarak gruplayarak, ya tamamının başarılı olmasını ya da hiçbirinin uygulanmamasını garanti eden mekanizmadır (Elmasri ve Navathe, 2015).</p>
+<p><strong>Temel komutlar:</strong></p>
+<ul>
+<li><code>START TRANSACTION</code> (veya <code>BEGIN</code>): Transaction&#39;ı başlatır. Bu noktadan sonraki değişiklikler henüz kalıcı değildir.</li>
+<li><code>COMMIT</code>: Tüm değişiklikleri kalıcı hale getirir. &quot;Her şey başarılı, kaydet.&quot;</li>
+<li><code>ROLLBACK</code>: Tüm değişiklikleri geri alır. &quot;Hata oluştu, başa dön.&quot;</li>
+</ul>
+<p><strong>Auto-commit:</strong> MySQL&#39;de varsayılan olarak her SQL komutu otomatik olarak commit edilir. Transaction başlatıldığında auto-commit devre dışı kalır ve COMMIT veya ROLLBACK bekler.</p>
+<p><strong>Savepoint:</strong> Transaction içinde ara kayıt noktaları oluşturur. Tüm transaction&#39;ı geri almak yerine belirli bir noktaya dönülebilir (Ramakrishnan ve Gehrke, 2003):</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-keyword">SAVEPOINT</span> noktaAdi;
+<span class="hljs-keyword">ROLLBACK</span> <span class="hljs-keyword">TO</span> noktaAdi;</code></pre></div><h4>Örnek Kod</h4>
+<p>Transaction temel kullanımı:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql">USE blog_db;
+
+<span class="hljs-comment">-- ═══ Transaction: Başarılı senaryo ═══</span>
+<span class="hljs-keyword">START</span> TRANSACTION;
+
+<span class="hljs-comment">-- Adım 1: Yazı ekle</span>
+<span class="hljs-keyword">INSERT INTO</span> yazilar (baslik, icerik, yazar_id, kategori_id, durum)
+<span class="hljs-keyword">VALUES</span> (<span class="hljs-string">&#x27;Transaction Rehberi&#x27;</span>, <span class="hljs-string">&#x27;ACID prensiplerini öğreniyoruz...&#x27;</span>, <span class="hljs-number">1</span>, <span class="hljs-number">5</span>, <span class="hljs-string">&#x27;yayinda&#x27;</span>);
+
+<span class="hljs-comment">-- Son eklenen ID&#x27;yi al</span>
+<span class="hljs-keyword">SET</span> <span class="hljs-variable">@yeniYaziId</span> <span class="hljs-operator">=</span> LAST_INSERT_ID();
+
+<span class="hljs-comment">-- Adım 2: Etiketleri ekle</span>
+<span class="hljs-keyword">INSERT INTO</span> yazi_etiketleri (yazi_id, etiket_id) <span class="hljs-keyword">VALUES</span> (<span class="hljs-variable">@yeniYaziId</span>, <span class="hljs-number">1</span>);
+<span class="hljs-keyword">INSERT INTO</span> yazi_etiketleri (yazi_id, etiket_id) <span class="hljs-keyword">VALUES</span> (<span class="hljs-variable">@yeniYaziId</span>, <span class="hljs-number">3</span>);
+
+<span class="hljs-comment">-- Her şey başarılı → kaydet</span>
+<span class="hljs-keyword">COMMIT</span>;
+
+<span class="hljs-comment">-- ═══ Transaction: Hatalı senaryo ═══</span>
+<span class="hljs-keyword">START</span> TRANSACTION;
+
+<span class="hljs-keyword">INSERT INTO</span> yazilar (baslik, icerik, yazar_id, kategori_id, durum)
+<span class="hljs-keyword">VALUES</span> (<span class="hljs-string">&#x27;Test Yazı&#x27;</span>, <span class="hljs-string">&#x27;İçerik...&#x27;</span>, <span class="hljs-number">1</span>, <span class="hljs-number">999</span>, <span class="hljs-string">&#x27;yayinda&#x27;</span>);
+<span class="hljs-comment">-- Hata: kategori_id=999 FK kısıtlamasını ihlal eder</span>
+
+<span class="hljs-comment">-- Hata oluştu → geri al</span>
+<span class="hljs-keyword">ROLLBACK</span>;
+
+<span class="hljs-comment">-- Yazı eklenmedi, veri tabanı temiz kaldı</span>
+
+<span class="hljs-comment">-- ═══ Savepoint kullanımı ═══</span>
+<span class="hljs-keyword">START</span> TRANSACTION;
+
+<span class="hljs-keyword">INSERT INTO</span> kategoriler (kategori_adi) <span class="hljs-keyword">VALUES</span> (<span class="hljs-string">&#x27;Yeni Kategori&#x27;</span>);
+<span class="hljs-keyword">SAVEPOINT</span> kategori_eklendi;
+
+<span class="hljs-keyword">INSERT INTO</span> yazilar (baslik, icerik, yazar_id, kategori_id, durum)
+<span class="hljs-keyword">VALUES</span> (<span class="hljs-string">&#x27;Deneme&#x27;</span>, <span class="hljs-string">&#x27;Test...&#x27;</span>, <span class="hljs-number">999</span>, <span class="hljs-number">1</span>, <span class="hljs-string">&#x27;taslak&#x27;</span>);
+<span class="hljs-comment">-- Hata: yazar_id=999 yok</span>
+
+<span class="hljs-keyword">ROLLBACK</span> <span class="hljs-keyword">TO</span> kategori_eklendi;
+<span class="hljs-comment">-- Yalnızca yazı ekleme geri alındı, kategori duruyor</span>
+
+<span class="hljs-keyword">COMMIT</span>;
+<span class="hljs-comment">-- Kategori kalıcı olarak kaydedildi</span></code></pre></div><hr>
+<h3>D2: ACID (Atomicity, Consistency, Isolation, Durability) Özelliklerini Sıralar</h3>
+<h4>Giriş</h4>
+<p>ACID, güvenilir transaction işleme sistemlerinin sağlaması gereken dört temel özelliktir. Bu kısaltma, veri tabanı teorisinin temel taşlarından biridir ve her VTYS&#39;nin (MySQL, PostgreSQL, Oracle) uyması beklenir.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong>A — Atomicity (Bölünmezlik):</strong> Transaction ya tamamen başarılı olur ya da hiç uygulanmaz. Yarım kalmış işlem yoktur. Banka havalesinde para bir hesaptan çekilip diğerine eklenmezse, çekme işlemi de geri alınır (Elmasri ve Navathe, 2015).</p>
+<p><strong>C — Consistency (Tutarlılık):</strong> Transaction, veri tabanını geçerli bir durumdan başka bir geçerli duruma taşır. FK kısıtlamaları, NOT NULL kuralları, CHECK kısıtlamaları transaction sonrası da sağlanır. Tutarsız bir duruma geçiş engellenir.</p>
+<p><strong>I — Isolation (Yalıtım):</strong> Eş zamanlı çalışan transaction&#39;lar birbirini etkilemez. Her transaction, sanki tek başına çalışıyormuş gibi davranır. MySQL&#39;de yalıtım seviyeleri: READ UNCOMMITTED, READ COMMITTED, REPEATABLE READ (varsayılan), SERIALIZABLE.</p>
+<p><strong>D — Durability (Kalıcılık):</strong> COMMIT edilmiş bir transaction kalıcıdır. Sunucu çökse bile, sistem yeniden başladığında veri kaybolmaz. Bu özellik, veri tabanının WAL (Write-Ahead Logging) mekanizmasıyla sağlanır (Ramakrishnan ve Gehrke, 2003).</p>
+<p>Blog projemiz bağlamında ACID:</p>
+<ul>
+<li><strong>A:</strong> Yazı + etiketler birlikte eklenir veya hiçbiri eklenmez.</li>
+<li><strong>C:</strong> FK kısıtlamaları (yazar_id, kategori_id) korunur.</li>
+<li><strong>I:</strong> İki kullanıcı aynı anda yazı eklerse birbirini etkilemez.</li>
+<li><strong>D:</strong> COMMIT sonrası sunucu kapansa bile yazı kaybolmaz.</li>
+</ul>
+<h4>Örnek Kod</h4>
+<p>ACID özelliklerini gösteren senaryolar:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql">USE blog_db;
+
+<span class="hljs-comment">-- ═══ Atomicity: Ya hep ya hiç ═══</span>
+<span class="hljs-keyword">START</span> TRANSACTION;
+    <span class="hljs-keyword">INSERT INTO</span> yazilar (baslik, icerik, yazar_id, kategori_id)
+    <span class="hljs-keyword">VALUES</span> (<span class="hljs-string">&#x27;ACID Testi&#x27;</span>, <span class="hljs-string">&#x27;Atomicity testi...&#x27;</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>);
+
+    <span class="hljs-comment">-- Bu satır FK ihlali yaparsa TÜM transaction geri alınır</span>
+    <span class="hljs-keyword">INSERT INTO</span> yazi_etiketleri (yazi_id, etiket_id)
+    <span class="hljs-keyword">VALUES</span> (LAST_INSERT_ID(), <span class="hljs-number">999</span>); <span class="hljs-comment">-- etiket_id=999 yok → HATA</span>
+<span class="hljs-keyword">ROLLBACK</span>;
+<span class="hljs-comment">-- Hiçbir şey eklenmedi (yazı da, etiket de yok)</span>
+
+<span class="hljs-comment">-- ═══ Consistency: FK kısıtlaması korunuyor ═══</span>
+<span class="hljs-keyword">START</span> TRANSACTION;
+    <span class="hljs-comment">-- Olmayan bir yazara yazı eklemeye çalış</span>
+    <span class="hljs-keyword">INSERT INTO</span> yazilar (baslik, icerik, yazar_id, kategori_id)
+    <span class="hljs-keyword">VALUES</span> (<span class="hljs-string">&#x27;Test&#x27;</span>, <span class="hljs-string">&#x27;İçerik&#x27;</span>, <span class="hljs-number">999</span>, <span class="hljs-number">1</span>);
+    <span class="hljs-comment">-- HATA: Cannot add or update a child row: a foreign key constraint fails</span>
+<span class="hljs-keyword">ROLLBACK</span>;
+
+<span class="hljs-comment">-- ═══ Isolation: Eş zamanlı erişim ═══</span>
+<span class="hljs-comment">-- Oturum 1:</span>
+<span class="hljs-keyword">START</span> TRANSACTION;
+<span class="hljs-keyword">UPDATE</span> yazilar <span class="hljs-keyword">SET</span> baslik <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;Güncellendi&#x27;</span> <span class="hljs-keyword">WHERE</span> id <span class="hljs-operator">=</span> <span class="hljs-number">1</span>;
+<span class="hljs-comment">-- COMMIT henüz yapılmadı</span>
+
+<span class="hljs-comment">-- Oturum 2 (aynı anda):</span>
+<span class="hljs-comment">-- SELECT * FROM yazilar WHERE id = 1;</span>
+<span class="hljs-comment">-- REPEATABLE READ: eski değeri görür (güncellenmemiş)</span>
+<span class="hljs-comment">-- Oturum 1 COMMIT yapana kadar değişiklik görünmez</span>
+
+<span class="hljs-comment">-- ═══ Durability: COMMIT sonrası kalıcı ═══</span>
+<span class="hljs-keyword">START</span> TRANSACTION;
+    <span class="hljs-keyword">INSERT INTO</span> kategoriler (kategori_adi) <span class="hljs-keyword">VALUES</span> (<span class="hljs-string">&#x27;Kalıcı Kategori&#x27;</span>);
+<span class="hljs-keyword">COMMIT</span>;
+<span class="hljs-comment">-- Sunucu çökse bile bu kategori kaybolmaz</span></code></pre></div><hr>
+<h3>D3: Blog Yazı Ekleme İşlemini Transaction ile Sarar</h3>
+<h4>Giriş</h4>
+<p>Öğrendiğimiz transaction ve ACID kavramlarını PHP-MySQL entegrasyonunda uyguluyoruz. Blog&#39;a yeni yazı eklerken yazı kaydı, etiket atamaları ve log kaydı tek bir transaction içinde güvenli şekilde gerçekleştirilecek.</p>
+<h4>Konu Anlatımı</h4>
+<p>PHP PDO&#39;da transaction yönetimi şu metotlarla yapılır (PHP Manual, t.y.-a):</p>
+<ul>
+<li><code>$pdo-&gt;beginTransaction()</code> — Transaction başlatır.</li>
+<li><code>$pdo-&gt;commit()</code> — Değişiklikleri kalıcı yapar.</li>
+<li><code>$pdo-&gt;rollBack()</code> — Değişiklikleri geri alır.</li>
+<li><code>$pdo-&gt;inTransaction()</code> — Aktif transaction var mı kontrol eder.</li>
+</ul>
+<p>PHP&#39;de transaction kalıbı:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">php</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-php"><span class="hljs-keyword">try</span> {
+    <span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">beginTransaction</span>();
+    <span class="hljs-comment">// ... SQL işlemleri ...</span>
+    <span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">commit</span>();
+} <span class="hljs-keyword">catch</span> (<span class="hljs-built_in">Exception</span> <span class="hljs-variable">$e</span>) {
+    <span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">rollBack</span>();
+    <span class="hljs-comment">// Hata yönetimi</span>
+}</code></pre></div><p>Blog yazı ekleme senaryosu: (1) <code>yazilar</code> tablosuna yazı ekle, (2) <code>yazi_etiketleri</code> tablosuna etiketleri ekle, (3) <code>islem_log</code> tablosuna log yaz. Herhangi birinde hata olursa tamamı geri alınır (W3Schools, t.y.-a).</p>
+<h4>Örnek Kod</h4>
+<p>Blog yazı ekleme fonksiyonu (transaction ile):</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">php</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-php"><span class="hljs-meta">&lt;?php</span>
+<span class="hljs-keyword">require_once</span> <span class="hljs-string">&#x27;config/db.php&#x27;</span>;
+
+<span class="hljs-comment">/**
+ * Blog yazısı ekler (transaction ile güvenli)
+ *
+ * <span class="hljs-doctag">@param</span> PDO    $pdo         Veritabanı bağlantısı
+ * <span class="hljs-doctag">@param</span> string $baslik      Yazı başlığı
+ * <span class="hljs-doctag">@param</span> string $icerik      Yazı içeriği
+ * <span class="hljs-doctag">@param</span> int    $yazarId     Yazar ID
+ * <span class="hljs-doctag">@param</span> int    $kategoriId  Kategori ID
+ * <span class="hljs-doctag">@param</span> array  $etiketIds   Etiket ID dizisi
+ * <span class="hljs-doctag">@return</span> int|false           Yeni yazı ID veya false
+ */</span>
+<span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">yaziEkle</span>(<span class="hljs-params"><span class="hljs-variable">$pdo</span>, <span class="hljs-variable">$baslik</span>, <span class="hljs-variable">$icerik</span>, <span class="hljs-variable">$yazarId</span>, <span class="hljs-variable">$kategoriId</span>, <span class="hljs-variable">$etiketIds</span> = []</span>) </span>{
+    <span class="hljs-keyword">try</span> {
+        <span class="hljs-comment">// Transaction başlat</span>
+        <span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">beginTransaction</span>();
+
+        <span class="hljs-comment">// 1. Yazıyı ekle</span>
+        <span class="hljs-variable">$stmt</span> = <span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">prepare</span>(<span class="hljs-string">&quot;
+            INSERT INTO yazilar (baslik, icerik, yazar_id, kategori_id, durum)
+            VALUES (:baslik, :icerik, :yazar_id, :kategori_id, &#x27;taslak&#x27;)
+        &quot;</span>);
+        <span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">execute</span>([
+            <span class="hljs-string">&#x27;:baslik&#x27;</span>      =&gt; <span class="hljs-variable">$baslik</span>,
+            <span class="hljs-string">&#x27;:icerik&#x27;</span>      =&gt; <span class="hljs-variable">$icerik</span>,
+            <span class="hljs-string">&#x27;:yazar_id&#x27;</span>    =&gt; <span class="hljs-variable">$yazarId</span>,
+            <span class="hljs-string">&#x27;:kategori_id&#x27;</span> =&gt; <span class="hljs-variable">$kategoriId</span>,
+        ]);
+
+        <span class="hljs-variable">$yaziId</span> = <span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">lastInsertId</span>();
+
+        <span class="hljs-comment">// 2. Etiketleri ata</span>
+        <span class="hljs-keyword">if</span> (!<span class="hljs-keyword">empty</span>(<span class="hljs-variable">$etiketIds</span>)) {
+            <span class="hljs-variable">$stmtEtiket</span> = <span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">prepare</span>(<span class="hljs-string">&quot;
+                INSERT INTO yazi_etiketleri (yazi_id, etiket_id)
+                VALUES (:yazi_id, :etiket_id)
+            &quot;</span>);
+
+            <span class="hljs-keyword">foreach</span> (<span class="hljs-variable">$etiketIds</span> <span class="hljs-keyword">as</span> <span class="hljs-variable">$etiketId</span>) {
+                <span class="hljs-variable">$stmtEtiket</span>-&gt;<span class="hljs-title function_ invoke__">execute</span>([
+                    <span class="hljs-string">&#x27;:yazi_id&#x27;</span>   =&gt; <span class="hljs-variable">$yaziId</span>,
+                    <span class="hljs-string">&#x27;:etiket_id&#x27;</span> =&gt; <span class="hljs-variable">$etiketId</span>,
+                ]);
+            }
+        }
+
+        <span class="hljs-comment">// 3. Log kaydı</span>
+        <span class="hljs-variable">$stmtLog</span> = <span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">prepare</span>(<span class="hljs-string">&quot;
+            INSERT INTO islem_log (tablo_adi, islem_tipi, kayit_id, aciklama)
+            VALUES (&#x27;yazilar&#x27;, &#x27;INSERT&#x27;, :id, :aciklama)
+        &quot;</span>);
+        <span class="hljs-variable">$stmtLog</span>-&gt;<span class="hljs-title function_ invoke__">execute</span>([
+            <span class="hljs-string">&#x27;:id&#x27;</span>       =&gt; <span class="hljs-variable">$yaziId</span>,
+            <span class="hljs-string">&#x27;:aciklama&#x27;</span> =&gt; <span class="hljs-string">&#x27;Yeni yazı eklendi: &#x27;</span> . <span class="hljs-variable">$baslik</span>,
+        ]);
+
+        <span class="hljs-comment">// Her şey başarılı → COMMIT</span>
+        <span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">commit</span>();
+        <span class="hljs-keyword">return</span> <span class="hljs-variable">$yaziId</span>;
+
+    } <span class="hljs-keyword">catch</span> (<span class="hljs-built_in">Exception</span> <span class="hljs-variable">$e</span>) {
+        <span class="hljs-comment">// Hata → ROLLBACK</span>
+        <span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">rollBack</span>();
+        <span class="hljs-title function_ invoke__">error_log</span>(<span class="hljs-string">&quot;Yazı ekleme hatası: &quot;</span> . <span class="hljs-variable">$e</span>-&gt;<span class="hljs-title function_ invoke__">getMessage</span>());
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+    }
+}
+
+<span class="hljs-comment">// ═══ Kullanım ═══</span>
+<span class="hljs-variable">$sonuc</span> = <span class="hljs-title function_ invoke__">yaziEkle</span>(
+    <span class="hljs-variable">$pdo</span>,
+    <span class="hljs-string">&#x27;Transaction ile Güvenli Ekleme&#x27;</span>,
+    <span class="hljs-string">&#x27;Bu yazı transaction koruması altında eklendi...&#x27;</span>,
+    <span class="hljs-number">1</span>,    // yazar_id
+    <span class="hljs-number">5</span>,    // <span class="hljs-title function_ invoke__">kategori_id</span> (SQL)
+    [<span class="hljs-number">1</span>, <span class="hljs-number">3</span>] // etiket_id <span class="hljs-title function_ invoke__">dizisi</span> (html, javascript)
+);
+
+<span class="hljs-keyword">if</span> (<span class="hljs-variable">$sonuc</span>) {
+    <span class="hljs-keyword">echo</span> <span class="hljs-string">&quot;Yazı başarıyla eklendi. ID: &quot;</span> . <span class="hljs-variable">$sonuc</span>;
+} <span class="hljs-keyword">else</span> {
+    <span class="hljs-keyword">echo</span> <span class="hljs-string">&quot;Yazı eklenirken hata oluştu.&quot;</span>;
+}
+<span class="hljs-meta">?&gt;</span></code></pre></div><hr>
+<h3>Özet</h3>
+<p>Bu hafta veri tabanı işlemlerinin güvenilirliğini sağlayan transaction mekanizmasını ve ACID prensiplerini öğrendik. BEGIN/START TRANSACTION, COMMIT ve ROLLBACK komutlarıyla &quot;ya hep ya hiç&quot; mantığını uyguladık. ACID&#39;in dört bileşenini (Atomicity, Consistency, Isolation, Durability) kavradık ve her birinin blog projemizdeki karşılığını gördük. PHP PDO&#39;da transaction yönetimini beginTransaction/commit/rollBack metotlarıyla uyguladık.</p>
+<p>Blog projemiz açısından yazı ekleme işlemi artık transaction koruması altında: yazı kaydı, etiket ataması ve log kaydı tek bir atomik birim olarak gerçekleşiyor. Hata durumunda tüm değişiklikler geri alınıyor ve veri tabanı tutarlı kalıyor.</p>
+<p><strong>Bir sonraki hafta:</strong> Ara sınav. W01-W07 arasındaki tüm konuları kapsayacaktır.</p>
+<hr>
+<h3>Ek Kaynaklar</h3>
+<ul>
+<li>MySQL Transaction Referansı: <a href="https://dev.mysql.com/doc/refman/8.0/en/commit.html">https://dev.mysql.com/doc/refman/8.0/en/commit.html</a></li>
+<li>PHP PDO Transactions: <a href="https://www.php.net/manual/en/pdo.transactions.php">https://www.php.net/manual/en/pdo.transactions.php</a></li>
+<li>ACID Principles: <a href="https://dev.mysql.com/doc/refman/8.0/en/mysql-acid.html">https://dev.mysql.com/doc/refman/8.0/en/mysql-acid.html</a></li>
+</ul>
+<hr>
+<h3>Kaynakça</h3>
+<p>Elmasri, R. ve Navathe, S. B. (2015). <em>Fundamentals of database systems</em> (7. baskı). Pearson.</p>
+<p>PHP Manual. (t.y.-a). Transactions and auto-commit. <a href="https://www.php.net/manual/en/pdo.transactions.php">https://www.php.net/manual/en/pdo.transactions.php</a></p>
+<p>Ramakrishnan, R. ve Gehrke, J. (2003). <em>Database management systems</em> (3. baskı). McGraw-Hill.</p>
+<p>W3Schools. (t.y.-a). PHP MySQL prepared statements. <a href="https://www.w3schools.com/php/php_mysql_prepared_statements.asp">https://www.w3schools.com/php/php_mysql_prepared_statements.asp</a></p>
+<hr>
+<h3>Çalışma Soruları</h3>
+<p><strong>S1 (Çoktan Seçmeli):</strong> Bir transaction içinde hata oluştuğunda tüm değişiklikleri geri almak için hangi komut kullanılır?</p>
+<div class="choice-list"><div class="choice-item">a) COMMIT</div><div class="choice-item">b) SAVEPOINT</div><div class="choice-item">c) ROLLBACK</div><div class="choice-item">d) UNDO</div><div class="choice-item">e) REVERT</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> c — ROLLBACK, transaction başlangıcından itibaren yapılan tüm değişiklikleri geri alır ve veri tabanını transaction öncesi durumuna döndürür.</p></div></div>
+<hr>
+<p><strong>S2 (Eşleştirme):</strong> ACID özelliklerini açıklamalarıyla eşleştirin.</p>
+<table>
+<thead>
+<tr>
+<th>Özellik</th>
+<th>Açıklama</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Atomicity</td>
+<td>?</td>
+</tr>
+<tr>
+<td>Consistency</td>
+<td>?</td>
+</tr>
+<tr>
+<td>Isolation</td>
+<td>?</td>
+</tr>
+<tr>
+<td>Durability</td>
+<td>?</td>
+</tr>
+</tbody></table>
+<p>Seçenekler: COMMIT sonrası kalıcıdır, Ya hep ya hiç, Eş zamanlı transaction&#39;lar birbirini etkilemez, Veri tabanı geçerli durumdan geçerli duruma geçer</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Atomicity → Ya hep ya hiç, Consistency → Veri tabanı geçerli durumdan geçerli duruma geçer, Isolation → Eş zamanlı transaction&#39;lar birbirini etkilemez, Durability → COMMIT sonrası kalıcıdır</p></div></div>
+<hr>
+<p><strong>S3 (Doğru/Yanlış):</strong> MySQL&#39;de auto-commit modu açıkken her SQL komutu otomatik olarak bir transaction olarak çalışır ve hemen commit edilir.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Doğru. Varsayılan olarak her SQL komutu anında commit edilir. START TRANSACTION komutu auto-commit&#39;i geçici olarak devre dışı bırakır.</p></div></div>
+<hr>
+<p><strong>S4 (Boşluk Doldurma):</strong> PHP PDO&#39;da transaction başlatmak için <code>$pdo-&gt;______()</code>, onaylamak için <code>$pdo-&gt;______()</code> metotları kullanılır.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> beginTransaction, commit</p></div></div>
+<hr>
+<p><strong>S5 (Kısa Cevap):</strong> Blog yazı ekleme işleminde neden transaction kullanılmaktadır? Transaction olmadan ne gibi sorunlar yaşanabilir?</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Blog yazı ekleme, birden fazla tabloya yazma gerektirir: yazilar, yazi_etiketleri ve islem_log. Transaction olmadan yazı başarıyla eklenip etiket ekleme başarısız olursa, etiketsiz bir yazı kalır (tutarsız veri). Transaction ile tüm adımlar atomik olarak gerçekleşir; herhangi birinde hata olursa ROLLBACK ile tamamı geri alınır ve veri tabanı tutarlı kalır.</p></div></div>
+</article>
+    <div class="week-nav"><a href="W06.html" class="week-nav-link">&larr; W06: Bağlantılı katman: PHP PDO ile DB bağlantısı</a><a href="W08.html" class="week-nav-link">W08: ARA SINAV &rarr;</a></div>
+</main>
+
+<script>
+// Theme
+function toggleTheme(){var d=document.documentElement.classList.toggle('dark');document.documentElement.classList.toggle('light',!d);localStorage.setItem('ocw-theme',d?'dark':'light');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)}
+(function(){var d=document.documentElement.classList.contains('dark');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)})();
+
+// Zoom — CSS zoom property, 80%-200%, step 20%
+var _z=parseInt(localStorage.getItem('ocw-zoom')||'100',10);
+function applyZoom(){var m=document.getElementById('content-area');if(!m)return;m.style.zoom=(_z/100);var l=document.getElementById('zoom-level');if(l)l.textContent=_z+'%'}
+function zoomIn(){_z=Math.min(200,_z+20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomOut(){_z=Math.max(80,_z-20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomReset(){_z=100;localStorage.setItem('ocw-zoom','100');applyZoom()}
+applyZoom();
+
+// Copy code
+function copyCode(btn){try{var c=btn.closest('.code-block').querySelector('code');navigator.clipboard.writeText(c.textContent).then(function(){btn.textContent='Kopyalandi';setTimeout(function(){btn.innerHTML='<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala'},1200)})}catch(e){}}
+
+// Sidebar toggle
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebar-overlay').classList.toggle('hidden')}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.add('hidden')}
+
+// Search
+var _si=null;
+function loadSearchIndex(cb){
+    if(_si)return cb(_si);
+    var depth=document.querySelector('meta[name="depth"]');
+    var prefix=(depth&&depth.content==='1')?'../':'';
+    var s=document.createElement('script');
+    s.src=prefix+'search-index.js';
+    s.onload=function(){_si=window.SEARCH_INDEX;cb(_si)};
+    document.head.appendChild(s);
+}
+function doSearch(q){
+    var box=document.getElementById('search-results');
+    if(!q||q.length<2){box.classList.add('hidden');return}
+    loadSearchIndex(function(idx){
+        var terms=q.toLowerCase().split(/\s+/);
+        var hits=idx.filter(function(item){
+            var hay=(item.code+' '+item.week+' '+item.title+' '+item.text).toLowerCase();
+            return terms.every(function(t){return hay.indexOf(t)!==-1});
+        }).slice(0,12);
+        if(!hits.length){box.innerHTML='<div class="search-empty">Sonuç bulunamadı</div>';box.classList.remove('hidden');return}
+        box.innerHTML=hits.map(function(h){
+            return '<a href="'+h.url+'" class="search-hit" onclick="closeSearch()"><span class="search-hit-badge">'+h.code+' W'+h.week+'</span><span class="search-hit-title">'+h.title+'</span><span class="search-hit-text">'+h.text.substring(0,100)+'...</span></a>'
+        }).join('');
+        box.classList.remove('hidden');
+    });
+}
+function closeSearch(){document.getElementById('search-results').classList.add('hidden');document.getElementById('search-input').value=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSearch();if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();document.getElementById('search-input').focus()}});
+</script>
+</body>
+</html>

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="tr" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="depth" content="1">
+<title>NBP134 W12 — Nallıhan MYO OCW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>(function(){var t=localStorage.getItem('ocw-theme');if(t==='dark')document.documentElement.classList.replace('light','dark')})()</script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased">
+
+<header class="header print:hidden">
+    <button type="button" class="hamburger lg:hidden" onclick="toggleSidebar()" aria-label="Menü aç/kapat"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="../index.html" class="header-brand"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Nallıhan MYO <small>OCW</small></span></a>
+
+    <div class="search-wrap">
+        <div class="search-box">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Ders notlarında ara... (Ctrl+K)" autocomplete="off" oninput="doSearch(this.value)">
+        </div>
+        <div id="search-results" class="search-results hidden"></div>
+    </div>
+
+    <div class="header-tools">
+        <button type="button" onclick="toggleTheme()" aria-label="Tema değiştir">
+            <span id="icon-sun" class="hidden"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span><span id="icon-moon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></span>
+        </button>
+        <div class="zoom-group">
+            <button type="button" onclick="zoomOut()" aria-label="Küçült" class="font-mono font-bold">&minus;</button>
+            <span id="zoom-level" class="zoom-label" onclick="zoomReset()" title="Sıfırla">100%</span>
+            <button type="button" onclick="zoomIn()" aria-label="Büyüt" class="font-mono font-bold">+</button>
+        </div>
+        <button type="button" onclick="window.print()" aria-label="Yazdır"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
+    </div>
+</header>
+
+<div id="sidebar-overlay" class="sidebar-overlay hidden" onclick="closeSidebar()"></div>
+<aside class="sidebar print:hidden" id="sidebar" role="navigation" aria-label="Ders navigasyonu">
+    <div class="sidebar-inner">
+        <a href="../index.html" class="sidebar-home"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Tüm Dersler</span></a><div class="sidebar-semester">1. Dönem</div><a href="../NBP119/index.html" class="sidebar-course">NBP119 <span class="sidebar-cname">Web Tasarım Temelleri</span></a><div class="sidebar-semester">2. Dönem</div><a href="../NBP124/index.html" class="sidebar-course">NBP124 <span class="sidebar-cname">Veri Tabanı Yönetim Sistemleri</span></a><a href="../NBP134/index.html" class="sidebar-course active">NBP134 <span class="sidebar-cname">Web Arayüz Tasarımı ve Programlama</span></a><div class="sidebar-weeks"><a href="W01.html" class="sidebar-week " onclick="closeSidebar()">W01 <span>Gelişmiş CSS seçiciler, CSS değişkenleri</span></a><a href="W02.html" class="sidebar-week " onclick="closeSidebar()">W02 <span>Flexbox: yön, hizalama, sarmalama</span></a><a href="W03.html" class="sidebar-week " onclick="closeSidebar()">W03 <span>CSS Grid: template, gap, area</span></a><a href="W04.html" class="sidebar-week " onclick="closeSidebar()">W04 <span>Responsive tasarım: media queries, mobile-first</span></a><a href="W05.html" class="sidebar-week " onclick="closeSidebar()">W05 <span>Geçişler, animasyonlar, transform</span></a><a href="W06.html" class="sidebar-week " onclick="closeSidebar()">W06 <span>Bileşen tasarımı: navbar, card, hero</span></a><a href="W07.html" class="sidebar-week exam" onclick="closeSidebar()">W07 <span>ARA SINAV</span></a><a href="W08.html" class="sidebar-week " onclick="closeSidebar()">W08 <span>JavaScript giriş: değişkenler, veri tipleri</span></a><a href="W09.html" class="sidebar-week " onclick="closeSidebar()">W09 <span>Koşullar, döngüler, fonksiyonlar</span></a><a href="W10.html" class="sidebar-week " onclick="closeSidebar()">W10 <span>DOM: querySelector, createElement, removeChild</span></a><a href="W11.html" class="sidebar-week " onclick="closeSidebar()">W11 <span>Olay yönetimi: addEventListener, click, submit</span></a><a href="W12.html" class="sidebar-week active" onclick="closeSidebar()">W12 <span>Form doğrulama, Bootstrap/Tailwind giriş</span></a><a href="W13.html" class="sidebar-week " onclick="closeSidebar()">W13 <span>Mini proje: responsive blog tasarım + kodlama</span></a><a href="W14.html" class="sidebar-week " onclick="closeSidebar()">W14 <span>Mini proje: tamamlama, test, sunum</span></a></div><div class="sidebar-semester">3. Dönem</div><a href="../NMS239/index.html" class="sidebar-course">NMS239 <span class="sidebar-cname">Veri Tabanı Uygulamaları</span></a><a href="../NMS247/index.html" class="sidebar-course">NMS247 <span class="sidebar-cname">İstemci Tabanlı Web Programlama</span></a><a href="../NMS269/index.html" class="sidebar-course">NMS269 <span class="sidebar-cname">Sunucu Tarafı Web Programlama</span></a></div></aside>
+
+<main class="main-content" id="content-area">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Ana Sayfa</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <a href="index.html">NBP134</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <span>W12</span></nav>
+    <article class="article-content"><h1>NBP134 — Web Arayüz Tasarımı ve Programlama</h1>
+<h2>W12: Form Doğrulama (JS), Bootstrap/Tailwind Giriş</h2>
+<h3>Giriş</h3>
+<p>Geçen hafta addEventListener ile olay yönetimini öğrendik ve blog iletişim formuna temel doğrulama ekledik. Bu hafta form doğrulamayı JavaScript ile güçlendirip (boş alan, email formatı, karakter uzunluğu kontrolü), ardından CSS framework dünyasına giriş yapıyoruz. Bootstrap ve Tailwind CSS&#39;in ne olduğunu, nasıl kullanıldığını ve utility-first yaklaşımını öğreneceğiz.</p>
+<p><strong>Kazanılacak kavramlar:</strong> istemci tarafı doğrulama, regex (temel), email regex, form.checkValidity(), CSS framework, Bootstrap, Tailwind CSS, CDN, utility-first CSS, component-based CSS, framework seçim kriterleri.</p>
+<p><strong>Ünitenin ilerleyişi:</strong> Önce JS ile gelişmiş form doğrulama, ardından Bootstrap/Tailwind tanıtımı ve utility-first kavramı.</p>
+<hr>
+<h3>D1: JS ile İstemci Tarafı Form Doğrulama Yapar (Boş Alan, Email Formatı, Uzunluk)</h3>
+<h4>Giriş</h4>
+<p>W11&#39;de basit doğrulama yaptık: boş alan kontrolü ve <code>@</code> içerip içermediğini kontrol ettik. Şimdi daha güçlü doğrulama: email formatı için regex, minimum/maksimum uzunluk, özel karakter kontrolü.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong>Regex (Regular Expression):</strong> Metin kalıplarını tanımlayan özel bir söz dizimi. JavaScript&#39;te <code>/kalıp/</code> veya <code>new RegExp()</code> ile oluşturulur. Detaylı regex NMS247&#39;de işlenecek; burada yalnızca email doğrulama kalıbı kullanıyoruz (MDN, 2025a):</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript"><span class="hljs-comment">// Basit email regex</span>
+<span class="hljs-keyword">const</span> emailRegex = <span class="hljs-regexp">/^[^\s@]+@[^\s@]+\.[^\s@]+$/</span>;
+emailRegex.<span class="hljs-title function_">test</span>(<span class="hljs-string">&quot;ufuk@email.com&quot;</span>);  <span class="hljs-comment">// true</span>
+emailRegex.<span class="hljs-title function_">test</span>(<span class="hljs-string">&quot;ufuk@&quot;</span>);           <span class="hljs-comment">// false</span>
+emailRegex.<span class="hljs-title function_">test</span>(<span class="hljs-string">&quot;ufuk email.com&quot;</span>);  <span class="hljs-comment">// false</span></code></pre></div><p>Regex açıklaması:</p>
+<ul>
+<li><code>^</code> → başlangıç</li>
+<li><code>[^\s@]+</code> → boşluk ve @ olmayan bir veya daha fazla karakter</li>
+<li><code>@</code> → @ işareti</li>
+<li><code>[^\s@]+</code> → boşluk ve @ olmayan karakterler (alan adı)</li>
+<li><code>\.</code> → nokta</li>
+<li><code>[^\s@]+$</code> → uzantı ve bitiş</li>
+</ul>
+<p><strong>Uzunluk kontrolü:</strong> <code>value.length</code> ile:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript"><span class="hljs-keyword">if</span> (isim.<span class="hljs-property">length</span> &lt; <span class="hljs-number">2</span> || isim.<span class="hljs-property">length</span> &gt; <span class="hljs-number">50</span>) {
+    <span class="hljs-comment">// hata göster</span>
+}</code></pre></div><p><strong>HTML5 doğrulama nitelikleri:</strong> <code>required</code>, <code>minlength</code>, <code>maxlength</code>, <code>pattern</code>, <code>type=&quot;email&quot;</code> tarayıcı tarafından kontrol edilir. JS doğrulama bunların üzerine ek katman olarak eklenir — ikisi birlikte kullanılmalıdır (W3Schools, t.y.-a).</p>
+<h4>Örnek Kod</h4>
+<p>Blog iletişim formu gelişmiş doğrulama:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript"><span class="hljs-comment">// Doğrulama kuralları</span>
+<span class="hljs-keyword">const</span> kurallar = {
+    <span class="hljs-attr">isim</span>: {
+        <span class="hljs-attr">dogrula</span>: <span class="hljs-keyword">function</span>(<span class="hljs-params">deger</span>) { <span class="hljs-keyword">return</span> deger.<span class="hljs-title function_">trim</span>().<span class="hljs-property">length</span> &gt;= <span class="hljs-number">2</span>; },
+        <span class="hljs-attr">mesaj</span>: <span class="hljs-string">&quot;Ad soyad en az 2 karakter olmalıdır.&quot;</span>
+    },
+    <span class="hljs-attr">email</span>: {
+        <span class="hljs-attr">dogrula</span>: <span class="hljs-keyword">function</span>(<span class="hljs-params">deger</span>) {
+            <span class="hljs-keyword">const</span> regex = <span class="hljs-regexp">/^[^\s@]+@[^\s@]+\.[^\s@]+$/</span>;
+            <span class="hljs-keyword">return</span> regex.<span class="hljs-title function_">test</span>(deger);
+        },
+        <span class="hljs-attr">mesaj</span>: <span class="hljs-string">&quot;Geçerli bir e-posta adresi giriniz.&quot;</span>
+    },
+    <span class="hljs-attr">mesaj</span>: {
+        <span class="hljs-attr">dogrula</span>: <span class="hljs-keyword">function</span>(<span class="hljs-params">deger</span>) { <span class="hljs-keyword">return</span> deger.<span class="hljs-title function_">trim</span>().<span class="hljs-property">length</span> &gt;= <span class="hljs-number">10</span>; },
+        <span class="hljs-attr">mesaj</span>: <span class="hljs-string">&quot;Mesaj en az 10 karakter olmalıdır.&quot;</span>
+    }
+};
+
+<span class="hljs-comment">// Tek alan doğrulama fonksiyonu</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">dogrulaAlan</span>(<span class="hljs-params">input</span>) {
+    <span class="hljs-keyword">const</span> alan = input.<span class="hljs-property">name</span>;
+    <span class="hljs-keyword">const</span> kural = kurallar[alan];
+    <span class="hljs-keyword">if</span> (!kural) <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+
+    <span class="hljs-keyword">const</span> grup = input.<span class="hljs-title function_">closest</span>(<span class="hljs-string">&quot;.form-grup&quot;</span>);
+    <span class="hljs-keyword">const</span> hataMesaj = grup.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&quot;.hata-mesaj&quot;</span>);
+    <span class="hljs-keyword">const</span> gecerli = kural.<span class="hljs-title function_">dogrula</span>(input.<span class="hljs-property">value</span>);
+
+    <span class="hljs-keyword">if</span> (!gecerli) {
+        grup.<span class="hljs-property">classList</span>.<span class="hljs-title function_">add</span>(<span class="hljs-string">&quot;hata&quot;</span>);
+        grup.<span class="hljs-property">classList</span>.<span class="hljs-title function_">remove</span>(<span class="hljs-string">&quot;basarili&quot;</span>);
+        hataMesaj.<span class="hljs-property">textContent</span> = kural.<span class="hljs-property">mesaj</span>;
+    } <span class="hljs-keyword">else</span> {
+        grup.<span class="hljs-property">classList</span>.<span class="hljs-title function_">remove</span>(<span class="hljs-string">&quot;hata&quot;</span>);
+        grup.<span class="hljs-property">classList</span>.<span class="hljs-title function_">add</span>(<span class="hljs-string">&quot;basarili&quot;</span>);
+        hataMesaj.<span class="hljs-property">textContent</span> = <span class="hljs-string">&quot;&quot;</span>;
+    }
+    <span class="hljs-keyword">return</span> gecerli;
+}
+
+<span class="hljs-comment">// Tüm inputlara anlık doğrulama ekle</span>
+<span class="hljs-keyword">const</span> form = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&quot;#iletisim-form&quot;</span>);
+<span class="hljs-keyword">const</span> inputlar = form.<span class="hljs-title function_">querySelectorAll</span>(<span class="hljs-string">&quot;input, textarea&quot;</span>);
+
+inputlar.<span class="hljs-title function_">forEach</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params">input</span>) {
+    input.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;input&quot;</span>, <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+        <span class="hljs-title function_">dogrulaAlan</span>(input);
+    });
+});
+
+<span class="hljs-comment">// Submit</span>
+form.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;submit&quot;</span>, <span class="hljs-keyword">function</span>(<span class="hljs-params">event</span>) {
+    event.<span class="hljs-title function_">preventDefault</span>();
+
+    <span class="hljs-keyword">let</span> tumGecerli = <span class="hljs-literal">true</span>;
+    inputlar.<span class="hljs-title function_">forEach</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params">input</span>) {
+        <span class="hljs-keyword">if</span> (!<span class="hljs-title function_">dogrulaAlan</span>(input)) {
+            tumGecerli = <span class="hljs-literal">false</span>;
+        }
+    });
+
+    <span class="hljs-keyword">if</span> (tumGecerli) {
+        <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;Form başarıyla gönderildi!&quot;</span>);
+        form.<span class="hljs-title function_">reset</span>();
+    }
+});</code></pre></div><hr>
+<h3>D2: Bootstrap veya Tailwind CDN ile Temel Kullanımı Gösterir</h3>
+<h4>Giriş</h4>
+<p>Şimdiye kadar tüm CSS&#39;i sıfırdan yazdık. CSS framework&#39;leri önceden hazırlanmış stil kuralları sunarak geliştirme sürecini hızlandırır. İki büyük framework vardır: Bootstrap (bileşen tabanlı) ve Tailwind CSS (utility tabanlı).</p>
+<h4>Konu Anlatımı</h4>
+<p><strong>CSS Framework nedir?</strong> Önceden yazılmış CSS kuralları koleksiyonudur. Butonlar, kartlar, grid sistemi, formlar gibi sık kullanılan bileşenler hazır gelir (MDN, 2025b).</p>
+<p><strong>Bootstrap:</strong> Hazır bileşenler sunar. HTML&#39;e class ekleyerek kullanılır:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">html</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-html"><span class="hljs-comment">&lt;!-- Bootstrap CDN --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css&quot;</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span>&gt;</span></code></pre></div><div class="code-block"><div class="code-header"><span class="code-lang">html</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-html"><span class="hljs-comment">&lt;!-- Bootstrap buton --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;btn btn-primary&quot;</span>&gt;</span>Gönder<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- Bootstrap kart --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;card&quot;</span> <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;width: 18rem;&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;card-body&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">h5</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;card-title&quot;</span>&gt;</span>Yazı Başlığı<span class="hljs-tag">&lt;/<span class="hljs-name">h5</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;card-text&quot;</span>&gt;</span>Kısa açıklama...<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></code></pre></div><p><strong>Tailwind CSS:</strong> Hazır bileşen yerine küçük utility class&#39;ları sunar. Her class tek bir CSS özelliği uygular:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">html</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-html"><span class="hljs-comment">&lt;!-- Tailwind CDN --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;https://cdn.tailwindcss.com&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre></div><div class="code-block"><div class="code-header"><span class="code-lang">html</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-html"><span class="hljs-comment">&lt;!-- Tailwind buton --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700&quot;</span>&gt;</span>
+    Gönder
+<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- Tailwind kart --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-white border rounded-lg p-4 shadow&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">h3</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-lg font-bold text-gray-800&quot;</span>&gt;</span>Yazı Başlığı<span class="hljs-tag">&lt;/<span class="hljs-name">h3</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-gray-600 mt-2&quot;</span>&gt;</span>Kısa açıklama...<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></code></pre></div><p><strong>Karşılaştırma</strong> (W3Schools, t.y.-b):</p>
+<table>
+<thead>
+<tr>
+<th>Kriter</th>
+<th>Bootstrap</th>
+<th>Tailwind</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Yaklaşım</td>
+<td>Bileşen tabanlı</td>
+<td>Utility tabanlı</td>
+</tr>
+<tr>
+<td>Öğrenme eğrisi</td>
+<td>Düşük (hazır bileşenler)</td>
+<td>Orta (class isimleri)</td>
+</tr>
+<tr>
+<td>Esneklik</td>
+<td>Sınırlı (bileşen kalıpları)</td>
+<td>Yüksek (her şey özelleştirilebilir)</td>
+</tr>
+<tr>
+<td>Dosya boyutu</td>
+<td>Büyük (kullanılmayan stiller dahil)</td>
+<td>Küçük (yalnızca kullanılan stiller, build ile)</td>
+</tr>
+<tr>
+<td>Görünüm</td>
+<td>Bootstrap siteler birbirine benzer</td>
+<td>Her proje farklı görünebilir</td>
+</tr>
+</tbody></table>
+<h4>Örnek Kod</h4>
+<p>Aynı kart bileşeni üç yöntemle:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">html</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-html"><span class="hljs-comment">&lt;!-- 1. Sıfırdan CSS (bizim yaptığımız) --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">article</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;yazi-karti&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;yazi-karti-icerik&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">h3</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;yazi-karti-baslik&quot;</span>&gt;</span>CSS Grid Rehberi<span class="hljs-tag">&lt;/<span class="hljs-name">h3</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;yazi-karti-ozet&quot;</span>&gt;</span>Grid ile sayfa düzeni...<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">article</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- 2. Bootstrap ile --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;card&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;card-body&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">h5</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;card-title&quot;</span>&gt;</span>CSS Grid Rehberi<span class="hljs-tag">&lt;/<span class="hljs-name">h5</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;card-text&quot;</span>&gt;</span>Grid ile sayfa düzeni...<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- 3. Tailwind ile --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">article</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-white border border-gray-200 rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;p-4&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">h3</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-lg font-bold text-gray-800&quot;</span>&gt;</span>CSS Grid Rehberi<span class="hljs-tag">&lt;/<span class="hljs-name">h3</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-gray-600 mt-2&quot;</span>&gt;</span>Grid ile sayfa düzeni...<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">article</span>&gt;</span></code></pre></div><hr>
+<h3>D3: Utility-First CSS Kavramını Açıklar, Framework Seçim Kriterlerini Bilir</h3>
+<h4>Giriş</h4>
+<p>Utility-first CSS, her class&#39;ın tek bir iş yapması felsefesidir. <code>bg-blue-600</code> yalnızca arka plan rengi, <code>p-4</code> yalnızca padding verir. Bu yaklaşım CSS yazmayı neredeyse ortadan kaldırır — HTML üzerinde doğrudan tasarlarsınız.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong>Geleneksel CSS vs Utility-First:</strong></p>
+<div class="code-block"><div class="code-header"><span class="code-lang">css</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-css"><span class="hljs-comment">/* Geleneksel: anlam odaklı class isimleri */</span>
+<span class="hljs-selector-class">.buton-birincil</span> {
+    <span class="hljs-attribute">background-color</span>: <span class="hljs-number">#2563eb</span>;
+    <span class="hljs-attribute">color</span>: white;
+    <span class="hljs-attribute">padding</span>: <span class="hljs-number">10px</span> <span class="hljs-number">24px</span>;
+    <span class="hljs-attribute">border-radius</span>: <span class="hljs-number">8px</span>;
+}</code></pre></div><div class="code-block"><div class="code-header"><span class="code-lang">html</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-html"><span class="hljs-comment">&lt;!-- Utility-first: özellik odaklı class&#x27;lar --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;bg-blue-600 text-white px-6 py-2 rounded-lg&quot;</span>&gt;</span></code></pre></div><p><strong>Avantajları:</strong> CSS dosyası büyümez (class zaten var), isim çakışması olmaz, hızlı prototipleme.
+<strong>Dezavantajları:</strong> HTML uzar ve karmaşıklaşır, class isimleri ezberlenmeli, ekip içinde tutarlılık zor.</p>
+<p><strong>Framework seçim kriterleri:</strong></p>
+<ol>
+<li><strong>Proje büyüklüğü:</strong> Küçük projede framework gereksiz olabilir, büyük projede zaman kazandırır.</li>
+<li><strong>Ekip deneyimi:</strong> Bootstrap&#39;i herkes bilir; Tailwind öğrenme gerektirir.</li>
+<li><strong>Tasarım özgünlüğü:</strong> Bootstrap siteler birbirine benzer; Tailwind özgün tasarıma izin verir.</li>
+<li><strong>Performans:</strong> Tailwind build aracı ile kullanılmayan class&#39;ları temizler (purge); Bootstrap daha ağırdır.</li>
+</ol>
+<p><strong>Blog projemiz:</strong> Sıfırdan CSS yazmayı öğrenmek bu dersin amacıdır. Framework&#39;ler pratikte zaman kazandırır ama temeli bilmeden framework kullanmak yüzeysel bilgi oluşturur. NMS247&#39;de Tailwind veya Bootstrap ile çalışmaya devam edilebilir (MDN, 2025c).</p>
+<h4>Örnek Kod</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">html</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-html"><span class="hljs-comment">&lt;!-- Tailwind ile blog navbar (tek HTML dosyasında) --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">nav</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;flex justify-between items-center px-4 py-3 bg-white shadow&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;/&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-xl font-bold text-blue-800&quot;</span>&gt;</span>Blog Adım<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">ul</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;flex gap-4&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;/&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-gray-700 hover:text-blue-600 font-medium&quot;</span>&gt;</span>Ana Sayfa<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;/hakkimda&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-gray-700 hover:text-blue-600&quot;</span>&gt;</span>Hakkımda<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;/iletisim&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;text-gray-700 hover:text-blue-600&quot;</span>&gt;</span>İletişim<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">nav</span>&gt;</span></code></pre></div><hr>
+<h3>Özet</h3>
+<p>Bu hafta iki önemli konu işledik. İlk olarak JavaScript ile form doğrulamayı güçlendirdik: email regex, uzunluk kontrolü, anlık geri bildirim ve görsel hata vurgulama. İkinci olarak CSS framework dünyasına giriş yaptık: Bootstrap (bileşen tabanlı) ve Tailwind (utility tabanlı) yaklaşımlarını karşılaştırdık. Sıfırdan CSS yazmanın önemini ve framework&#39;lerin zaman kazandırma avantajını tartıştık.</p>
+<p><strong>Bir sonraki hafta:</strong> Mini proje haftası. Tüm CSS ve JS bilgimizi birleştirerek responsive blog tasarımını kodlayacak, interaktif öğeler (karanlık mod, hamburger menü) ekleyecek ve GitHub&#39;a commit edeceğiz.</p>
+<hr>
+<h3>Ek Kaynaklar</h3>
+<ul>
+<li>Bootstrap Dokümantasyon: <a href="https://getbootstrap.com/docs/5.3/getting-started/introduction/">https://getbootstrap.com/docs/5.3/getting-started/introduction/</a></li>
+<li>Tailwind CSS Dokümantasyon: <a href="https://tailwindcss.com/docs/utility-first">https://tailwindcss.com/docs/utility-first</a></li>
+<li>Regex Test Aracı: <a href="https://regex101.com">https://regex101.com</a></li>
+</ul>
+<hr>
+<h3>Kaynakça</h3>
+<p>Mozilla Developer Network [MDN]. (2025a). Regular expressions. <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions">https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions</a></p>
+<p>Mozilla Developer Network [MDN]. (2025b). CSS frameworks. <a href="https://developer.mozilla.org/en-US/docs/Learn/CSS/First_steps/Organizing">https://developer.mozilla.org/en-US/docs/Learn/CSS/First_steps/Organizing</a></p>
+<p>Mozilla Developer Network [MDN]. (2025c). Client-side form validation. <a href="https://developer.mozilla.org/en-US/docs/Learn/Forms/Form_validation">https://developer.mozilla.org/en-US/docs/Learn/Forms/Form_validation</a></p>
+<p>W3Schools. (t.y.-a). JavaScript form validation. <a href="https://www.w3schools.com/js/js_validation.asp">https://www.w3schools.com/js/js_validation.asp</a></p>
+<p>W3Schools. (t.y.-b). Bootstrap 5 tutorial. <a href="https://www.w3schools.com/bootstrap5/index.php">https://www.w3schools.com/bootstrap5/index.php</a></p>
+<hr>
+<h3>Çalışma Soruları</h3>
+<p><strong>S1 (Çoktan Seçmeli):</strong> <code>/^[^\s@]+@[^\s@]+\.[^\s@]+$/</code> regex&#39;i aşağıdakilerden hangisini geçerli <strong><em>kabul etmez</em></strong>?</p>
+<div class="choice-list"><div class="choice-item">a) <a href="mailto:ufuk@email.com">ufuk@email.com</a></div><div class="choice-item">b) <a href="mailto:test@domain.org">test@domain.org</a></div><div class="choice-item">c) <a href="mailto:kullanici@site.co.tr">kullanici@site.co.tr</a></div><div class="choice-item">d) ad <a href="mailto:soyad@email.com">soyad@email.com</a></div><div class="choice-item">e) <a href="mailto:info@test.net">info@test.net</a></div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> d — Regex&#39;te <code>[^\s@]+</code> kalıbı boşluk karakteri (<code>\s</code>) kabul etmez. &quot;ad soyad&quot; içinde boşluk olduğu için eşleşme başarısız olur.</p></div></div>
+<hr>
+<p><strong>S2 (Boşluk Doldurma):</strong> Bootstrap ______ tabanlı, Tailwind ise ______ tabanlı bir CSS framework&#39;tür.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> bileşen (component), utility (yardımcı sınıf)</p></div></div>
+<hr>
+<p><strong>S3 (Doğru/Yanlış):</strong> CSS framework kullanmak, CSS temellerini bilmeyi gereksiz kılar.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Yanlış. Framework&#39;ler temelin üzerine inşa edilen araçlardır. Temel CSS bilgisi olmadan framework özelleştirmesi, hata ayıklama ve performans optimizasyonu yapılamaz. Ayrıca framework&#39;lerin ürettiği CSS&#39;i anlamak temel bilgi gerektirir.</p></div></div>
+<hr>
+<p><strong>S4 (Çoktan Seçmeli):</strong> Tailwind CSS&#39;te <code>px-4 py-2</code> class&#39;ları ne yapar?</p>
+<div class="choice-list"><div class="choice-item">a) Genişlik 4px, yükseklik 2px</div><div class="choice-item">b) Font boyutu 4, satır yüksekliği 2</div><div class="choice-item">c) Yatay padding 1rem, dikey padding 0.5rem</div><div class="choice-item">d) Margin 4px üst, 2px alt</div><div class="choice-item">e) Border kalınlığı 4px, radius 2px</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> c — Tailwind&#39;de <code>px</code> = padding-left + padding-right (yatay), <code>py</code> = padding-top + padding-bottom (dikey). Sayılar Tailwind&#39;in spacing ölçeğine göre: 4 = 1rem (16px), 2 = 0.5rem (8px).</p></div></div>
+<hr>
+<p><strong>S5 (Kısa Cevap):</strong> İstemci tarafı (JavaScript) form doğrulama tek başına yeterli midir? Neden?</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Hayır, yeterli değildir. JavaScript doğrulama kullanıcı deneyimini iyileştirir (anlık geri bildirim) ancak güvenlik sağlamaz. Kullanıcı tarayıcıda JavaScript&#39;i devre dışı bırakabilir veya DevTools ile doğrulamayı atlayabilir. Bu nedenle sunucu tarafında da doğrulama yapılmalıdır. NMS269&#39;da PHP ile sunucu tarafı doğrulama öğrenilecektir.</p></div></div>
+</article>
+    <div class="week-nav"><a href="W11.html" class="week-nav-link">&larr; W11: Olay yönetimi: addEventListener, click, submit</a><a href="W13.html" class="week-nav-link">W13: Mini proje: responsive blog tasarım + kodlama &rarr;</a></div>
+</main>
+
+<script>
+// Theme
+function toggleTheme(){var d=document.documentElement.classList.toggle('dark');document.documentElement.classList.toggle('light',!d);localStorage.setItem('ocw-theme',d?'dark':'light');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)}
+(function(){var d=document.documentElement.classList.contains('dark');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)})();
+
+// Zoom — CSS zoom property, 80%-200%, step 20%
+var _z=parseInt(localStorage.getItem('ocw-zoom')||'100',10);
+function applyZoom(){var m=document.getElementById('content-area');if(!m)return;m.style.zoom=(_z/100);var l=document.getElementById('zoom-level');if(l)l.textContent=_z+'%'}
+function zoomIn(){_z=Math.min(200,_z+20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomOut(){_z=Math.max(80,_z-20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomReset(){_z=100;localStorage.setItem('ocw-zoom','100');applyZoom()}
+applyZoom();
+
+// Copy code
+function copyCode(btn){try{var c=btn.closest('.code-block').querySelector('code');navigator.clipboard.writeText(c.textContent).then(function(){btn.textContent='Kopyalandi';setTimeout(function(){btn.innerHTML='<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala'},1200)})}catch(e){}}
+
+// Sidebar toggle
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebar-overlay').classList.toggle('hidden')}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.add('hidden')}
+
+// Search
+var _si=null;
+function loadSearchIndex(cb){
+    if(_si)return cb(_si);
+    var depth=document.querySelector('meta[name="depth"]');
+    var prefix=(depth&&depth.content==='1')?'../':'';
+    var s=document.createElement('script');
+    s.src=prefix+'search-index.js';
+    s.onload=function(){_si=window.SEARCH_INDEX;cb(_si)};
+    document.head.appendChild(s);
+}
+function doSearch(q){
+    var box=document.getElementById('search-results');
+    if(!q||q.length<2){box.classList.add('hidden');return}
+    loadSearchIndex(function(idx){
+        var terms=q.toLowerCase().split(/\s+/);
+        var hits=idx.filter(function(item){
+            var hay=(item.code+' '+item.week+' '+item.title+' '+item.text).toLowerCase();
+            return terms.every(function(t){return hay.indexOf(t)!==-1});
+        }).slice(0,12);
+        if(!hits.length){box.innerHTML='<div class="search-empty">Sonuç bulunamadı</div>';box.classList.remove('hidden');return}
+        box.innerHTML=hits.map(function(h){
+            return '<a href="'+h.url+'" class="search-hit" onclick="closeSearch()"><span class="search-hit-badge">'+h.code+' W'+h.week+'</span><span class="search-hit-title">'+h.title+'</span><span class="search-hit-text">'+h.text.substring(0,100)+'...</span></a>'
+        }).join('');
+        box.classList.remove('hidden');
+    });
+}
+function closeSearch(){document.getElementById('search-results').classList.add('hidden');document.getElementById('search-input').value=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSearch();if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();document.getElementById('search-input').focus()}});
+</script>
+</body>
+</html>

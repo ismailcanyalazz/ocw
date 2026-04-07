@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="tr" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="depth" content="1">
+<title>NMS239 W03 — Nallıhan MYO OCW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>(function(){var t=localStorage.getItem('ocw-theme');if(t==='dark')document.documentElement.classList.replace('light','dark')})()</script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased">
+
+<header class="header print:hidden">
+    <button type="button" class="hamburger lg:hidden" onclick="toggleSidebar()" aria-label="Menü aç/kapat"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="../index.html" class="header-brand"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Nallıhan MYO <small>OCW</small></span></a>
+
+    <div class="search-wrap">
+        <div class="search-box">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Ders notlarında ara... (Ctrl+K)" autocomplete="off" oninput="doSearch(this.value)">
+        </div>
+        <div id="search-results" class="search-results hidden"></div>
+    </div>
+
+    <div class="header-tools">
+        <button type="button" onclick="toggleTheme()" aria-label="Tema değiştir">
+            <span id="icon-sun" class="hidden"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span><span id="icon-moon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></span>
+        </button>
+        <div class="zoom-group">
+            <button type="button" onclick="zoomOut()" aria-label="Küçült" class="font-mono font-bold">&minus;</button>
+            <span id="zoom-level" class="zoom-label" onclick="zoomReset()" title="Sıfırla">100%</span>
+            <button type="button" onclick="zoomIn()" aria-label="Büyüt" class="font-mono font-bold">+</button>
+        </div>
+        <button type="button" onclick="window.print()" aria-label="Yazdır"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
+    </div>
+</header>
+
+<div id="sidebar-overlay" class="sidebar-overlay hidden" onclick="closeSidebar()"></div>
+<aside class="sidebar print:hidden" id="sidebar" role="navigation" aria-label="Ders navigasyonu">
+    <div class="sidebar-inner">
+        <a href="../index.html" class="sidebar-home"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Tüm Dersler</span></a><div class="sidebar-semester">1. Dönem</div><a href="../NBP119/index.html" class="sidebar-course">NBP119 <span class="sidebar-cname">Web Tasarım Temelleri</span></a><div class="sidebar-semester">2. Dönem</div><a href="../NBP124/index.html" class="sidebar-course">NBP124 <span class="sidebar-cname">Veri Tabanı Yönetim Sistemleri</span></a><a href="../NBP134/index.html" class="sidebar-course">NBP134 <span class="sidebar-cname">Web Arayüz Tasarımı ve Programlama</span></a><div class="sidebar-semester">3. Dönem</div><a href="../NMS239/index.html" class="sidebar-course active">NMS239 <span class="sidebar-cname">Veri Tabanı Uygulamaları</span></a><div class="sidebar-weeks"><a href="W01.html" class="sidebar-week " onclick="closeSidebar()">W01 <span>Tekrar: temel VT kavramları, CRUD</span></a><a href="W02.html" class="sidebar-week " onclick="closeSidebar()">W02 <span>Normalizasyon: 1NF, 2NF, 3NF</span></a><a href="W03.html" class="sidebar-week active" onclick="closeSidebar()">W03 <span>Stored procedure, indeksler</span></a><a href="W04.html" class="sidebar-week " onclick="closeSidebar()">W04 <span>Triggers, cursors</span></a><a href="W05.html" class="sidebar-week " onclick="closeSidebar()">W05 <span>VT güvenliği: GRANT, REVOKE, SQL Injection</span></a><a href="W06.html" class="sidebar-week " onclick="closeSidebar()">W06 <span>Bağlantılı katman: PHP PDO ile DB bağlantısı</span></a><a href="W07.html" class="sidebar-week " onclick="closeSidebar()">W07 <span>Bağlantısız katman, transaction, ACID</span></a><a href="W08.html" class="sidebar-week exam" onclick="closeSidebar()">W08 <span>ARA SINAV</span></a><a href="W09.html" class="sidebar-week " onclick="closeSidebar()">W09 <span>Gelişmiş VT nesneleri: VIEW, CTE</span></a><a href="W10.html" class="sidebar-week " onclick="closeSidebar()">W10 <span>İstemci taraf: Windows Form + DB</span></a><a href="W11.html" class="sidebar-week " onclick="closeSidebar()">W11 <span>Hata yönetimi, parameterized query</span></a><a href="W12.html" class="sidebar-week " onclick="closeSidebar()">W12 <span>Web'de VT: PHP+MySQL (PDO ile CRUD)</span></a><a href="W13.html" class="sidebar-week " onclick="closeSidebar()">W13 <span>XML, JSON işleme</span></a><a href="W14.html" class="sidebar-week " onclick="closeSidebar()">W14 <span>Proje: blog backend entegrasyonu</span></a></div><a href="../NMS247/index.html" class="sidebar-course">NMS247 <span class="sidebar-cname">İstemci Tabanlı Web Programlama</span></a><a href="../NMS269/index.html" class="sidebar-course">NMS269 <span class="sidebar-cname">Sunucu Tarafı Web Programlama</span></a></div></aside>
+
+<main class="main-content" id="content-area">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Ana Sayfa</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <a href="index.html">NMS239</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <span>W03</span></nav>
+    <article class="article-content"><h1>NMS239 — Veri Tabanı Uygulamaları</h1>
+<h2>W03: Stored Procedure, İndeksler</h2>
+<h3>Giriş</h3>
+<p>Geçen hafta normalizasyon kurallarıyla veri tabanı tasarımını iyileştirdik. Bu hafta iki güçlü veri tabanı nesnesini öğreniyoruz: stored procedure ve indeksler. Stored procedure, sık kullanılan SQL komutlarını bir paket halinde sunucuda saklayarak tekrar kullanılabilir hale getirir. İndeksler ise sorgu performansını dramatik şekilde artırır — ancak her şeyin bir maliyeti vardır. Blog projemiz için <code>getPostsByCategory</code> stored procedure&#39;ünü yazacağız.</p>
+<p><strong>Kazanılacak kavramlar:</strong> Stored procedure, parametre (IN, OUT, INOUT), DELIMITER, CALL, DROP PROCEDURE, indeks (INDEX), CREATE INDEX, performans etkisi, B-tree, EXPLAIN, avantaj/dezavantaj.</p>
+<p><strong>Ünitenin ilerleyişi:</strong> Önce stored procedure oluşturma ve çağırma yöntemini öğrenecek, ardından indeks kavramını ve performans etkisini inceleyecek ve blog için stored procedure yazacağız.</p>
+<hr>
+<h3>D1: Stored Procedure Oluşturur, Parametre Alır ve Çağırır</h3>
+<h4>Giriş</h4>
+<p>Bir SQL sorgusunu her seferinde yeniden yazmak yerine, sunucu tarafında saklayıp isimle çağırabilseydik? Stored procedure tam olarak bunu yapar. Programlama dillerindeki fonksiyonlara benzer: bir ismi vardır, parametre alabilir ve bir dizi SQL komutunu çalıştırır.</p>
+<h4>Konu Anlatımı</h4>
+<p>Stored procedure (saklı yordam), veri tabanı sunucusunda derlenerek saklanan SQL komut bloğudur. Avantajları (Elmasri ve Navathe, 2015):</p>
+<ol>
+<li><strong>Tekrar kullanılabilirlik:</strong> Aynı sorguyu her seferinde yazmak yerine <code>CALL prosedur_adi()</code> ile çağırırsınız.</li>
+<li><strong>Performans:</strong> Sunucu prosedürü bir kez derler ve sonraki çağrılarda daha hızlı çalıştırır.</li>
+<li><strong>Güvenlik:</strong> Kullanıcılara doğrudan tablo erişimi vermek yerine prosedür üzerinden kontrollü erişim sağlanır.</li>
+<li><strong>Bakım kolaylığı:</strong> İş mantığı tek yerde toplanır; değişiklik gerektiğinde yalnızca prosedür güncellenir.</li>
+</ol>
+<p><strong>Söz dizimi:</strong></p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql">DELIMITER <span class="hljs-operator">/</span><span class="hljs-operator">/</span>
+<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">PROCEDURE</span> prosedur_adi (<span class="hljs-keyword">IN</span> parametre1 VERİ_TİPİ, <span class="hljs-keyword">OUT</span> parametre2 VERİ_TİPİ)
+<span class="hljs-keyword">BEGIN</span>
+    <span class="hljs-comment">-- SQL komutları</span>
+<span class="hljs-keyword">END</span> <span class="hljs-operator">/</span><span class="hljs-operator">/</span>
+DELIMITER ;</code></pre></div><p><strong>DELIMITER:</strong> MySQL&#39;de komut ayırıcı varsayılan olarak <code>;</code> karakteridir. Prosedür gövdesinde de <code>;</code> kullandığımız için, geçici olarak ayırıcıyı <code>//</code> olarak değiştiririz. Prosedür tanımı bittikten sonra tekrar <code>;</code> yapılır.</p>
+<p><strong>Parametre türleri:</strong></p>
+<ul>
+<li><code>IN</code>: Prosedüre dışarıdan değer gönderir (varsayılan).</li>
+<li><code>OUT</code>: Prosedürden dışarıya değer döndürür.</li>
+<li><code>INOUT</code>: Hem giriş hem çıkış parametresi olarak çalışır.</li>
+</ul>
+<p><strong>Çağırma:</strong> <code>CALL prosedur_adi(deger1, @degisken);</code></p>
+<p><strong>Silme:</strong> <code>DROP PROCEDURE IF EXISTS prosedur_adi;</code> (Ramakrishnan ve Gehrke, 2003).</p>
+<h4>Örnek Kod</h4>
+<p>Temel stored procedure örnekleri:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql">USE blog_db;
+
+<span class="hljs-comment">-- ═══ Basit prosedür: parametresiz ═══</span>
+DELIMITER <span class="hljs-operator">/</span><span class="hljs-operator">/</span>
+<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">PROCEDURE</span> tumYazilariGetir()
+<span class="hljs-keyword">BEGIN</span>
+    <span class="hljs-keyword">SELECT</span> y.id, y.baslik, k.ad <span class="hljs-keyword">AS</span> yazar, kat.kategori_adi, y.tarih, y.durum
+    <span class="hljs-keyword">FROM</span> yazilar y
+    <span class="hljs-keyword">INNER</span> <span class="hljs-keyword">JOIN</span> kullanicilar k <span class="hljs-keyword">ON</span> y.yazar_id <span class="hljs-operator">=</span> k.id
+    <span class="hljs-keyword">INNER</span> <span class="hljs-keyword">JOIN</span> kategoriler kat <span class="hljs-keyword">ON</span> y.kategori_id <span class="hljs-operator">=</span> kat.id
+    <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> y.tarih <span class="hljs-keyword">DESC</span>;
+<span class="hljs-keyword">END</span> <span class="hljs-operator">/</span><span class="hljs-operator">/</span>
+DELIMITER ;
+
+<span class="hljs-comment">-- Çağır</span>
+<span class="hljs-keyword">CALL</span> tumYazilariGetir();
+
+<span class="hljs-comment">-- ═══ IN parametreli prosedür ═══</span>
+DELIMITER <span class="hljs-operator">/</span><span class="hljs-operator">/</span>
+<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">PROCEDURE</span> yazilariDurumaGoreGetir(<span class="hljs-keyword">IN</span> p_durum <span class="hljs-type">VARCHAR</span>(<span class="hljs-number">20</span>))
+<span class="hljs-keyword">BEGIN</span>
+    <span class="hljs-keyword">SELECT</span> baslik, tarih, durum
+    <span class="hljs-keyword">FROM</span> yazilar
+    <span class="hljs-keyword">WHERE</span> durum <span class="hljs-operator">=</span> p_durum
+    <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> tarih <span class="hljs-keyword">DESC</span>;
+<span class="hljs-keyword">END</span> <span class="hljs-operator">/</span><span class="hljs-operator">/</span>
+DELIMITER ;
+
+<span class="hljs-comment">-- Çağır</span>
+<span class="hljs-keyword">CALL</span> yazilariDurumaGoreGetir(<span class="hljs-string">&#x27;yayinda&#x27;</span>);
+<span class="hljs-keyword">CALL</span> yazilariDurumaGoreGetir(<span class="hljs-string">&#x27;taslak&#x27;</span>);
+
+<span class="hljs-comment">-- ═══ OUT parametreli prosedür ═══</span>
+DELIMITER <span class="hljs-operator">/</span><span class="hljs-operator">/</span>
+<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">PROCEDURE</span> yaziSayisiniGetir(<span class="hljs-keyword">OUT</span> p_toplam <span class="hljs-type">INT</span>)
+<span class="hljs-keyword">BEGIN</span>
+    <span class="hljs-keyword">SELECT</span> <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">INTO</span> p_toplam <span class="hljs-keyword">FROM</span> yazilar;
+<span class="hljs-keyword">END</span> <span class="hljs-operator">/</span><span class="hljs-operator">/</span>
+DELIMITER ;
+
+<span class="hljs-comment">-- Çağır</span>
+<span class="hljs-keyword">CALL</span> yaziSayisiniGetir(<span class="hljs-variable">@sonuc</span>);
+<span class="hljs-keyword">SELECT</span> <span class="hljs-variable">@sonuc</span> <span class="hljs-keyword">AS</span> toplam_yazi;</code></pre></div><hr>
+<h3>D2: Index Kavramını, Performans Etkisini ve Dezavantajlarını Açıklar</h3>
+<h4>Giriş</h4>
+<p>Bir kütüphanede kitap aramak için tüm rafları baştan sona taramak yerine katalog kartlarını kullanırsınız. Veri tabanında indeks tam olarak bu katalog kartı işlevini görür. İndeks, belirli sütunlardaki değerlere hızlı erişim sağlayan bir veri yapısıdır.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong>İndeks nedir?</strong> Tablodaki bir veya birden fazla sütun için oluşturulan, sorguları hızlandıran ayrı bir veri yapısıdır. MySQL&#39;de varsayılan indeks yapısı B-tree&#39;dir (Balanced Tree) (W3Schools, t.y.-a).</p>
+<p><strong>İndeks türleri:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tür</th>
+<th>Açıklama</th>
+<th>Örnek</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PRIMARY KEY</td>
+<td>Otomatik indeks oluşturur</td>
+<td><code>id INT AUTO_INCREMENT PRIMARY KEY</code></td>
+</tr>
+<tr>
+<td>UNIQUE</td>
+<td>Benzersiz değerler için indeks</td>
+<td><code>email VARCHAR(100) UNIQUE</code></td>
+</tr>
+<tr>
+<td>INDEX (standart)</td>
+<td>Genel amaçlı indeks</td>
+<td><code>CREATE INDEX idx_tarih ON yazilar(tarih)</code></td>
+</tr>
+<tr>
+<td>COMPOSITE</td>
+<td>Birden fazla sütun için tek indeks</td>
+<td><code>CREATE INDEX idx_yazar_durum ON yazilar(yazar_id, durum)</code></td>
+</tr>
+</tbody></table>
+<p><strong>Avantajları:</strong></p>
+<ul>
+<li>SELECT sorgularını dramatik şekilde hızlandırır (özellikle WHERE, ORDER BY, JOIN).</li>
+<li>Büyük tablolarda (binlerce/milyonlarca kayıt) fark çok belirgindir.</li>
+</ul>
+<p><strong>Dezavantajları:</strong></p>
+<ul>
+<li>INSERT, UPDATE, DELETE işlemlerini yavaşlatır çünkü indeks de güncellenmeli.</li>
+<li>Ek disk alanı kullanır.</li>
+<li>Çok fazla indeks, yazma performansını ciddi şekilde düşürür.</li>
+</ul>
+<p><strong>Ne zaman indeks oluşturulmalı?</strong> (Ramakrishnan ve Gehrke, 2003):</p>
+<ul>
+<li>WHERE koşulunda sık kullanılan sütunlar.</li>
+<li>JOIN koşulundaki FK sütunları.</li>
+<li>ORDER BY ile sık sıralanan sütunlar.</li>
+<li>Çok az farklı değeri olan sütunlarda (boolean, durum) indeks etkisi düşüktür.</li>
+</ul>
+<p><strong>EXPLAIN komutu:</strong> Bir sorgunun indeks kullanıp kullanmadığını gösterir. Performans analizi için temel araçtır.</p>
+<h4>Örnek Kod</h4>
+<p>Blog DB&#39;sinde indeks oluşturma ve performans analizi:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql">USE blog_db;
+
+<span class="hljs-comment">-- ═══ Mevcut indeksleri kontrol et ═══</span>
+<span class="hljs-keyword">SHOW</span> INDEX <span class="hljs-keyword">FROM</span> yazilar;
+<span class="hljs-comment">-- PK (id) ve FK&#x27;lar (yazar_id, kategori_id) otomatik indekslenmiştir</span>
+
+<span class="hljs-comment">-- ═══ Yeni indeksler oluştur ═══</span>
+
+<span class="hljs-comment">-- Yazı durumuna göre sık filtreleme yapılıyor</span>
+<span class="hljs-keyword">CREATE</span> INDEX idx_yazilar_durum <span class="hljs-keyword">ON</span> yazilar(durum);
+
+<span class="hljs-comment">-- Tarihe göre sık sıralama yapılıyor</span>
+<span class="hljs-keyword">CREATE</span> INDEX idx_yazilar_tarih <span class="hljs-keyword">ON</span> yazilar(tarih);
+
+<span class="hljs-comment">-- Yorum onay durumuna göre filtreleme</span>
+<span class="hljs-keyword">CREATE</span> INDEX idx_yorumlar_onay <span class="hljs-keyword">ON</span> yorumlar(onay_durumu);
+
+<span class="hljs-comment">-- Composite index: kategori + durum birlikte sorgulanıyor</span>
+<span class="hljs-keyword">CREATE</span> INDEX idx_yazilar_kategori_durum <span class="hljs-keyword">ON</span> yazilar(kategori_id, durum);
+
+<span class="hljs-comment">-- ═══ EXPLAIN ile sorgu analizi ═══</span>
+
+<span class="hljs-comment">-- İndeks OLMADAN (full table scan)</span>
+<span class="hljs-comment">-- EXPLAIN SELECT * FROM yazilar WHERE baslik LIKE &#x27;%HTML%&#x27;;</span>
+<span class="hljs-comment">-- type: ALL (tüm tablo taranır)</span>
+
+<span class="hljs-comment">-- İndeks İLE</span>
+EXPLAIN <span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">FROM</span> yazilar <span class="hljs-keyword">WHERE</span> durum <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;yayinda&#x27;</span>;
+<span class="hljs-comment">-- type: ref (indeks kullanılır)</span>
+
+EXPLAIN <span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">FROM</span> yazilar <span class="hljs-keyword">WHERE</span> kategori_id <span class="hljs-operator">=</span> <span class="hljs-number">1</span> <span class="hljs-keyword">AND</span> durum <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;yayinda&#x27;</span>;
+<span class="hljs-comment">-- Composite index kullanılır</span>
+
+<span class="hljs-comment">-- ═══ İndeks silme ═══</span>
+<span class="hljs-comment">-- DROP INDEX idx_yazilar_durum ON yazilar;</span></code></pre></div><hr>
+<h3>D3: Blog İçin &#39;getPostsByCategory&#39; Stored Procedure Yazar</h3>
+<h4>Giriş</h4>
+<p>Öğrendiğimiz stored procedure ve indeks kavramlarını blog projemizde pratiğe döküyoruz. Blog&#39;un en sık yapılan sorgularından biri, belirli bir kategorideki yazıları listelemektir. Bu sorguyu stored procedure ile paketleyeceğiz.</p>
+<h4>Konu Anlatımı</h4>
+<p><code>getPostsByCategory</code> prosedürü şu gereksinimleri karşılamalıdır:</p>
+<ul>
+<li>Parametre olarak kategori ID&#39;si almalı.</li>
+<li>Yalnızca yayında olan yazıları döndürmeli.</li>
+<li>Yazı başlığı, yazar adı, tarih ve kategori adı bilgilerini içermeli.</li>
+<li>Tarihe göre en yeniden eskiye sıralanmalı.</li>
+<li>Opsiyonel olarak limit parametresi alabilmeli.</li>
+</ul>
+<p>Prosedür içinde değişken tanımlama <code>DECLARE</code> ile yapılır. Koşullu ifadeler <code>IF...THEN...END IF</code> ile yazılır. Bu özellikler, prosedürlere programlama gücü katar (W3Schools, t.y.-b).</p>
+<h4>Örnek Kod</h4>
+<p>Blog stored procedure&#39;leri:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql">USE blog_db;
+
+<span class="hljs-comment">-- ═══ getPostsByCategory: Kategoriye göre yazıları getir ═══</span>
+<span class="hljs-keyword">DROP</span> <span class="hljs-keyword">PROCEDURE</span> IF <span class="hljs-keyword">EXISTS</span> getPostsByCategory;
+
+DELIMITER <span class="hljs-operator">/</span><span class="hljs-operator">/</span>
+<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">PROCEDURE</span> getPostsByCategory(
+    <span class="hljs-keyword">IN</span> p_kategori_id <span class="hljs-type">INT</span>,
+    <span class="hljs-keyword">IN</span> p_limit <span class="hljs-type">INT</span>
+)
+<span class="hljs-keyword">BEGIN</span>
+    <span class="hljs-comment">-- Limit belirtilmemişse varsayılan 10</span>
+    IF p_limit <span class="hljs-keyword">IS</span> <span class="hljs-keyword">NULL</span> <span class="hljs-keyword">OR</span> p_limit <span class="hljs-operator">&lt;=</span> <span class="hljs-number">0</span> <span class="hljs-keyword">THEN</span>
+        <span class="hljs-keyword">SET</span> p_limit <span class="hljs-operator">=</span> <span class="hljs-number">10</span>;
+    <span class="hljs-keyword">END</span> IF;
+
+    <span class="hljs-keyword">SELECT</span>
+        y.id,
+        y.baslik,
+        CONCAT(k.ad, <span class="hljs-string">&#x27; &#x27;</span>, k.soyad) <span class="hljs-keyword">AS</span> yazar,
+        kat.kategori_adi <span class="hljs-keyword">AS</span> kategori,
+        y.tarih,
+        y.durum,
+        <span class="hljs-keyword">LEFT</span>(y.icerik, <span class="hljs-number">150</span>) <span class="hljs-keyword">AS</span> ozet
+    <span class="hljs-keyword">FROM</span> yazilar y
+    <span class="hljs-keyword">INNER</span> <span class="hljs-keyword">JOIN</span> kullanicilar k <span class="hljs-keyword">ON</span> y.yazar_id <span class="hljs-operator">=</span> k.id
+    <span class="hljs-keyword">INNER</span> <span class="hljs-keyword">JOIN</span> kategoriler kat <span class="hljs-keyword">ON</span> y.kategori_id <span class="hljs-operator">=</span> kat.id
+    <span class="hljs-keyword">WHERE</span> y.kategori_id <span class="hljs-operator">=</span> p_kategori_id
+      <span class="hljs-keyword">AND</span> y.durum <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;yayinda&#x27;</span>
+    <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> y.tarih <span class="hljs-keyword">DESC</span>
+    LIMIT p_limit;
+<span class="hljs-keyword">END</span> <span class="hljs-operator">/</span><span class="hljs-operator">/</span>
+DELIMITER ;
+
+<span class="hljs-comment">-- Çağır: CSS kategorisi (id=2), en fazla 5 yazı</span>
+<span class="hljs-keyword">CALL</span> getPostsByCategory(<span class="hljs-number">2</span>, <span class="hljs-number">5</span>);
+
+<span class="hljs-comment">-- Çağır: HTML kategorisi (id=1), varsayılan limit</span>
+<span class="hljs-keyword">CALL</span> getPostsByCategory(<span class="hljs-number">1</span>, <span class="hljs-keyword">NULL</span>);
+
+<span class="hljs-comment">-- ═══ getRecentPosts: Son N yazıyı getir ═══</span>
+<span class="hljs-keyword">DROP</span> <span class="hljs-keyword">PROCEDURE</span> IF <span class="hljs-keyword">EXISTS</span> getRecentPosts;
+
+DELIMITER <span class="hljs-operator">/</span><span class="hljs-operator">/</span>
+<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">PROCEDURE</span> getRecentPosts(<span class="hljs-keyword">IN</span> p_adet <span class="hljs-type">INT</span>)
+<span class="hljs-keyword">BEGIN</span>
+    <span class="hljs-keyword">SELECT</span>
+        y.id,
+        y.baslik,
+        CONCAT(k.ad, <span class="hljs-string">&#x27; &#x27;</span>, k.soyad) <span class="hljs-keyword">AS</span> yazar,
+        kat.kategori_adi <span class="hljs-keyword">AS</span> kategori,
+        y.tarih
+    <span class="hljs-keyword">FROM</span> yazilar y
+    <span class="hljs-keyword">INNER</span> <span class="hljs-keyword">JOIN</span> kullanicilar k <span class="hljs-keyword">ON</span> y.yazar_id <span class="hljs-operator">=</span> k.id
+    <span class="hljs-keyword">INNER</span> <span class="hljs-keyword">JOIN</span> kategoriler kat <span class="hljs-keyword">ON</span> y.kategori_id <span class="hljs-operator">=</span> kat.id
+    <span class="hljs-keyword">WHERE</span> y.durum <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;yayinda&#x27;</span>
+    <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> y.tarih <span class="hljs-keyword">DESC</span>
+    LIMIT p_adet;
+<span class="hljs-keyword">END</span> <span class="hljs-operator">/</span><span class="hljs-operator">/</span>
+DELIMITER ;
+
+<span class="hljs-comment">-- Çağır: son 6 yazı (blog ana sayfası için)</span>
+<span class="hljs-keyword">CALL</span> getRecentPosts(<span class="hljs-number">6</span>);
+
+<span class="hljs-comment">-- ═══ getBlogStats: Blog istatistikleri (OUT parametreleri) ═══</span>
+<span class="hljs-keyword">DROP</span> <span class="hljs-keyword">PROCEDURE</span> IF <span class="hljs-keyword">EXISTS</span> getBlogStats;
+
+DELIMITER <span class="hljs-operator">/</span><span class="hljs-operator">/</span>
+<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">PROCEDURE</span> getBlogStats(
+    <span class="hljs-keyword">OUT</span> p_yazi_sayisi <span class="hljs-type">INT</span>,
+    <span class="hljs-keyword">OUT</span> p_yorum_sayisi <span class="hljs-type">INT</span>,
+    <span class="hljs-keyword">OUT</span> p_kategori_sayisi <span class="hljs-type">INT</span>
+)
+<span class="hljs-keyword">BEGIN</span>
+    <span class="hljs-keyword">SELECT</span> <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">INTO</span> p_yazi_sayisi <span class="hljs-keyword">FROM</span> yazilar <span class="hljs-keyword">WHERE</span> durum <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;yayinda&#x27;</span>;
+    <span class="hljs-keyword">SELECT</span> <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">INTO</span> p_yorum_sayisi <span class="hljs-keyword">FROM</span> yorumlar <span class="hljs-keyword">WHERE</span> onay_durumu <span class="hljs-operator">=</span> <span class="hljs-literal">TRUE</span>;
+    <span class="hljs-keyword">SELECT</span> <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">INTO</span> p_kategori_sayisi <span class="hljs-keyword">FROM</span> kategoriler;
+<span class="hljs-keyword">END</span> <span class="hljs-operator">/</span><span class="hljs-operator">/</span>
+DELIMITER ;
+
+<span class="hljs-comment">-- Çağır</span>
+<span class="hljs-keyword">CALL</span> getBlogStats(<span class="hljs-variable">@yazilar</span>, <span class="hljs-variable">@yorumlar</span>, <span class="hljs-variable">@kategoriler</span>);
+<span class="hljs-keyword">SELECT</span> <span class="hljs-variable">@yazilar</span> <span class="hljs-keyword">AS</span> yazi_sayisi,
+       <span class="hljs-variable">@yorumlar</span> <span class="hljs-keyword">AS</span> yorum_sayisi,
+       <span class="hljs-variable">@kategoriler</span> <span class="hljs-keyword">AS</span> kategori_sayisi;
+
+<span class="hljs-comment">-- ═══ Mevcut prosedürleri listele ═══</span>
+<span class="hljs-keyword">SHOW</span> <span class="hljs-keyword">PROCEDURE</span> STATUS <span class="hljs-keyword">WHERE</span> Db <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;blog_db&#x27;</span>;</code></pre></div><hr>
+<h3>Özet</h3>
+<p>Bu hafta iki güçlü veri tabanı nesnesini öğrendik. Stored procedure ile SQL komutlarını paketleyerek tekrar kullanılabilir hale getirdik; parametre türlerini (IN, OUT, INOUT) ve DELIMITER kullanımını kavradık. İndekslerle sorgu performansını artırmanın yollarını, B-tree yapısını ve EXPLAIN komutunu inceledik; indekslerin yazma performansına olan maliyetini de anladık.</p>
+<p>Blog projemiz açısından üç kritik stored procedure yazdık: <code>getPostsByCategory</code> (kategoriye göre yazılar), <code>getRecentPosts</code> (son yazılar) ve <code>getBlogStats</code> (istatistikler). Yazıların durumuna, tarihine ve kategorisine göre indeksler ekleyerek sorgu performansını optimize ettik.</p>
+<p><strong>Bir sonraki hafta:</strong> Trigger ve cursor konularına geçeceğiz. Blog&#39;da &quot;yorum eklenince yorum sayısını güncelle&quot; trigger&#39;ı yazacağız.</p>
+<hr>
+<h3>Ek Kaynaklar</h3>
+<ul>
+<li>MySQL Stored Procedures: <a href="https://dev.mysql.com/doc/refman/8.0/en/stored-routines.html">https://dev.mysql.com/doc/refman/8.0/en/stored-routines.html</a></li>
+<li>MySQL Index Optimization: <a href="https://dev.mysql.com/doc/refman/8.0/en/optimization-indexes.html">https://dev.mysql.com/doc/refman/8.0/en/optimization-indexes.html</a></li>
+<li>EXPLAIN Kullanımı: <a href="https://dev.mysql.com/doc/refman/8.0/en/explain.html">https://dev.mysql.com/doc/refman/8.0/en/explain.html</a></li>
+</ul>
+<hr>
+<h3>Kaynakça</h3>
+<p>Elmasri, R. ve Navathe, S. B. (2015). <em>Fundamentals of database systems</em> (7. baskı). Pearson.</p>
+<p>Ramakrishnan, R. ve Gehrke, J. (2003). <em>Database management systems</em> (3. baskı). McGraw-Hill.</p>
+<p>W3Schools. (t.y.-a). SQL CREATE INDEX. <a href="https://www.w3schools.com/sql/sql_create_index.asp">https://www.w3schools.com/sql/sql_create_index.asp</a></p>
+<p>W3Schools. (t.y.-b). MySQL stored procedures. <a href="https://www.w3schools.com/mysql/mysql_stored_procedures.asp">https://www.w3schools.com/mysql/mysql_stored_procedures.asp</a></p>
+<hr>
+<h3>Çalışma Soruları</h3>
+<p><strong>S1 (Çoktan Seçmeli):</strong> Stored procedure oluştururken DELIMITER komutunun kullanılma nedeni nedir?</p>
+<div class="choice-list"><div class="choice-item">a) Prosedürün çalışma hızını artırmak için</div><div class="choice-item">b) Prosedür gövdesindeki <code>;</code> karakterinin komut sonu olarak yorumlanmasını engellemek için</div><div class="choice-item">c) Prosedüre güvenlik eklemek için</div><div class="choice-item">d) Prosedürü otomatik çalıştırmak için</div><div class="choice-item">e) Prosedürü silmek için</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> b — Prosedür gövdesinde SQL komutları <code>;</code> ile biter. DELIMITER değiştirilmezse MySQL, gövdedeki ilk <code>;</code> karakterinde prosedür tanımını bitmiş sayar.</p></div></div>
+<hr>
+<p><strong>S2 (Boşluk Doldurma):</strong> Bir stored procedure&#39;ün dışarıya değer döndürmesi için parametre türü ______ olmalıdır.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> OUT</p></div></div>
+<hr>
+<p><strong>S3 (Doğru/Yanlış):</strong> İndeks oluşturmak INSERT, UPDATE ve DELETE işlemlerini hızlandırır.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Yanlış. İndeks SELECT sorgularını hızlandırır; ancak INSERT, UPDATE ve DELETE işlemlerini yavaşlatır çünkü her veri değişikliğinde indeks de güncellenmeli.</p></div></div>
+<hr>
+<p><strong>S4 (Çoktan Seçmeli):</strong> Aşağıdakilerden hangisi indeks oluşturmak için uygun bir aday sütun <strong><em>değildir</em></strong>?</p>
+<div class="choice-list"><div class="choice-item">a) WHERE koşulunda sık kullanılan sütun</div><div class="choice-item">b) JOIN koşulundaki FK sütunu</div><div class="choice-item">c) ORDER BY ile sık sıralanan sütun</div><div class="choice-item">d) Yalnızca TRUE/FALSE değeri alan ve çok az farklılık gösteren sütun</div><div class="choice-item">e) Büyük tablolarda benzersiz değerler içeren sütun</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> d — Çok az farklı değeri olan (düşük kardinalite) sütunlarda indeks etkisi düşüktür. Boolean bir sütunda yalnızca iki farklı değer olduğundan, indeks çoğu durumda sorguyu hızlandırmaz.</p></div></div>
+<hr>
+<p><strong>S5 (Kısa Cevap):</strong> EXPLAIN komutu ne işe yarar ve bir sorgunun performansını değerlendirirken hangi bilgiyi sağlar?</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> EXPLAIN komutu, bir SELECT sorgusunun nasıl çalıştırılacağını gösterir. Sorgunun indeks kullanıp kullanmadığını, tarama tipini (ALL = tam tablo taraması, ref = indeks kullanımı) ve tahmini satır sayısını bildirir. Bu bilgi, performans sorunlarını tespit etmek ve indeks stratejisini planlamak için kullanılır.</p></div></div>
+</article>
+    <div class="week-nav"><a href="W02.html" class="week-nav-link">&larr; W02: Normalizasyon: 1NF, 2NF, 3NF</a><a href="W04.html" class="week-nav-link">W04: Triggers, cursors &rarr;</a></div>
+</main>
+
+<script>
+// Theme
+function toggleTheme(){var d=document.documentElement.classList.toggle('dark');document.documentElement.classList.toggle('light',!d);localStorage.setItem('ocw-theme',d?'dark':'light');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)}
+(function(){var d=document.documentElement.classList.contains('dark');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)})();
+
+// Zoom — CSS zoom property, 80%-200%, step 20%
+var _z=parseInt(localStorage.getItem('ocw-zoom')||'100',10);
+function applyZoom(){var m=document.getElementById('content-area');if(!m)return;m.style.zoom=(_z/100);var l=document.getElementById('zoom-level');if(l)l.textContent=_z+'%'}
+function zoomIn(){_z=Math.min(200,_z+20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomOut(){_z=Math.max(80,_z-20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomReset(){_z=100;localStorage.setItem('ocw-zoom','100');applyZoom()}
+applyZoom();
+
+// Copy code
+function copyCode(btn){try{var c=btn.closest('.code-block').querySelector('code');navigator.clipboard.writeText(c.textContent).then(function(){btn.textContent='Kopyalandi';setTimeout(function(){btn.innerHTML='<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala'},1200)})}catch(e){}}
+
+// Sidebar toggle
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebar-overlay').classList.toggle('hidden')}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.add('hidden')}
+
+// Search
+var _si=null;
+function loadSearchIndex(cb){
+    if(_si)return cb(_si);
+    var depth=document.querySelector('meta[name="depth"]');
+    var prefix=(depth&&depth.content==='1')?'../':'';
+    var s=document.createElement('script');
+    s.src=prefix+'search-index.js';
+    s.onload=function(){_si=window.SEARCH_INDEX;cb(_si)};
+    document.head.appendChild(s);
+}
+function doSearch(q){
+    var box=document.getElementById('search-results');
+    if(!q||q.length<2){box.classList.add('hidden');return}
+    loadSearchIndex(function(idx){
+        var terms=q.toLowerCase().split(/\s+/);
+        var hits=idx.filter(function(item){
+            var hay=(item.code+' '+item.week+' '+item.title+' '+item.text).toLowerCase();
+            return terms.every(function(t){return hay.indexOf(t)!==-1});
+        }).slice(0,12);
+        if(!hits.length){box.innerHTML='<div class="search-empty">Sonuç bulunamadı</div>';box.classList.remove('hidden');return}
+        box.innerHTML=hits.map(function(h){
+            return '<a href="'+h.url+'" class="search-hit" onclick="closeSearch()"><span class="search-hit-badge">'+h.code+' W'+h.week+'</span><span class="search-hit-title">'+h.title+'</span><span class="search-hit-text">'+h.text.substring(0,100)+'...</span></a>'
+        }).join('');
+        box.classList.remove('hidden');
+    });
+}
+function closeSearch(){document.getElementById('search-results').classList.add('hidden');document.getElementById('search-input').value=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSearch();if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();document.getElementById('search-input').focus()}});
+</script>
+</body>
+</html>

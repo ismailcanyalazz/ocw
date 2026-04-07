@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="tr" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="depth" content="1">
+<title>NMS247 W03 — Nallıhan MYO OCW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>(function(){var t=localStorage.getItem('ocw-theme');if(t==='dark')document.documentElement.classList.replace('light','dark')})()</script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased">
+
+<header class="header print:hidden">
+    <button type="button" class="hamburger lg:hidden" onclick="toggleSidebar()" aria-label="Menü aç/kapat"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="../index.html" class="header-brand"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Nallıhan MYO <small>OCW</small></span></a>
+
+    <div class="search-wrap">
+        <div class="search-box">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Ders notlarında ara... (Ctrl+K)" autocomplete="off" oninput="doSearch(this.value)">
+        </div>
+        <div id="search-results" class="search-results hidden"></div>
+    </div>
+
+    <div class="header-tools">
+        <button type="button" onclick="toggleTheme()" aria-label="Tema değiştir">
+            <span id="icon-sun" class="hidden"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span><span id="icon-moon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></span>
+        </button>
+        <div class="zoom-group">
+            <button type="button" onclick="zoomOut()" aria-label="Küçült" class="font-mono font-bold">&minus;</button>
+            <span id="zoom-level" class="zoom-label" onclick="zoomReset()" title="Sıfırla">100%</span>
+            <button type="button" onclick="zoomIn()" aria-label="Büyüt" class="font-mono font-bold">+</button>
+        </div>
+        <button type="button" onclick="window.print()" aria-label="Yazdır"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
+    </div>
+</header>
+
+<div id="sidebar-overlay" class="sidebar-overlay hidden" onclick="closeSidebar()"></div>
+<aside class="sidebar print:hidden" id="sidebar" role="navigation" aria-label="Ders navigasyonu">
+    <div class="sidebar-inner">
+        <a href="../index.html" class="sidebar-home"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Tüm Dersler</span></a><div class="sidebar-semester">1. Dönem</div><a href="../NBP119/index.html" class="sidebar-course">NBP119 <span class="sidebar-cname">Web Tasarım Temelleri</span></a><div class="sidebar-semester">2. Dönem</div><a href="../NBP124/index.html" class="sidebar-course">NBP124 <span class="sidebar-cname">Veri Tabanı Yönetim Sistemleri</span></a><a href="../NBP134/index.html" class="sidebar-course">NBP134 <span class="sidebar-cname">Web Arayüz Tasarımı ve Programlama</span></a><div class="sidebar-semester">3. Dönem</div><a href="../NMS239/index.html" class="sidebar-course">NMS239 <span class="sidebar-cname">Veri Tabanı Uygulamaları</span></a><a href="../NMS247/index.html" class="sidebar-course active">NMS247 <span class="sidebar-cname">İstemci Tabanlı Web Programlama</span></a><div class="sidebar-weeks"><a href="W01.html" class="sidebar-week " onclick="closeSidebar()">W01 <span>JS tekrar: veri tipleri, operatörler, koşullar, döngüler</span></a><a href="W02.html" class="sidebar-week " onclick="closeSidebar()">W02 <span>Fonksiyonlar, scope, arrow functions, diziler</span></a><a href="W03.html" class="sidebar-week active" onclick="closeSidebar()">W03 <span>DOM manipülasyonu: createElement, classList</span></a><a href="W04.html" class="sidebar-week " onclick="closeSidebar()">W04 <span>Olay yönetimi: event object, bubbling, delegation</span></a><a href="W05.html" class="sidebar-week " onclick="closeSidebar()">W05 <span>Form doğrulama: regex, gerçek zamanlı kontrol</span></a><a href="W06.html" class="sidebar-week " onclick="closeSidebar()">W06 <span>Fetch API: GET/POST, JSON parse/stringify</span></a><a href="W07.html" class="sidebar-week exam" onclick="closeSidebar()">W07 <span>ARA SINAV</span></a><a href="W08.html" class="sidebar-week " onclick="closeSidebar()">W08 <span>localStorage, sessionStorage, JSON</span></a><a href="W09.html" class="sidebar-week " onclick="closeSidebar()">W09 <span>Dinamik arayüz: tab panel, modal, accordion</span></a><a href="W10.html" class="sidebar-week " onclick="closeSidebar()">W10 <span>API projesi: harici API'den veri çekme, arama</span></a><a href="W11.html" class="sidebar-week " onclick="closeSidebar()">W11 <span>API projesi: sayfalama, detay, favoriler</span></a><a href="W12.html" class="sidebar-week " onclick="closeSidebar()">W12 <span>ES6+: template literals, destructuring, map/filter/reduce</span></a><a href="W13.html" class="sidebar-week " onclick="closeSidebar()">W13 <span>Final projesi: API entegrasyonlu blog kodlama</span></a><a href="W14.html" class="sidebar-week " onclick="closeSidebar()">W14 <span>Final projesi: tamamlama, code review, sunum</span></a></div><a href="../NMS269/index.html" class="sidebar-course">NMS269 <span class="sidebar-cname">Sunucu Tarafı Web Programlama</span></a></div></aside>
+
+<main class="main-content" id="content-area">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Ana Sayfa</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <a href="index.html">NMS247</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <span>W03</span></nav>
+    <article class="article-content"><h1>NMS247 — İstemci Tabanlı Web Programlama</h1>
+<h2>W03: DOM Manipülasyonu — createElement, appendChild, classList</h2>
+<h3>Giriş</h3>
+<p>Geçen hafta fonksiyonlar, scope ve dizi metotlarını öğrendik. Bu hafta JavaScript&#39;in en güçlü özelliklerinden birine geçiyoruz: DOM (Document Object Model) manipülasyonu. HTML sayfasına JavaScript ile dinamik olarak element oluşturmayı, eklemeyi ve CSS sınıflarını yönetmeyi öğreneceğiz. Blog yazı kartlarını JavaScript ile dinamik olarak oluşturacağız.</p>
+<p><strong>Kazanılacak kavramlar:</strong> DOM, createElement, appendChild, append, classList (add, remove, toggle, contains), textContent, innerHTML, insertBefore, removeChild, template literal ile HTML oluşturma.</p>
+<p><strong>Ünitenin ilerleyişi:</strong> Önce DOM API ile element oluşturmayı öğrenecek, ardından classList ile CSS sınıflarını yöneteceğiz, innerHTML güvenlik riskini kavrayacağız ve blog kartlarını dinamik oluşturacağız.</p>
+<hr>
+<h3>D1: createElement/appendChild ile Dinamik Element Oluşturur</h3>
+<h4>Giriş</h4>
+<p>Statik HTML&#39;de tüm içerik sayfa yüklendiğinde hazırdır. Dinamik web uygulamalarında ise içerik JavaScript ile oluşturulur — veritabanından gelen veriler, kullanıcı etkileşimleri veya API yanıtları doğrultusunda sayfa güncellenir.</p>
+<h4>Konu Anlatımı</h4>
+<p>DOM API&#39;nin temel element oluşturma metotları (MDN, 2025a):</p>
+<ul>
+<li><code>document.createElement(tag)</code> — Yeni bir HTML elementi oluşturur (henüz sayfada değil).</li>
+<li><code>parent.appendChild(element)</code> — Elementi bir parent&#39;ın sonuna ekler.</li>
+<li><code>parent.append(element, text, ...)</code> — Birden fazla element veya metin ekler.</li>
+<li><code>parent.prepend(element)</code> — Parent&#39;ın başına ekler.</li>
+<li><code>parent.insertBefore(yeni, referans)</code> — Referans elementinden önce ekler.</li>
+<li><code>element.remove()</code> — Elementi DOM&#39;dan kaldırır.</li>
+</ul>
+<p><strong>Adımlar:</strong> (1) Element oluştur → (2) İçerik/nitelik ata → (3) DOM&#39;a ekle.</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript"><span class="hljs-keyword">const</span> p = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&quot;p&quot;</span>);
+p.<span class="hljs-property">textContent</span> = <span class="hljs-string">&quot;Merhaba!&quot;</span>;
+<span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-title function_">appendChild</span>(p);</code></pre></div><p><strong>Nitelik atama:</strong></p>
+<ul>
+<li><code>element.id = &quot;yazi-1&quot;</code></li>
+<li><code>element.setAttribute(&quot;data-id&quot;, &quot;5&quot;)</code></li>
+<li><code>element.href = &quot;https://...&quot;</code></li>
+</ul>
+<h4>Örnek Kod</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript"><span class="hljs-comment">// ═══ Basit element oluşturma ═══</span>
+<span class="hljs-keyword">const</span> baslik = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&quot;h2&quot;</span>);
+baslik.<span class="hljs-property">textContent</span> = <span class="hljs-string">&quot;Son Yazılar&quot;</span>;
+baslik.<span class="hljs-property">id</span> = <span class="hljs-string">&quot;son-yazilar&quot;</span>;
+
+<span class="hljs-keyword">const</span> container = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&quot;yazi-listesi&quot;</span>);
+container.<span class="hljs-title function_">appendChild</span>(baslik);
+
+<span class="hljs-comment">// ═══ Karmaşık yapı: Yazı kartı ═══</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">yaziKartiOlustur</span>(<span class="hljs-params">yazi</span>) {
+    <span class="hljs-keyword">const</span> article = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&quot;article&quot;</span>);
+    article.<span class="hljs-property">classList</span>.<span class="hljs-title function_">add</span>(<span class="hljs-string">&quot;yazi-karti&quot;</span>);
+    article.<span class="hljs-property">dataset</span>.<span class="hljs-property">id</span> = yazi.<span class="hljs-property">id</span>;
+
+    <span class="hljs-keyword">const</span> h3 = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&quot;h3&quot;</span>);
+    <span class="hljs-keyword">const</span> link = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&quot;a&quot;</span>);
+    link.<span class="hljs-property">href</span> = <span class="hljs-string">`yazi.html?id=<span class="hljs-subst">${yazi.id}</span>`</span>;
+    link.<span class="hljs-property">textContent</span> = yazi.<span class="hljs-property">baslik</span>;
+    h3.<span class="hljs-title function_">appendChild</span>(link);
+
+    <span class="hljs-keyword">const</span> meta = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&quot;p&quot;</span>);
+    meta.<span class="hljs-property">classList</span>.<span class="hljs-title function_">add</span>(<span class="hljs-string">&quot;meta&quot;</span>);
+    meta.<span class="hljs-property">textContent</span> = <span class="hljs-string">`<span class="hljs-subst">${yazi.yazar}</span> — <span class="hljs-subst">${yazi.tarih}</span>`</span>;
+
+    <span class="hljs-keyword">const</span> ozet = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&quot;p&quot;</span>);
+    ozet.<span class="hljs-property">textContent</span> = yazi.<span class="hljs-property">ozet</span>;
+
+    article.<span class="hljs-title function_">append</span>(h3, meta, ozet);
+    <span class="hljs-keyword">return</span> article;
+}
+
+<span class="hljs-comment">// Kullanım</span>
+<span class="hljs-keyword">const</span> yazilar = [
+    { <span class="hljs-attr">id</span>: <span class="hljs-number">1</span>, <span class="hljs-attr">baslik</span>: <span class="hljs-string">&quot;JS Giriş&quot;</span>, <span class="hljs-attr">yazar</span>: <span class="hljs-string">&quot;Ahmet&quot;</span>, <span class="hljs-attr">tarih</span>: <span class="hljs-string">&quot;2025-03-15&quot;</span>, <span class="hljs-attr">ozet</span>: <span class="hljs-string">&quot;JavaScript web&#x27;in dilidir...&quot;</span> },
+    { <span class="hljs-attr">id</span>: <span class="hljs-number">2</span>, <span class="hljs-attr">baslik</span>: <span class="hljs-string">&quot;DOM API&quot;</span>, <span class="hljs-attr">yazar</span>: <span class="hljs-string">&quot;Zeynep&quot;</span>, <span class="hljs-attr">tarih</span>: <span class="hljs-string">&quot;2025-03-20&quot;</span>, <span class="hljs-attr">ozet</span>: <span class="hljs-string">&quot;DOM manipülasyonu ile...&quot;</span> }
+];
+
+<span class="hljs-keyword">const</span> liste = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&quot;yazi-listesi&quot;</span>);
+liste.<span class="hljs-property">innerHTML</span> = <span class="hljs-string">&quot;&quot;</span>; <span class="hljs-comment">// Önceki içeriği temizle</span>
+yazilar.<span class="hljs-title function_">forEach</span>(<span class="hljs-function"><span class="hljs-params">yazi</span> =&gt;</span> {
+    liste.<span class="hljs-title function_">appendChild</span>(<span class="hljs-title function_">yaziKartiOlustur</span>(yazi));
+});</code></pre></div><hr>
+<h3>D2: classList.add/remove/toggle/contains Kullanır</h3>
+<h4>Giriş</h4>
+<p>CSS sınıflarını JavaScript ile yönetmek, sayfanın görünümünü dinamik olarak değiştirmenin en temiz yoludur. classList API, eski <code>className</code> özelliğine göre çok daha güvenli ve kullanışlıdır.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong>classList metotları</strong> (MDN, 2025b):</p>
+<table>
+<thead>
+<tr>
+<th>Metot</th>
+<th>İşlev</th>
+<th>Örnek</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>add(cls)</code></td>
+<td>Sınıf ekler</td>
+<td><code>el.classList.add(&quot;aktif&quot;)</code></td>
+</tr>
+<tr>
+<td><code>remove(cls)</code></td>
+<td>Sınıf kaldırır</td>
+<td><code>el.classList.remove(&quot;aktif&quot;)</code></td>
+</tr>
+<tr>
+<td><code>toggle(cls)</code></td>
+<td>Varsa kaldırır, yoksa ekler</td>
+<td><code>el.classList.toggle(&quot;aktif&quot;)</code></td>
+</tr>
+<tr>
+<td><code>contains(cls)</code></td>
+<td>Sınıf var mı? Boolean döner</td>
+<td><code>el.classList.contains(&quot;aktif&quot;)</code></td>
+</tr>
+<tr>
+<td><code>replace(eski, yeni)</code></td>
+<td>Sınıf değiştirir</td>
+<td><code>el.classList.replace(&quot;eski&quot;, &quot;yeni&quot;)</code></td>
+</tr>
+</tbody></table>
+<p><strong>Birden fazla sınıf:</strong> <code>add</code> ve <code>remove</code> birden fazla parametre alır: <code>el.classList.add(&quot;a&quot;, &quot;b&quot;, &quot;c&quot;)</code></p>
+<h4>Örnek Kod</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript"><span class="hljs-comment">// ═══ Karanlık mod toggle ═══</span>
+<span class="hljs-keyword">const</span> temaBtn = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&quot;tema-btn&quot;</span>);
+temaBtn.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;click&quot;</span>, <span class="hljs-function">() =&gt;</span> {
+    <span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-property">classList</span>.<span class="hljs-title function_">toggle</span>(<span class="hljs-string">&quot;karanlik&quot;</span>);
+    <span class="hljs-keyword">const</span> karanlik = <span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-property">classList</span>.<span class="hljs-title function_">contains</span>(<span class="hljs-string">&quot;karanlik&quot;</span>);
+    temaBtn.<span class="hljs-property">textContent</span> = karanlik ? <span class="hljs-string">&quot;Aydınlık Mod&quot;</span> : <span class="hljs-string">&quot;Karanlık Mod&quot;</span>;
+});
+
+<span class="hljs-comment">// ═══ Aktif menü öğesi ═══</span>
+<span class="hljs-keyword">const</span> menuLinkleri = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelectorAll</span>(<span class="hljs-string">&quot;nav a&quot;</span>);
+menuLinkleri.<span class="hljs-title function_">forEach</span>(<span class="hljs-function"><span class="hljs-params">link</span> =&gt;</span> {
+    link.<span class="hljs-property">classList</span>.<span class="hljs-title function_">remove</span>(<span class="hljs-string">&quot;aktif&quot;</span>);
+    <span class="hljs-keyword">if</span> (link.<span class="hljs-property">href</span> === <span class="hljs-variable language_">window</span>.<span class="hljs-property">location</span>.<span class="hljs-property">href</span>) {
+        link.<span class="hljs-property">classList</span>.<span class="hljs-title function_">add</span>(<span class="hljs-string">&quot;aktif&quot;</span>);
+    }
+});
+
+<span class="hljs-comment">// ═══ Yazı kartı hover efekti (JS ile) ═══</span>
+<span class="hljs-keyword">const</span> kartlar = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelectorAll</span>(<span class="hljs-string">&quot;.yazi-karti&quot;</span>);
+kartlar.<span class="hljs-title function_">forEach</span>(<span class="hljs-function"><span class="hljs-params">kart</span> =&gt;</span> {
+    kart.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;mouseenter&quot;</span>, <span class="hljs-function">() =&gt;</span> kart.<span class="hljs-property">classList</span>.<span class="hljs-title function_">add</span>(<span class="hljs-string">&quot;vurgulu&quot;</span>));
+    kart.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;mouseleave&quot;</span>, <span class="hljs-function">() =&gt;</span> kart.<span class="hljs-property">classList</span>.<span class="hljs-title function_">remove</span>(<span class="hljs-string">&quot;vurgulu&quot;</span>));
+});
+
+<span class="hljs-comment">// ═══ Hamburger menü ═══</span>
+<span class="hljs-keyword">const</span> hamburgerBtn = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&quot;hamburger&quot;</span>);
+<span class="hljs-keyword">const</span> nav = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&quot;nav&quot;</span>);
+hamburgerBtn.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;click&quot;</span>, <span class="hljs-function">() =&gt;</span> {
+    nav.<span class="hljs-property">classList</span>.<span class="hljs-title function_">toggle</span>(<span class="hljs-string">&quot;acik&quot;</span>);
+    hamburgerBtn.<span class="hljs-property">classList</span>.<span class="hljs-title function_">toggle</span>(<span class="hljs-string">&quot;aktif&quot;</span>);
+});</code></pre></div><hr>
+<h3>D3: innerHTML Yerine DOM API Tercih Etmenin Güvenlik Nedenini Açıklar</h3>
+<h4>Giriş</h4>
+<p>HTML içerik oluşturmanın iki yolu vardır: <code>innerHTML</code> ile string ekleme ve DOM API ile element oluşturma. İkisi arasında önemli bir güvenlik farkı vardır.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong>innerHTML kullanımı:</strong></p>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript">element.<span class="hljs-property">innerHTML</span> = <span class="hljs-string">`&lt;p&gt;<span class="hljs-subst">${kullaniciGirdisi}</span>&lt;/p&gt;`</span>;</code></pre></div><p>Bu yaklaşım tehlikelidir çünkü <code>kullaniciGirdisi</code> içinde <code>&lt;script&gt;</code> veya <code>&lt;img onerror=&quot;...&quot;&gt;</code> gibi zararlı kod varsa tarayıcı bunu çalıştırır → XSS (Cross-Site Scripting) saldırısı (W3Schools, t.y.-a).</p>
+<p><strong>Güvenli alternatifler:</strong></p>
+<ul>
+<li><code>textContent</code> — Metni düz metin olarak ekler, HTML yorumlamaz.</li>
+<li><code>createElement</code> + <code>textContent</code> — Element oluşturup metin atar.</li>
+</ul>
+<p><strong>Kural:</strong> Kullanıcıdan gelen veya dış kaynaktan alınan veri asla doğrudan <code>innerHTML</code> ile eklenmemelidir. <code>textContent</code> veya DOM API kullanılmalıdır.</p>
+<p><strong>innerHTML ne zaman kabul edilebilir?</strong> Yalnızca geliştirici tarafından kontrol edilen, sabit HTML string&#39;leri için. Örneğin bir şablon içinde değişken kullanılmıyorsa.</p>
+<h4>Örnek Kod</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript"><span class="hljs-comment">// ═══ TEHLİKELİ — innerHTML ile XSS ═══</span>
+<span class="hljs-keyword">const</span> kullaniciGirdisi = <span class="hljs-string">&#x27;&lt;img src=&quot;x&quot; onerror=&quot;alert(\&#x27;Hacklendi!\&#x27;)&quot;&gt;&#x27;</span>;
+<span class="hljs-comment">// document.getElementById(&quot;yorum&quot;).innerHTML = kullaniciGirdisi;</span>
+<span class="hljs-comment">// ↑ Bu satır çalıştırılırsa alert penceresi açılır!</span>
+
+<span class="hljs-comment">// ═══ GÜVENLİ — textContent ═══</span>
+<span class="hljs-keyword">const</span> yorumEl = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&quot;p&quot;</span>);
+yorumEl.<span class="hljs-property">textContent</span> = kullaniciGirdisi; <span class="hljs-comment">// Düz metin olarak gösterir</span>
+<span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&quot;yorumlar&quot;</span>).<span class="hljs-title function_">appendChild</span>(yorumEl);
+<span class="hljs-comment">// Ekranda görünen: &lt;img src=&quot;x&quot; onerror=&quot;alert(&#x27;Hacklendi!&#x27;)&quot;&gt;</span>
+<span class="hljs-comment">// (Kod olarak çalışmaz, metin olarak görünür)</span>
+
+<span class="hljs-comment">// ═══ Güvenli kart oluşturma fonksiyonu ═══</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">guvenliKartOlustur</span>(<span class="hljs-params">baslik, icerik</span>) {
+    <span class="hljs-keyword">const</span> kart = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&quot;div&quot;</span>);
+    kart.<span class="hljs-property">classList</span>.<span class="hljs-title function_">add</span>(<span class="hljs-string">&quot;kart&quot;</span>);
+
+    <span class="hljs-keyword">const</span> h3 = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&quot;h3&quot;</span>);
+    h3.<span class="hljs-property">textContent</span> = baslik; <span class="hljs-comment">// Güvenli</span>
+
+    <span class="hljs-keyword">const</span> p = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&quot;p&quot;</span>);
+    p.<span class="hljs-property">textContent</span> = icerik; <span class="hljs-comment">// Güvenli</span>
+
+    kart.<span class="hljs-title function_">append</span>(h3, p);
+    <span class="hljs-keyword">return</span> kart;
+}</code></pre></div><hr>
+<h3>D4: Blog Yazı Kartlarını JS ile Dinamik Oluşturur</h3>
+<h4>Giriş</h4>
+<p>Önceki davranışlarda öğrendiğimiz tüm teknikleri birleştirerek blog ana sayfasındaki yazı kartlarını mock veriden dinamik olarak oluşturuyoruz.</p>
+<h4>Konu Anlatımı</h4>
+<p>Blog yazı kartı oluşturma akışı:</p>
+<ol>
+<li>Mock veriyi yükle (data/posts.json veya JS dizisi).</li>
+<li>Her yazı için <code>createElement</code> ile kart oluştur.</li>
+<li>Kart bilgilerini <code>textContent</code> ile güvenli biçimde ata.</li>
+<li><code>classList</code> ile CSS sınıflarını ekle.</li>
+<li>DOM&#39;a ekle.</li>
+</ol>
+<h4>Örnek Kod</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript"><span class="hljs-comment">// js/posts.js — Blog yazı kartları</span>
+<span class="hljs-meta">
+&quot;use strict&quot;</span>;
+
+<span class="hljs-comment">// Mock veri (ileride fetch ile API&#x27;den gelecek)</span>
+<span class="hljs-keyword">const</span> mockYazilar = [
+    { <span class="hljs-attr">id</span>: <span class="hljs-number">1</span>, <span class="hljs-attr">baslik</span>: <span class="hljs-string">&quot;JavaScript&#x27;e Giriş&quot;</span>, <span class="hljs-attr">ozet</span>: <span class="hljs-string">&quot;JS web&#x27;in dilidir...&quot;</span>, <span class="hljs-attr">yazar</span>: <span class="hljs-string">&quot;Ahmet Yılmaz&quot;</span>, <span class="hljs-attr">kategori</span>: <span class="hljs-string">&quot;Teknoloji&quot;</span>, <span class="hljs-attr">tarih</span>: <span class="hljs-string">&quot;2025-03-15&quot;</span> },
+    { <span class="hljs-attr">id</span>: <span class="hljs-number">2</span>, <span class="hljs-attr">baslik</span>: <span class="hljs-string">&quot;Blog Yazmaya Başlamak&quot;</span>, <span class="hljs-attr">ozet</span>: <span class="hljs-string">&quot;Düşüncelerinizi organize edin...&quot;</span>, <span class="hljs-attr">yazar</span>: <span class="hljs-string">&quot;Ahmet Yılmaz&quot;</span>, <span class="hljs-attr">kategori</span>: <span class="hljs-string">&quot;Günlük&quot;</span>, <span class="hljs-attr">tarih</span>: <span class="hljs-string">&quot;2025-03-18&quot;</span> },
+    { <span class="hljs-attr">id</span>: <span class="hljs-number">3</span>, <span class="hljs-attr">baslik</span>: <span class="hljs-string">&quot;CSS Grid ile Düzen&quot;</span>, <span class="hljs-attr">ozet</span>: <span class="hljs-string">&quot;Grid layout modern tasarımın aracı...&quot;</span>, <span class="hljs-attr">yazar</span>: <span class="hljs-string">&quot;Ahmet Yılmaz&quot;</span>, <span class="hljs-attr">kategori</span>: <span class="hljs-string">&quot;Eğitim&quot;</span>, <span class="hljs-attr">tarih</span>: <span class="hljs-string">&quot;2025-03-20&quot;</span> }
+];
+
+<span class="hljs-comment">/**
+ * Tek bir yazı kartı oluşturur.
+ */</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">yaziKartiOlustur</span>(<span class="hljs-params">yazi</span>) {
+    <span class="hljs-keyword">const</span> article = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&quot;article&quot;</span>);
+    article.<span class="hljs-property">classList</span>.<span class="hljs-title function_">add</span>(<span class="hljs-string">&quot;yazi-karti&quot;</span>);
+    article.<span class="hljs-property">dataset</span>.<span class="hljs-property">id</span> = yazi.<span class="hljs-property">id</span>;
+    article.<span class="hljs-property">dataset</span>.<span class="hljs-property">kategori</span> = yazi.<span class="hljs-property">kategori</span>;
+
+    <span class="hljs-comment">// Kategori etiketi</span>
+    <span class="hljs-keyword">const</span> kategoriSpan = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&quot;span&quot;</span>);
+    kategoriSpan.<span class="hljs-property">classList</span>.<span class="hljs-title function_">add</span>(<span class="hljs-string">&quot;kategori-etiketi&quot;</span>);
+    kategoriSpan.<span class="hljs-property">textContent</span> = yazi.<span class="hljs-property">kategori</span>;
+
+    <span class="hljs-comment">// Başlık</span>
+    <span class="hljs-keyword">const</span> h3 = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&quot;h3&quot;</span>);
+    <span class="hljs-keyword">const</span> baslikLink = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&quot;a&quot;</span>);
+    baslikLink.<span class="hljs-property">href</span> = <span class="hljs-string">`yazi.html?id=<span class="hljs-subst">${yazi.id}</span>`</span>;
+    baslikLink.<span class="hljs-property">textContent</span> = yazi.<span class="hljs-property">baslik</span>;
+    h3.<span class="hljs-title function_">appendChild</span>(baslikLink);
+
+    <span class="hljs-comment">// Meta bilgi</span>
+    <span class="hljs-keyword">const</span> meta = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&quot;p&quot;</span>);
+    meta.<span class="hljs-property">classList</span>.<span class="hljs-title function_">add</span>(<span class="hljs-string">&quot;meta&quot;</span>);
+    meta.<span class="hljs-property">textContent</span> = <span class="hljs-string">`<span class="hljs-subst">${yazi.yazar}</span> — <span class="hljs-subst">${<span class="hljs-keyword">new</span> <span class="hljs-built_in">Date</span>(yazi.tarih).toLocaleDateString(<span class="hljs-string">&quot;tr-TR&quot;</span>)}</span>`</span>;
+
+    <span class="hljs-comment">// Özet</span>
+    <span class="hljs-keyword">const</span> ozetP = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&quot;p&quot;</span>);
+    ozetP.<span class="hljs-property">textContent</span> = yazi.<span class="hljs-property">ozet</span>;
+
+    <span class="hljs-comment">// Devamını oku linki</span>
+    <span class="hljs-keyword">const</span> devami = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&quot;a&quot;</span>);
+    devami.<span class="hljs-property">href</span> = <span class="hljs-string">`yazi.html?id=<span class="hljs-subst">${yazi.id}</span>`</span>;
+    devami.<span class="hljs-property">classList</span>.<span class="hljs-title function_">add</span>(<span class="hljs-string">&quot;devami-oku&quot;</span>);
+    devami.<span class="hljs-property">textContent</span> = <span class="hljs-string">&quot;Devamını Oku →&quot;</span>;
+
+    article.<span class="hljs-title function_">append</span>(kategoriSpan, h3, meta, ozetP, devami);
+    <span class="hljs-keyword">return</span> article;
+}
+
+<span class="hljs-comment">/**
+ * Yazı listesini render eder.
+ */</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">yazilariRenderEt</span>(<span class="hljs-params">yazilar, hedefId = <span class="hljs-string">&quot;yazi-listesi&quot;</span></span>) {
+    <span class="hljs-keyword">const</span> container = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(hedefId);
+    <span class="hljs-keyword">if</span> (!container) <span class="hljs-keyword">return</span>;
+
+    container.<span class="hljs-property">innerHTML</span> = <span class="hljs-string">&quot;&quot;</span>;
+
+    <span class="hljs-keyword">if</span> (yazilar.<span class="hljs-property">length</span> === <span class="hljs-number">0</span>) {
+        <span class="hljs-keyword">const</span> bos = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&quot;p&quot;</span>);
+        bos.<span class="hljs-property">textContent</span> = <span class="hljs-string">&quot;Gösterilecek yazı bulunamadı.&quot;</span>;
+        bos.<span class="hljs-property">classList</span>.<span class="hljs-title function_">add</span>(<span class="hljs-string">&quot;bos-mesaj&quot;</span>);
+        container.<span class="hljs-title function_">appendChild</span>(bos);
+        <span class="hljs-keyword">return</span>;
+    }
+
+    yazilar.<span class="hljs-title function_">forEach</span>(<span class="hljs-function"><span class="hljs-params">yazi</span> =&gt;</span> {
+        container.<span class="hljs-title function_">appendChild</span>(<span class="hljs-title function_">yaziKartiOlustur</span>(yazi));
+    });
+
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`<span class="hljs-subst">${yazilar.length}</span> yazı render edildi.`</span>);
+}
+
+<span class="hljs-comment">// Sayfa yüklendiğinde çalıştır</span>
+<span class="hljs-variable language_">document</span>.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;DOMContentLoaded&quot;</span>, <span class="hljs-function">() =&gt;</span> {
+    <span class="hljs-title function_">yazilariRenderEt</span>(mockYazilar);
+});</code></pre></div><hr>
+<h3>Özet</h3>
+<p>Bu hafta DOM manipülasyonunun temellerini öğrendik. <code>createElement</code> ve <code>appendChild</code> ile sayfaya dinamik element eklemeyi, <code>classList</code> API ile CSS sınıflarını güvenli biçimde yönetmeyi kavradık. <code>innerHTML</code> ve <code>textContent</code> arasındaki güvenlik farkını (XSS riski) öğrendik. Blog yazı kartlarını mock veriden JavaScript ile dinamik oluşturmayı başardık.</p>
+<p><strong>Bir sonraki hafta:</strong> Olay yönetimi — event object, bubbling ve delegation kavramlarını öğreneceğiz. Blog kartlarına tıklama, form gönderme gibi etkileşimler ekleyeceğiz.</p>
+<hr>
+<h3>Ek Kaynaklar</h3>
+<ul>
+<li>MDN DOM Giriş: <a href="https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction">https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction</a></li>
+<li>MDN classList: <a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/classList">https://developer.mozilla.org/en-US/docs/Web/API/Element/classList</a></li>
+<li>JavaScript.info DOM: <a href="https://javascript.info/document">https://javascript.info/document</a></li>
+</ul>
+<hr>
+<h3>Kaynakça</h3>
+<p>MDN. (2025a). Document.createElement(). <a href="https://developer.mozilla.org/en-US/docs/Web/API/Document/createElement">https://developer.mozilla.org/en-US/docs/Web/API/Document/createElement</a></p>
+<p>MDN. (2025b). Element.classList. <a href="https://developer.mozilla.org/en-US/docs/Web/API/Element/classList">https://developer.mozilla.org/en-US/docs/Web/API/Element/classList</a></p>
+<p>W3Schools. (t.y.-a). JavaScript HTML DOM. <a href="https://www.w3schools.com/js/js_htmldom.asp">https://www.w3schools.com/js/js_htmldom.asp</a></p>
+<hr>
+<h3>Çalışma Soruları</h3>
+<p><strong>S1 (Çoktan Seçmeli):</strong> <code>document.createElement(&quot;p&quot;)</code> ifadesi ne yapar?</p>
+<div class="choice-list"><div class="choice-item">a) Sayfada bir <code>&lt;p&gt;</code> elementi gösterir</div><div class="choice-item">b) Bellekte bir <code>&lt;p&gt;</code> elementi oluşturur ama sayfaya eklemez</div><div class="choice-item">c) Mevcut bir <code>&lt;p&gt;</code> elementini seçer</div><div class="choice-item">d) Tüm <code>&lt;p&gt;</code> elementlerini siler</div><div class="choice-item">e) CSS&#39;te <code>&lt;p&gt;</code> stilini değiştirir</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> b — <code>createElement</code> yalnızca bellekte element oluşturur. Sayfada görünmesi için <code>appendChild</code> veya <code>append</code> ile DOM&#39;a eklenmesi gerekir.</p></div></div>
+<hr>
+<p><strong>S2 (Doğru/Yanlış):</strong> <code>innerHTML</code> ile kullanıcıdan gelen veriyi eklemek XSS saldırısına yol açabilir.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Doğru. <code>innerHTML</code> eklenen string&#39;i HTML olarak ayrıştırır. Kullanıcı girdisinde <code>&lt;script&gt;</code> veya <code>onerror</code> gibi zararlı kod varsa tarayıcı bunu çalıştırır. Güvenli alternatif <code>textContent</code> kullanmaktır.</p></div></div>
+<hr>
+<p><strong>S3 (Boşluk Doldurma):</strong> <code>classList.______()</code> metodu bir CSS sınıfını varsa kaldırır, yoksa ekler.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> toggle</p></div></div>
+<hr>
+<p><strong>S4 (Kısa Cevap):</strong> <code>textContent</code> ve <code>innerHTML</code> arasındaki temel fark nedir?</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> <code>textContent</code> değeri düz metin olarak atar, HTML etiketlerini yorumlamaz. <code>innerHTML</code> ise değeri HTML olarak ayrıştırır ve render eder. Güvenlik açısından kullanıcı verisinde <code>textContent</code>, sabit şablonlarda <code>innerHTML</code> tercih edilir.</p></div></div>
+</article>
+    <div class="week-nav"><a href="W02.html" class="week-nav-link">&larr; W02: Fonksiyonlar, scope, arrow functions, diziler</a><a href="W04.html" class="week-nav-link">W04: Olay yönetimi: event object, bubbling, delegation &rarr;</a></div>
+</main>
+
+<script>
+// Theme
+function toggleTheme(){var d=document.documentElement.classList.toggle('dark');document.documentElement.classList.toggle('light',!d);localStorage.setItem('ocw-theme',d?'dark':'light');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)}
+(function(){var d=document.documentElement.classList.contains('dark');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)})();
+
+// Zoom — CSS zoom property, 80%-200%, step 20%
+var _z=parseInt(localStorage.getItem('ocw-zoom')||'100',10);
+function applyZoom(){var m=document.getElementById('content-area');if(!m)return;m.style.zoom=(_z/100);var l=document.getElementById('zoom-level');if(l)l.textContent=_z+'%'}
+function zoomIn(){_z=Math.min(200,_z+20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomOut(){_z=Math.max(80,_z-20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomReset(){_z=100;localStorage.setItem('ocw-zoom','100');applyZoom()}
+applyZoom();
+
+// Copy code
+function copyCode(btn){try{var c=btn.closest('.code-block').querySelector('code');navigator.clipboard.writeText(c.textContent).then(function(){btn.textContent='Kopyalandi';setTimeout(function(){btn.innerHTML='<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala'},1200)})}catch(e){}}
+
+// Sidebar toggle
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebar-overlay').classList.toggle('hidden')}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.add('hidden')}
+
+// Search
+var _si=null;
+function loadSearchIndex(cb){
+    if(_si)return cb(_si);
+    var depth=document.querySelector('meta[name="depth"]');
+    var prefix=(depth&&depth.content==='1')?'../':'';
+    var s=document.createElement('script');
+    s.src=prefix+'search-index.js';
+    s.onload=function(){_si=window.SEARCH_INDEX;cb(_si)};
+    document.head.appendChild(s);
+}
+function doSearch(q){
+    var box=document.getElementById('search-results');
+    if(!q||q.length<2){box.classList.add('hidden');return}
+    loadSearchIndex(function(idx){
+        var terms=q.toLowerCase().split(/\s+/);
+        var hits=idx.filter(function(item){
+            var hay=(item.code+' '+item.week+' '+item.title+' '+item.text).toLowerCase();
+            return terms.every(function(t){return hay.indexOf(t)!==-1});
+        }).slice(0,12);
+        if(!hits.length){box.innerHTML='<div class="search-empty">Sonuç bulunamadı</div>';box.classList.remove('hidden');return}
+        box.innerHTML=hits.map(function(h){
+            return '<a href="'+h.url+'" class="search-hit" onclick="closeSearch()"><span class="search-hit-badge">'+h.code+' W'+h.week+'</span><span class="search-hit-title">'+h.title+'</span><span class="search-hit-text">'+h.text.substring(0,100)+'...</span></a>'
+        }).join('');
+        box.classList.remove('hidden');
+    });
+}
+function closeSearch(){document.getElementById('search-results').classList.add('hidden');document.getElementById('search-input').value=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSearch();if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();document.getElementById('search-input').focus()}});
+</script>
+</body>
+</html>

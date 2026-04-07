@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="tr" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="depth" content="1">
+<title>NMS269 W08 — Nallıhan MYO OCW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>(function(){var t=localStorage.getItem('ocw-theme');if(t==='dark')document.documentElement.classList.replace('light','dark')})()</script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased">
+
+<header class="header print:hidden">
+    <button type="button" class="hamburger lg:hidden" onclick="toggleSidebar()" aria-label="Menü aç/kapat"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="../index.html" class="header-brand"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Nallıhan MYO <small>OCW</small></span></a>
+
+    <div class="search-wrap">
+        <div class="search-box">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Ders notlarında ara... (Ctrl+K)" autocomplete="off" oninput="doSearch(this.value)">
+        </div>
+        <div id="search-results" class="search-results hidden"></div>
+    </div>
+
+    <div class="header-tools">
+        <button type="button" onclick="toggleTheme()" aria-label="Tema değiştir">
+            <span id="icon-sun" class="hidden"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span><span id="icon-moon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></span>
+        </button>
+        <div class="zoom-group">
+            <button type="button" onclick="zoomOut()" aria-label="Küçült" class="font-mono font-bold">&minus;</button>
+            <span id="zoom-level" class="zoom-label" onclick="zoomReset()" title="Sıfırla">100%</span>
+            <button type="button" onclick="zoomIn()" aria-label="Büyüt" class="font-mono font-bold">+</button>
+        </div>
+        <button type="button" onclick="window.print()" aria-label="Yazdır"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
+    </div>
+</header>
+
+<div id="sidebar-overlay" class="sidebar-overlay hidden" onclick="closeSidebar()"></div>
+<aside class="sidebar print:hidden" id="sidebar" role="navigation" aria-label="Ders navigasyonu">
+    <div class="sidebar-inner">
+        <a href="../index.html" class="sidebar-home"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Tüm Dersler</span></a><div class="sidebar-semester">1. Dönem</div><a href="../NBP119/index.html" class="sidebar-course">NBP119 <span class="sidebar-cname">Web Tasarım Temelleri</span></a><div class="sidebar-semester">2. Dönem</div><a href="../NBP124/index.html" class="sidebar-course">NBP124 <span class="sidebar-cname">Veri Tabanı Yönetim Sistemleri</span></a><a href="../NBP134/index.html" class="sidebar-course">NBP134 <span class="sidebar-cname">Web Arayüz Tasarımı ve Programlama</span></a><div class="sidebar-semester">3. Dönem</div><a href="../NMS239/index.html" class="sidebar-course">NMS239 <span class="sidebar-cname">Veri Tabanı Uygulamaları</span></a><a href="../NMS247/index.html" class="sidebar-course">NMS247 <span class="sidebar-cname">İstemci Tabanlı Web Programlama</span></a><a href="../NMS269/index.html" class="sidebar-course active">NMS269 <span class="sidebar-cname">Sunucu Tarafı Web Programlama</span></a><div class="sidebar-weeks"><a href="W01.html" class="sidebar-week " onclick="closeSidebar()">W01 <span>PHP'ye giriş: söz dizimi, değişkenler, veri tipleri</span></a><a href="W02.html" class="sidebar-week " onclick="closeSidebar()">W02 <span>Koşullar, döngüler, fonksiyonlar</span></a><a href="W03.html" class="sidebar-week " onclick="closeSidebar()">W03 <span>Diziler, string işlemleri, tarih/saat</span></a><a href="W04.html" class="sidebar-week " onclick="closeSidebar()">W04 <span>Form işleme: GET/POST, süper globaller</span></a><a href="W05.html" class="sidebar-week " onclick="closeSidebar()">W05 <span>Dosya işlemleri, include/require</span></a><a href="W06.html" class="sidebar-week " onclick="closeSidebar()">W06 <span>Oturum yönetimi: session, cookie</span></a><a href="W07.html" class="sidebar-week exam" onclick="closeSidebar()">W07 <span>ARA SINAV</span></a><a href="W08.html" class="sidebar-week active" onclick="closeSidebar()">W08 <span>MySQL + PHP (PDO): bağlantı, SELECT</span></a><a href="W09.html" class="sidebar-week " onclick="closeSidebar()">W09 <span>CRUD işlemleri: INSERT, UPDATE, DELETE</span></a><a href="W10.html" class="sidebar-week " onclick="closeSidebar()">W10 <span>Güvenlik: SQL Injection, XSS, CSRF önleme</span></a><a href="W11.html" class="sidebar-week " onclick="closeSidebar()">W11 <span>Dosya yükleme, görsel işleme</span></a><a href="W12.html" class="sidebar-week " onclick="closeSidebar()">W12 <span>MVC temelleri, proje yapılandırma</span></a><a href="W13.html" class="sidebar-week " onclick="closeSidebar()">W13 <span>Final projesi: blog backend kodlama</span></a><a href="W14.html" class="sidebar-week " onclick="closeSidebar()">W14 <span>Final projesi: tamamlama, deploy, sunum</span></a></div></div></aside>
+
+<main class="main-content" id="content-area">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Ana Sayfa</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <a href="index.html">NMS269</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <span>W08</span></nav>
+    <article class="article-content"><h1>NMS269 — Sunucu Tarafı Web Programlama</h1>
+<h2>W08: MySQL + PHP (PDO) — Bağlantı, SELECT</h2>
+<h3>Giriş</h3>
+<p>Ara sınavı geride bıraktık. Bu hafta PHP ile MySQL&#39;i buluşturuyoruz: PDO ile veritabanı bağlantısı kuracak, SELECT sorgusu çalıştıracak ve blog yazılarını DB&#39;den çekip göstereceğiz.</p>
+<p><strong>Kazanılacak kavramlar:</strong> PDO (PHP Data Objects), DSN, ERRMODE_EXCEPTION, FETCH_ASSOC, EMULATE_PREPARES, query(), prepare(), execute(), fetch(), fetchAll(), bindValue, blog veritabanı bağlantısı.</p>
+<p><strong>Ünitenin ilerleyişi:</strong> PDO bağlantısı → SELECT sorgusu → blog yazılarını listeleme.</p>
+<hr>
+<h3>D1: PDO ile MySQL Bağlantısı Kurar, Hata Modunu (ERRMODE_EXCEPTION) Ayarlar</h3>
+<h4>Giriş</h4>
+<p>PHP ile MySQL arasında bağlantı kurmanın modern ve güvenli yolu PDO&#39;dur. PDO veritabanı bağımsız bir arayüz sunar ve prepared statement desteği sağlar.</p>
+<h4>Konu Anlatımı</h4>
+<p>PDO bağlantısı üç bilgi gerektirir: DSN (Data Source Name), kullanıcı adı ve şifre. Bağlantı seçenekleri ile hata modu, fetch modu ve prepared statement ayarları yapılır (PHP Manual, t.y.-a).</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">php</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-php"><span class="hljs-variable">$dsn</span> = <span class="hljs-string">&quot;mysql:host=localhost;dbname=blog_db;charset=utf8mb4&quot;</span>;
+<span class="hljs-variable">$options</span> = [
+    PDO::<span class="hljs-variable constant_">ATTR_ERRMODE</span>            =&gt; PDO::<span class="hljs-variable constant_">ERRMODE_EXCEPTION</span>,
+    PDO::<span class="hljs-variable constant_">ATTR_DEFAULT_FETCH_MODE</span> =&gt; PDO::<span class="hljs-variable constant_">FETCH_ASSOC</span>,
+    PDO::<span class="hljs-variable constant_">ATTR_EMULATE_PREPARES</span>   =&gt; <span class="hljs-literal">false</span>,
+];
+<span class="hljs-variable">$pdo</span> = <span class="hljs-keyword">new</span> <span class="hljs-title function_ invoke__">PDO</span>(<span class="hljs-variable">$dsn</span>, <span class="hljs-variable">$username</span>, <span class="hljs-variable">$password</span>, <span class="hljs-variable">$options</span>);</code></pre></div><h4>Örnek Kod</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">php</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-php"><span class="hljs-meta">&lt;?php</span>
+<span class="hljs-comment">// config/db.php — Veritabanı bağlantı dosyası</span>
+
+<span class="hljs-variable">$host</span> = <span class="hljs-string">&#x27;localhost&#x27;</span>;
+<span class="hljs-variable">$dbname</span> = <span class="hljs-string">&#x27;blog_db&#x27;</span>;
+<span class="hljs-variable">$username</span> = <span class="hljs-string">&#x27;blog_app&#x27;</span>;
+<span class="hljs-variable">$password</span> = <span class="hljs-string">&#x27;AppSifre456!&#x27;</span>;
+<span class="hljs-variable">$charset</span> = <span class="hljs-string">&#x27;utf8mb4&#x27;</span>;
+
+<span class="hljs-variable">$dsn</span> = <span class="hljs-string">&quot;mysql:host=<span class="hljs-subst">{$host}</span>;dbname=<span class="hljs-subst">{$dbname}</span>;charset=<span class="hljs-subst">{$charset}</span>&quot;</span>;
+
+<span class="hljs-variable">$options</span> = [
+    PDO::<span class="hljs-variable constant_">ATTR_ERRMODE</span>            =&gt; PDO::<span class="hljs-variable constant_">ERRMODE_EXCEPTION</span>,
+    PDO::<span class="hljs-variable constant_">ATTR_DEFAULT_FETCH_MODE</span> =&gt; PDO::<span class="hljs-variable constant_">FETCH_ASSOC</span>,
+    PDO::<span class="hljs-variable constant_">ATTR_EMULATE_PREPARES</span>   =&gt; <span class="hljs-literal">false</span>,
+];
+
+<span class="hljs-keyword">try</span> {
+    <span class="hljs-variable">$pdo</span> = <span class="hljs-keyword">new</span> <span class="hljs-title function_ invoke__">PDO</span>(<span class="hljs-variable">$dsn</span>, <span class="hljs-variable">$username</span>, <span class="hljs-variable">$password</span>, <span class="hljs-variable">$options</span>);
+} <span class="hljs-keyword">catch</span> (PDOException <span class="hljs-variable">$e</span>) {
+    <span class="hljs-title function_ invoke__">error_log</span>(<span class="hljs-title function_ invoke__">date</span>(<span class="hljs-string">&#x27;Y-m-d H:i:s&#x27;</span>) . <span class="hljs-string">&quot; | DB Hatası: &quot;</span> . <span class="hljs-variable">$e</span>-&gt;<span class="hljs-title function_ invoke__">getMessage</span>() . <span class="hljs-string">&quot;\n&quot;</span>, <span class="hljs-number">3</span>, <span class="hljs-keyword">__DIR__</span> . <span class="hljs-string">&#x27;/../logs/error.log&#x27;</span>);
+    <span class="hljs-keyword">die</span>(<span class="hljs-string">&quot;Şu anda teknik bir sorun yaşanıyor. Lütfen daha sonra tekrar deneyin.&quot;</span>);
+}
+<span class="hljs-meta">?&gt;</span></code></pre></div><hr>
+<h3>D2: SELECT Sorgusu Çalıştırır, fetchAll/fetch ile Sonuçları Alır</h3>
+<h4>Giriş</h4>
+<p>Bağlantı kurulduktan sonra veritabanından veri çekmek için SELECT sorgusu kullanılır. PDO ile sorgu çalıştırmanın iki yolu vardır: parametresiz sorgular için <code>query()</code>, parametreli sorgular için <code>prepare()</code> + <code>execute()</code>.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong>query() — Sabit sorgular:</strong></p>
+<div class="code-block"><div class="code-header"><span class="code-lang">php</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-php"><span class="hljs-variable">$sonuc</span> = <span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">query</span>(<span class="hljs-string">&quot;SELECT * FROM kategoriler ORDER BY kategori_adi&quot;</span>);
+<span class="hljs-variable">$kategoriler</span> = <span class="hljs-variable">$sonuc</span>-&gt;<span class="hljs-title function_ invoke__">fetchAll</span>();</code></pre></div><p><strong>prepare() + execute() — Parametreli sorgular:</strong></p>
+<div class="code-block"><div class="code-header"><span class="code-lang">php</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-php"><span class="hljs-variable">$stmt</span> = <span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">prepare</span>(<span class="hljs-string">&quot;SELECT * FROM yazilar WHERE kategori_id = ?&quot;</span>);
+<span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">execute</span>([<span class="hljs-variable">$_GET</span>[<span class="hljs-string">&#x27;kategori&#x27;</span>]]);
+<span class="hljs-variable">$yazilar</span> = <span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">fetchAll</span>();</code></pre></div><p><strong>Fetch yöntemleri</strong> (W3Schools, t.y.-a):</p>
+<ul>
+<li><code>fetch()</code> — Tek satır döndürür.</li>
+<li><code>fetchAll()</code> — Tüm satırları dizi olarak döndürür.</li>
+<li><code>fetchColumn()</code> — Tek sütun değeri döndürür.</li>
+</ul>
+<h4>Örnek Kod</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">php</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-php"><span class="hljs-meta">&lt;?php</span>
+<span class="hljs-keyword">require_once</span> <span class="hljs-string">&#x27;config/db.php&#x27;</span>;
+
+<span class="hljs-comment">// Tüm yayında yazıları getir</span>
+<span class="hljs-variable">$yazilar</span> = <span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">query</span>(<span class="hljs-string">&quot;
+    SELECT * FROM yazilar
+    WHERE durum = &#x27;yayinda&#x27;
+    ORDER BY tarih DESC
+&quot;</span>)-&gt;<span class="hljs-title function_ invoke__">fetchAll</span>();
+
+<span class="hljs-keyword">echo</span> <span class="hljs-string">&quot;Toplam yazı: &quot;</span> . <span class="hljs-title function_ invoke__">count</span>(<span class="hljs-variable">$yazilar</span>);
+
+<span class="hljs-comment">// Parametreli sorgu — tek yazı</span>
+<span class="hljs-variable">$stmt</span> = <span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">prepare</span>(<span class="hljs-string">&quot;SELECT * FROM yazilar WHERE id = ?&quot;</span>);
+<span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">execute</span>([<span class="hljs-variable">$_GET</span>[<span class="hljs-string">&#x27;id&#x27;</span>] ?? <span class="hljs-number">1</span>]);
+<span class="hljs-variable">$yazi</span> = <span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">fetch</span>();
+
+<span class="hljs-keyword">if</span> (<span class="hljs-variable">$yazi</span>) {
+    <span class="hljs-keyword">echo</span> <span class="hljs-title function_ invoke__">htmlspecialchars</span>(<span class="hljs-variable">$yazi</span>[<span class="hljs-string">&#x27;baslik&#x27;</span>]);
+} <span class="hljs-keyword">else</span> {
+    <span class="hljs-keyword">echo</span> <span class="hljs-string">&quot;Yazı bulunamadı.&quot;</span>;
+}
+
+<span class="hljs-comment">// JOIN ile yazar bilgisi</span>
+<span class="hljs-variable">$stmt</span> = <span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">prepare</span>(<span class="hljs-string">&quot;
+    SELECT y.*, CONCAT(k.ad, &#x27; &#x27;, k.soyad) AS yazar
+    FROM yazilar y
+    INNER JOIN kullanicilar k ON y.yazar_id = k.id
+    WHERE y.durum = &#x27;yayinda&#x27;
+    ORDER BY y.tarih DESC
+    LIMIT :limit
+&quot;</span>);
+<span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">bindValue</span>(<span class="hljs-string">&#x27;:limit&#x27;</span>, <span class="hljs-number">6</span>, PDO::<span class="hljs-variable constant_">PARAM_INT</span>);
+<span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">execute</span>();
+<span class="hljs-variable">$sonYazilar</span> = <span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">fetchAll</span>();
+<span class="hljs-meta">?&gt;</span></code></pre></div><hr>
+<h3>D3: Blog Yazılarını DB&#39;den Çekip PHP ile HTML&#39;e Yazar</h3>
+<h4>Giriş</h4>
+<p>İlk iki davranışta öğrendiğimiz bağlantı ve sorgu tekniklerini blog projemize uyguluyoruz. Ana sayfa veritabanından son yazıları çekip HTML olarak listeleyecek.</p>
+<h4>Konu Anlatımı</h4>
+<p>Blog ana sayfası akışı: PHP çalışır → PDO ile DB&#39;den yazıları çeker → foreach ile HTML elementlere dönüştürür → tarayıcıya gönderir. Tüm çıktılarda <code>htmlspecialchars()</code> ile XSS koruması uygulanır.</p>
+<h4>Örnek Kod</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">php</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-php"><span class="hljs-meta">&lt;?php</span>
+<span class="hljs-comment">// index.php — Blog Ana Sayfa</span>
+<span class="hljs-title function_ invoke__">session_start</span>();
+<span class="hljs-keyword">require_once</span> <span class="hljs-string">&#x27;config/db.php&#x27;</span>;
+
+<span class="hljs-variable">$sayfaBasligi</span> = <span class="hljs-string">&quot;Ana Sayfa — Kişisel Blog&quot;</span>;
+
+<span class="hljs-keyword">try</span> {
+    <span class="hljs-variable">$stmt</span> = <span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">prepare</span>(<span class="hljs-string">&quot;
+        SELECT y.id, y.baslik, LEFT(y.icerik, 200) AS ozet, y.tarih,
+               CONCAT(k.ad, &#x27; &#x27;, k.soyad) AS yazar, kat.kategori_adi
+        FROM yazilar y
+        INNER JOIN kullanicilar k ON y.yazar_id = k.id
+        INNER JOIN kategoriler kat ON y.kategori_id = kat.id
+        WHERE y.durum = &#x27;yayinda&#x27;
+        ORDER BY y.tarih DESC
+        LIMIT :limit
+    &quot;</span>);
+    <span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">bindValue</span>(<span class="hljs-string">&#x27;:limit&#x27;</span>, <span class="hljs-number">6</span>, PDO::<span class="hljs-variable constant_">PARAM_INT</span>);
+    <span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">execute</span>();
+    <span class="hljs-variable">$yazilar</span> = <span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">fetchAll</span>();
+} <span class="hljs-keyword">catch</span> (PDOException <span class="hljs-variable">$e</span>) {
+    <span class="hljs-title function_ invoke__">error_log</span>(<span class="hljs-string">&quot;index.php: &quot;</span> . <span class="hljs-variable">$e</span>-&gt;<span class="hljs-title function_ invoke__">getMessage</span>());
+    <span class="hljs-variable">$yazilar</span> = [];
+}
+
+<span class="hljs-keyword">require_once</span> <span class="hljs-string">&#x27;includes/header.php&#x27;</span>;
+<span class="hljs-meta">?&gt;</span>
+
+&lt;h2&gt;Son Yazılar&lt;/h2&gt;
+
+<span class="hljs-meta">&lt;?php</span> <span class="hljs-keyword">if</span> (<span class="hljs-keyword">empty</span>(<span class="hljs-variable">$yazilar</span>)): <span class="hljs-meta">?&gt;</span>
+    &lt;p&gt;Henüz yayında yazı bulunmuyor.&lt;/p&gt;
+<span class="hljs-meta">&lt;?php</span> <span class="hljs-keyword">else</span>: <span class="hljs-meta">?&gt;</span>
+    &lt;div <span class="hljs-class"><span class="hljs-keyword">class</span>=&quot;<span class="hljs-title">yazi</span>-<span class="hljs-title">grid</span>&quot;&gt;
+        &lt;?<span class="hljs-title">php</span> <span class="hljs-title">foreach</span> ($<span class="hljs-title">yazilar</span> <span class="hljs-title">as</span> $<span class="hljs-title">yazi</span>): ?&gt;
+        &lt;<span class="hljs-title">article</span> <span class="hljs-title">class</span>=&quot;<span class="hljs-title">yazi</span>-<span class="hljs-title">karti</span>&quot;&gt;
+            &lt;<span class="hljs-title">span</span> <span class="hljs-title">class</span>=&quot;<span class="hljs-title">kategori</span>-<span class="hljs-title">etiketi</span>&quot;&gt;
+                &lt;?= <span class="hljs-title">htmlspecialchars</span>($<span class="hljs-title">yazi</span>[&#x27;<span class="hljs-title">kategori_adi</span>&#x27;]) ?&gt;
+            &lt;/<span class="hljs-title">span</span>&gt;
+            &lt;<span class="hljs-title">h3</span>&gt;
+                &lt;<span class="hljs-title">a</span> <span class="hljs-title">href</span>=&quot;<span class="hljs-title">yazi</span>.<span class="hljs-title">php</span>?<span class="hljs-title">id</span>=&lt;?= $<span class="hljs-title">yazi</span>[&#x27;<span class="hljs-title">id</span>&#x27;] ?&gt;&quot;&gt;
+                    &lt;?= <span class="hljs-title">htmlspecialchars</span>($<span class="hljs-title">yazi</span>[&#x27;<span class="hljs-title">baslik</span>&#x27;]) ?&gt;
+                &lt;/<span class="hljs-title">a</span>&gt;
+            &lt;/<span class="hljs-title">h3</span>&gt;
+            &lt;<span class="hljs-title">p</span> <span class="hljs-title">class</span>=&quot;<span class="hljs-title">meta</span>&quot;&gt;
+                &lt;?= <span class="hljs-title">htmlspecialchars</span>($<span class="hljs-title">yazi</span>[&#x27;<span class="hljs-title">yazar</span>&#x27;]) ?&gt; —
+                &lt;?= <span class="hljs-title">date</span>(&#x27;<span class="hljs-title">d</span>.<span class="hljs-title">m</span>.<span class="hljs-title">Y</span>&#x27;, <span class="hljs-title">strtotime</span>($<span class="hljs-title">yazi</span>[&#x27;<span class="hljs-title">tarih</span>&#x27;])) ?&gt;
+            &lt;/<span class="hljs-title">p</span>&gt;
+            &lt;<span class="hljs-title">p</span>&gt;&lt;?= <span class="hljs-title">htmlspecialchars</span>($<span class="hljs-title">yazi</span>[&#x27;<span class="hljs-title">ozet</span>&#x27;]) ?&gt;...&lt;/<span class="hljs-title">p</span>&gt;
+            &lt;<span class="hljs-title">a</span> <span class="hljs-title">href</span>=&quot;<span class="hljs-title">yazi</span>.<span class="hljs-title">php</span>?<span class="hljs-title">id</span>=&lt;?= $<span class="hljs-title">yazi</span>[&#x27;<span class="hljs-title">id</span>&#x27;] ?&gt;&quot; <span class="hljs-title">class</span>=&quot;<span class="hljs-title">devami</span>&quot;&gt;
+                <span class="hljs-title">Devam</span>ı<span class="hljs-title">n</span>ı <span class="hljs-title">Oku</span>
+            &lt;/<span class="hljs-title">a</span>&gt;
+        &lt;/<span class="hljs-title">article</span>&gt;
+        &lt;?<span class="hljs-title">php</span> <span class="hljs-title">endforeach</span>; ?&gt;
+    &lt;/<span class="hljs-title">div</span>&gt;
+&lt;?<span class="hljs-title">php</span> <span class="hljs-title">endif</span>; ?&gt;
+
+&lt;?<span class="hljs-title">php</span> <span class="hljs-title">require_once</span> &#x27;<span class="hljs-title">includes</span>/<span class="hljs-title">footer</span>.<span class="hljs-title">php</span>&#x27;; ?&gt;</span></code></pre></div><hr>
+<h3>Özet</h3>
+<p>Bu hafta PHP PDO ile MySQL bağlantısı kurmayı, SELECT sorguları çalıştırmayı ve blog yazılarını veritabanından çekip web sayfasında listelemeyi öğrendik. Statik HTML&#39;den dinamik PHP&#39;ye geçiş yaptık — artık blog içeriği veritabanından geliyor.</p>
+<p><strong>Bir sonraki hafta:</strong> CRUD işlemleri — form verisiyle INSERT, UPDATE ve DELETE.</p>
+<hr>
+<h3>Ek Kaynaklar</h3>
+<ul>
+<li>PHP PDO: <a href="https://www.php.net/manual/en/book.pdo.php">https://www.php.net/manual/en/book.pdo.php</a></li>
+<li>PHP PDO Prepared Statements: <a href="https://www.php.net/manual/en/pdo.prepared-statements.php">https://www.php.net/manual/en/pdo.prepared-statements.php</a></li>
+</ul>
+<hr>
+<h3>Kaynakça</h3>
+<p>PHP Manual. (t.y.-a). PDO — PHP Data Objects. <a href="https://www.php.net/manual/en/book.pdo.php">https://www.php.net/manual/en/book.pdo.php</a></p>
+<p>W3Schools. (t.y.-a). PHP MySQL Select Data. <a href="https://www.w3schools.com/php/php_mysql_select.asp">https://www.w3schools.com/php/php_mysql_select.asp</a></p>
+<hr>
+<h3>Çalışma Soruları</h3>
+<p><strong>S1 (Çoktan Seçmeli):</strong> PDO bağlantısında <code>ERRMODE_EXCEPTION</code> ayarının amacı nedir?</p>
+<div class="choice-list"><div class="choice-item">a) Bağlantı hızını artırmak</div><div class="choice-item">b) Hataları sessizce yutmak</div><div class="choice-item">c) Hata oluştuğunda PHP exception fırlatmasını sağlamak</div><div class="choice-item">d) Karakter setini ayarlamak</div><div class="choice-item">e) Bağlantıyı şifrelemek</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> c — ERRMODE_EXCEPTION ayarı, veritabanı hatası oluştuğunda PDOException fırlatır. Bu sayede hatalar try-catch ile yakalanabilir.</p></div></div>
+<hr>
+<p><strong>S2 (Doğru/Yanlış):</strong> <code>fetchAll()</code> tüm satırları döndürürken <code>fetch()</code> yalnızca ilk satırı döndürür.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Doğru. <code>fetch()</code> sonuç kümesinden bir sonraki satırı döndürür (genellikle ilk çağrıda ilk satır). Tüm satırlar için <code>fetchAll()</code> veya döngü içinde <code>fetch()</code> kullanılır.</p></div></div>
+<hr>
+<p><strong>S3 (Boşluk Doldurma):</strong> PDO&#39;da LIMIT gibi tamsayı bekleyen parametreler için <code>bindValue()</code> kullanılırken üçüncü parametre olarak ______ belirtilmelidir.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> PDO::PARAM_INT</p></div></div>
+</article>
+    <div class="week-nav"><a href="W07.html" class="week-nav-link">&larr; W07: ARA SINAV</a><a href="W09.html" class="week-nav-link">W09: CRUD işlemleri: INSERT, UPDATE, DELETE &rarr;</a></div>
+</main>
+
+<script>
+// Theme
+function toggleTheme(){var d=document.documentElement.classList.toggle('dark');document.documentElement.classList.toggle('light',!d);localStorage.setItem('ocw-theme',d?'dark':'light');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)}
+(function(){var d=document.documentElement.classList.contains('dark');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)})();
+
+// Zoom — CSS zoom property, 80%-200%, step 20%
+var _z=parseInt(localStorage.getItem('ocw-zoom')||'100',10);
+function applyZoom(){var m=document.getElementById('content-area');if(!m)return;m.style.zoom=(_z/100);var l=document.getElementById('zoom-level');if(l)l.textContent=_z+'%'}
+function zoomIn(){_z=Math.min(200,_z+20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomOut(){_z=Math.max(80,_z-20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomReset(){_z=100;localStorage.setItem('ocw-zoom','100');applyZoom()}
+applyZoom();
+
+// Copy code
+function copyCode(btn){try{var c=btn.closest('.code-block').querySelector('code');navigator.clipboard.writeText(c.textContent).then(function(){btn.textContent='Kopyalandi';setTimeout(function(){btn.innerHTML='<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala'},1200)})}catch(e){}}
+
+// Sidebar toggle
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebar-overlay').classList.toggle('hidden')}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.add('hidden')}
+
+// Search
+var _si=null;
+function loadSearchIndex(cb){
+    if(_si)return cb(_si);
+    var depth=document.querySelector('meta[name="depth"]');
+    var prefix=(depth&&depth.content==='1')?'../':'';
+    var s=document.createElement('script');
+    s.src=prefix+'search-index.js';
+    s.onload=function(){_si=window.SEARCH_INDEX;cb(_si)};
+    document.head.appendChild(s);
+}
+function doSearch(q){
+    var box=document.getElementById('search-results');
+    if(!q||q.length<2){box.classList.add('hidden');return}
+    loadSearchIndex(function(idx){
+        var terms=q.toLowerCase().split(/\s+/);
+        var hits=idx.filter(function(item){
+            var hay=(item.code+' '+item.week+' '+item.title+' '+item.text).toLowerCase();
+            return terms.every(function(t){return hay.indexOf(t)!==-1});
+        }).slice(0,12);
+        if(!hits.length){box.innerHTML='<div class="search-empty">Sonuç bulunamadı</div>';box.classList.remove('hidden');return}
+        box.innerHTML=hits.map(function(h){
+            return '<a href="'+h.url+'" class="search-hit" onclick="closeSearch()"><span class="search-hit-badge">'+h.code+' W'+h.week+'</span><span class="search-hit-title">'+h.title+'</span><span class="search-hit-text">'+h.text.substring(0,100)+'...</span></a>'
+        }).join('');
+        box.classList.remove('hidden');
+    });
+}
+function closeSearch(){document.getElementById('search-results').classList.add('hidden');document.getElementById('search-input').value=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSearch();if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();document.getElementById('search-input').focus()}});
+</script>
+</body>
+</html>

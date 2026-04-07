@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="tr" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="depth" content="1">
+<title>NBP124 W01 — Nallıhan MYO OCW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>(function(){var t=localStorage.getItem('ocw-theme');if(t==='dark')document.documentElement.classList.replace('light','dark')})()</script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased">
+
+<header class="header print:hidden">
+    <button type="button" class="hamburger lg:hidden" onclick="toggleSidebar()" aria-label="Menü aç/kapat"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="../index.html" class="header-brand"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Nallıhan MYO <small>OCW</small></span></a>
+
+    <div class="search-wrap">
+        <div class="search-box">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Ders notlarında ara... (Ctrl+K)" autocomplete="off" oninput="doSearch(this.value)">
+        </div>
+        <div id="search-results" class="search-results hidden"></div>
+    </div>
+
+    <div class="header-tools">
+        <button type="button" onclick="toggleTheme()" aria-label="Tema değiştir">
+            <span id="icon-sun" class="hidden"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span><span id="icon-moon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></span>
+        </button>
+        <div class="zoom-group">
+            <button type="button" onclick="zoomOut()" aria-label="Küçült" class="font-mono font-bold">&minus;</button>
+            <span id="zoom-level" class="zoom-label" onclick="zoomReset()" title="Sıfırla">100%</span>
+            <button type="button" onclick="zoomIn()" aria-label="Büyüt" class="font-mono font-bold">+</button>
+        </div>
+        <button type="button" onclick="window.print()" aria-label="Yazdır"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
+    </div>
+</header>
+
+<div id="sidebar-overlay" class="sidebar-overlay hidden" onclick="closeSidebar()"></div>
+<aside class="sidebar print:hidden" id="sidebar" role="navigation" aria-label="Ders navigasyonu">
+    <div class="sidebar-inner">
+        <a href="../index.html" class="sidebar-home"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Tüm Dersler</span></a><div class="sidebar-semester">1. Dönem</div><a href="../NBP119/index.html" class="sidebar-course">NBP119 <span class="sidebar-cname">Web Tasarım Temelleri</span></a><div class="sidebar-semester">2. Dönem</div><a href="../NBP124/index.html" class="sidebar-course active">NBP124 <span class="sidebar-cname">Veri Tabanı Yönetim Sistemleri</span></a><div class="sidebar-weeks"><a href="W01.html" class="sidebar-week active" onclick="closeSidebar()">W01 <span>Veri tabanına giriş, dosya sistemi vs VTYS</span></a><a href="W02.html" class="sidebar-week " onclick="closeSidebar()">W02 <span>Temel kavramlar: tablo, alan, kayıt, anahtar</span></a><a href="W03.html" class="sidebar-week " onclick="closeSidebar()">W03 <span>Varlık-Bağıntı (ER) diyagramı</span></a><a href="W04.html" class="sidebar-week " onclick="closeSidebar()">W04 <span>CREATE DATABASE, CREATE TABLE, kısıtlamalar</span></a><a href="W05.html" class="sidebar-week " onclick="closeSidebar()">W05 <span>DML: INSERT, UPDATE, DELETE</span></a><a href="W06.html" class="sidebar-week " onclick="closeSidebar()">W06 <span>Temel sorgulama: SELECT, WHERE, ORDER BY</span></a><a href="W07.html" class="sidebar-week " onclick="closeSidebar()">W07 <span>SELECT: LIKE, IN, NOT IN, BETWEEN</span></a><a href="W08.html" class="sidebar-week exam" onclick="closeSidebar()">W08 <span>ARA SINAV</span></a><a href="W09.html" class="sidebar-week " onclick="closeSidebar()">W09 <span>SELECT: DISTINCT, TOP/LIMIT, AS</span></a><a href="W10.html" class="sidebar-week " onclick="closeSidebar()">W10 <span>JOIN I: INNER JOIN</span></a><a href="W11.html" class="sidebar-week " onclick="closeSidebar()">W11 <span>JOIN II: LEFT/RIGHT JOIN</span></a><a href="W12.html" class="sidebar-week " onclick="closeSidebar()">W12 <span>Aggregate: COUNT, SUM, AVG</span></a><a href="W13.html" class="sidebar-week " onclick="closeSidebar()">W13 <span>GROUP BY ve HAVING</span></a><a href="W14.html" class="sidebar-week " onclick="closeSidebar()">W14 <span>Genel tekrar ve kapsamlı uygulama</span></a></div><a href="../NBP134/index.html" class="sidebar-course">NBP134 <span class="sidebar-cname">Web Arayüz Tasarımı ve Programlama</span></a><div class="sidebar-semester">3. Dönem</div><a href="../NMS239/index.html" class="sidebar-course">NMS239 <span class="sidebar-cname">Veri Tabanı Uygulamaları</span></a><a href="../NMS247/index.html" class="sidebar-course">NMS247 <span class="sidebar-cname">İstemci Tabanlı Web Programlama</span></a><a href="../NMS269/index.html" class="sidebar-course">NMS269 <span class="sidebar-cname">Sunucu Tarafı Web Programlama</span></a></div></aside>
+
+<main class="main-content" id="content-area">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Ana Sayfa</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <a href="index.html">NBP124</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <span>W01</span></nav>
+    <article class="article-content"><h1>NBP124 — Veri Tabanı Yönetim Sistemleri</h1>
+<h2>W01: Veri Tabanına Giriş</h2>
+<h3>Giriş</h3>
+<p>Bu hafta veri tabanı dünyasına ilk adımımızı atıyoruz. Günlük hayatta kullandığımız pek çok uygulama — sosyal medya, e-ticaret, bankacılık — arka planda veri tabanları ile çalışır. Bir veri tabanının ne olduğunu, neden geleneksel dosya sistemlerinin yetersiz kaldığını ve farklı veri tabanı türlerini öğreneceğiz. Bu kavramlar, blog projemizin veri katmanını tasarlamak için zemin oluşturacaktır.</p>
+<p><strong>Kazanılacak kavramlar:</strong> Veri tabanı, VTYS (Veri Tabanı Yönetim Sistemi), dosya sistemi dezavantajları, veri bağımsızlığı, veri bütünlüğü, ilişkisel veri tabanı, NoSQL, nesne tabanlı veri tabanı.</p>
+<p><strong>Ünitenin ilerleyişi:</strong> Önce veri tabanı kavramını ve gerekliliğini açıklayacak, ardından dosya sistemi ile VTYS&#39;yi karşılaştıracak ve farklı veri tabanı türlerini inceleyeceğiz.</p>
+<hr>
+<h3>D1: Veri Tabanı Kavramını ve Gerekliliğini Açıklar</h3>
+<h4>Giriş</h4>
+<p>Veri, dijital çağın en değerli kaynağıdır. Ancak verinin değerli olması için düzenli biçimde saklanması, hızlı erişilebilmesi ve güvenli tutulması gerekir. Veri tabanları tam da bu ihtiyaçları karşılamak üzere tasarlanmış sistemlerdir.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong>Veri tabanı (database):</strong> Birbiriyle ilişkili verilerin düzenli ve sistematik biçimde saklandığı yapıdır. Bir telefon rehberi, bir kütüphane kataloğu veya bir e-ticaret sitesindeki ürün listesi birer veri tabanı örneğidir (Ramakrishnan ve Gehrke, 2003).</p>
+<p><strong>Veri Tabanı Yönetim Sistemi (VTYS / DBMS):</strong> Veri tabanını oluşturmak, yönetmek, sorgulamak ve güvenliğini sağlamak için kullanılan yazılımdır. MySQL, PostgreSQL, Microsoft SQL Server, Oracle ve SQLite yaygın VTYS örnekleridir (Elmasri ve Navathe, 2015).</p>
+<p>VTYS&#39;nin sağladığı temel hizmetler:</p>
+<ul>
+<li><strong>Veri tanımlama:</strong> Tablo yapıları, veri tipleri ve kısıtlamaların belirlenmesi.</li>
+<li><strong>Veri işleme:</strong> Veri ekleme, güncelleme, silme ve sorgulama.</li>
+<li><strong>Veri güvenliği:</strong> Kullanıcı yetkilendirme, şifreleme.</li>
+<li><strong>Veri bütünlüğü:</strong> Tutarsız veya geçersiz verinin engellenmesi.</li>
+<li><strong>Eşzamanlı erişim:</strong> Birden fazla kullanıcının aynı anda veriye erişmesi.</li>
+<li><strong>Yedekleme ve kurtarma:</strong> Veri kaybı durumunda geri yükleme.</li>
+</ul>
+<p>Blog projemiz açısından düşünelim: yazılar, kategoriler, yorumlar ve kullanıcı bilgileri — bunların hepsi birbiriyle ilişkili verilerdir. Bu verileri düzenli saklamak ve hızlıca sorgulamak için bir veri tabanına ihtiyacımız var.</p>
+<h4>Örnek Kod</h4>
+<p>Blog projemizin veri ihtiyacını kavramsal olarak görelim:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-text"><span class="hljs-attribute">Blog Veri Tabanı Genel Görünüm</span><span class="hljs-punctuation">:
+</span>
+<span class="hljs-attribute">Kullanıcılar</span><span class="hljs-punctuation">:</span> <span class="hljs-string"> [id, ad, soyad, email, sifre, kayit_tarihi]</span>
+<span class="hljs-attribute">Yazılar</span><span class="hljs-punctuation">:</span> <span class="hljs-string">      [id, baslik, icerik, yazar_id, kategori_id, tarih, durum]</span>
+<span class="hljs-attribute">Kategoriler</span><span class="hljs-punctuation">:</span> <span class="hljs-string">  [id, kategori_adi, aciklama]</span>
+<span class="hljs-attribute">Yorumlar</span><span class="hljs-punctuation">:</span> <span class="hljs-string">     [id, yazi_id, yazar_adi, email, yorum, tarih, onay_durumu]</span>
+
+<span class="hljs-attribute">Sorgu örnekleri</span><span class="hljs-punctuation">:</span>
+<span class="hljs-bullet">-</span> <span class="hljs-string">&quot;Son 5 yazıyı getir&quot;</span>
+<span class="hljs-bullet">-</span> <span class="hljs-string">&quot;JavaScript kategorisindeki yazıları listele&quot;</span>
+<span class="hljs-bullet">-</span> <span class="hljs-string">&quot;En çok yorum alan yazıyı bul&quot;</span>
+<span class="hljs-bullet">-</span> <span class="hljs-string">&quot;2025 yılında kaç yazı yayınlandı?&quot;</span></code></pre></div><p>Bu sorguları dosya sistemiyle yanıtlamak son derece zor olurdu, ancak VTYS ile tek satırlık SQL komutlarıyla yapılabilir.</p>
+<hr>
+<h3>D2: Dosya Sistemi ile VTYS Arasındaki Farkları Karşılaştırır</h3>
+<h4>Giriş</h4>
+<p>Veri tabanları ortaya çıkmadan önce veriler düz dosyalarda (metin dosyası, CSV, Excel) saklanıyordu. Bu yöntem küçük projeler için işe yarasa da büyüdükçe ciddi sorunlara yol açar. VTYS&#39;nin neden geliştirildiğini anlamak için dosya sisteminin sınırlamalarını bilmek gerekir.</p>
+<h4>Konu Anlatımı</h4>
+<p>Dosya tabanlı veri saklama şu sorunlara yol açar (Ramakrishnan ve Gehrke, 2003):</p>
+<p><strong>1. Veri tekrarı (data redundancy):</strong> Aynı veri birden fazla dosyada tekrarlanır. Örneğin bir müşterinin adı hem sipariş dosyasında hem fatura dosyasında yer alır. Bir yerde güncellenir, diğerinde unutulursa tutarsızlık oluşur.</p>
+<p><strong>2. Veri tutarsızlığı (data inconsistency):</strong> Tekrarlanan verinin farklı kopyaları farklı değerler taşıyabilir. &quot;Ahmet Yılmaz&quot; bir dosyada &quot;A. Yılmaz&quot; olarak geçebilir.</p>
+<p><strong>3. Veri bağımlılığı (data dependency):</strong> Dosyanın formatı değiştiğinde onu kullanan tüm programlar güncellenmek zorundadır. CSV&#39;nin sütun sırası değişse, tüm kodlar bozulur.</p>
+<p><strong>4. Eşzamanlı erişim sorunu:</strong> İki kullanıcı aynı dosyayı aynı anda düzenlerse veri kaybı yaşanabilir.</p>
+<p><strong>5. Güvenlik eksikliği:</strong> Dosya sisteminde &quot;şu kullanıcı şu sütunu görsün, diğerini göremesin&quot; gibi ayrıntılı yetkilendirme yapılamaz.</p>
+<p><strong>6. Sorgulama zorluğu:</strong> &quot;Fiyatı 100-200 arası olan ürünleri kategoriye göre grupla&quot; gibi bir sorguyu dosya sistemiyle yanıtlamak programlama gerektirir; VTYS&#39;de tek satırlık SQL ile yapılır.</p>
+<table>
+<thead>
+<tr>
+<th>Özellik</th>
+<th>Dosya Sistemi</th>
+<th>VTYS</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Veri tekrarı</td>
+<td>Yüksek</td>
+<td>Düşük (normalizasyon)</td>
+</tr>
+<tr>
+<td>Tutarlılık</td>
+<td>Garanti yok</td>
+<td>Kısıtlamalarla garanti</td>
+</tr>
+<tr>
+<td>Sorgulama</td>
+<td>Programlama gerekir</td>
+<td>SQL ile kolay</td>
+</tr>
+<tr>
+<td>Eşzamanlı erişim</td>
+<td>Sorunlu</td>
+<td>Desteklenir</td>
+</tr>
+<tr>
+<td>Güvenlik</td>
+<td>Dosya düzeyinde</td>
+<td>Alan düzeyinde</td>
+</tr>
+<tr>
+<td>Yedekleme</td>
+<td>Manuel</td>
+<td>Otomatik</td>
+</tr>
+</tbody></table>
+<h4>Örnek Kod</h4>
+<p>Blog verisini dosya sistemi ile saklamaya çalışsak ne olurdu:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-text"># yazilar.csv — dosya tabanlı yaklaşım
+id,baslik,yazar,kategori,tarih
+1,HTML Nedir,Öğrenci,Web Tasarım,2025<span class="hljs-string">-09</span><span class="hljs-string">-15</span>
+2,CSS Temelleri,Öğrenci,Web Tasarım,2025<span class="hljs-string">-09</span><span class="hljs-string">-22</span>
+3,SQL Giriş,Öğrenci,Veritabanı,2025<span class="hljs-string">-10</span><span class="hljs-string">-01</span>
+
+Sorunlar:
+- Yazar adı her satırda tekrarlanıyor (tekrar)
+- Kategori adı değişirse tüm satırlar güncellenmeli (tutarsızlık riski)
+- &quot;Veritabanı kategorisindeki yazıların sayısı?&quot; sorgusu için
+  dosyayı satır satır okuyup sayma programı yazmak gerekir</code></pre></div><div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-comment">-- VTYS yaklaşımı: tek satırlık SQL sorgusu</span>
+<span class="hljs-keyword">SELECT</span> <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">AS</span> yazi_sayisi
+<span class="hljs-keyword">FROM</span> yazilar
+<span class="hljs-keyword">WHERE</span> kategori_id <span class="hljs-operator">=</span> (<span class="hljs-keyword">SELECT</span> id <span class="hljs-keyword">FROM</span> kategoriler <span class="hljs-keyword">WHERE</span> kategori_adi <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;Veritabanı&#x27;</span>);</code></pre></div><hr>
+<h3>D3: VTYS Türlerini (İlişkisel, NoSQL, Nesne Tabanlı) Sıralar</h3>
+<h4>Giriş</h4>
+<p>Tüm veri tabanları aynı değildir. Farklı veri yapıları ve kullanım senaryoları için farklı veri tabanı modelleri geliştirilmiştir. Bu derste ağırlıklı olarak ilişkisel veri tabanları üzerinde çalışacağız, ancak diğer türleri de tanımak önemlidir.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong>1. İlişkisel Veri Tabanı (Relational Database):</strong> Verileri satır ve sütunlardan oluşan tablolarda saklar. Tablolar arasında ilişkiler (relations) kurulur. SQL (Structured Query Language) ile sorgulanır. 1970&#39;te Edgar F. Codd tarafından önerilmiştir. Günümüzde en yaygın kullanılan modeldir (Elmasri ve Navathe, 2015).</p>
+<p>Örnekler: MySQL, PostgreSQL, Microsoft SQL Server, Oracle, SQLite.</p>
+<p><strong>2. NoSQL Veri Tabanları:</strong> &quot;Not only SQL&quot; anlamına gelir. İlişkisel modelin uygun olmadığı senaryolar için tasarlanmıştır. Alt türleri:</p>
+<ul>
+<li><strong>Belge tabanlı (document):</strong> JSON benzeri belgeler saklar (MongoDB).</li>
+<li><strong>Anahtar-değer (key-value):</strong> Basit anahtar-değer çiftleri (Redis).</li>
+<li><strong>Sütun ailesi (column-family):</strong> Büyük ölçekli dağıtık veri (Cassandra).</li>
+<li><strong>Graf (graph):</strong> Düğüm ve kenarlarla ilişki ağları (Neo4j).</li>
+</ul>
+<p><strong>3. Nesne Tabanlı Veri Tabanı:</strong> Verileri nesne (object) olarak saklar. Nesne yönelimli programlama ile uyumludur. Pratik kullanımda yaygınlığı düşüktür (Ramakrishnan ve Gehrke, 2003).</p>
+<p>Bu derste ve blog projemizde <strong>ilişkisel veri tabanı</strong> (MySQL) kullanacağız çünkü:</p>
+<ul>
+<li>Blog verileri (yazılar, kategoriler, kullanıcılar, yorumlar) tablo yapısına uygundur.</li>
+<li>Tablolar arası ilişkiler açıktır (bir yazı bir kategoriye aittir).</li>
+<li>SQL öğrenmek sektörde en çok aranan becerilerden biridir.</li>
+</ul>
+<h4>Örnek Kod</h4>
+<p>Blog verisi farklı veri tabanı türlerinde nasıl görünürdü:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-text">-- İlişkisel (MySQL) — bu derste kullanacağımız model:
+Tablo: yazilar
+|<span class="hljs-string"> id </span>|<span class="hljs-string"> baslik      </span>|<span class="hljs-string"> kategori_id </span>|<span class="hljs-string"> tarih      </span>|
+|<span class="hljs-string">----</span>|<span class="hljs-string">-------------</span>|<span class="hljs-string">-------------</span>|<span class="hljs-string">------------</span>|
+|<span class="hljs-string"> 1  </span>|<span class="hljs-string"> HTML Nedir  </span>|<span class="hljs-string"> 1           </span>|<span class="hljs-string"> 2025-09-15 </span>|
+
+Tablo: kategoriler
+|<span class="hljs-string"> id </span>|<span class="hljs-string"> kategori_adi </span>|
+|<span class="hljs-string">----</span>|<span class="hljs-string">-------------</span>|
+|<span class="hljs-string"> 1  </span>|<span class="hljs-string"> Web Tasarım </span>|</code></pre></div><div class="code-block"><div class="code-header"><span class="code-lang">json</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-json"><span class="hljs-comment">// Belge tabanlı (MongoDB) — karşılaştırma için:</span>
+<span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;_id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;64a1b2c3&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;baslik&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;HTML Nedir&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;kategori&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Web Tasarım&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;tarih&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2025-09-15&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;yorumlar&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;yazar&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Ali&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;metin&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Güzel yazı!&quot;</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-punctuation">{</span><span class="hljs-attr">&quot;yazar&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Ayşe&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;metin&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Teşekkürler.&quot;</span><span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span></code></pre></div><p>İlişkisel modelde veriler normalize edilir (tekrar azaltılır), belge tabanlı modelde ise ilişkili veriler tek belgede gömülü (embedded) tutulabilir. Her yaklaşımın avantajları vardır.</p>
+<hr>
+<h3>Özet</h3>
+<p>Bu hafta veri tabanı yolculuğumuza başladık. Veri tabanının ne olduğunu, VTYS&#39;nin sağladığı temel hizmetleri (veri tanımlama, işleme, güvenlik, bütünlük, eşzamanlılık) öğrendik. Dosya sistemi ile VTYS&#39;yi karşılaştırarak veri tekrarı, tutarsızlık, sorgulama zorluğu gibi dosya sisteminin dezavantajlarını kavradık. İlişkisel, NoSQL ve nesne tabanlı veri tabanı türlerini tanıdık.</p>
+<p>Blog projemiz açısından veri ihtiyacımızı (kullanıcılar, yazılar, kategoriler, yorumlar) kavramsal olarak planladık. Bu derste ilişkisel model (MySQL) kullanacağız ve SQL öğreneceğiz.</p>
+<p><strong>Bir sonraki hafta:</strong> Temel kavramları (tablo, alan, kayıt, anahtar, veri tipleri) detaylı öğrenecek ve blog veri tabanı tablolarını kavramsal olarak tasarlayacağız.</p>
+<hr>
+<h3>Ek Kaynaklar</h3>
+<ul>
+<li>MySQL Resmi Dokümantasyonu: <a href="https://dev.mysql.com/doc/">https://dev.mysql.com/doc/</a></li>
+<li>DB-Engines Ranking (VTYS popülerlik sıralaması): <a href="https://db-engines.com/en/ranking">https://db-engines.com/en/ranking</a></li>
+<li>SQL Fiddle (çevrimiçi SQL denemesi): <a href="http://sqlfiddle.com">http://sqlfiddle.com</a></li>
+</ul>
+<hr>
+<h3>Kaynakça</h3>
+<p>Elmasri, R. ve Navathe, S. B. (2015). <em>Fundamentals of database systems</em> (7. baskı). Pearson.</p>
+<p>Ramakrishnan, R. ve Gehrke, J. (2003). <em>Database management systems</em> (3. baskı). McGraw-Hill.</p>
+<hr>
+<h3>Çalışma Soruları</h3>
+<p><strong>S1 (Çoktan Seçmeli):</strong> Aşağıdakilerden hangisi bir VTYS (Veri Tabanı Yönetim Sistemi) <strong><em>değildir</em></strong>?</p>
+<div class="choice-list"><div class="choice-item">a) MySQL</div><div class="choice-item">b) PostgreSQL</div><div class="choice-item">c) Microsoft Excel</div><div class="choice-item">d) Oracle</div><div class="choice-item">e) SQLite</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> c — Excel bir elektronik tablo uygulamasıdır, VTYS değildir. Veri saklayabilir ancak SQL desteği, eşzamanlı erişim ve veri bütünlüğü gibi VTYS özelliklerine sahip değildir.</p></div></div>
+<hr>
+<p><strong>S2 (Eşleştirme):</strong> Aşağıdaki sorunları veri saklama yöntemiyle eşleştirin.</p>
+<table>
+<thead>
+<tr>
+<th>Sorun</th>
+<th>Kaynak</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Aynı müşteri adı üç dosyada farklı yazılmış</td>
+<td>?</td>
+</tr>
+<tr>
+<td>İki kullanıcı aynı anda dosyayı düzenledi, biri kayboldu</td>
+<td>?</td>
+</tr>
+<tr>
+<td>Dosya formatı değişti, tüm programlar bozuldu</td>
+<td>?</td>
+</tr>
+</tbody></table>
+<p>Seçenekler: Veri bağımlılığı, Eşzamanlı erişim sorunu, Veri tutarsızlığı</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> 1 → Veri tutarsızlığı, 2 → Eşzamanlı erişim sorunu, 3 → Veri bağımlılığı</p></div></div>
+<hr>
+<p><strong>S3 (Doğru/Yanlış):</strong> NoSQL veri tabanları SQL dilini hiç desteklemez.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Yanlış. &quot;NoSQL&quot; terimi &quot;Not only SQL&quot; anlamına gelir. Bazı NoSQL veri tabanları SQL benzeri sorgulama dilleri sunar (örneğin Cassandra&#39;nın CQL&#39;i).</p></div></div>
+<hr>
+<p><strong>S4 (Boşluk Doldurma):</strong> İlişkisel veri tabanı modelini 1970 yılında ______ önermiştir ve bu modelde veriler ______ ve sütunlardan oluşan tablolarda saklanır.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Edgar F. Codd, satır</p></div></div>
+<hr>
+<p><strong>S5 (Çoktan Seçmeli):</strong> Blog projesi için ilişkisel veri tabanı tercih etmemizin temel nedeni hangisidir?</p>
+<div class="choice-list"><div class="choice-item">a) NoSQL daha yavaş çalışır</div><div class="choice-item">b) Blog verileri (yazılar, kategoriler, yorumlar) tablo yapısına ve aralarındaki ilişkilere uygundur</div><div class="choice-item">c) İlişkisel veri tabanları ücretsizdir</div><div class="choice-item">d) NoSQL veri tabanları tablo desteklemez</div><div class="choice-item">e) İlişkisel veri tabanları daha yeni bir teknolojidir</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> b</p></div></div>
+</article>
+    <div class="week-nav"><span></span><a href="W02.html" class="week-nav-link">W02: Temel kavramlar: tablo, alan, kayıt, anahtar &rarr;</a></div>
+</main>
+
+<script>
+// Theme
+function toggleTheme(){var d=document.documentElement.classList.toggle('dark');document.documentElement.classList.toggle('light',!d);localStorage.setItem('ocw-theme',d?'dark':'light');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)}
+(function(){var d=document.documentElement.classList.contains('dark');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)})();
+
+// Zoom — CSS zoom property, 80%-200%, step 20%
+var _z=parseInt(localStorage.getItem('ocw-zoom')||'100',10);
+function applyZoom(){var m=document.getElementById('content-area');if(!m)return;m.style.zoom=(_z/100);var l=document.getElementById('zoom-level');if(l)l.textContent=_z+'%'}
+function zoomIn(){_z=Math.min(200,_z+20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomOut(){_z=Math.max(80,_z-20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomReset(){_z=100;localStorage.setItem('ocw-zoom','100');applyZoom()}
+applyZoom();
+
+// Copy code
+function copyCode(btn){try{var c=btn.closest('.code-block').querySelector('code');navigator.clipboard.writeText(c.textContent).then(function(){btn.textContent='Kopyalandi';setTimeout(function(){btn.innerHTML='<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala'},1200)})}catch(e){}}
+
+// Sidebar toggle
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebar-overlay').classList.toggle('hidden')}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.add('hidden')}
+
+// Search
+var _si=null;
+function loadSearchIndex(cb){
+    if(_si)return cb(_si);
+    var depth=document.querySelector('meta[name="depth"]');
+    var prefix=(depth&&depth.content==='1')?'../':'';
+    var s=document.createElement('script');
+    s.src=prefix+'search-index.js';
+    s.onload=function(){_si=window.SEARCH_INDEX;cb(_si)};
+    document.head.appendChild(s);
+}
+function doSearch(q){
+    var box=document.getElementById('search-results');
+    if(!q||q.length<2){box.classList.add('hidden');return}
+    loadSearchIndex(function(idx){
+        var terms=q.toLowerCase().split(/\s+/);
+        var hits=idx.filter(function(item){
+            var hay=(item.code+' '+item.week+' '+item.title+' '+item.text).toLowerCase();
+            return terms.every(function(t){return hay.indexOf(t)!==-1});
+        }).slice(0,12);
+        if(!hits.length){box.innerHTML='<div class="search-empty">Sonuç bulunamadı</div>';box.classList.remove('hidden');return}
+        box.innerHTML=hits.map(function(h){
+            return '<a href="'+h.url+'" class="search-hit" onclick="closeSearch()"><span class="search-hit-badge">'+h.code+' W'+h.week+'</span><span class="search-hit-title">'+h.title+'</span><span class="search-hit-text">'+h.text.substring(0,100)+'...</span></a>'
+        }).join('');
+        box.classList.remove('hidden');
+    });
+}
+function closeSearch(){document.getElementById('search-results').classList.add('hidden');document.getElementById('search-input').value=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSearch();if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();document.getElementById('search-input').focus()}});
+</script>
+</body>
+</html>

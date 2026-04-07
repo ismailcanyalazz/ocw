@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="tr" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="depth" content="1">
+<title>NMS239 W14 — Nallıhan MYO OCW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>(function(){var t=localStorage.getItem('ocw-theme');if(t==='dark')document.documentElement.classList.replace('light','dark')})()</script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased">
+
+<header class="header print:hidden">
+    <button type="button" class="hamburger lg:hidden" onclick="toggleSidebar()" aria-label="Menü aç/kapat"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="../index.html" class="header-brand"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Nallıhan MYO <small>OCW</small></span></a>
+
+    <div class="search-wrap">
+        <div class="search-box">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Ders notlarında ara... (Ctrl+K)" autocomplete="off" oninput="doSearch(this.value)">
+        </div>
+        <div id="search-results" class="search-results hidden"></div>
+    </div>
+
+    <div class="header-tools">
+        <button type="button" onclick="toggleTheme()" aria-label="Tema değiştir">
+            <span id="icon-sun" class="hidden"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span><span id="icon-moon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></span>
+        </button>
+        <div class="zoom-group">
+            <button type="button" onclick="zoomOut()" aria-label="Küçült" class="font-mono font-bold">&minus;</button>
+            <span id="zoom-level" class="zoom-label" onclick="zoomReset()" title="Sıfırla">100%</span>
+            <button type="button" onclick="zoomIn()" aria-label="Büyüt" class="font-mono font-bold">+</button>
+        </div>
+        <button type="button" onclick="window.print()" aria-label="Yazdır"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
+    </div>
+</header>
+
+<div id="sidebar-overlay" class="sidebar-overlay hidden" onclick="closeSidebar()"></div>
+<aside class="sidebar print:hidden" id="sidebar" role="navigation" aria-label="Ders navigasyonu">
+    <div class="sidebar-inner">
+        <a href="../index.html" class="sidebar-home"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Tüm Dersler</span></a><div class="sidebar-semester">1. Dönem</div><a href="../NBP119/index.html" class="sidebar-course">NBP119 <span class="sidebar-cname">Web Tasarım Temelleri</span></a><div class="sidebar-semester">2. Dönem</div><a href="../NBP124/index.html" class="sidebar-course">NBP124 <span class="sidebar-cname">Veri Tabanı Yönetim Sistemleri</span></a><a href="../NBP134/index.html" class="sidebar-course">NBP134 <span class="sidebar-cname">Web Arayüz Tasarımı ve Programlama</span></a><div class="sidebar-semester">3. Dönem</div><a href="../NMS239/index.html" class="sidebar-course active">NMS239 <span class="sidebar-cname">Veri Tabanı Uygulamaları</span></a><div class="sidebar-weeks"><a href="W01.html" class="sidebar-week " onclick="closeSidebar()">W01 <span>Tekrar: temel VT kavramları, CRUD</span></a><a href="W02.html" class="sidebar-week " onclick="closeSidebar()">W02 <span>Normalizasyon: 1NF, 2NF, 3NF</span></a><a href="W03.html" class="sidebar-week " onclick="closeSidebar()">W03 <span>Stored procedure, indeksler</span></a><a href="W04.html" class="sidebar-week " onclick="closeSidebar()">W04 <span>Triggers, cursors</span></a><a href="W05.html" class="sidebar-week " onclick="closeSidebar()">W05 <span>VT güvenliği: GRANT, REVOKE, SQL Injection</span></a><a href="W06.html" class="sidebar-week " onclick="closeSidebar()">W06 <span>Bağlantılı katman: PHP PDO ile DB bağlantısı</span></a><a href="W07.html" class="sidebar-week " onclick="closeSidebar()">W07 <span>Bağlantısız katman, transaction, ACID</span></a><a href="W08.html" class="sidebar-week exam" onclick="closeSidebar()">W08 <span>ARA SINAV</span></a><a href="W09.html" class="sidebar-week " onclick="closeSidebar()">W09 <span>Gelişmiş VT nesneleri: VIEW, CTE</span></a><a href="W10.html" class="sidebar-week " onclick="closeSidebar()">W10 <span>İstemci taraf: Windows Form + DB</span></a><a href="W11.html" class="sidebar-week " onclick="closeSidebar()">W11 <span>Hata yönetimi, parameterized query</span></a><a href="W12.html" class="sidebar-week " onclick="closeSidebar()">W12 <span>Web'de VT: PHP+MySQL (PDO ile CRUD)</span></a><a href="W13.html" class="sidebar-week " onclick="closeSidebar()">W13 <span>XML, JSON işleme</span></a><a href="W14.html" class="sidebar-week active" onclick="closeSidebar()">W14 <span>Proje: blog backend entegrasyonu</span></a></div><a href="../NMS247/index.html" class="sidebar-course">NMS247 <span class="sidebar-cname">İstemci Tabanlı Web Programlama</span></a><a href="../NMS269/index.html" class="sidebar-course">NMS269 <span class="sidebar-cname">Sunucu Tarafı Web Programlama</span></a></div></aside>
+
+<main class="main-content" id="content-area">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Ana Sayfa</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <a href="index.html">NMS239</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <span>W14</span></nav>
+    <article class="article-content"><h1>NMS239 — Veri Tabanı Uygulamaları</h1>
+<h2>W14: Proje — Blog Backend Entegrasyonu</h2>
+<h3>Giriş</h3>
+<p>Dönem boyunca veritabanı uygulamalarının temellerinden ileri düzey konulara kadar geniş bir yolculuk yaptık: normalizasyon, stored procedure, trigger, güvenlik, PHP PDO bağlantısı, transaction, VIEW, CTE, hata yönetimi, prepared statement, web&#39;de CRUD ve JSON API. Bu son hafta tüm bu bilgileri birleştirerek blog projemizin backend&#39;ini tamamlıyoruz. Hedefimiz: web üzerinden çalışan, güvenli ve fonksiyonel bir PHP+MySQL blog backend&#39;i oluşturmak ve GitHub&#39;a push etmek.</p>
+<p><strong>Kazanılacak kavramlar:</strong> Proje entegrasyonu, dosya yapısı organizasyonu, end-to-end test, deployment checklist, Git push, README.md.</p>
+<p><strong>Ünitenin ilerleyişi:</strong> Önce tüm CRUD işlemlerini web üzerinden çalıştırıp test edeceğiz, ardından blog&#39;u PHP+MySQL backend ile tamamlayacağız ve GitHub&#39;a push edeceğiz.</p>
+<hr>
+<h3>D1: Tüm CRUD İşlemlerini Web Üzerinden Çalıştırır ve Test Eder</h3>
+<h4>Giriş</h4>
+<p>Dönem boyunca parça parça geliştirdiğimiz fonksiyonları şimdi bir bütün olarak test ediyoruz. Her CRUD işleminin (ekleme, listeleme, güncelleme, silme) web arayüzünden düzgün çalıştığını doğrulamak, hata durumlarını test etmek ve kenar durumları (edge cases) kontrol etmek bu adımın hedefidir.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong>Test kontrol listesi:</strong></p>
+<p>Bir web uygulamasını teslim etmeden önce aşağıdaki kontroller yapılmalıdır (W3Schools, t.y.-a):</p>
+<p><strong>Fonksiyonel testler:</strong></p>
+<ul>
+<li>Yazı ekleme: Formu doldur → kaydet → listede görünsün.</li>
+<li>Yazı listeleme: Tüm yayında yazılar doğru gösterilsin.</li>
+<li>Yazı güncelleme: Mevcut yazıyı düzenle → kaydet → değişiklik yansısın.</li>
+<li>Yazı silme: Sil → onay → listeden kaldırılsın.</li>
+<li>Kategori filtreleme: Kategoriye tıkla → o kategorinin yazıları listelensin.</li>
+<li>Detay sayfası: Yazıya tıkla → tam içerik gösterilsin.</li>
+</ul>
+<p><strong>Güvenlik testleri:</strong></p>
+<ul>
+<li>SQL Injection denemesi: Form alanına <code>&#39; OR 1=1 --</code> yaz → hata oluşmamalı, veri dönmemeli.</li>
+<li>XSS denemesi: Başlığa <code>&lt;script&gt;alert(&#39;xss&#39;)&lt;/script&gt;</code> yaz → ekranda script çalışmamalı.</li>
+<li>Yetkisiz erişim: Admin sayfalarına oturum açmadan erişmeye çalış → yönlendirilmeli.</li>
+</ul>
+<p><strong>Hata yönetimi testleri:</strong></p>
+<ul>
+<li>Veritabanı kapalıyken sayfa açılsın → genel hata mesajı gösterilsin, detaylı hata loglanmış olsun.</li>
+<li>Var olmayan yazı ID&#39;si ile detay sayfası açılsın → 404 mesajı gösterilsin.</li>
+<li>Boş form gönderilsin → doğrulama mesajları çalışsın.</li>
+</ul>
+<h4>Örnek Kod</h4>
+<p>Test senaryolarını çalıştırmak için bir kontrol sayfası:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">php</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-php"><span class="hljs-meta">&lt;?php</span>
+<span class="hljs-comment">// test/kontrol.php — Blog Backend Test Sayfası</span>
+
+<span class="hljs-keyword">require_once</span> <span class="hljs-keyword">__DIR__</span> . <span class="hljs-string">&#x27;/../config/db.php&#x27;</span>;
+
+<span class="hljs-variable">$sonuclar</span> = [];
+
+<span class="hljs-comment">// ═══ TEST 1: Veritabanı bağlantısı ═══</span>
+<span class="hljs-keyword">try</span> {
+    <span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">query</span>(<span class="hljs-string">&quot;SELECT 1&quot;</span>);
+    <span class="hljs-variable">$sonuclar</span>[] = [<span class="hljs-string">&#x27;test&#x27;</span> =&gt; <span class="hljs-string">&#x27;DB bağlantısı&#x27;</span>, <span class="hljs-string">&#x27;durum&#x27;</span> =&gt; <span class="hljs-string">&#x27;BASARILI&#x27;</span>];
+} <span class="hljs-keyword">catch</span> (PDOException <span class="hljs-variable">$e</span>) {
+    <span class="hljs-variable">$sonuclar</span>[] = [<span class="hljs-string">&#x27;test&#x27;</span> =&gt; <span class="hljs-string">&#x27;DB bağlantısı&#x27;</span>, <span class="hljs-string">&#x27;durum&#x27;</span> =&gt; <span class="hljs-string">&#x27;BASARISIZ: &#x27;</span> . <span class="hljs-variable">$e</span>-&gt;<span class="hljs-title function_ invoke__">getMessage</span>()];
+}
+
+<span class="hljs-comment">// ═══ TEST 2: Tablolar mevcut mu? ═══</span>
+<span class="hljs-variable">$tablolar</span> = [<span class="hljs-string">&#x27;kullanicilar&#x27;</span>, <span class="hljs-string">&#x27;kategoriler&#x27;</span>, <span class="hljs-string">&#x27;yazilar&#x27;</span>, <span class="hljs-string">&#x27;yorumlar&#x27;</span>];
+<span class="hljs-keyword">foreach</span> (<span class="hljs-variable">$tablolar</span> <span class="hljs-keyword">as</span> <span class="hljs-variable">$tablo</span>) {
+    <span class="hljs-keyword">try</span> {
+        <span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">query</span>(<span class="hljs-string">&quot;SELECT COUNT(*) FROM <span class="hljs-subst">{$tablo}</span>&quot;</span>);
+        <span class="hljs-variable">$sonuclar</span>[] = [<span class="hljs-string">&#x27;test&#x27;</span> =&gt; <span class="hljs-string">&quot;Tablo: <span class="hljs-subst">{$tablo}</span>&quot;</span>, <span class="hljs-string">&#x27;durum&#x27;</span> =&gt; <span class="hljs-string">&#x27;MEVCUT&#x27;</span>];
+    } <span class="hljs-keyword">catch</span> (PDOException <span class="hljs-variable">$e</span>) {
+        <span class="hljs-variable">$sonuclar</span>[] = [<span class="hljs-string">&#x27;test&#x27;</span> =&gt; <span class="hljs-string">&quot;Tablo: <span class="hljs-subst">{$tablo}</span>&quot;</span>, <span class="hljs-string">&#x27;durum&#x27;</span> =&gt; <span class="hljs-string">&#x27;EKSIK&#x27;</span>];
+    }
+}
+
+<span class="hljs-comment">// ═══ TEST 3: CRUD fonksiyonları ═══</span>
+<span class="hljs-keyword">require_once</span> <span class="hljs-keyword">__DIR__</span> . <span class="hljs-string">&#x27;/../functions/crud.php&#x27;</span>;
+
+<span class="hljs-comment">// INSERT testi</span>
+<span class="hljs-variable">$testId</span> = <span class="hljs-title function_ invoke__">yaziEkle</span>(<span class="hljs-variable">$pdo</span>, <span class="hljs-string">&#x27;Test Yazı &#x27;</span> . <span class="hljs-title function_ invoke__">time</span>(), <span class="hljs-string">&#x27;Test içerik&#x27;</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>);
+<span class="hljs-variable">$sonuclar</span>[] = [
+    <span class="hljs-string">&#x27;test&#x27;</span> =&gt; <span class="hljs-string">&#x27;INSERT (yaziEkle)&#x27;</span>,
+    <span class="hljs-string">&#x27;durum&#x27;</span> =&gt; <span class="hljs-variable">$testId</span> ? <span class="hljs-string">&quot;BASARILI (ID: <span class="hljs-subst">{$testId}</span>)&quot;</span> : <span class="hljs-string">&#x27;BASARISIZ&#x27;</span>
+];
+
+<span class="hljs-comment">// SELECT testi</span>
+<span class="hljs-keyword">if</span> (<span class="hljs-variable">$testId</span>) {
+    <span class="hljs-variable">$stmt</span> = <span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">prepare</span>(<span class="hljs-string">&quot;SELECT * FROM yazilar WHERE id = ?&quot;</span>);
+    <span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">execute</span>([<span class="hljs-variable">$testId</span>]);
+    <span class="hljs-variable">$yazi</span> = <span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">fetch</span>();
+    <span class="hljs-variable">$sonuclar</span>[] = [
+        <span class="hljs-string">&#x27;test&#x27;</span> =&gt; <span class="hljs-string">&#x27;SELECT (tek kayıt)&#x27;</span>,
+        <span class="hljs-string">&#x27;durum&#x27;</span> =&gt; <span class="hljs-variable">$yazi</span> ? <span class="hljs-string">&#x27;BASARILI&#x27;</span> : <span class="hljs-string">&#x27;BASARISIZ&#x27;</span>
+    ];
+
+    <span class="hljs-comment">// UPDATE testi</span>
+    <span class="hljs-variable">$guncel</span> = <span class="hljs-title function_ invoke__">yaziGuncelle</span>(<span class="hljs-variable">$pdo</span>, <span class="hljs-variable">$testId</span>, <span class="hljs-string">&#x27;Güncellenmiş Başlık&#x27;</span>, <span class="hljs-string">&#x27;Güncel içerik&#x27;</span>, <span class="hljs-number">1</span>, <span class="hljs-string">&#x27;yayinda&#x27;</span>);
+    <span class="hljs-variable">$sonuclar</span>[] = [<span class="hljs-string">&#x27;test&#x27;</span> =&gt; <span class="hljs-string">&#x27;UPDATE (yaziGuncelle)&#x27;</span>, <span class="hljs-string">&#x27;durum&#x27;</span> =&gt; <span class="hljs-variable">$guncel</span> ? <span class="hljs-string">&#x27;BASARILI&#x27;</span> : <span class="hljs-string">&#x27;BASARISIZ&#x27;</span>];
+
+    <span class="hljs-comment">// DELETE testi</span>
+    <span class="hljs-variable">$silindi</span> = <span class="hljs-title function_ invoke__">yaziSil</span>(<span class="hljs-variable">$pdo</span>, <span class="hljs-variable">$testId</span>);
+    <span class="hljs-variable">$sonuclar</span>[] = [<span class="hljs-string">&#x27;test&#x27;</span> =&gt; <span class="hljs-string">&#x27;DELETE (yaziSil)&#x27;</span>, <span class="hljs-string">&#x27;durum&#x27;</span> =&gt; <span class="hljs-variable">$silindi</span> ? <span class="hljs-string">&#x27;BASARILI&#x27;</span> : <span class="hljs-string">&#x27;BASARISIZ&#x27;</span>];
+}
+
+<span class="hljs-comment">// ═══ TEST 4: API endpoint&#x27;leri ═══</span>
+<span class="hljs-variable">$apiUrl</span> = <span class="hljs-string">&#x27;http://localhost/blog/api/yazilar.php&#x27;</span>;
+<span class="hljs-variable">$apiSonuc</span> = @<span class="hljs-title function_ invoke__">file_get_contents</span>(<span class="hljs-variable">$apiUrl</span>);
+<span class="hljs-keyword">if</span> (<span class="hljs-variable">$apiSonuc</span>) {
+    <span class="hljs-variable">$apiVeri</span> = <span class="hljs-title function_ invoke__">json_decode</span>(<span class="hljs-variable">$apiSonuc</span>, <span class="hljs-literal">true</span>);
+    <span class="hljs-variable">$sonuclar</span>[] = [
+        <span class="hljs-string">&#x27;test&#x27;</span> =&gt; <span class="hljs-string">&#x27;API /api/yazilar.php&#x27;</span>,
+        <span class="hljs-string">&#x27;durum&#x27;</span> =&gt; (<span class="hljs-variable">$apiVeri</span> &amp;&amp; <span class="hljs-variable">$apiVeri</span>[<span class="hljs-string">&#x27;success&#x27;</span>]) ? <span class="hljs-string">&#x27;BASARILI&#x27;</span> : <span class="hljs-string">&#x27;BASARISIZ&#x27;</span>
+    ];
+} <span class="hljs-keyword">else</span> {
+    <span class="hljs-variable">$sonuclar</span>[] = [<span class="hljs-string">&#x27;test&#x27;</span> =&gt; <span class="hljs-string">&#x27;API /api/yazilar.php&#x27;</span>, <span class="hljs-string">&#x27;durum&#x27;</span> =&gt; <span class="hljs-string">&#x27;ERISILEMEDI&#x27;</span>];
+}
+
+<span class="hljs-comment">// ═══ SONUÇLARI GÖSTER ═══</span>
+<span class="hljs-meta">?&gt;</span>
+&lt;!DOCTYPE html&gt;
+&lt;html lang=<span class="hljs-string">&quot;tr&quot;</span>&gt;
+&lt;head&gt;
+    &lt;meta charset=<span class="hljs-string">&quot;UTF-8&quot;</span>&gt;
+    &lt;title&gt;Blog Backend Test Sonuçları&lt;/title&gt;
+    &lt;style&gt;
+        table { border-collapse: collapse; width: <span class="hljs-number">100</span>%; }
+        th, td { border: <span class="hljs-number">1</span>px solid <span class="hljs-comment">#ccc; padding: 8px; text-align: left; }</span>
+        .basarili { color: green; font-weight: bold; }
+        .basarisiz { color: red; font-weight: bold; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;Blog Backend Test Sonuçları&lt;/h1&gt;
+    &lt;table&gt;
+        &lt;tr&gt;&lt;th&gt;Test&lt;/th&gt;&lt;th&gt;Durum&lt;/th&gt;&lt;/tr&gt;
+        <span class="hljs-meta">&lt;?php</span> <span class="hljs-keyword">foreach</span> (<span class="hljs-variable">$sonuclar</span> <span class="hljs-keyword">as</span> <span class="hljs-variable">$s</span>): <span class="hljs-meta">?&gt;</span>
+        &lt;tr&gt;
+            &lt;td&gt;<span class="hljs-meta">&lt;?=</span> <span class="hljs-title function_ invoke__">htmlspecialchars</span>(<span class="hljs-variable">$s</span>[<span class="hljs-string">&#x27;test&#x27;</span>]) <span class="hljs-meta">?&gt;</span>&lt;/td&gt;
+            &lt;td <span class="hljs-class"><span class="hljs-keyword">class</span>=&quot;&lt;?= <span class="hljs-title">str_contains</span>($<span class="hljs-title">s</span>[&#x27;<span class="hljs-title">durum</span>&#x27;], &#x27;<span class="hljs-title">BASARILI</span>&#x27;) || <span class="hljs-title">str_contains</span>($<span class="hljs-title">s</span>[&#x27;<span class="hljs-title">durum</span>&#x27;], &#x27;<span class="hljs-title">MEVCUT</span>&#x27;) ? &#x27;<span class="hljs-title">basarili</span>&#x27; : &#x27;<span class="hljs-title">basarisiz</span>&#x27; ?&gt;&quot;&gt;
+                &lt;?= <span class="hljs-title">htmlspecialchars</span>($<span class="hljs-title">s</span>[&#x27;<span class="hljs-title">durum</span>&#x27;]) ?&gt;
+            &lt;/<span class="hljs-title">td</span>&gt;
+        &lt;/<span class="hljs-title">tr</span>&gt;
+        &lt;?<span class="hljs-title">php</span> <span class="hljs-title">endforeach</span>; ?&gt;
+    &lt;/<span class="hljs-title">table</span>&gt;
+&lt;/<span class="hljs-title">body</span>&gt;
+&lt;/<span class="hljs-title">html</span>&gt;</span></code></pre></div><hr>
+<h3>D2: Blog&#39;u PHP+MySQL Backend ile Tamamlar</h3>
+<h4>Giriş</h4>
+<p>Tüm parçalar hazır: veritabanı yapısı, PDO bağlantısı, CRUD fonksiyonları, hata yönetimi, JSON API. Şimdi dosya yapısını düzenleyip eksikleri tamamlıyoruz. Hedefimiz: localhost&#39;ta çalışır durumda, güvenli ve bakımı kolay bir PHP+MySQL blog uygulaması.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong>Proje dosya yapısı:</strong></p>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-text">blog/
+├── config/
+│   └── db<span class="hljs-selector-class">.php</span>               ← DB bağlantısı
+├── functions/
+│   └── crud<span class="hljs-selector-class">.php</span>              ← CRUD fonksiyonları
+├── api/
+│   ├── yazilar<span class="hljs-selector-class">.php</span>           ← Yazı API
+│   └── kategoriler<span class="hljs-selector-class">.php</span>       ← Kategori API
+├── admin/
+│   ├── yazilar<span class="hljs-selector-class">.php</span>           ← Yazı <span class="hljs-attribute">y</span>önetimi
+│   └── duzenle<span class="hljs-selector-class">.php</span>           ← Yazı düzenleme
+├── includes/
+│   ├── <span class="hljs-selector-tag">header</span><span class="hljs-selector-class">.php</span>            ← Ortak <span class="hljs-selector-tag">header</span>
+│   └── <span class="hljs-selector-tag">footer</span><span class="hljs-selector-class">.php</span>            ← Ortak <span class="hljs-selector-tag">footer</span>
+├── css/
+│   └── style<span class="hljs-selector-class">.css</span>             ← Stil dosyası
+├── js/
+│   └── <span class="hljs-selector-tag">main</span><span class="hljs-selector-class">.js</span>               ← JavaScript dosyası
+├── logs/
+│   └── error<span class="hljs-selector-class">.log</span>             ← Hata logu
+├── sql/
+│   └── blog_db<span class="hljs-selector-class">.sql</span>           ← DB oluşturma scripti
+├── index<span class="hljs-selector-class">.php</span>                 ← Ana sayfa
+├── yazi<span class="hljs-selector-class">.php</span>                  ← Yazı detay
+└── README<span class="hljs-selector-class">.md</span>                 ← Proje açıklaması</code></pre></div><p><strong>Tamamlama kontrol listesi:</strong></p>
+<ul>
+<li><code>config/db.php</code> — Bağlantı parametreleri doğru mu?</li>
+<li><code>sql/blog_db.sql</code> — Tabloları sıfırdan oluşturacak SQL mevcut mu?</li>
+<li><code>functions/crud.php</code> — Tüm CRUD fonksiyonları çalışıyor mu?</li>
+<li><code>api/</code> — JSON response doğru mu?</li>
+<li><code>admin/</code> — Form işlemleri çalışıyor mu?</li>
+<li><code>includes/</code> — Header/footer dahil ediliyor mu?</li>
+<li><code>logs/</code> — Hata loglaması çalışıyor mu?</li>
+<li><code>.gitignore</code> — config/db.php ve logs/ dahil mi?</li>
+</ul>
+<p><strong>Güvenlik son kontrol:</strong></p>
+<ul>
+<li>Tüm sorgularda prepared statement kullanılıyor.</li>
+<li>Tüm çıktılarda htmlspecialchars() uygulanıyor.</li>
+<li>Hata mesajları kullanıcıya gösterilmiyor, loglanıyor.</li>
+<li><code>.gitignore</code> dosyasında hassas dosyalar belirtilmiş.</li>
+</ul>
+<h4>Örnek Kod</h4>
+<p>Proje tamamlama dosyaları:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-comment">-- sql/blog_db.sql — Veritabanı oluşturma scripti</span>
+
+<span class="hljs-keyword">CREATE</span> DATABASE IF <span class="hljs-keyword">NOT</span> <span class="hljs-keyword">EXISTS</span> blog_db
+    <span class="hljs-keyword">CHARACTER SET</span> utf8mb4
+    <span class="hljs-keyword">COLLATE</span> utf8mb4_unicode_ci;
+
+USE blog_db;
+
+<span class="hljs-keyword">CREATE TABLE</span> IF <span class="hljs-keyword">NOT</span> <span class="hljs-keyword">EXISTS</span> kullanicilar (
+    id <span class="hljs-type">INT</span> AUTO_INCREMENT <span class="hljs-keyword">PRIMARY KEY</span>,
+    ad <span class="hljs-type">VARCHAR</span>(<span class="hljs-number">50</span>) <span class="hljs-keyword">NOT NULL</span>,
+    soyad <span class="hljs-type">VARCHAR</span>(<span class="hljs-number">50</span>) <span class="hljs-keyword">NOT NULL</span>,
+    email <span class="hljs-type">VARCHAR</span>(<span class="hljs-number">100</span>) <span class="hljs-keyword">UNIQUE</span> <span class="hljs-keyword">NOT NULL</span>,
+    sifre_hash <span class="hljs-type">VARCHAR</span>(<span class="hljs-number">255</span>) <span class="hljs-keyword">NOT NULL</span>,
+    rol ENUM(<span class="hljs-string">&#x27;admin&#x27;</span>, <span class="hljs-string">&#x27;yazar&#x27;</span>, <span class="hljs-string">&#x27;okuyucu&#x27;</span>) <span class="hljs-keyword">DEFAULT</span> <span class="hljs-string">&#x27;okuyucu&#x27;</span>,
+    kayit_tarih <span class="hljs-type">TIMESTAMP</span> <span class="hljs-keyword">DEFAULT</span> <span class="hljs-built_in">CURRENT_TIMESTAMP</span>
+);
+
+<span class="hljs-keyword">CREATE TABLE</span> IF <span class="hljs-keyword">NOT</span> <span class="hljs-keyword">EXISTS</span> kategoriler (
+    id <span class="hljs-type">INT</span> AUTO_INCREMENT <span class="hljs-keyword">PRIMARY KEY</span>,
+    kategori_adi <span class="hljs-type">VARCHAR</span>(<span class="hljs-number">100</span>) <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">UNIQUE</span>
+);
+
+<span class="hljs-keyword">CREATE TABLE</span> IF <span class="hljs-keyword">NOT</span> <span class="hljs-keyword">EXISTS</span> yazilar (
+    id <span class="hljs-type">INT</span> AUTO_INCREMENT <span class="hljs-keyword">PRIMARY KEY</span>,
+    baslik <span class="hljs-type">VARCHAR</span>(<span class="hljs-number">255</span>) <span class="hljs-keyword">NOT NULL</span>,
+    icerik TEXT <span class="hljs-keyword">NOT NULL</span>,
+    yazar_id <span class="hljs-type">INT</span> <span class="hljs-keyword">NOT NULL</span>,
+    kategori_id <span class="hljs-type">INT</span> <span class="hljs-keyword">NOT NULL</span>,
+    durum ENUM(<span class="hljs-string">&#x27;taslak&#x27;</span>, <span class="hljs-string">&#x27;yayinda&#x27;</span>, <span class="hljs-string">&#x27;arsiv&#x27;</span>) <span class="hljs-keyword">DEFAULT</span> <span class="hljs-string">&#x27;taslak&#x27;</span>,
+    tarih <span class="hljs-type">TIMESTAMP</span> <span class="hljs-keyword">DEFAULT</span> <span class="hljs-built_in">CURRENT_TIMESTAMP</span>,
+    gorsel_url <span class="hljs-type">VARCHAR</span>(<span class="hljs-number">500</span>) <span class="hljs-keyword">DEFAULT</span> <span class="hljs-keyword">NULL</span>,
+    <span class="hljs-keyword">FOREIGN KEY</span> (yazar_id) <span class="hljs-keyword">REFERENCES</span> kullanicilar(id),
+    <span class="hljs-keyword">FOREIGN KEY</span> (kategori_id) <span class="hljs-keyword">REFERENCES</span> kategoriler(id)
+);
+
+<span class="hljs-keyword">CREATE TABLE</span> IF <span class="hljs-keyword">NOT</span> <span class="hljs-keyword">EXISTS</span> yorumlar (
+    id <span class="hljs-type">INT</span> AUTO_INCREMENT <span class="hljs-keyword">PRIMARY KEY</span>,
+    yazi_id <span class="hljs-type">INT</span> <span class="hljs-keyword">NOT NULL</span>,
+    yazar_adi <span class="hljs-type">VARCHAR</span>(<span class="hljs-number">100</span>) <span class="hljs-keyword">NOT NULL</span>,
+    yorum TEXT <span class="hljs-keyword">NOT NULL</span>,
+    tarih <span class="hljs-type">TIMESTAMP</span> <span class="hljs-keyword">DEFAULT</span> <span class="hljs-built_in">CURRENT_TIMESTAMP</span>,
+    <span class="hljs-keyword">FOREIGN KEY</span> (yazi_id) <span class="hljs-keyword">REFERENCES</span> yazilar(id) <span class="hljs-keyword">ON</span> <span class="hljs-keyword">DELETE</span> CASCADE
+);
+
+<span class="hljs-comment">-- Örnek veriler</span>
+<span class="hljs-keyword">INSERT INTO</span> kullanicilar (ad, soyad, email, sifre_hash, rol) <span class="hljs-keyword">VALUES</span>
+(<span class="hljs-string">&#x27;Ahmet&#x27;</span>, <span class="hljs-string">&#x27;Yılmaz&#x27;</span>, <span class="hljs-string">&#x27;ahmet@blog.com&#x27;</span>, <span class="hljs-string">&#x27;$2y$10$ornekhash1234567890&#x27;</span>, <span class="hljs-string">&#x27;admin&#x27;</span>);
+
+<span class="hljs-keyword">INSERT INTO</span> kategoriler (kategori_adi) <span class="hljs-keyword">VALUES</span>
+(<span class="hljs-string">&#x27;Teknoloji&#x27;</span>), (<span class="hljs-string">&#x27;Günlük&#x27;</span>), (<span class="hljs-string">&#x27;Eğitim&#x27;</span>);
+
+<span class="hljs-keyword">INSERT INTO</span> yazilar (baslik, icerik, yazar_id, kategori_id, durum) <span class="hljs-keyword">VALUES</span>
+(<span class="hljs-string">&#x27;İlk Blog Yazım&#x27;</span>, <span class="hljs-string">&#x27;Merhaba! Bu benim ilk blog yazım.&#x27;</span>, <span class="hljs-number">1</span>, <span class="hljs-number">2</span>, <span class="hljs-string">&#x27;yayinda&#x27;</span>),
+(<span class="hljs-string">&#x27;PHP Nedir?&#x27;</span>, <span class="hljs-string">&#x27;PHP sunucu tarafı bir programlama dilidir.&#x27;</span>, <span class="hljs-number">1</span>, <span class="hljs-number">1</span>, <span class="hljs-string">&#x27;yayinda&#x27;</span>);</code></pre></div><div class="code-block"><div class="code-header"><span class="code-lang">text</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-text"><span class="hljs-comment"># .gitignore</span>
+
+<span class="hljs-comment"># Konfigürasyon (hassas bilgi içerir)</span>
+config/db.php
+
+<span class="hljs-comment"># Log dosyaları</span>
+logs/*<span class="hljs-string">.log</span>
+
+<span class="hljs-comment"># IDE dosyaları</span>
+<span class="hljs-string">.vscode/</span>
+<span class="hljs-string">.idea/</span>
+
+<span class="hljs-comment"># İşletim sistemi dosyaları</span>
+<span class="hljs-string">.DS_Store</span>
+Thumbs.db</code></pre></div><div class="code-block"><div class="code-header"><span class="code-lang">markdown</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-markdown"><span class="hljs-section"># README.md — Kişisel Blog</span>
+
+<span class="hljs-section">## Proje Hakkında</span>
+Ankara Üniversitesi Nallıhan MYO Bilgisayar Programcılığı bölümü
+NMS239 Veri Tabanı Uygulamaları dersi kapsamında geliştirilmiştir.
+
+<span class="hljs-section">## Teknolojiler</span>
+<span class="hljs-bullet">-</span> PHP 8.x
+<span class="hljs-bullet">-</span> MySQL 8.x (PDO ile bağlantı)
+<span class="hljs-bullet">-</span> HTML5, CSS3
+<span class="hljs-bullet">-</span> JavaScript (ön yüz için)
+
+<span class="hljs-section">## Kurulum</span>
+<span class="hljs-bullet">1.</span> XAMPP/WAMP kurun ve Apache + MySQL servislerini başlatın.
+<span class="hljs-bullet">2.</span> <span class="hljs-code">`sql/blog_db.sql`</span> dosyasını phpMyAdmin&#x27;de çalıştırın.
+<span class="hljs-bullet">3.</span> <span class="hljs-code">`config/db.php.example`</span> dosyasını <span class="hljs-code">`config/db.php`</span> olarak kopyalayın.
+<span class="hljs-bullet">4.</span> <span class="hljs-code">`db.php`</span> içindeki kullanıcı adı ve şifreyi güncelleyin.
+<span class="hljs-bullet">5.</span> Proje klasörünü <span class="hljs-code">`htdocs/blog/`</span> dizinine kopyalayın.
+<span class="hljs-bullet">6.</span> Tarayıcıda <span class="hljs-code">`http://localhost/blog/`</span> adresini açın.
+
+<span class="hljs-section">## Dosya Yapısı</span>
+<span class="hljs-bullet">-</span> <span class="hljs-code">`config/`</span> — Veritabanı bağlantı ayarları
+<span class="hljs-bullet">-</span> <span class="hljs-code">`functions/`</span> — PHP fonksiyonları (CRUD)
+<span class="hljs-bullet">-</span> <span class="hljs-code">`api/`</span> — JSON API endpoint&#x27;leri
+<span class="hljs-bullet">-</span> <span class="hljs-code">`admin/`</span> — Yönetim paneli
+<span class="hljs-bullet">-</span> <span class="hljs-code">`includes/`</span> — Ortak bileşenler (header, footer)
+<span class="hljs-bullet">-</span> <span class="hljs-code">`sql/`</span> — Veritabanı oluşturma scripti
+
+<span class="hljs-section">## Yazar</span>
+{Öğrenci Adı Soyadı} — {Öğrenci Numarası}</code></pre></div><hr>
+<h3>D3: GitHub&#39;a Push Eder ve Çalışır Durumda Teslim Eder</h3>
+<h4>Giriş</h4>
+<p>Projenin son adımı: tüm dosyaları Git ile versiyon kontrolüne alıp GitHub&#39;a push etmek. Böylece projeniz hem yedeklenmiş olur hem de portfolyonuza eklenir. Bu işlem, profesyonel yazılım geliştirme sürecinin temel bir parçasıdır.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong>Git iş akışı (son push):</strong></p>
+<ol>
+<li><code>.gitignore</code> dosyasını kontrol et — hassas dosyalar dahil olmamalı.</li>
+<li>Tüm dosyaları staging&#39;e ekle: <code>git add .</code></li>
+<li>Commit yap: <code>git commit -m &quot;Hf14: blog backend tamamlandi&quot;</code></li>
+<li>Remote repo kontrolü: <code>git remote -v</code></li>
+<li>Push et: <code>git push origin main</code></li>
+</ol>
+<p><strong>Commit mesajı kuralı:</strong> <code>HfXX: aciklama</code> formatını kullanıyoruz. Türkçe karakter kullanılmaz:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-text"><span class="hljs-symbol">Hf14:</span> blog backend tamamlandi
+<span class="hljs-symbol">Hf14:</span> README.md eklendi
+<span class="hljs-symbol">Hf14:</span> son testler ve hata duzeltmeleri</code></pre></div><p><strong>Teslim öncesi kontrol listesi:</strong></p>
+<ul>
+<li>Tüm CRUD işlemleri çalışıyor mu?</li>
+<li>SQL dosyası dahil mi?</li>
+<li>README.md mevcut mu?</li>
+<li><code>.gitignore</code> düzgün mü?</li>
+<li><code>config/db.php</code> Git&#39;e eklenmemiş mi?</li>
+<li>Hata logları temizlenmiş mi?</li>
+</ul>
+<p><strong>config/db.php.example:</strong> Gerçek <code>db.php</code> Git&#39;e eklenmez. Bunun yerine <code>.example</code> uzantılı bir şablon dosyası eklenir:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">php</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-php"><span class="hljs-meta">&lt;?php</span>
+<span class="hljs-comment">// Bu dosyayı config/db.php olarak kopyalayıp bilgilerinizi girin</span>
+<span class="hljs-variable">$dsn</span> = <span class="hljs-string">&quot;mysql:host=localhost;dbname=blog_db;charset=utf8mb4&quot;</span>;
+<span class="hljs-variable">$username</span> = <span class="hljs-string">&#x27;root&#x27;</span>;
+<span class="hljs-variable">$password</span> = <span class="hljs-string">&#x27;&#x27;</span>;</code></pre></div><h4>Örnek Kod</h4>
+<p>Terminal komutları — GitHub push:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">bash</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Proje dizinine git</span>
+<span class="hljs-built_in">cd</span> blog/
+
+<span class="hljs-comment"># Git durumunu kontrol et</span>
+git status
+
+<span class="hljs-comment"># .gitignore kontrolü</span>
+<span class="hljs-built_in">cat</span> .gitignore
+
+<span class="hljs-comment"># Tüm dosyaları ekle</span>
+git add .
+
+<span class="hljs-comment"># Commit yap</span>
+git commit -m <span class="hljs-string">&quot;Hf14: blog backend tamamlandi, CRUD + API + test&quot;</span>
+
+<span class="hljs-comment"># Remote repo kontrol</span>
+git remote -v
+
+<span class="hljs-comment"># Push et</span>
+git push origin main</code></pre></div><div class="code-block"><div class="code-header"><span class="code-lang">bash</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Eğer repo henüz oluşturulmadıysa:</span>
+git init
+git remote add origin https://github.com/kullanici/kisisel-blog.git
+git branch -M main
+git add .
+git commit -m <span class="hljs-string">&quot;Hf14: blog backend tamamlandi&quot;</span>
+git push -u origin main</code></pre></div><hr>
+<h3>Özet</h3>
+<p>Bu dönem NMS239 Veri Tabanı Uygulamaları dersinde veritabanı dünyasının pek çok katmanını keşfettik. Temel CRUD&#39;dan normalizasyona, stored procedure ve trigger&#39;lardan güvenlik ve yetkilendirmeye, PHP PDO bağlantısından transaction ve ACID&#39;e, VIEW ve CTE&#39;den hata yönetimi ve prepared statement&#39;a, web&#39;de CRUD&#39;dan JSON API&#39;ye uzanan bir yolculuk yaptık. Bu son hafta tüm bu bilgileri bir proje olarak birleştirdik: blog backend&#39;imizi tamamladık, test ettik ve GitHub&#39;a push ettik.</p>
+<p>Blog projeniz artık 3. dönemin NMS239 katmanıyla güçlendi: veri tabanı yapısı normalize, güvenlik katmanı sağlam, backend fonksiyonları modüler ve web&#39;de çalışır durumda. Bu altyapı, NMS247 (İstemci Tabanlı Web Programlama) veya NMS269 (Sunucu Tarafı Web Programlama) derslerinde daha da geliştirilecek.</p>
+<hr>
+<h3>Ek Kaynaklar</h3>
+<ul>
+<li>Git Cheat Sheet: <a href="https://education.github.com/git-cheat-sheet-education.pdf">https://education.github.com/git-cheat-sheet-education.pdf</a></li>
+<li>PHP Best Practices: <a href="https://phptherightway.com">https://phptherightway.com</a></li>
+<li>OWASP Top 10: <a href="https://owasp.org/www-project-top-ten/">https://owasp.org/www-project-top-ten/</a></li>
+</ul>
+<hr>
+<h3>Kaynakça</h3>
+<p>PHP Manual. (t.y.). PHP: The Right Way. <a href="https://phptherightway.com">https://phptherightway.com</a></p>
+<p>W3Schools. (t.y.-a). PHP MySQL Connect. <a href="https://www.w3schools.com/php/php_mysql_connect.asp">https://www.w3schools.com/php/php_mysql_connect.asp</a></p>
+<p>GitHub Docs. (t.y.). Creating a repository. <a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository">https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository</a></p>
+<hr>
+<h3>Çalışma Soruları</h3>
+<p><strong>S1 (Çoktan Seçmeli):</strong> Aşağıdakilerden hangisi <code>.gitignore</code> dosyasına eklenmelidir?</p>
+<div class="choice-list"><div class="choice-item">a) index.php</div><div class="choice-item">b) config/db.php (veritabanı şifresi içerir)</div><div class="choice-item">c) README.md</div><div class="choice-item">d) css/style.css</div><div class="choice-item">e) functions/crud.php</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> b — <code>config/db.php</code> dosyası veritabanı kullanıcı adı ve şifresi içerdiği için Git deposuna eklenmemelidir. Bunun yerine <code>config/db.php.example</code> şablonu eklenir.</p></div></div>
+<hr>
+<p><strong>S2 (Doğru/Yanlış):</strong> Blog projesinde tüm veritabanı sorguları <code>PDO::query()</code> ile yazılmalıdır çünkü bu yöntem daha hızlıdır.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Yanlış. Kullanıcı girdisi içeren sorgularda mutlaka <code>PDO::prepare()</code> ve <code>execute()</code> kullanılmalıdır. <code>query()</code> yalnızca parametresiz sabit sorgular için uygundur. Güvenlik, hızdan önce gelir.</p></div></div>
+<hr>
+<p><strong>S3 (Boşluk Doldurma):</strong> Git&#39;te commit mesajı formatımız ______ şeklindedir ve Türkçe karakter ______.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> HfXX: aciklama, kullanılmaz</p></div></div>
+<hr>
+<p><strong>S4 (Çoktan Seçmeli):</strong> Blog projesinde <code>sql/blog_db.sql</code> dosyasının amacı nedir?</p>
+<div class="choice-list"><div class="choice-item">a) PHP kodunu yedeklemek</div><div class="choice-item">b) Veritabanını sıfırdan oluşturmak ve örnek veri eklemek</div><div class="choice-item">c) CSS stillerini saklamak</div><div class="choice-item">d) API response şablonunu tanımlamak</div><div class="choice-item">e) Git commit geçmişini saklamak</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> b — Bu SQL dosyası, projeyi başka bir bilgisayara kurarken veritabanını sıfırdan oluşturmak ve örnek verilerle doldurmak için kullanılır. Kurulum talimatlarının önemli bir parçasıdır.</p></div></div>
+<hr>
+<p><strong>S5 (Kısa Cevap):</strong> Dönem boyunca blog backend&#39;inde uyguladığımız üç temel güvenlik önlemini yazın.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> (1) Prepared statement (parameterized query) ile SQL Injection önleme, (2) <code>htmlspecialchars()</code> ile XSS (Cross-Site Scripting) önleme, (3) try-catch ile hata yönetimi ve kullanıcıya detaylı hata mesajı göstermeme (hataları loglama). Ek olarak: <code>.gitignore</code> ile hassas dosyaların Git&#39;e eklenmemesi ve oturum yönetimi ile yetkisiz erişim kontrolü.</p></div></div>
+</article>
+    <div class="week-nav"><a href="W13.html" class="week-nav-link">&larr; W13: XML, JSON işleme</a></div>
+</main>
+
+<script>
+// Theme
+function toggleTheme(){var d=document.documentElement.classList.toggle('dark');document.documentElement.classList.toggle('light',!d);localStorage.setItem('ocw-theme',d?'dark':'light');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)}
+(function(){var d=document.documentElement.classList.contains('dark');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)})();
+
+// Zoom — CSS zoom property, 80%-200%, step 20%
+var _z=parseInt(localStorage.getItem('ocw-zoom')||'100',10);
+function applyZoom(){var m=document.getElementById('content-area');if(!m)return;m.style.zoom=(_z/100);var l=document.getElementById('zoom-level');if(l)l.textContent=_z+'%'}
+function zoomIn(){_z=Math.min(200,_z+20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomOut(){_z=Math.max(80,_z-20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomReset(){_z=100;localStorage.setItem('ocw-zoom','100');applyZoom()}
+applyZoom();
+
+// Copy code
+function copyCode(btn){try{var c=btn.closest('.code-block').querySelector('code');navigator.clipboard.writeText(c.textContent).then(function(){btn.textContent='Kopyalandi';setTimeout(function(){btn.innerHTML='<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala'},1200)})}catch(e){}}
+
+// Sidebar toggle
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebar-overlay').classList.toggle('hidden')}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.add('hidden')}
+
+// Search
+var _si=null;
+function loadSearchIndex(cb){
+    if(_si)return cb(_si);
+    var depth=document.querySelector('meta[name="depth"]');
+    var prefix=(depth&&depth.content==='1')?'../':'';
+    var s=document.createElement('script');
+    s.src=prefix+'search-index.js';
+    s.onload=function(){_si=window.SEARCH_INDEX;cb(_si)};
+    document.head.appendChild(s);
+}
+function doSearch(q){
+    var box=document.getElementById('search-results');
+    if(!q||q.length<2){box.classList.add('hidden');return}
+    loadSearchIndex(function(idx){
+        var terms=q.toLowerCase().split(/\s+/);
+        var hits=idx.filter(function(item){
+            var hay=(item.code+' '+item.week+' '+item.title+' '+item.text).toLowerCase();
+            return terms.every(function(t){return hay.indexOf(t)!==-1});
+        }).slice(0,12);
+        if(!hits.length){box.innerHTML='<div class="search-empty">Sonuç bulunamadı</div>';box.classList.remove('hidden');return}
+        box.innerHTML=hits.map(function(h){
+            return '<a href="'+h.url+'" class="search-hit" onclick="closeSearch()"><span class="search-hit-badge">'+h.code+' W'+h.week+'</span><span class="search-hit-title">'+h.title+'</span><span class="search-hit-text">'+h.text.substring(0,100)+'...</span></a>'
+        }).join('');
+        box.classList.remove('hidden');
+    });
+}
+function closeSearch(){document.getElementById('search-results').classList.add('hidden');document.getElementById('search-input').value=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSearch();if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();document.getElementById('search-input').focus()}});
+</script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="tr" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="depth" content="1">
+<title>NMS247 W13 — Nallıhan MYO OCW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>(function(){var t=localStorage.getItem('ocw-theme');if(t==='dark')document.documentElement.classList.replace('light','dark')})()</script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased">
+
+<header class="header print:hidden">
+    <button type="button" class="hamburger lg:hidden" onclick="toggleSidebar()" aria-label="Menü aç/kapat"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="../index.html" class="header-brand"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Nallıhan MYO <small>OCW</small></span></a>
+
+    <div class="search-wrap">
+        <div class="search-box">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Ders notlarında ara... (Ctrl+K)" autocomplete="off" oninput="doSearch(this.value)">
+        </div>
+        <div id="search-results" class="search-results hidden"></div>
+    </div>
+
+    <div class="header-tools">
+        <button type="button" onclick="toggleTheme()" aria-label="Tema değiştir">
+            <span id="icon-sun" class="hidden"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span><span id="icon-moon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></span>
+        </button>
+        <div class="zoom-group">
+            <button type="button" onclick="zoomOut()" aria-label="Küçült" class="font-mono font-bold">&minus;</button>
+            <span id="zoom-level" class="zoom-label" onclick="zoomReset()" title="Sıfırla">100%</span>
+            <button type="button" onclick="zoomIn()" aria-label="Büyüt" class="font-mono font-bold">+</button>
+        </div>
+        <button type="button" onclick="window.print()" aria-label="Yazdır"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
+    </div>
+</header>
+
+<div id="sidebar-overlay" class="sidebar-overlay hidden" onclick="closeSidebar()"></div>
+<aside class="sidebar print:hidden" id="sidebar" role="navigation" aria-label="Ders navigasyonu">
+    <div class="sidebar-inner">
+        <a href="../index.html" class="sidebar-home"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Tüm Dersler</span></a><div class="sidebar-semester">1. Dönem</div><a href="../NBP119/index.html" class="sidebar-course">NBP119 <span class="sidebar-cname">Web Tasarım Temelleri</span></a><div class="sidebar-semester">2. Dönem</div><a href="../NBP124/index.html" class="sidebar-course">NBP124 <span class="sidebar-cname">Veri Tabanı Yönetim Sistemleri</span></a><a href="../NBP134/index.html" class="sidebar-course">NBP134 <span class="sidebar-cname">Web Arayüz Tasarımı ve Programlama</span></a><div class="sidebar-semester">3. Dönem</div><a href="../NMS239/index.html" class="sidebar-course">NMS239 <span class="sidebar-cname">Veri Tabanı Uygulamaları</span></a><a href="../NMS247/index.html" class="sidebar-course active">NMS247 <span class="sidebar-cname">İstemci Tabanlı Web Programlama</span></a><div class="sidebar-weeks"><a href="W01.html" class="sidebar-week " onclick="closeSidebar()">W01 <span>JS tekrar: veri tipleri, operatörler, koşullar, döngüler</span></a><a href="W02.html" class="sidebar-week " onclick="closeSidebar()">W02 <span>Fonksiyonlar, scope, arrow functions, diziler</span></a><a href="W03.html" class="sidebar-week " onclick="closeSidebar()">W03 <span>DOM manipülasyonu: createElement, classList</span></a><a href="W04.html" class="sidebar-week " onclick="closeSidebar()">W04 <span>Olay yönetimi: event object, bubbling, delegation</span></a><a href="W05.html" class="sidebar-week " onclick="closeSidebar()">W05 <span>Form doğrulama: regex, gerçek zamanlı kontrol</span></a><a href="W06.html" class="sidebar-week " onclick="closeSidebar()">W06 <span>Fetch API: GET/POST, JSON parse/stringify</span></a><a href="W07.html" class="sidebar-week exam" onclick="closeSidebar()">W07 <span>ARA SINAV</span></a><a href="W08.html" class="sidebar-week " onclick="closeSidebar()">W08 <span>localStorage, sessionStorage, JSON</span></a><a href="W09.html" class="sidebar-week " onclick="closeSidebar()">W09 <span>Dinamik arayüz: tab panel, modal, accordion</span></a><a href="W10.html" class="sidebar-week " onclick="closeSidebar()">W10 <span>API projesi: harici API'den veri çekme, arama</span></a><a href="W11.html" class="sidebar-week " onclick="closeSidebar()">W11 <span>API projesi: sayfalama, detay, favoriler</span></a><a href="W12.html" class="sidebar-week " onclick="closeSidebar()">W12 <span>ES6+: template literals, destructuring, map/filter/reduce</span></a><a href="W13.html" class="sidebar-week active" onclick="closeSidebar()">W13 <span>Final projesi: API entegrasyonlu blog kodlama</span></a><a href="W14.html" class="sidebar-week " onclick="closeSidebar()">W14 <span>Final projesi: tamamlama, code review, sunum</span></a></div><a href="../NMS269/index.html" class="sidebar-course">NMS269 <span class="sidebar-cname">Sunucu Tarafı Web Programlama</span></a></div></aside>
+
+<main class="main-content" id="content-area">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Ana Sayfa</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <a href="index.html">NMS247</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <span>W13</span></nav>
+    <article class="article-content"><h1>NMS247 — İstemci Tabanlı Web Programlama</h1>
+<h2>W13: Final Projesi — API Entegrasyonlu Blog Kodlama</h2>
+<h3>Giriş</h3>
+<p>Bu hafta dönem boyunca öğrendiğimiz tüm JavaScript bilgilerini birleştiriyoruz. Blog&#39;un tüm JS modüllerini entegre edecek, API entegrasyonunu tamamlayacak ve hata yönetimini ekleyeceğiz. Hedefimiz: tamamen JavaScript ile çalışan, interaktif ve kullanıcı dostu bir blog frontend&#39;i.</p>
+<p><strong>Kazanılacak kavramlar:</strong> Modül entegrasyonu, kod birleştirme, API CRUD entegrasyonu, global hata yönetimi, try/catch, kullanıcı mesajları, loading state, error state.</p>
+<p><strong>Ünitenin ilerleyişi:</strong> Önce tüm modülleri birleştireceğiz, ardından API entegrasyonunu tamamlayacak ve hata yönetimini ekleyeceğiz.</p>
+<hr>
+<h3>D1: Blog&#39;un Tüm JS Modüllerini Birleştirir</h3>
+<h4>Giriş</h4>
+<p>Dönem boyunca ayrı dosyalarda geliştirdiğimiz modülleri (posts.js, form.js, storage.js, main.js) tutarlı bir şekilde birleştiriyoruz.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong>Modül yapısı:</strong></p>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-text">js/
+├── <span class="hljs-selector-tag">main</span><span class="hljs-selector-class">.js</span>        ← Ana giriş noktası, tema, navbar
+├── posts<span class="hljs-selector-class">.js</span>       ← Yazı listeleme, arama, sayfalama
+├── <span class="hljs-selector-tag">form</span><span class="hljs-selector-class">.js</span>        ← Form doğrulama
+├── storage<span class="hljs-selector-class">.js</span>     ← localStorage, favoriler
+├── modal<span class="hljs-selector-class">.js</span>       ← Modal <span class="hljs-attribute">y</span>önetimi
+└── api<span class="hljs-selector-class">.js</span>         ← Fetch işlemleri (merkezi)</code></pre></div><p><strong>Merkezi API modülü:</strong> Tüm fetch işlemlerini tek dosyada toplamak bakımı kolaylaştırır (MDN, 2025a). URL değişikliği tek noktadan yapılır.</p>
+<h4>Örnek Kod</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript"><span class="hljs-comment">// js/api.js — Merkezi API modülü</span>
+<span class="hljs-meta">&quot;use strict&quot;</span>;
+
+<span class="hljs-keyword">const</span> <span class="hljs-variable constant_">API</span> = {
+    <span class="hljs-attr">BASE_URL</span>: <span class="hljs-string">&quot;data&quot;</span>,  <span class="hljs-comment">// İleride: &quot;api&quot; veya &quot;https://api.blog.com&quot;</span>
+
+    <span class="hljs-keyword">async</span> <span class="hljs-title function_">get</span>(<span class="hljs-params">endpoint</span>) {
+        <span class="hljs-keyword">try</span> {
+            <span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">`<span class="hljs-subst">${<span class="hljs-variable language_">this</span>.BASE_URL}</span>/<span class="hljs-subst">${endpoint}</span>`</span>);
+            <span class="hljs-keyword">if</span> (!response.<span class="hljs-property">ok</span>) <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">`HTTP <span class="hljs-subst">${response.status}</span>`</span>);
+            <span class="hljs-keyword">return</span> <span class="hljs-keyword">await</span> response.<span class="hljs-title function_">json</span>();
+        } <span class="hljs-keyword">catch</span> (error) {
+            <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">error</span>(<span class="hljs-string">`GET <span class="hljs-subst">${endpoint}</span> hatası:`</span>, error);
+            <span class="hljs-keyword">throw</span> error;
+        }
+    },
+
+    <span class="hljs-keyword">async</span> <span class="hljs-title function_">post</span>(<span class="hljs-params">endpoint, veri</span>) {
+        <span class="hljs-keyword">try</span> {
+            <span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">`<span class="hljs-subst">${<span class="hljs-variable language_">this</span>.BASE_URL}</span>/<span class="hljs-subst">${endpoint}</span>`</span>, {
+                <span class="hljs-attr">method</span>: <span class="hljs-string">&quot;POST&quot;</span>,
+                <span class="hljs-attr">headers</span>: { <span class="hljs-string">&quot;Content-Type&quot;</span>: <span class="hljs-string">&quot;application/json&quot;</span> },
+                <span class="hljs-attr">body</span>: <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(veri)
+            });
+            <span class="hljs-keyword">if</span> (!response.<span class="hljs-property">ok</span>) <span class="hljs-keyword">throw</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">Error</span>(<span class="hljs-string">`HTTP <span class="hljs-subst">${response.status}</span>`</span>);
+            <span class="hljs-keyword">return</span> <span class="hljs-keyword">await</span> response.<span class="hljs-title function_">json</span>();
+        } <span class="hljs-keyword">catch</span> (error) {
+            <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">error</span>(<span class="hljs-string">`POST <span class="hljs-subst">${endpoint}</span> hatası:`</span>, error);
+            <span class="hljs-keyword">throw</span> error;
+        }
+    }
+};
+
+<span class="hljs-comment">// js/main.js — Ana giriş noktası</span>
+<span class="hljs-variable language_">document</span>.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;DOMContentLoaded&quot;</span>, <span class="hljs-title function_">async</span> () =&gt; {
+    <span class="hljs-comment">// Tema yükle</span>
+    <span class="hljs-keyword">const</span> tema = <span class="hljs-variable language_">localStorage</span>.<span class="hljs-title function_">getItem</span>(<span class="hljs-string">&quot;blog-tema&quot;</span>);
+    <span class="hljs-keyword">if</span> (tema === <span class="hljs-string">&quot;karanlik&quot;</span>) <span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-property">classList</span>.<span class="hljs-title function_">add</span>(<span class="hljs-string">&quot;karanlik&quot;</span>);
+
+    <span class="hljs-comment">// Tema toggle</span>
+    <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&quot;tema-btn&quot;</span>)?.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;click&quot;</span>, <span class="hljs-function">() =&gt;</span> {
+        <span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-property">classList</span>.<span class="hljs-title function_">toggle</span>(<span class="hljs-string">&quot;karanlik&quot;</span>);
+        <span class="hljs-keyword">const</span> karanlik = <span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-property">classList</span>.<span class="hljs-title function_">contains</span>(<span class="hljs-string">&quot;karanlik&quot;</span>);
+        <span class="hljs-variable language_">localStorage</span>.<span class="hljs-title function_">setItem</span>(<span class="hljs-string">&quot;blog-tema&quot;</span>, karanlik ? <span class="hljs-string">&quot;karanlik&quot;</span> : <span class="hljs-string">&quot;aydinlik&quot;</span>);
+    });
+
+    <span class="hljs-comment">// Yazıları yükle</span>
+    <span class="hljs-keyword">try</span> {
+        <span class="hljs-keyword">const</span> data = <span class="hljs-keyword">await</span> <span class="hljs-variable constant_">API</span>.<span class="hljs-title function_">get</span>(<span class="hljs-string">&quot;posts.json&quot;</span>);
+        <span class="hljs-keyword">const</span> yazilar = data.<span class="hljs-property">yazilar</span> || [];
+        <span class="hljs-title class_">Sayfalama</span>.<span class="hljs-title function_">init</span>(yazilar);
+    } <span class="hljs-keyword">catch</span> (error) {
+        <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&quot;yazi-listesi&quot;</span>).<span class="hljs-property">innerHTML</span> =
+            <span class="hljs-string">&#x27;&lt;p class=&quot;hata-mesaj&quot;&gt;Yazılar yüklenemedi. Lütfen sayfayı yenileyin.&lt;/p&gt;&#x27;</span>;
+    }
+
+    <span class="hljs-comment">// Arama</span>
+    <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&quot;arama&quot;</span>)?.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;input&quot;</span>, <span class="hljs-title function_">debounce</span>(<span class="hljs-function">(<span class="hljs-params">e</span>) =&gt;</span> {
+        <span class="hljs-keyword">const</span> terim = e.<span class="hljs-property">target</span>.<span class="hljs-property">value</span>.<span class="hljs-title function_">toLowerCase</span>().<span class="hljs-title function_">trim</span>();
+        <span class="hljs-keyword">const</span> filtrelenmis = terim
+            ? <span class="hljs-title class_">Sayfalama</span>.<span class="hljs-property">tumVeri</span>.<span class="hljs-title function_">filter</span>(<span class="hljs-function"><span class="hljs-params">y</span> =&gt;</span>
+                (y.<span class="hljs-property">baslik</span> || y.<span class="hljs-property">title</span> || <span class="hljs-string">&quot;&quot;</span>).<span class="hljs-title function_">toLowerCase</span>().<span class="hljs-title function_">includes</span>(terim))
+            : <span class="hljs-title class_">Sayfalama</span>.<span class="hljs-property">tumVeri</span>;
+        <span class="hljs-title class_">Sayfalama</span>.<span class="hljs-title function_">init</span>(filtrelenmis);
+    }, <span class="hljs-number">300</span>));
+
+    <span class="hljs-comment">// Form doğrulama</span>
+    <span class="hljs-title class_">FormDogrulama</span>.<span class="hljs-title function_">formBagla</span>(<span class="hljs-string">&quot;iletisim-form&quot;</span>);
+
+    <span class="hljs-comment">// Modal</span>
+    <span class="hljs-title class_">Modal</span>.<span class="hljs-title function_">init</span>();
+
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;Blog uygulaması başlatıldı.&quot;</span>);
+});</code></pre></div><hr>
+<h3>D2: API Entegrasyonunu (CRUD) Tamamlar</h3>
+<h4>Giriş</h4>
+<p>Blog backend API&#39;si (NMS239&#39;da oluşturduğumuz JSON API) hazır olduğunda, <code>API.BASE_URL</code>&#39;i değiştirmek yeterli olacak. Şimdi CRUD işlemlerinin frontend tarafını tamamlıyoruz.</p>
+<h4>Örnek Kod</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript"><span class="hljs-comment">// ═══ Yazı CRUD — Frontend ═══</span>
+<span class="hljs-keyword">async</span> <span class="hljs-keyword">function</span> <span class="hljs-title function_">yaziEkleUI</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-keyword">const</span> baslik = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&quot;yeni-baslik&quot;</span>).<span class="hljs-property">value</span>;
+    <span class="hljs-keyword">const</span> icerik = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&quot;yeni-icerik&quot;</span>).<span class="hljs-property">value</span>;
+
+    <span class="hljs-keyword">if</span> (!baslik || !icerik) {
+        <span class="hljs-title function_">mesajGoster</span>(<span class="hljs-string">&quot;Başlık ve içerik zorunludur.&quot;</span>, <span class="hljs-string">&quot;hata&quot;</span>);
+        <span class="hljs-keyword">return</span>;
+    }
+
+    <span class="hljs-keyword">try</span> {
+        <span class="hljs-keyword">const</span> sonuc = <span class="hljs-keyword">await</span> <span class="hljs-variable constant_">API</span>.<span class="hljs-title function_">post</span>(<span class="hljs-string">&quot;yazilar.php&quot;</span>, { baslik, icerik, <span class="hljs-attr">kategori_id</span>: <span class="hljs-number">1</span> });
+        <span class="hljs-keyword">if</span> (sonuc.<span class="hljs-property">success</span>) {
+            <span class="hljs-title function_">mesajGoster</span>(<span class="hljs-string">&quot;Yazı eklendi!&quot;</span>, <span class="hljs-string">&quot;basari&quot;</span>);
+            <span class="hljs-keyword">const</span> data = <span class="hljs-keyword">await</span> <span class="hljs-variable constant_">API</span>.<span class="hljs-title function_">get</span>(<span class="hljs-string">&quot;posts.json&quot;</span>);
+            <span class="hljs-title class_">Sayfalama</span>.<span class="hljs-title function_">init</span>(data.<span class="hljs-property">yazilar</span> || []);
+        }
+    } <span class="hljs-keyword">catch</span> (error) {
+        <span class="hljs-title function_">mesajGoster</span>(<span class="hljs-string">&quot;Yazı eklenirken hata oluştu.&quot;</span>, <span class="hljs-string">&quot;hata&quot;</span>);
+    }
+}</code></pre></div><hr>
+<h3>D3: Hata Yönetimi (try/catch, Kullanıcı Mesajları) Ekler</h3>
+<h4>Giriş</h4>
+<p>Kullanıcıya anlamlı mesaj göstermek ve hataları loglamak profesyonel bir uygulamanın temel gereksinimidir.</p>
+<h4>Örnek Kod</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript"><span class="hljs-comment">// ═══ Kullanıcı mesaj sistemi ═══</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">mesajGoster</span>(<span class="hljs-params">metin, tip = <span class="hljs-string">&quot;bilgi&quot;</span>, sure = <span class="hljs-number">3000</span></span>) {
+    <span class="hljs-keyword">const</span> mevcut = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&quot;.bildirim&quot;</span>);
+    <span class="hljs-keyword">if</span> (mevcut) mevcut.<span class="hljs-title function_">remove</span>();
+
+    <span class="hljs-keyword">const</span> div = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&quot;div&quot;</span>);
+    div.<span class="hljs-property">classList</span>.<span class="hljs-title function_">add</span>(<span class="hljs-string">&quot;bildirim&quot;</span>, <span class="hljs-string">`bildirim-<span class="hljs-subst">${tip}</span>`</span>);
+    div.<span class="hljs-property">textContent</span> = metin;
+    <span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-title function_">prepend</span>(div);
+
+    <span class="hljs-built_in">setTimeout</span>(<span class="hljs-function">() =&gt;</span> div.<span class="hljs-title function_">remove</span>(), sure);
+}
+
+<span class="hljs-comment">// ═══ Global hata yakalama ═══</span>
+<span class="hljs-variable language_">window</span>.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;unhandledrejection&quot;</span>, <span class="hljs-function">(<span class="hljs-params">e</span>) =&gt;</span> {
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">error</span>(<span class="hljs-string">&quot;Yakalanmamış Promise hatası:&quot;</span>, e.<span class="hljs-property">reason</span>);
+    <span class="hljs-title function_">mesajGoster</span>(<span class="hljs-string">&quot;Beklenmeyen bir hata oluştu.&quot;</span>, <span class="hljs-string">&quot;hata&quot;</span>);
+});</code></pre></div><hr>
+<h3>Özet</h3>
+<p>Bu hafta blog frontend&#39;inin tüm parçalarını birleştirdik: merkezi API modülü, sayfalama, arama, favoriler, form doğrulama, modal ve tema sistemi. Hata yönetimi ve kullanıcı mesaj sistemi ekledik. Blog&#39;umuz artık tam işlevsel bir frontend uygulaması.</p>
+<p><strong>Bir sonraki hafta:</strong> Final projesi tamamlama — code review, cross-browser test, GitHub push ve sunum.</p>
+<hr>
+<h3>Ek Kaynaklar</h3>
+<ul>
+<li>JavaScript.info Modules: <a href="https://javascript.info/modules">https://javascript.info/modules</a></li>
+<li>MDN Error handling: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Control_flow_and_error_handling">https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Control_flow_and_error_handling</a></li>
+</ul>
+<hr>
+<h3>Kaynakça</h3>
+<p>MDN. (2025a). Using Fetch. <a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch">https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch</a></p>
+<hr>
+<h3>Çalışma Soruları</h3>
+<p><strong>S1 (Çoktan Seçmeli):</strong> API isteklerini tek bir modülde toplamak neden önemlidir?</p>
+<div class="choice-list"><div class="choice-item">a) Kod daha yavaş çalışır</div><div class="choice-item">b) URL değişikliği tek noktadan yapılır ve bakımı kolaydır</div><div class="choice-item">c) Tarayıcı performansı artar</div><div class="choice-item">d) localStorage gerektirmez</div><div class="choice-item">e) CSS dosyası küçülür</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> b — Merkezi API modülü, tüm endpoint URL&#39;lerini ve ayarları tek bir yerde toplar. Backend değiştiğinde sadece bir dosyayı güncellemek yeterlidir.</p></div></div>
+<hr>
+<p><strong>S2 (Doğru/Yanlış):</strong> <code>window.addEventListener(&quot;unhandledrejection&quot;, ...)</code> ile yakalanmamış Promise hataları yönetilebilir.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Doğru. Bu olay, hiçbir <code>.catch()</code> veya try/catch tarafından yakalanmamış Promise reject&#39;lerini yakalar. Global hata yönetimi için kullanılır.</p></div></div>
+<hr>
+<p><strong>S3 (Boşluk Doldurma):</strong> Kullanıcıya geçici bildirim göstermek için element oluşturup DOM&#39;a ekledikten sonra ______ ile belirli süre sonra kaldırılır.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> setTimeout</p></div></div>
+</article>
+    <div class="week-nav"><a href="W12.html" class="week-nav-link">&larr; W12: ES6+: template literals, destructuring, map/filter/reduce</a><a href="W14.html" class="week-nav-link">W14: Final projesi: tamamlama, code review, sunum &rarr;</a></div>
+</main>
+
+<script>
+// Theme
+function toggleTheme(){var d=document.documentElement.classList.toggle('dark');document.documentElement.classList.toggle('light',!d);localStorage.setItem('ocw-theme',d?'dark':'light');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)}
+(function(){var d=document.documentElement.classList.contains('dark');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)})();
+
+// Zoom — CSS zoom property, 80%-200%, step 20%
+var _z=parseInt(localStorage.getItem('ocw-zoom')||'100',10);
+function applyZoom(){var m=document.getElementById('content-area');if(!m)return;m.style.zoom=(_z/100);var l=document.getElementById('zoom-level');if(l)l.textContent=_z+'%'}
+function zoomIn(){_z=Math.min(200,_z+20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomOut(){_z=Math.max(80,_z-20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomReset(){_z=100;localStorage.setItem('ocw-zoom','100');applyZoom()}
+applyZoom();
+
+// Copy code
+function copyCode(btn){try{var c=btn.closest('.code-block').querySelector('code');navigator.clipboard.writeText(c.textContent).then(function(){btn.textContent='Kopyalandi';setTimeout(function(){btn.innerHTML='<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala'},1200)})}catch(e){}}
+
+// Sidebar toggle
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebar-overlay').classList.toggle('hidden')}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.add('hidden')}
+
+// Search
+var _si=null;
+function loadSearchIndex(cb){
+    if(_si)return cb(_si);
+    var depth=document.querySelector('meta[name="depth"]');
+    var prefix=(depth&&depth.content==='1')?'../':'';
+    var s=document.createElement('script');
+    s.src=prefix+'search-index.js';
+    s.onload=function(){_si=window.SEARCH_INDEX;cb(_si)};
+    document.head.appendChild(s);
+}
+function doSearch(q){
+    var box=document.getElementById('search-results');
+    if(!q||q.length<2){box.classList.add('hidden');return}
+    loadSearchIndex(function(idx){
+        var terms=q.toLowerCase().split(/\s+/);
+        var hits=idx.filter(function(item){
+            var hay=(item.code+' '+item.week+' '+item.title+' '+item.text).toLowerCase();
+            return terms.every(function(t){return hay.indexOf(t)!==-1});
+        }).slice(0,12);
+        if(!hits.length){box.innerHTML='<div class="search-empty">Sonuç bulunamadı</div>';box.classList.remove('hidden');return}
+        box.innerHTML=hits.map(function(h){
+            return '<a href="'+h.url+'" class="search-hit" onclick="closeSearch()"><span class="search-hit-badge">'+h.code+' W'+h.week+'</span><span class="search-hit-title">'+h.title+'</span><span class="search-hit-text">'+h.text.substring(0,100)+'...</span></a>'
+        }).join('');
+        box.classList.remove('hidden');
+    });
+}
+function closeSearch(){document.getElementById('search-results').classList.add('hidden');document.getElementById('search-input').value=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSearch();if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();document.getElementById('search-input').focus()}});
+</script>
+</body>
+</html>

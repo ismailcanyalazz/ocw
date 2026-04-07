@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="tr" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="depth" content="1">
+<title>NMS247 W14 — Nallıhan MYO OCW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>(function(){var t=localStorage.getItem('ocw-theme');if(t==='dark')document.documentElement.classList.replace('light','dark')})()</script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased">
+
+<header class="header print:hidden">
+    <button type="button" class="hamburger lg:hidden" onclick="toggleSidebar()" aria-label="Menü aç/kapat"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="../index.html" class="header-brand"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Nallıhan MYO <small>OCW</small></span></a>
+
+    <div class="search-wrap">
+        <div class="search-box">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Ders notlarında ara... (Ctrl+K)" autocomplete="off" oninput="doSearch(this.value)">
+        </div>
+        <div id="search-results" class="search-results hidden"></div>
+    </div>
+
+    <div class="header-tools">
+        <button type="button" onclick="toggleTheme()" aria-label="Tema değiştir">
+            <span id="icon-sun" class="hidden"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span><span id="icon-moon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></span>
+        </button>
+        <div class="zoom-group">
+            <button type="button" onclick="zoomOut()" aria-label="Küçült" class="font-mono font-bold">&minus;</button>
+            <span id="zoom-level" class="zoom-label" onclick="zoomReset()" title="Sıfırla">100%</span>
+            <button type="button" onclick="zoomIn()" aria-label="Büyüt" class="font-mono font-bold">+</button>
+        </div>
+        <button type="button" onclick="window.print()" aria-label="Yazdır"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
+    </div>
+</header>
+
+<div id="sidebar-overlay" class="sidebar-overlay hidden" onclick="closeSidebar()"></div>
+<aside class="sidebar print:hidden" id="sidebar" role="navigation" aria-label="Ders navigasyonu">
+    <div class="sidebar-inner">
+        <a href="../index.html" class="sidebar-home"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Tüm Dersler</span></a><div class="sidebar-semester">1. Dönem</div><a href="../NBP119/index.html" class="sidebar-course">NBP119 <span class="sidebar-cname">Web Tasarım Temelleri</span></a><div class="sidebar-semester">2. Dönem</div><a href="../NBP124/index.html" class="sidebar-course">NBP124 <span class="sidebar-cname">Veri Tabanı Yönetim Sistemleri</span></a><a href="../NBP134/index.html" class="sidebar-course">NBP134 <span class="sidebar-cname">Web Arayüz Tasarımı ve Programlama</span></a><div class="sidebar-semester">3. Dönem</div><a href="../NMS239/index.html" class="sidebar-course">NMS239 <span class="sidebar-cname">Veri Tabanı Uygulamaları</span></a><a href="../NMS247/index.html" class="sidebar-course active">NMS247 <span class="sidebar-cname">İstemci Tabanlı Web Programlama</span></a><div class="sidebar-weeks"><a href="W01.html" class="sidebar-week " onclick="closeSidebar()">W01 <span>JS tekrar: veri tipleri, operatörler, koşullar, döngüler</span></a><a href="W02.html" class="sidebar-week " onclick="closeSidebar()">W02 <span>Fonksiyonlar, scope, arrow functions, diziler</span></a><a href="W03.html" class="sidebar-week " onclick="closeSidebar()">W03 <span>DOM manipülasyonu: createElement, classList</span></a><a href="W04.html" class="sidebar-week " onclick="closeSidebar()">W04 <span>Olay yönetimi: event object, bubbling, delegation</span></a><a href="W05.html" class="sidebar-week " onclick="closeSidebar()">W05 <span>Form doğrulama: regex, gerçek zamanlı kontrol</span></a><a href="W06.html" class="sidebar-week " onclick="closeSidebar()">W06 <span>Fetch API: GET/POST, JSON parse/stringify</span></a><a href="W07.html" class="sidebar-week exam" onclick="closeSidebar()">W07 <span>ARA SINAV</span></a><a href="W08.html" class="sidebar-week " onclick="closeSidebar()">W08 <span>localStorage, sessionStorage, JSON</span></a><a href="W09.html" class="sidebar-week " onclick="closeSidebar()">W09 <span>Dinamik arayüz: tab panel, modal, accordion</span></a><a href="W10.html" class="sidebar-week " onclick="closeSidebar()">W10 <span>API projesi: harici API'den veri çekme, arama</span></a><a href="W11.html" class="sidebar-week " onclick="closeSidebar()">W11 <span>API projesi: sayfalama, detay, favoriler</span></a><a href="W12.html" class="sidebar-week " onclick="closeSidebar()">W12 <span>ES6+: template literals, destructuring, map/filter/reduce</span></a><a href="W13.html" class="sidebar-week " onclick="closeSidebar()">W13 <span>Final projesi: API entegrasyonlu blog kodlama</span></a><a href="W14.html" class="sidebar-week active" onclick="closeSidebar()">W14 <span>Final projesi: tamamlama, code review, sunum</span></a></div><a href="../NMS269/index.html" class="sidebar-course">NMS269 <span class="sidebar-cname">Sunucu Tarafı Web Programlama</span></a></div></aside>
+
+<main class="main-content" id="content-area">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Ana Sayfa</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <a href="index.html">NMS247</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <span>W14</span></nav>
+    <article class="article-content"><h1>NMS247 — İstemci Tabanlı Web Programlama</h1>
+<h2>W14: Final Projesi — Tamamlama, Code Review, Sunum</h2>
+<h3>Giriş</h3>
+<p>Dönem boyunca JavaScript&#39;in temellerinden ileri düzey API entegrasyonuna kadar geniş bir yolculuk yaptık. Bu son hafta blog projemizi gözden geçiriyoruz: kod kalitesi kontrolü, cross-browser test, GitHub&#39;a final push ve sınıf önünde sunum.</p>
+<p><strong>Kazanılacak kavramlar:</strong> Code review, isimlendirme kuralları, kod tekrarı (DRY), okunabilirlik, cross-browser test, DevTools, README.md, Git commit, sunum teknikleri.</p>
+<p><strong>Ünitenin ilerleyişi:</strong> Önce kod kalitesini gözden geçirecek, ardından cross-browser test yapacak, GitHub&#39;a push edecek ve sunum yapacağız.</p>
+<hr>
+<h3>D1: Kod Kalitesini Gözden Geçirir (İsimlendirme, Tekrar, Okunabilirlik)</h3>
+<h4>Giriş</h4>
+<p>Code review, yazılım geliştirmenin profesyonel bir parçasıdır. Kendi kodunuzu eleştirel gözle incelemek, hataları bulmak ve kod kalitesini artırmak için önemlidir.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong>Kontrol listesi</strong> (MDN, 2025a):</p>
+<ol>
+<li><strong>İsimlendirme:</strong> Değişken ve fonksiyon isimleri anlamlı mı? (<code>x</code> yerine <code>yaziSayisi</code>)</li>
+<li><strong>DRY (Don&#39;t Repeat Yourself):</strong> Aynı kod tekrarlanıyor mu? Fonksiyona çekilmeli.</li>
+<li><strong>Okunabilirlik:</strong> Girintiler tutarlı mı? Yorum satırları yeterli mi?</li>
+<li><strong>Güvenlik:</strong> innerHTML yerine textContent kullanılıyor mu? Kullanıcı girdisi temiz mi?</li>
+<li><strong>Hata yönetimi:</strong> try/catch blokları var mı? Hata durumunda uygulama çöküyor mu?</li>
+<li><strong>Performans:</strong> Gereksiz DOM işlemi var mı? Debounce uygulanmış mı?</li>
+</ol>
+<h4>Örnek Kod</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript"><span class="hljs-comment">// ═══ KÖTÜsü ═══</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">f</span>(<span class="hljs-params">d</span>) {
+    <span class="hljs-keyword">let</span> x = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&quot;l&quot;</span>);
+    x.<span class="hljs-property">innerHTML</span> = <span class="hljs-string">&quot;&quot;</span>;
+    <span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; d.<span class="hljs-property">length</span>; i++) {
+        x.<span class="hljs-property">innerHTML</span> += <span class="hljs-string">&quot;&lt;p&gt;&quot;</span> + d[i].<span class="hljs-property">t</span> + <span class="hljs-string">&quot;&lt;/p&gt;&quot;</span>;
+    }
+}
+
+<span class="hljs-comment">// ═══ İYİsı ═══</span>
+<span class="hljs-comment">/**
+ * Yazıları listeye render eder.
+ * <span class="hljs-doctag">@param</span> {<span class="hljs-type">Array</span>} <span class="hljs-variable">yazilar</span> - Yazı nesneleri dizisi
+ */</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">yazilariListele</span>(<span class="hljs-params">yazilar</span>) {
+    <span class="hljs-keyword">const</span> listeContainer = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&quot;yazi-listesi&quot;</span>);
+    listeContainer.<span class="hljs-property">innerHTML</span> = <span class="hljs-string">&quot;&quot;</span>;
+
+    <span class="hljs-keyword">const</span> fragment = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createDocumentFragment</span>();
+    yazilar.<span class="hljs-title function_">forEach</span>(<span class="hljs-function"><span class="hljs-params">yazi</span> =&gt;</span> {
+        <span class="hljs-keyword">const</span> paragraf = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&quot;p&quot;</span>);
+        paragraf.<span class="hljs-property">textContent</span> = yazi.<span class="hljs-property">baslik</span>; <span class="hljs-comment">// Güvenli</span>
+        fragment.<span class="hljs-title function_">appendChild</span>(paragraf);
+    });
+    listeContainer.<span class="hljs-title function_">appendChild</span>(fragment);
+}</code></pre></div><hr>
+<h3>D2: Cross-Browser Test Yapar</h3>
+<h4>Giriş</h4>
+<p>JavaScript kodu her tarayıcıda aynı çalışmayabilir. Chrome, Firefox ve Edge&#39;de test etmek önemlidir.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong>Test kontrol listesi:</strong></p>
+<ul>
+<li>Chrome, Firefox, Edge&#39;de sayfa açılıyor mu?</li>
+<li>Konsol&#39;da hata var mı?</li>
+<li>Tüm butonlar çalışıyor mu?</li>
+<li>Form doğrulama çalışıyor mu?</li>
+<li>localStorage işlemleri çalışıyor mu?</li>
+<li>Responsive tasarım düzgün mü?</li>
+</ul>
+<p><strong>DevTools ile responsive test:</strong></p>
+<ul>
+<li><code>F12</code> → Device Toolbar (Ctrl+Shift+M)</li>
+<li>iPhone, iPad, Android boyutlarını test et.</li>
+</ul>
+<h4>Örnek Kod</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript"><span class="hljs-comment">// ═══ Tarayıcı uyumluluk kontrolleri ═══</span>
+<span class="hljs-comment">// localStorage desteği</span>
+<span class="hljs-keyword">if</span> (<span class="hljs-keyword">typeof</span> <span class="hljs-title class_">Storage</span> === <span class="hljs-string">&quot;undefined&quot;</span>) {
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">warn</span>(<span class="hljs-string">&quot;Bu tarayıcı localStorage desteklemiyor.&quot;</span>);
+}
+
+<span class="hljs-comment">// fetch desteği</span>
+<span class="hljs-keyword">if</span> (<span class="hljs-keyword">typeof</span> fetch === <span class="hljs-string">&quot;undefined&quot;</span>) {
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">warn</span>(<span class="hljs-string">&quot;Bu tarayıcı Fetch API desteklemiyor.&quot;</span>);
+}</code></pre></div><hr>
+<h3>D3: GitHub&#39;a Final Push Yapar, README.md Yazar</h3>
+<h4>Giriş</h4>
+<p>Projeyi GitHub&#39;a push edip README.md ile belgelendiriyoruz.</p>
+<h4>Örnek Kod</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">markdown</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-markdown"><span class="hljs-section"># Kişisel Blog — Frontend</span>
+
+<span class="hljs-section">## Proje Hakkında</span>
+Ankara Üniversitesi Nallıhan MYO NMS247 İstemci Tabanlı Web Programlama
+dersi kapsamında geliştirilmiş blog frontend uygulamasıdır.
+
+<span class="hljs-section">## Özellikler</span>
+<span class="hljs-bullet">-</span> Dinamik yazı listeleme (Fetch API)
+<span class="hljs-bullet">-</span> Yazı arama ve filtreleme
+<span class="hljs-bullet">-</span> Sayfalama (pagination)
+<span class="hljs-bullet">-</span> Favori yazılar (localStorage)
+<span class="hljs-bullet">-</span> Form doğrulama (regex, gerçek zamanlı)
+<span class="hljs-bullet">-</span> Karanlık mod
+<span class="hljs-bullet">-</span> Modal ile yazı detay görüntüleme
+<span class="hljs-bullet">-</span> Tab panel, responsive tasarım
+
+<span class="hljs-section">## Teknolojiler</span>
+<span class="hljs-bullet">-</span> HTML5, CSS3
+<span class="hljs-bullet">-</span> JavaScript (ES6+)
+<span class="hljs-bullet">-</span> Fetch API
+<span class="hljs-bullet">-</span> localStorage
+
+<span class="hljs-section">## Kullanım</span>
+<span class="hljs-bullet">1.</span> Projeyi klonlayın: <span class="hljs-code">`git clone https://github.com/kullanici/kisisel-blog.git`</span>
+<span class="hljs-bullet">2.</span> <span class="hljs-code">`index.html`</span> dosyasını tarayıcıda açın.
+<span class="hljs-bullet">3.</span> (Backend için) XAMPP&#x27;ta <span class="hljs-code">`api/`</span> klasörünü çalıştırın.
+
+<span class="hljs-section">## Yazar</span>
+{Öğrenci Adı Soyadı} — {Öğrenci Numarası}</code></pre></div><div class="code-block"><div class="code-header"><span class="code-lang">bash</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-bash">git add .
+git commit -m <span class="hljs-string">&quot;Hf14: frontend tamamlandi, code review ve test yapildi&quot;</span>
+git push origin main</code></pre></div><hr>
+<h3>D4: Sınıf Önünde Sunum Yapar</h3>
+<h4>Giriş</h4>
+<p>Projeyi sınıfa sunmak, hem iletişim becerisini geliştiren hem de geri bildirim almayı sağlayan önemli bir adımdır.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong>Sunum yapısı (5-7 dakika):</strong></p>
+<ol>
+<li>Projeyi tanıt (30 sn)</li>
+<li>Kullanılan teknolojiler (30 sn)</li>
+<li>Canlı demo — ana sayfa, arama, favoriler, karanlık mod (3 dk)</li>
+<li>Kod yapısını göster — modüler mimari (1 dk)</li>
+<li>Karşılaşılan zorluklar ve çözümler (1 dk)</li>
+<li>Sorular (1 dk)</li>
+</ol>
+<hr>
+<h3>Özet</h3>
+<p>NMS247 dersi boyunca JavaScript&#39;in temellerinden ileri düzey API entegrasyonuna uzanan bir yolculuk yaptık. Değişkenler ve döngülerden DOM manipülasyonu, olay yönetimi ve Fetch API&#39;ye; regex ile form doğrulamadan localStorage ve ES6+ özelliklerine kadar pek çok konu işledik. Blog frontend&#39;imiz artık tam işlevsel bir JavaScript uygulaması: dinamik içerik, arama, sayfalama, favoriler, modal, tema sistemi ve hata yönetimi ile donatılmış durumda.</p>
+<p>Bu altyapı, NMS269 (Sunucu Tarafı Web Programlama) ile birleştiğinde tam bir full-stack blog uygulaması oluşturacak.</p>
+<hr>
+<h3>Ek Kaynaklar</h3>
+<ul>
+<li>Git Cheat Sheet: <a href="https://education.github.com/git-cheat-sheet-education.pdf">https://education.github.com/git-cheat-sheet-education.pdf</a></li>
+<li>JavaScript Style Guide (Airbnb): <a href="https://github.com/airbnb/javascript">https://github.com/airbnb/javascript</a></li>
+<li>MDN JavaScript Guide: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide">https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide</a></li>
+</ul>
+<hr>
+<h3>Kaynakça</h3>
+<p>MDN. (2025a). JavaScript Guide. <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide">https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide</a></p>
+<hr>
+<h3>Çalışma Soruları</h3>
+<p><strong>S1 (Çoktan Seçmeli):</strong> DRY (Don&#39;t Repeat Yourself) ilkesi ne anlama gelir?</p>
+<div class="choice-list"><div class="choice-item">a) Kodu mümkün olduğunca kısa yazmak</div><div class="choice-item">b) Aynı kodun birden fazla yerde tekrarlanmasını önlemek</div><div class="choice-item">c) Yorum satırı yazmamak</div><div class="choice-item">d) Değişken sayısını azaltmak</div><div class="choice-item">e) Sadece let kullanmak</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> b — DRY ilkesi, aynı kodun farklı yerlerde tekrarlanmasını önlemeyi ve tekrarlanan kodu fonksiyon/modüle çıkarmayı hedefler.</p></div></div>
+<hr>
+<p><strong>S2 (Doğru/Yanlış):</strong> Cross-browser test yalnızca Chrome&#39;da yapılması yeterlidir.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Yanlış. Farklı tarayıcılar (Chrome, Firefox, Edge, Safari) JavaScript&#39;i farklı motorlarla çalıştırır. En az 2-3 tarayıcıda test yapmak gerekir.</p></div></div>
+<hr>
+<p><strong>S3 (Boşluk Doldurma):</strong> Git&#39;te tüm değişiklikleri eklemek için <code>git ______</code> komutu, commit yapmak için <code>git commit -m &quot;______&quot;</code> komutu kullanılır.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> add ., mesaj (örn: &quot;Hf14: proje tamamlandi&quot;)</p></div></div>
+<hr>
+<p><strong>S4 (Kısa Cevap):</strong> Bu dönemde blog frontend&#39;ine eklediğimiz üç temel JavaScript özelliğini yazın.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> (1) Fetch API ile API&#39;den dinamik veri çekme ve gösterme, (2) localStorage ile favori yazılar ve tema tercihi saklama, (3) Regex ile gerçek zamanlı form doğrulama. Ek: sayfalama, arama/filtreleme, modal, event delegation.</p></div></div>
+</article>
+    <div class="week-nav"><a href="W13.html" class="week-nav-link">&larr; W13: Final projesi: API entegrasyonlu blog kodlama</a></div>
+</main>
+
+<script>
+// Theme
+function toggleTheme(){var d=document.documentElement.classList.toggle('dark');document.documentElement.classList.toggle('light',!d);localStorage.setItem('ocw-theme',d?'dark':'light');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)}
+(function(){var d=document.documentElement.classList.contains('dark');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)})();
+
+// Zoom — CSS zoom property, 80%-200%, step 20%
+var _z=parseInt(localStorage.getItem('ocw-zoom')||'100',10);
+function applyZoom(){var m=document.getElementById('content-area');if(!m)return;m.style.zoom=(_z/100);var l=document.getElementById('zoom-level');if(l)l.textContent=_z+'%'}
+function zoomIn(){_z=Math.min(200,_z+20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomOut(){_z=Math.max(80,_z-20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomReset(){_z=100;localStorage.setItem('ocw-zoom','100');applyZoom()}
+applyZoom();
+
+// Copy code
+function copyCode(btn){try{var c=btn.closest('.code-block').querySelector('code');navigator.clipboard.writeText(c.textContent).then(function(){btn.textContent='Kopyalandi';setTimeout(function(){btn.innerHTML='<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala'},1200)})}catch(e){}}
+
+// Sidebar toggle
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebar-overlay').classList.toggle('hidden')}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.add('hidden')}
+
+// Search
+var _si=null;
+function loadSearchIndex(cb){
+    if(_si)return cb(_si);
+    var depth=document.querySelector('meta[name="depth"]');
+    var prefix=(depth&&depth.content==='1')?'../':'';
+    var s=document.createElement('script');
+    s.src=prefix+'search-index.js';
+    s.onload=function(){_si=window.SEARCH_INDEX;cb(_si)};
+    document.head.appendChild(s);
+}
+function doSearch(q){
+    var box=document.getElementById('search-results');
+    if(!q||q.length<2){box.classList.add('hidden');return}
+    loadSearchIndex(function(idx){
+        var terms=q.toLowerCase().split(/\s+/);
+        var hits=idx.filter(function(item){
+            var hay=(item.code+' '+item.week+' '+item.title+' '+item.text).toLowerCase();
+            return terms.every(function(t){return hay.indexOf(t)!==-1});
+        }).slice(0,12);
+        if(!hits.length){box.innerHTML='<div class="search-empty">Sonuç bulunamadı</div>';box.classList.remove('hidden');return}
+        box.innerHTML=hits.map(function(h){
+            return '<a href="'+h.url+'" class="search-hit" onclick="closeSearch()"><span class="search-hit-badge">'+h.code+' W'+h.week+'</span><span class="search-hit-title">'+h.title+'</span><span class="search-hit-text">'+h.text.substring(0,100)+'...</span></a>'
+        }).join('');
+        box.classList.remove('hidden');
+    });
+}
+function closeSearch(){document.getElementById('search-results').classList.add('hidden');document.getElementById('search-input').value=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSearch();if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();document.getElementById('search-input').focus()}});
+</script>
+</body>
+</html>

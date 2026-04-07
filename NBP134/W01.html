@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="tr" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="depth" content="1">
+<title>NBP134 W01 — Nallıhan MYO OCW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>(function(){var t=localStorage.getItem('ocw-theme');if(t==='dark')document.documentElement.classList.replace('light','dark')})()</script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased">
+
+<header class="header print:hidden">
+    <button type="button" class="hamburger lg:hidden" onclick="toggleSidebar()" aria-label="Menü aç/kapat"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="../index.html" class="header-brand"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Nallıhan MYO <small>OCW</small></span></a>
+
+    <div class="search-wrap">
+        <div class="search-box">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Ders notlarında ara... (Ctrl+K)" autocomplete="off" oninput="doSearch(this.value)">
+        </div>
+        <div id="search-results" class="search-results hidden"></div>
+    </div>
+
+    <div class="header-tools">
+        <button type="button" onclick="toggleTheme()" aria-label="Tema değiştir">
+            <span id="icon-sun" class="hidden"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span><span id="icon-moon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></span>
+        </button>
+        <div class="zoom-group">
+            <button type="button" onclick="zoomOut()" aria-label="Küçült" class="font-mono font-bold">&minus;</button>
+            <span id="zoom-level" class="zoom-label" onclick="zoomReset()" title="Sıfırla">100%</span>
+            <button type="button" onclick="zoomIn()" aria-label="Büyüt" class="font-mono font-bold">+</button>
+        </div>
+        <button type="button" onclick="window.print()" aria-label="Yazdır"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
+    </div>
+</header>
+
+<div id="sidebar-overlay" class="sidebar-overlay hidden" onclick="closeSidebar()"></div>
+<aside class="sidebar print:hidden" id="sidebar" role="navigation" aria-label="Ders navigasyonu">
+    <div class="sidebar-inner">
+        <a href="../index.html" class="sidebar-home"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Tüm Dersler</span></a><div class="sidebar-semester">1. Dönem</div><a href="../NBP119/index.html" class="sidebar-course">NBP119 <span class="sidebar-cname">Web Tasarım Temelleri</span></a><div class="sidebar-semester">2. Dönem</div><a href="../NBP124/index.html" class="sidebar-course">NBP124 <span class="sidebar-cname">Veri Tabanı Yönetim Sistemleri</span></a><a href="../NBP134/index.html" class="sidebar-course active">NBP134 <span class="sidebar-cname">Web Arayüz Tasarımı ve Programlama</span></a><div class="sidebar-weeks"><a href="W01.html" class="sidebar-week active" onclick="closeSidebar()">W01 <span>Gelişmiş CSS seçiciler, CSS değişkenleri</span></a><a href="W02.html" class="sidebar-week " onclick="closeSidebar()">W02 <span>Flexbox: yön, hizalama, sarmalama</span></a><a href="W03.html" class="sidebar-week " onclick="closeSidebar()">W03 <span>CSS Grid: template, gap, area</span></a><a href="W04.html" class="sidebar-week " onclick="closeSidebar()">W04 <span>Responsive tasarım: media queries, mobile-first</span></a><a href="W05.html" class="sidebar-week " onclick="closeSidebar()">W05 <span>Geçişler, animasyonlar, transform</span></a><a href="W06.html" class="sidebar-week " onclick="closeSidebar()">W06 <span>Bileşen tasarımı: navbar, card, hero</span></a><a href="W07.html" class="sidebar-week exam" onclick="closeSidebar()">W07 <span>ARA SINAV</span></a><a href="W08.html" class="sidebar-week " onclick="closeSidebar()">W08 <span>JavaScript giriş: değişkenler, veri tipleri</span></a><a href="W09.html" class="sidebar-week " onclick="closeSidebar()">W09 <span>Koşullar, döngüler, fonksiyonlar</span></a><a href="W10.html" class="sidebar-week " onclick="closeSidebar()">W10 <span>DOM: querySelector, createElement, removeChild</span></a><a href="W11.html" class="sidebar-week " onclick="closeSidebar()">W11 <span>Olay yönetimi: addEventListener, click, submit</span></a><a href="W12.html" class="sidebar-week " onclick="closeSidebar()">W12 <span>Form doğrulama, Bootstrap/Tailwind giriş</span></a><a href="W13.html" class="sidebar-week " onclick="closeSidebar()">W13 <span>Mini proje: responsive blog tasarım + kodlama</span></a><a href="W14.html" class="sidebar-week " onclick="closeSidebar()">W14 <span>Mini proje: tamamlama, test, sunum</span></a></div><div class="sidebar-semester">3. Dönem</div><a href="../NMS239/index.html" class="sidebar-course">NMS239 <span class="sidebar-cname">Veri Tabanı Uygulamaları</span></a><a href="../NMS247/index.html" class="sidebar-course">NMS247 <span class="sidebar-cname">İstemci Tabanlı Web Programlama</span></a><a href="../NMS269/index.html" class="sidebar-course">NMS269 <span class="sidebar-cname">Sunucu Tarafı Web Programlama</span></a></div></aside>
+
+<main class="main-content" id="content-area">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Ana Sayfa</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <a href="index.html">NBP134</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <span>W01</span></nav>
+    <article class="article-content"><h1>NBP134 — Web Arayüz Tasarımı ve Programlama</h1>
+<h2>W01: Gelişmiş CSS Seçiciler, CSS Değişkenleri</h2>
+<h3>Giriş</h3>
+<p>Bu derste birinci dönemde NBP119&#39;da öğrendiğimiz HTML ve CSS bilgilerini bir üst seviyeye taşıyoruz. Blog projemiz artık temel yapısına ve stillerine sahip; şimdi CSS&#39;in daha güçlü araçlarıyla bu yapıyı profesyonel bir düzeye çıkaracağız. Bu hafta gelişmiş CSS seçicileri ve CSS değişkenleri (custom properties) konularını öğreneceğiz. Bu araçlar, kod tekrarını azaltır, bakımı kolaylaştırır ve tasarım tutarlılığını sağlar.</p>
+<p><strong>Kazanılacak kavramlar:</strong> Attribute seçici, child seçici (&gt;), nth-child, pseudo-element (::before, ::after), CSS custom properties (değişkenler), :root, var(), specificity hesaplama, cascading kuralları.</p>
+<p><strong>Ünitenin ilerleyişi:</strong> Önce gelişmiş seçicileri öğrenecek, ardından CSS değişkenlerini tanımlayıp kullanacak, specificity kavramını derinleştirecek ve blog&#39;un renk paletini değişkenlerle yeniden yapılandıracağız.</p>
+<hr>
+<h3>D1: Attribute, Child (&gt;), nth-child, ::before/::after Seçicilerini Kullanır</h3>
+<h4>Giriş</h4>
+<p>NBP119&#39;da element, class ve id seçicilerini öğrenmiştik. Ancak CSS çok daha zengin bir seçici sistemi sunar. Gelişmiş seçiciler, HTML yapısını değiştirmeden daha hassas stillendirme yapmayı mümkün kılar.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong>Attribute seçici:</strong> HTML niteliklerine göre element seçer. Köşeli parantez ile yazılır (MDN, 2025a):</p>
+<ul>
+<li><code>[type=&quot;text&quot;]</code> → type niteliği &quot;text&quot; olan elementler.</li>
+<li><code>[href^=&quot;https&quot;]</code> → href niteliği &quot;https&quot; ile başlayan bağlantılar.</li>
+<li><code>[href$=&quot;.pdf&quot;]</code> → href niteliği &quot;.pdf&quot; ile biten bağlantılar.</li>
+<li><code>[class*=&quot;btn&quot;]</code> → class niteliğinde &quot;btn&quot; geçen elementler.</li>
+</ul>
+<p><strong>Child seçici (&gt;):</strong> Doğrudan alt elementi seçer. Torunları kapsamaz:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">css</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-css"><span class="hljs-comment">/* Sadece nav&#x27;ın doğrudan çocuğu olan a etiketleri */</span>
+<span class="hljs-selector-tag">nav</span> &gt; <span class="hljs-selector-tag">a</span> { <span class="hljs-attribute">color</span>: white; }
+
+<span class="hljs-comment">/* article içindeki tüm p&#x27;ler (torunlar dahil) */</span>
+<span class="hljs-selector-tag">article</span> <span class="hljs-selector-tag">p</span> { <span class="hljs-attribute">color</span>: <span class="hljs-number">#333</span>; }
+
+<span class="hljs-comment">/* article&#x27;ın sadece doğrudan çocuğu olan p&#x27;ler */</span>
+<span class="hljs-selector-tag">article</span> &gt; <span class="hljs-selector-tag">p</span> { <span class="hljs-attribute">color</span>: <span class="hljs-number">#333</span>; }</code></pre></div><p>Fark: <code>article p</code> soyundan gelen seçicidir (descendant), tüm derinliklerdeki p&#39;leri seçer. <code>article &gt; p</code> yalnızca birinci seviye çocukları seçer (W3Schools, t.y.-a).</p>
+<p><strong>nth-child seçici:</strong> Belirli sıradaki kardeş elementleri seçer:</p>
+<ul>
+<li><code>:nth-child(2)</code> → ikinci çocuk.</li>
+<li><code>:nth-child(odd)</code> → tek sıradaki çocuklar (1, 3, 5...).</li>
+<li><code>:nth-child(even)</code> → çift sıradaki çocuklar (2, 4, 6...).</li>
+<li><code>:nth-child(3n)</code> → her üçüncü çocuk (3, 6, 9...).</li>
+<li><code>:first-child</code> ve <code>:last-child</code> → ilk ve son çocuk.</li>
+</ul>
+<p><strong>Pseudo-elementler (::before, ::after):</strong> HTML&#39;de olmayan sanal elementler oluşturur. <code>content</code> özelliği zorunludur. Dekoratif öğeler, ikonlar ve görsel efektler için kullanılır (MDN, 2025b):</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">css</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-css"><span class="hljs-selector-class">.yazi-karti</span><span class="hljs-selector-pseudo">::before</span> {
+    <span class="hljs-attribute">content</span>: <span class="hljs-string">&quot;&quot;</span>;
+    <span class="hljs-attribute">display</span>: block;
+    <span class="hljs-attribute">width</span>: <span class="hljs-number">40px</span>;
+    <span class="hljs-attribute">height</span>: <span class="hljs-number">3px</span>;
+    <span class="hljs-attribute">background-color</span>: <span class="hljs-number">#2563eb</span>;
+    <span class="hljs-attribute">margin-bottom</span>: <span class="hljs-number">12px</span>;
+}</code></pre></div><p>Tek iki nokta (<code>:before</code>) eski söz dizimi, çift iki nokta (<code>::before</code>) CSS3 standardıdır. Her ikisi de çalışır ancak <code>::</code> önerilir.</p>
+<h4>Örnek Kod</h4>
+<p>Blog projemizde gelişmiş seçiciler:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">css</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-css"><span class="hljs-comment">/* Attribute: harici bağlantılara ikon ekle */</span>
+<span class="hljs-selector-tag">a</span><span class="hljs-selector-attr">[href^=<span class="hljs-string">&quot;http&quot;</span>]</span><span class="hljs-selector-pseudo">::after</span> {
+    <span class="hljs-attribute">content</span>: <span class="hljs-string">&quot; ↗&quot;</span>;
+    <span class="hljs-attribute">font-size</span>: <span class="hljs-number">0.7em</span>;
+}
+
+<span class="hljs-comment">/* Attribute: PDF bağlantılarına farklı stil */</span>
+<span class="hljs-selector-tag">a</span><span class="hljs-selector-attr">[href$=<span class="hljs-string">&quot;.pdf&quot;</span>]</span> {
+    <span class="hljs-attribute">color</span>: <span class="hljs-number">#dc2626</span>;
+    <span class="hljs-attribute">font-weight</span>: bold;
+}
+
+<span class="hljs-comment">/* Child: navbar&#x27;ın doğrudan çocuk linkleri */</span>
+<span class="hljs-selector-id">#ana-menu</span> &gt; <span class="hljs-selector-tag">a</span> {
+    <span class="hljs-attribute">padding</span>: <span class="hljs-number">8px</span> <span class="hljs-number">16px</span>;
+    <span class="hljs-attribute">text-decoration</span>: none;
+}
+
+<span class="hljs-comment">/* nth-child: yazı kartlarında zebra efekti */</span>
+<span class="hljs-selector-class">.yazi-karti</span><span class="hljs-selector-pseudo">:nth-child</span>(even) {
+    <span class="hljs-attribute">background-color</span>: <span class="hljs-number">#f8f9fa</span>;
+}
+
+<span class="hljs-comment">/* nth-child: ilk kart vurgulu */</span>
+<span class="hljs-selector-class">.yazi-karti</span><span class="hljs-selector-pseudo">:first-child</span> {
+    <span class="hljs-attribute">border-left</span>: <span class="hljs-number">4px</span> solid <span class="hljs-number">#2563eb</span>;
+}
+
+<span class="hljs-comment">/* ::before ile kategori etiketi dekorasyonu */</span>
+<span class="hljs-selector-class">.etiket</span><span class="hljs-selector-pseudo">::before</span> {
+    <span class="hljs-attribute">content</span>: <span class="hljs-string">&quot;#&quot;</span>;
+    <span class="hljs-attribute">color</span>: <span class="hljs-number">#2563eb</span>;
+    <span class="hljs-attribute">margin-right</span>: <span class="hljs-number">2px</span>;
+}
+
+<span class="hljs-comment">/* ::after ile &quot;Devamını Oku&quot; okunu ekle */</span>
+<span class="hljs-selector-class">.devamini-oku</span><span class="hljs-selector-pseudo">::after</span> {
+    <span class="hljs-attribute">content</span>: <span class="hljs-string">&quot; →&quot;</span>;
+    <span class="hljs-attribute">transition</span>: margin-left <span class="hljs-number">0.2s</span>;
+}
+
+<span class="hljs-selector-class">.devamini-oku</span><span class="hljs-selector-pseudo">:hover</span><span class="hljs-selector-pseudo">::after</span> {
+    <span class="hljs-attribute">margin-left</span>: <span class="hljs-number">4px</span>;
+}</code></pre></div><hr>
+<h3>D2: CSS Değişkenlerini :root İçinde Tanımlar ve var() ile Uygular</h3>
+<h4>Giriş</h4>
+<p>Blog projemizde aynı renk kodunu onlarca yerde tekrarladık: header&#39;da <code>#1E2761</code>, bağlantılarda <code>#2563eb</code>, arka planda <code>#f8f9fa</code>. Bir rengi değiştirmek istediğimizde tüm dosyayı taramak gerekiyor. CSS değişkenleri bu sorunu kökten çözer.</p>
+<h4>Konu Anlatımı</h4>
+<p>CSS Custom Properties (değişkenler), tekrar eden değerleri tek bir noktada tanımlayıp her yerde kullanmayı sağlar. Değişken adı <code>--</code> ile başlar, <code>var()</code> fonksiyonu ile çağrılır (MDN, 2025c).</p>
+<p><strong>Tanımlama:</strong> Genellikle <code>:root</code> pseudo-class&#39;ında tanımlanır. <code>:root</code> HTML elemanını temsil eder ve tüm belge boyunca erişilebilir:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">css</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-css"><span class="hljs-selector-pseudo">:root</span> {
+    <span class="hljs-attr">--renk-birincil</span>: <span class="hljs-number">#1E2761</span>;
+    <span class="hljs-attr">--renk-ikincil</span>: <span class="hljs-number">#2563eb</span>;
+    <span class="hljs-attr">--renk-arkaplan</span>: <span class="hljs-number">#f8f9fa</span>;
+}</code></pre></div><p><strong>Kullanım:</strong> <code>var()</code> fonksiyonu ile:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">css</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-css"><span class="hljs-selector-tag">header</span> { <span class="hljs-attribute">background-color</span>: <span class="hljs-built_in">var</span>(--renk-birincil); }
+<span class="hljs-selector-tag">a</span> { <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--renk-ikincil); }</code></pre></div><p><strong>Varsayılan değer:</strong> Değişken tanımlı değilse kullanılacak yedek değer:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">css</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-css"><span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--renk-vurgu, <span class="hljs-number">#ff6600</span>);</code></pre></div><p><strong>Kapsam (scope):</strong> Değişkenler CSS cascade kurallarına uyar. <code>:root</code>&#39;ta tanımlanan her yerde geçerlidir; belirli bir elemanda tanımlanan yalnızca o eleman ve alt elemanlarında geçerlidir (W3Schools, t.y.-b):</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">css</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-css"><span class="hljs-selector-pseudo">:root</span> { <span class="hljs-attr">--renk-metin</span>: <span class="hljs-number">#333</span>; }        <span class="hljs-comment">/* global */</span>
+<span class="hljs-selector-class">.karanlik-tema</span> { <span class="hljs-attr">--renk-metin</span>: <span class="hljs-number">#eee</span>; } <span class="hljs-comment">/* sadece bu sınıf ve çocukları */</span></code></pre></div><p>Bu özellik, karanlık mod gibi tema değişikliklerinde kritik rol oynar.</p>
+<p>Preprocessor (Sass, Less) değişkenleri ile CSS değişkenlerinin farkı: CSS değişkenleri tarayıcıda çalışma zamanında (runtime) çalışır, JavaScript ile değiştirilebilir. Preprocessor değişkenleri derleme zamanında sabit değerlere dönüşür.</p>
+<h4>Örnek Kod</h4>
+<p>Blog&#39;un renk ve tipografi sistemini CSS değişkenleriyle tanımlayalım:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">css</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-css"><span class="hljs-comment">/* ═══ CSS DEĞİŞKENLERİ — BLOG TASARIM SİSTEMİ ═══ */</span>
+
+<span class="hljs-selector-pseudo">:root</span> {
+    <span class="hljs-comment">/* Renkler */</span>
+    <span class="hljs-attr">--renk-birincil</span>: <span class="hljs-number">#1E2761</span>;
+    <span class="hljs-attr">--renk-ikincil</span>: <span class="hljs-number">#2563eb</span>;
+    <span class="hljs-attr">--renk-vurgu</span>: <span class="hljs-number">#f59e0b</span>;
+    <span class="hljs-attr">--renk-arkaplan</span>: <span class="hljs-number">#f8f9fa</span>;
+    <span class="hljs-attr">--renk-yuzey</span>: <span class="hljs-number">#ffffff</span>;
+    <span class="hljs-attr">--renk-metin</span>: <span class="hljs-number">#333333</span>;
+    <span class="hljs-attr">--renk-metin-acik</span>: <span class="hljs-number">#888888</span>;
+    <span class="hljs-attr">--renk-sinir</span>: <span class="hljs-number">#e9ecef</span>;
+
+    <span class="hljs-comment">/* Tipografi */</span>
+    <span class="hljs-attr">--font-baslik</span>: <span class="hljs-string">&quot;Merriweather&quot;</span>, Georgia, serif;
+    <span class="hljs-attr">--font-govde</span>: <span class="hljs-string">&quot;Open Sans&quot;</span>, Arial, sans-serif;
+    <span class="hljs-attr">--font-kod</span>: <span class="hljs-string">&quot;Courier New&quot;</span>, Courier, monospace;
+
+    <span class="hljs-comment">/* Boşluklar */</span>
+    <span class="hljs-attr">--bosluk-xs</span>: <span class="hljs-number">4px</span>;
+    <span class="hljs-attr">--bosluk-sm</span>: <span class="hljs-number">8px</span>;
+    <span class="hljs-attr">--bosluk-md</span>: <span class="hljs-number">16px</span>;
+    <span class="hljs-attr">--bosluk-lg</span>: <span class="hljs-number">24px</span>;
+    <span class="hljs-attr">--bosluk-xl</span>: <span class="hljs-number">48px</span>;
+
+    <span class="hljs-comment">/* Diğer */</span>
+    <span class="hljs-attr">--yuvarlakl</span>ık: <span class="hljs-number">8px</span>;
+    <span class="hljs-attr">--golge</span>: <span class="hljs-number">0</span> <span class="hljs-number">2px</span> <span class="hljs-number">4px</span> <span class="hljs-built_in">rgba</span>(<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0.06</span>);
+    <span class="hljs-attr">--gecis</span>: <span class="hljs-number">0.2s</span> ease;
+}
+
+<span class="hljs-comment">/* Değişkenlerin kullanımı */</span>
+<span class="hljs-selector-tag">body</span> {
+    <span class="hljs-attribute">font-family</span>: <span class="hljs-built_in">var</span>(--font-govde);
+    <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--renk-metin);
+    <span class="hljs-attribute">background-color</span>: <span class="hljs-built_in">var</span>(--renk-arkaplan);
+}
+
+<span class="hljs-selector-tag">h1</span>, <span class="hljs-selector-tag">h2</span>, <span class="hljs-selector-tag">h3</span> {
+    <span class="hljs-attribute">font-family</span>: <span class="hljs-built_in">var</span>(--font-baslik);
+    <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--renk-birincil);
+}
+
+<span class="hljs-selector-tag">a</span> {
+    <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--renk-ikincil);
+    <span class="hljs-attribute">transition</span>: color <span class="hljs-built_in">var</span>(--gecis);
+}
+
+<span class="hljs-selector-class">.yazi-karti</span> {
+    <span class="hljs-attribute">background-color</span>: <span class="hljs-built_in">var</span>(--renk-yuzey);
+    <span class="hljs-attribute">border</span>: <span class="hljs-number">1px</span> solid <span class="hljs-built_in">var</span>(--renk-sinir);
+    <span class="hljs-attribute">border-radius</span>: <span class="hljs-built_in">var</span>(--yuvarlaklık);
+    <span class="hljs-attribute">padding</span>: <span class="hljs-built_in">var</span>(--bosluk-md);
+    <span class="hljs-attribute">margin-bottom</span>: <span class="hljs-built_in">var</span>(--bosluk-lg);
+    <span class="hljs-attribute">box-shadow</span>: <span class="hljs-built_in">var</span>(--golge);
+}</code></pre></div><hr>
+<h3>D3: Specificity (Özgüllük) Sıralamasını Açıklar</h3>
+<h4>Giriş</h4>
+<p>Aynı elemana birden fazla CSS kuralı uygulandığında hangisinin geçerli olacağını specificity belirler. NBP119&#39;da temel sıralamayı öğrenmiştik; şimdi hesaplama yöntemini ve karmaşık durumları derinlemesine inceliyoruz.</p>
+<h4>Konu Anlatımı</h4>
+<p>Specificity dört basamaklı bir puan sistemiyle hesaplanır (MDN, 2025d):</p>
+<table>
+<thead>
+<tr>
+<th>Basamak</th>
+<th>Kaynak</th>
+<th>Puan</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A</td>
+<td>Inline style (<code>style=&quot;&quot;</code>)</td>
+<td>1,0,0,0</td>
+</tr>
+<tr>
+<td>B</td>
+<td>ID seçici (<code>#id</code>)</td>
+<td>0,1,0,0</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Class, attribute, pseudo-class (<code>.cls</code>, <code>[attr]</code>, <code>:hover</code>)</td>
+<td>0,0,1,0</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Element, pseudo-element (<code>p</code>, <code>::before</code>)</td>
+<td>0,0,0,1</td>
+</tr>
+</tbody></table>
+<p>Hesaplama örnekleri:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-text"><span class="hljs-selector-tag">p</span>                    → <span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">1</span> (<span class="hljs-number">1</span> element)
+<span class="hljs-selector-class">.kart</span>                → <span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">0</span> (<span class="hljs-number">1</span> class)
+<span class="hljs-selector-tag">p</span><span class="hljs-selector-class">.kart</span>               → <span class="hljs-number">0</span>,<span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">1</span> (<span class="hljs-number">1</span> class + <span class="hljs-number">1</span> element)
+<span class="hljs-selector-id">#header</span> <span class="hljs-selector-class">.menu</span> <span class="hljs-selector-tag">a</span>      → <span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">1</span>,<span class="hljs-number">1</span> (<span class="hljs-number">1</span> id + <span class="hljs-number">1</span> class + <span class="hljs-number">1</span> element)
+<span class="hljs-selector-id">#header</span> <span class="hljs-selector-class">.menu</span> <span class="hljs-selector-tag">a</span><span class="hljs-selector-pseudo">:hover</span> → <span class="hljs-number">0</span>,<span class="hljs-number">1</span>,<span class="hljs-number">2</span>,<span class="hljs-number">1</span> (<span class="hljs-number">1</span> id + <span class="hljs-number">2</span> class/pseudo + <span class="hljs-number">1</span> element)</code></pre></div><p>Specificity kuralları:</p>
+<ul>
+<li>Yüksek specificity her zaman düşük olanı geçer.</li>
+<li>Eşit specificity&#39;de son yazılan kural geçerli olur (cascade).</li>
+<li><code>!important</code> tüm specificity kurallarını geçer — kullanımı önerilmez, bakımı zorlaştırır.</li>
+<li>Evrensel seçici (<code>*</code>), birleştirici (+, &gt;, ~) ve <code>:not()</code> specificity&#39;ye katkıda bulunmaz (W3Schools, t.y.-c).</li>
+</ul>
+<p>Best practice:</p>
+<ul>
+<li>ID seçiciden kaçının (yüksek specificity savaşlarına yol açar).</li>
+<li>Class tabanlı seçiciler tercih edin.</li>
+<li><code>!important</code> yalnızca zorunlu durumlarda (üçüncü parti CSS&#39;i geçersiz kılmak gibi) kullanın.</li>
+<li>Seçici zincirini mümkün olduğunca kısa tutun.</li>
+</ul>
+<h4>Örnek Kod</h4>
+<p>Specificity çakışma örnekleri ve çözümleri:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">css</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-css"><span class="hljs-comment">/* Specificity: 0,0,0,1 — en düşük */</span>
+<span class="hljs-selector-tag">a</span> { <span class="hljs-attribute">color</span>: blue; }
+
+<span class="hljs-comment">/* Specificity: 0,0,1,0 — class kazanır */</span>
+<span class="hljs-selector-class">.menu-link</span> { <span class="hljs-attribute">color</span>: white; }
+
+<span class="hljs-comment">/* Specificity: 0,1,0,1 — id + element kazanır */</span>
+<span class="hljs-selector-id">#ana-menu</span> <span class="hljs-selector-tag">a</span> { <span class="hljs-attribute">color</span>: yellow; }
+
+<span class="hljs-comment">/* Bu durumda #ana-menu a kuralı geçerli olur.
+   .menu-link&#x27;in etkisi kaybolur!
+
+   Çözüm: id seçici kullanmak yerine class kullanın */</span>
+
+<span class="hljs-comment">/* KÖTÜ: specificity savaşına yol açar */</span>
+<span class="hljs-selector-id">#ana-menu</span> <span class="hljs-selector-tag">a</span> { <span class="hljs-attribute">color</span>: yellow; }
+<span class="hljs-selector-id">#ana-menu</span> <span class="hljs-selector-tag">a</span><span class="hljs-selector-class">.aktif</span> { <span class="hljs-attribute">color</span>: <span class="hljs-number">#f59e0b</span>; } <span class="hljs-comment">/* daha yüksek specificity gerekti */</span>
+
+<span class="hljs-comment">/* İYİ: class tabanlı, düşük ve eşit specificity */</span>
+<span class="hljs-selector-class">.menu-link</span> { <span class="hljs-attribute">color</span>: white; }
+<span class="hljs-selector-class">.menu-link</span><span class="hljs-selector-class">.aktif</span> { <span class="hljs-attribute">color</span>: <span class="hljs-number">#f59e0b</span>; }
+<span class="hljs-selector-class">.menu-link</span><span class="hljs-selector-pseudo">:hover</span> { <span class="hljs-attribute">color</span>: <span class="hljs-number">#ccc</span>; }</code></pre></div><hr>
+<h3>D4: Blog&#39;un Renk Paletini CSS Değişkenleriyle Tanımlar</h3>
+<h4>Giriş</h4>
+<p>Haftanın tüm kavramlarını birleştirerek blog projemizin CSS altyapısını yeniden yapılandırıyoruz. Gelişmiş seçiciler ile daha hassas stillendirme, CSS değişkenleri ile tutarlı ve kolay bakımlı bir tasarım sistemi oluşturuyoruz.</p>
+<h4>Konu Anlatımı</h4>
+<p>Profesyonel bir tasarım sistemi şu katmanlardan oluşur:</p>
+<ol>
+<li><strong>Değişken katmanı:</strong> Renkler, fontlar, boşluklar, gölgeler — tek noktada tanımlanır.</li>
+<li><strong>Temel katman:</strong> Body, başlıklar, paragraflar, bağlantılar — genel stiller.</li>
+<li><strong>Bileşen katmanı:</strong> Kart, navbar, footer, buton — tekrar kullanılabilir parçalar.</li>
+<li><strong>Sayfa katmanı:</strong> Sayfaya özel düzenlemeler.</li>
+</ol>
+<p>Bu yaklaşım, büyük projelerde bakımı kolaylaştırır ve tema değişikliğini tek bir yerde yapmayı mümkün kılar. Örneğin karanlık mod için yalnızca değişkenlerin değerlerini değiştirmek yeterlidir (MDN, 2025c).</p>
+<h4>Örnek Kod</h4>
+<p>Blog&#39;un tam CSS değişken sistemi ve karanlık mod hazırlığı:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">css</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-css"><span class="hljs-comment">/* ═══ AÇIK TEMA (varsayılan) ═══ */</span>
+<span class="hljs-selector-pseudo">:root</span> {
+    <span class="hljs-attr">--renk-birincil</span>: <span class="hljs-number">#1E2761</span>;
+    <span class="hljs-attr">--renk-ikincil</span>: <span class="hljs-number">#2563eb</span>;
+    <span class="hljs-attr">--renk-vurgu</span>: <span class="hljs-number">#f59e0b</span>;
+    <span class="hljs-attr">--renk-arkaplan</span>: <span class="hljs-number">#f8f9fa</span>;
+    <span class="hljs-attr">--renk-yuzey</span>: <span class="hljs-number">#ffffff</span>;
+    <span class="hljs-attr">--renk-metin</span>: <span class="hljs-number">#333333</span>;
+    <span class="hljs-attr">--renk-metin-acik</span>: <span class="hljs-number">#888888</span>;
+    <span class="hljs-attr">--renk-sinir</span>: <span class="hljs-number">#e9ecef</span>;
+}
+
+<span class="hljs-comment">/* ═══ KARANLIK TEMA (ileride JS ile aktifleştirilecek) ═══ */</span>
+<span class="hljs-selector-attr">[data-tema=<span class="hljs-string">&quot;karanlik&quot;</span>]</span> {
+    <span class="hljs-attr">--renk-birincil</span>: <span class="hljs-number">#a0b4ff</span>;
+    <span class="hljs-attr">--renk-ikincil</span>: <span class="hljs-number">#60a5fa</span>;
+    <span class="hljs-attr">--renk-vurgu</span>: <span class="hljs-number">#fbbf24</span>;
+    <span class="hljs-attr">--renk-arkaplan</span>: <span class="hljs-number">#1a1a2e</span>;
+    <span class="hljs-attr">--renk-yuzey</span>: <span class="hljs-number">#16213e</span>;
+    <span class="hljs-attr">--renk-metin</span>: <span class="hljs-number">#e0e0e0</span>;
+    <span class="hljs-attr">--renk-metin-acik</span>: <span class="hljs-number">#aaaaaa</span>;
+    <span class="hljs-attr">--renk-sinir</span>: <span class="hljs-number">#2a2a4a</span>;
+}
+
+<span class="hljs-comment">/* ═══ GELİŞMİŞ SEÇİCİLER İLE BİLEŞEN STİLLERİ ═══ */</span>
+
+<span class="hljs-comment">/* Yazı kartları: ilk kart vurgulu */</span>
+<span class="hljs-selector-class">.yazi-karti</span><span class="hljs-selector-pseudo">:first-child</span> {
+    <span class="hljs-attribute">border-top</span>: <span class="hljs-number">3px</span> solid <span class="hljs-built_in">var</span>(--renk-vurgu);
+}
+
+<span class="hljs-comment">/* Zebra efekti */</span>
+<span class="hljs-selector-class">.yazi-karti</span><span class="hljs-selector-pseudo">:nth-child</span>(even) {
+    <span class="hljs-attribute">background-color</span>: <span class="hljs-built_in">color-mix</span>(in srgb, <span class="hljs-built_in">var</span>(--renk-arkaplan) <span class="hljs-number">50%</span>, <span class="hljs-built_in">var</span>(--renk-yuzey));
+}
+
+<span class="hljs-comment">/* Kart üzerindeki kategori etiketi */</span>
+<span class="hljs-selector-class">.etiket</span><span class="hljs-selector-pseudo">::before</span> {
+    <span class="hljs-attribute">content</span>: <span class="hljs-string">&quot;#&quot;</span>;
+    <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--renk-ikincil);
+}
+
+<span class="hljs-comment">/* Harici bağlantı göstergesi */</span>
+<span class="hljs-selector-class">.yazi-karti-icerik</span> <span class="hljs-selector-tag">a</span><span class="hljs-selector-attr">[href^=<span class="hljs-string">&quot;http&quot;</span>]</span><span class="hljs-selector-pseudo">::after</span> {
+    <span class="hljs-attribute">content</span>: <span class="hljs-string">&quot; ↗&quot;</span>;
+    <span class="hljs-attribute">font-size</span>: <span class="hljs-number">0.7em</span>;
+    <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--renk-metin-acik);
+}
+
+<span class="hljs-comment">/* Form input&#x27;ları: focus durumu */</span>
+<span class="hljs-selector-tag">input</span><span class="hljs-selector-pseudo">:focus</span>,
+<span class="hljs-selector-tag">textarea</span><span class="hljs-selector-pseudo">:focus</span> {
+    <span class="hljs-attribute">border-color</span>: <span class="hljs-built_in">var</span>(--renk-ikincil);
+    <span class="hljs-attribute">outline</span>: none;
+    <span class="hljs-attribute">box-shadow</span>: <span class="hljs-number">0</span> <span class="hljs-number">0</span> <span class="hljs-number">0</span> <span class="hljs-number">3px</span> <span class="hljs-built_in">rgba</span>(<span class="hljs-number">37</span>, <span class="hljs-number">99</span>, <span class="hljs-number">235</span>, <span class="hljs-number">0.15</span>);
+}
+
+<span class="hljs-comment">/* Footer bağlantıları: child seçici */</span>
+<span class="hljs-selector-id">#site-footer</span> &gt; <span class="hljs-selector-class">.container</span> <span class="hljs-selector-tag">a</span> {
+    <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--renk-metin-acik);
+    <span class="hljs-attribute">transition</span>: color <span class="hljs-built_in">var</span>(--gecis);
+}
+
+<span class="hljs-selector-id">#site-footer</span> &gt; <span class="hljs-selector-class">.container</span> <span class="hljs-selector-tag">a</span><span class="hljs-selector-pseudo">:hover</span> {
+    <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--renk-birincil);
+}</code></pre></div><hr>
+<h3>Özet</h3>
+<p>Bu hafta CSS bilgimizi önemli ölçüde genişlettik. Gelişmiş seçiciler (attribute, child, nth-child, pseudo-element) ile HTML yapısını değiştirmeden daha hassas stillendirme yapmayı öğrendik. CSS değişkenlerini <code>:root</code> içinde tanımlayıp <code>var()</code> ile kullanarak kod tekrarını ortadan kaldırdık. Specificity hesaplama yöntemini (inline &gt; id &gt; class &gt; element) ve best practice&#39;leri kavradık.</p>
+<p>Blog projemiz açısından tam bir tasarım sistemi oluşturduk: renk paleti, tipografi, boşluk ve gölge değişkenleri tek noktada tanımlı. Karanlık mod için altyapı hazır. Gelişmiş seçicilerle kartlara zebra efekti, ilk kart vurgusu, kategori dekorasyonu ve harici bağlantı göstergesi ekledik.</p>
+<p><strong>Bir sonraki hafta:</strong> Flexbox konusuna geçeceğiz. Blog navbar&#39;ını ve bileşen düzenlerini Flexbox ile kodlayacağız.</p>
+<hr>
+<h3>Ek Kaynaklar</h3>
+<ul>
+<li>CSS Seçiciler Tam Listesi: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_selectors">https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_selectors</a></li>
+<li>CSS Değişkenler Rehberi: <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties">https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties</a></li>
+<li>Specificity Hesaplayıcı: <a href="https://specificity.keegan.st">https://specificity.keegan.st</a></li>
+</ul>
+<hr>
+<h3>Kaynakça</h3>
+<p>Mozilla Developer Network [MDN]. (2025a). Attribute selectors. <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Attribute_selectors">https://developer.mozilla.org/en-US/docs/Web/CSS/Attribute_selectors</a></p>
+<p>Mozilla Developer Network [MDN]. (2025b). Pseudo-elements. <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-elements">https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-elements</a></p>
+<p>Mozilla Developer Network [MDN]. (2025c). Using CSS custom properties. <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties">https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties</a></p>
+<p>Mozilla Developer Network [MDN]. (2025d). Specificity. <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity">https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity</a></p>
+<p>W3Schools. (t.y.-a). CSS combinators. <a href="https://www.w3schools.com/css/css_combinators.asp">https://www.w3schools.com/css/css_combinators.asp</a></p>
+<p>W3Schools. (t.y.-b). CSS variables. <a href="https://www.w3schools.com/css/css3_variables.asp">https://www.w3schools.com/css/css3_variables.asp</a></p>
+<p>W3Schools. (t.y.-c). CSS specificity. <a href="https://www.w3schools.com/css/css_specificity.asp">https://www.w3schools.com/css/css_specificity.asp</a></p>
+<hr>
+<h3>Çalışma Soruları</h3>
+<p><strong>S1 (Çoktan Seçmeli):</strong> <code>article &gt; p</code> seçicisi hangi elementleri seçer?</p>
+<div class="choice-list"><div class="choice-item">a) article içindeki tüm p elementlerini (torunlar dahil)</div><div class="choice-item">b) Yalnızca article&#39;ın doğrudan çocuğu olan p elementlerini</div><div class="choice-item">c) p elementinin içindeki article elementlerini</div><div class="choice-item">d) Tüm p elementlerini</div><div class="choice-item">e) article&#39;dan sonra gelen ilk p elementini</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> b</p></div></div>
+<hr>
+<p><strong>S2 (Boşluk Doldurma):</strong> CSS değişkenleri <code>______</code> ile başlayan isimlerle tanımlanır ve <code>______()</code> fonksiyonu ile çağrılır.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> -- (çift tire), var</p></div></div>
+<hr>
+<p><strong>S3 (Doğru/Yanlış):</strong> <code>::before</code> pseudo-elementi HTML belgesine gerçek bir element ekler.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Yanlış. <code>::before</code> sanal (pseudo) bir element oluşturur; HTML DOM&#39;unda gerçek bir element olarak yer almaz, yalnızca görsel olarak render edilir.</p></div></div>
+<hr>
+<p><strong>S4 (Çoktan Seçmeli):</strong> Aşağıdaki seçicilerden hangisinin specificity değeri en yüksektir?</p>
+<div class="choice-list"><div class="choice-item">a) <code>p</code> (0,0,0,1)</div><div class="choice-item">b) <code>.kart</code> (0,0,1,0)</div><div class="choice-item">c) <code>#header .menu a</code> (0,1,1,1)</div><div class="choice-item">d) <code>.kart:hover</code> (0,0,2,0)</div><div class="choice-item">e) <code>p.kart.vurgulu</code> (0,0,2,1)</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> c — ID seçici (0,1,x,x) her zaman class tabanlı seçicilerden (0,0,x,x) yüksektir.</p></div></div>
+<hr>
+<p><strong>S5 (Kısa Cevap):</strong> CSS değişkenlerinin Sass/Less değişkenlerinden en önemli farkı nedir?</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> CSS değişkenleri tarayıcıda çalışma zamanında (runtime) çalışır ve JavaScript ile dinamik olarak değiştirilebilir. Sass/Less değişkenleri ise derleme zamanında sabit değerlere dönüşür ve çalışma zamanında değiştirilemez. Bu fark, karanlık mod gibi dinamik tema değişikliklerinde CSS değişkenlerini vazgeçilmez kılar.</p></div></div>
+</article>
+    <div class="week-nav"><span></span><a href="W02.html" class="week-nav-link">W02: Flexbox: yön, hizalama, sarmalama &rarr;</a></div>
+</main>
+
+<script>
+// Theme
+function toggleTheme(){var d=document.documentElement.classList.toggle('dark');document.documentElement.classList.toggle('light',!d);localStorage.setItem('ocw-theme',d?'dark':'light');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)}
+(function(){var d=document.documentElement.classList.contains('dark');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)})();
+
+// Zoom — CSS zoom property, 80%-200%, step 20%
+var _z=parseInt(localStorage.getItem('ocw-zoom')||'100',10);
+function applyZoom(){var m=document.getElementById('content-area');if(!m)return;m.style.zoom=(_z/100);var l=document.getElementById('zoom-level');if(l)l.textContent=_z+'%'}
+function zoomIn(){_z=Math.min(200,_z+20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomOut(){_z=Math.max(80,_z-20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomReset(){_z=100;localStorage.setItem('ocw-zoom','100');applyZoom()}
+applyZoom();
+
+// Copy code
+function copyCode(btn){try{var c=btn.closest('.code-block').querySelector('code');navigator.clipboard.writeText(c.textContent).then(function(){btn.textContent='Kopyalandi';setTimeout(function(){btn.innerHTML='<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala'},1200)})}catch(e){}}
+
+// Sidebar toggle
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebar-overlay').classList.toggle('hidden')}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.add('hidden')}
+
+// Search
+var _si=null;
+function loadSearchIndex(cb){
+    if(_si)return cb(_si);
+    var depth=document.querySelector('meta[name="depth"]');
+    var prefix=(depth&&depth.content==='1')?'../':'';
+    var s=document.createElement('script');
+    s.src=prefix+'search-index.js';
+    s.onload=function(){_si=window.SEARCH_INDEX;cb(_si)};
+    document.head.appendChild(s);
+}
+function doSearch(q){
+    var box=document.getElementById('search-results');
+    if(!q||q.length<2){box.classList.add('hidden');return}
+    loadSearchIndex(function(idx){
+        var terms=q.toLowerCase().split(/\s+/);
+        var hits=idx.filter(function(item){
+            var hay=(item.code+' '+item.week+' '+item.title+' '+item.text).toLowerCase();
+            return terms.every(function(t){return hay.indexOf(t)!==-1});
+        }).slice(0,12);
+        if(!hits.length){box.innerHTML='<div class="search-empty">Sonuç bulunamadı</div>';box.classList.remove('hidden');return}
+        box.innerHTML=hits.map(function(h){
+            return '<a href="'+h.url+'" class="search-hit" onclick="closeSearch()"><span class="search-hit-badge">'+h.code+' W'+h.week+'</span><span class="search-hit-title">'+h.title+'</span><span class="search-hit-text">'+h.text.substring(0,100)+'...</span></a>'
+        }).join('');
+        box.classList.remove('hidden');
+    });
+}
+function closeSearch(){document.getElementById('search-results').classList.add('hidden');document.getElementById('search-input').value=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSearch();if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();document.getElementById('search-input').focus()}});
+</script>
+</body>
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="tr" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="depth" content="1">
+<title>NBP119 W01 — Nallıhan MYO OCW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>(function(){var t=localStorage.getItem('ocw-theme');if(t==='dark')document.documentElement.classList.replace('light','dark')})()</script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased">
+
+<header class="header print:hidden">
+    <button type="button" class="hamburger lg:hidden" onclick="toggleSidebar()" aria-label="Menü aç/kapat"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="../index.html" class="header-brand"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Nallıhan MYO <small>OCW</small></span></a>
+
+    <div class="search-wrap">
+        <div class="search-box">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Ders notlarında ara... (Ctrl+K)" autocomplete="off" oninput="doSearch(this.value)">
+        </div>
+        <div id="search-results" class="search-results hidden"></div>
+    </div>
+
+    <div class="header-tools">
+        <button type="button" onclick="toggleTheme()" aria-label="Tema değiştir">
+            <span id="icon-sun" class="hidden"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span><span id="icon-moon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></span>
+        </button>
+        <div class="zoom-group">
+            <button type="button" onclick="zoomOut()" aria-label="Küçült" class="font-mono font-bold">&minus;</button>
+            <span id="zoom-level" class="zoom-label" onclick="zoomReset()" title="Sıfırla">100%</span>
+            <button type="button" onclick="zoomIn()" aria-label="Büyüt" class="font-mono font-bold">+</button>
+        </div>
+        <button type="button" onclick="window.print()" aria-label="Yazdır"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
+    </div>
+</header>
+
+<div id="sidebar-overlay" class="sidebar-overlay hidden" onclick="closeSidebar()"></div>
+<aside class="sidebar print:hidden" id="sidebar" role="navigation" aria-label="Ders navigasyonu">
+    <div class="sidebar-inner">
+        <a href="../index.html" class="sidebar-home"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Tüm Dersler</span></a><div class="sidebar-semester">1. Dönem</div><a href="../NBP119/index.html" class="sidebar-course active">NBP119 <span class="sidebar-cname">Web Tasarım Temelleri</span></a><div class="sidebar-weeks"><a href="W01.html" class="sidebar-week active" onclick="closeSidebar()">W01 <span>HTML'ye giriş, VS Code, ilk HTML sayfası</span></a><a href="W02.html" class="sidebar-week " onclick="closeSidebar()">W02 <span>Elementler, nitelikler, başlıklar, paragraflar</span></a><a href="W03.html" class="sidebar-week " onclick="closeSidebar()">W03 <span>Metin biçimlendirme, semantik etiketler</span></a><a href="W04.html" class="sidebar-week " onclick="closeSidebar()">W04 <span>Bağlantılar, görseller, dosya yolları</span></a><a href="W05.html" class="sidebar-week " onclick="closeSidebar()">W05 <span>Listeler, tablolar</span></a><a href="W06.html" class="sidebar-week " onclick="closeSidebar()">W06 <span>Formlar: input, label, select, textarea</span></a><a href="W07.html" class="sidebar-week " onclick="closeSidebar()">W07 <span>Bloklar, sınıflar, id, semantik sayfa iskeleti</span></a><a href="W08.html" class="sidebar-week exam" onclick="closeSidebar()">W08 <span>ARA SINAV</span></a><a href="W09.html" class="sidebar-week " onclick="closeSidebar()">W09 <span>CSS giriş: söz dizimi, seçiciler, renkler</span></a><a href="W10.html" class="sidebar-week " onclick="closeSidebar()">W10 <span>Kutu modeli: margin, padding, border</span></a><a href="W11.html" class="sidebar-week " onclick="closeSidebar()">W11 <span>Metin/font stilleri, bağlantı stillendirme</span></a><a href="W12.html" class="sidebar-week " onclick="closeSidebar()">W12 <span>iframe, multimedya, erişilebilirlik</span></a><a href="W13.html" class="sidebar-week " onclick="closeSidebar()">W13 <span>Mini proje: blog HTML+CSS yapısı</span></a><a href="W14.html" class="sidebar-week " onclick="closeSidebar()">W14 <span>Mini proje: tamamlama, sunum</span></a></div><div class="sidebar-semester">2. Dönem</div><a href="../NBP124/index.html" class="sidebar-course">NBP124 <span class="sidebar-cname">Veri Tabanı Yönetim Sistemleri</span></a><a href="../NBP134/index.html" class="sidebar-course">NBP134 <span class="sidebar-cname">Web Arayüz Tasarımı ve Programlama</span></a><div class="sidebar-semester">3. Dönem</div><a href="../NMS239/index.html" class="sidebar-course">NMS239 <span class="sidebar-cname">Veri Tabanı Uygulamaları</span></a><a href="../NMS247/index.html" class="sidebar-course">NMS247 <span class="sidebar-cname">İstemci Tabanlı Web Programlama</span></a><a href="../NMS269/index.html" class="sidebar-course">NMS269 <span class="sidebar-cname">Sunucu Tarafı Web Programlama</span></a></div></aside>
+
+<main class="main-content" id="content-area">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Ana Sayfa</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <a href="index.html">NBP119</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <span>W01</span></nav>
+    <article class="article-content"><h1>NBP119 — Web Tasarım Temelleri</h1>
+<h2>W01: HTML&#39;ye Giriş, VS Code ve İlk HTML Sayfası</h2>
+<h3>Giriş</h3>
+<p>Bu hafta web teknolojilerinin temel yapı taşlarıyla tanışıyoruz. İnternet üzerindeki her web sayfasının arka planında çalışan istemci-sunucu mimarisi, tarayıcıların HTML belgelerini nasıl yorumladığı ve bir geliştirici olarak ilk çalışma ortamımızı nasıl kurduğumuz bu ünitenin ana konularını oluşturuyor. Hafta sonunda ilk HTML sayfanızı tarayıcıda görüntülemiş ve geliştirme sürecinizin ilk adımını atmış olacaksınız.</p>
+<p><strong>Kazanılacak kavramlar:</strong> İstemci-sunucu mimarisi, HTTP protokolü, HTML belge iskeleti, VS Code editörü, Live Server eklentisi, DevTools.</p>
+<p><strong>Ünitenin ilerleyişi:</strong> Önce web&#39;in nasıl çalıştığını kavrayacak, ardından geliştirme ortamını kuracak ve son olarak ilk HTML sayfamızı yazarak tarayıcıda görüntüleyeceğiz.</p>
+<hr>
+<h3>D1: Web&#39;in İstemci-Sunucu Mimarisini ve HTTP İstek-Yanıt Döngüsünü Açıklar</h3>
+<h4>Giriş</h4>
+<p>Bir web sayfasını ziyaret ettiğinizde arka planda birçok işlem gerçekleşir. Tarayıcınız (istemci) bir sunucuya istek gönderir, sunucu bu isteği işleyerek bir yanıt döndürür. Bu basit ama güçlü mekanizma, web&#39;in tüm temelini oluşturur.</p>
+<h4>Konu Anlatımı</h4>
+<p>Web, istemci-sunucu (client-server) modeline dayanır. İstemci, kullanıcının tarayıcısıdır (Chrome, Firefox, Edge); sunucu ise web sayfalarını barındıran uzak bilgisayardır. Bu ikisi arasındaki iletişim HTTP (HyperText Transfer Protocol) protokolü üzerinden gerçekleşir (Mozilla Developer Network [MDN], 2025a).</p>
+<p>İstek-yanıt döngüsü şu şekilde işler:</p>
+<ol>
+<li>Kullanıcı tarayıcının adres çubuğuna bir URL yazar (örneğin <code>https://www.orneksite.com</code>).</li>
+<li>Tarayıcı, DNS (Domain Name System) aracılığıyla alan adını IP adresine çözümler.</li>
+<li>Tarayıcı, sunucuya bir HTTP GET isteği gönderir.</li>
+<li>Sunucu isteği alır, ilgili HTML dosyasını bulur ve bir HTTP yanıtı olarak geri gönderir.</li>
+<li>Tarayıcı gelen HTML belgesini ayrıştırır (parse eder) ve ekranda görüntüler.</li>
+</ol>
+<p>HTTP yanıtları durum kodlarıyla birlikte gelir: 200 başarılı bir yanıtı, 404 bulunamayan bir kaynağı, 500 ise sunucu hatasını ifade eder (MDN, 2025a).</p>
+<p>Kişisel blog projemiz açısından bu bilgi önemlidir çünkü dönem sonunda blog sayfalarımız bir sunucuda (GitHub Pages) barındırılacak ve kullanıcılar tarayıcıları aracılığıyla bu sayfalara erişecektir.</p>
+<h4>Örnek Kod</h4>
+<p>Blog projemiz henüz bu aşamada kod gerektirmiyor, ancak tarayıcının DevTools (F12) sekmesindeki Network panelinde bir HTTP isteğinin nasıl göründüğünü gözlemleyebiliriz:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-text"><span class="hljs-keyword">GET</span> <span class="hljs-string">/</span> <span class="hljs-meta">HTTP/1.1</span>
+<span class="hljs-attribute">Host</span><span class="hljs-punctuation">: </span>www.orneksite.com
+<span class="hljs-attribute">User-Agent</span><span class="hljs-punctuation">: </span>Mozilla/5.0
+
+<span class="language-xml">--- Yanıt ---
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=UTF-8
+
+<span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">title</span>&gt;</span>Örnek Site<span class="hljs-tag">&lt;/<span class="hljs-name">title</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+  <span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Merhaba Dünya!<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></span></code></pre></div><hr>
+<h3>D2: VS Code Editörünü Kurar ve Yapılandırır</h3>
+<h4>Giriş</h4>
+<p>Kod yazmak için bir metin editörüne ihtiyacımız var. Visual Studio Code (VS Code), Microsoft tarafından geliştirilen, ücretsiz, hafif ve güçlü bir kod editörüdür. Web geliştirme topluluğu tarafından en yaygın kullanılan editörlerden biridir (Stack Overflow, 2024).</p>
+<h4>Konu Anlatımı</h4>
+<p>VS Code&#39;u kurmak ve web geliştirme için yapılandırmak şu adımlardan oluşur:</p>
+<p><strong>Kurulum:</strong> <code>https://code.visualstudio.com</code> adresinden işletim sisteminize uygun sürümü indirip kurarsınız.</p>
+<p><strong>Türkçe dil paketi:</strong> Extensions (Ctrl+Shift+X) panelinden &quot;Turkish Language Pack&quot; aratılarak kurulur. VS Code yeniden başlatıldığında arayüz Türkçe olur.</p>
+<p><strong>Live Server eklentisi:</strong> Web sayfalarınızı her kaydettiğinizde tarayıcının otomatik olarak yenilenmesini sağlar. Extensions panelinden &quot;Live Server&quot; (Ritwick Dey) aratılarak kurulur. Kurulumdan sonra herhangi bir HTML dosyasına sağ tıklayıp &quot;Open with Live Server&quot; seçeneğiyle tarayıcıda açabilirsiniz.</p>
+<p><strong>Temel ayarlar:</strong> Dosya &gt; Tercihler &gt; Ayarlar yolundan veya Ctrl+, kısayoluyla ayarlar paneline ulaşabilirsiniz. Önerilen temel ayarlar:</p>
+<ul>
+<li>Auto Save: afterDelay (otomatik kaydetme)</li>
+<li>Tab Size: 2 (girinti boyutu)</li>
+<li>Word Wrap: on (satır kaydırma)</li>
+</ul>
+<p>Blog projemiz boyunca tüm HTML, CSS ve JavaScript dosyalarımızı VS Code ile yazacağız.</p>
+<h4>Örnek Kod</h4>
+<p>Blog projemiz için klasör yapısını VS Code&#39;da oluşturuyoruz:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-text">kisisel-blog<span class="hljs-symbol">/</span>
+├── index.html
+├── css<span class="hljs-symbol">/</span>
+│   └── style.css
+├── img<span class="hljs-symbol">/</span>
+└── pages<span class="hljs-symbol">/</span>
+    ├── hakkimda.html
+    └── iletisim.html</code></pre></div><p>VS Code&#39;un Terminal panelinden (Ctrl+`) bu yapıyı oluşturabilirsiniz:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">bash</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-bash"><span class="hljs-built_in">mkdir</span> kisisel-blog
+<span class="hljs-built_in">cd</span> kisisel-blog
+<span class="hljs-built_in">mkdir</span> css img pages</code></pre></div><hr>
+<h3>D3: Temel HTML İskeletini Yazar</h3>
+<h4>Giriş</h4>
+<p>Her HTML belgesi belirli bir iskelet yapısına sahiptir. Bu yapı, tarayıcının belgeyi doğru şekilde yorumlaması için zorunludur. Bir HTML belgesinin temel bileşenlerini öğrenmek, web geliştirmenin ilk ve en kritik adımıdır.</p>
+<h4>Konu Anlatımı</h4>
+<p>HTML5 belge iskeleti şu zorunlu öğelerden oluşur (W3Schools, t.y.-a):</p>
+<ul>
+<li><code>&lt;!DOCTYPE html&gt;</code>: Belgenin HTML5 standardında olduğunu tarayıcıya bildirir. Bu bir etiket değil, bir bildirimdir.</li>
+<li><code>&lt;html lang=&quot;tr&quot;&gt;</code>: Belgenin kök (root) elemanıdır. <code>lang</code> niteliği belgenin dilini belirtir; erişilebilirlik ve SEO açısından önemlidir.</li>
+<li><code>&lt;head&gt;</code>: Belgenin meta bilgilerini içerir. Sayfa başlığı, karakter seti, CSS bağlantıları gibi tarayıcıya yönelik bilgiler buraya yazılır.</li>
+<li><code>&lt;meta charset=&quot;UTF-8&quot;&gt;</code>: Karakter kodlamasını belirler. Türkçe karakterlerin (ç, ş, ğ, ı, ö, ü) doğru görüntülenmesi için UTF-8 kullanılır.</li>
+<li><code>&lt;title&gt;</code>: Tarayıcı sekmesinde görünen başlığı tanımlar.</li>
+<li><code>&lt;body&gt;</code>: Kullanıcının ekranda gördüğü tüm içerik buraya yazılır.</li>
+</ul>
+<p>HTML etiketleri açılış (<code>&lt;etiket&gt;</code>) ve kapanış (<code>&lt;/etiket&gt;</code>) çifti olarak çalışır. Bu iç içe geçme (nesting) yapısı, belgenin ağaç (tree) yapısını oluşturur ve DOM (Document Object Model) olarak adlandırılır (MDN, 2025b).</p>
+<h4>Örnek Kod</h4>
+<p>Blog projemizin <code>index.html</code> dosyasının temel iskeleti:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">html</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-html"><span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span> <span class="hljs-attr">lang</span>=<span class="hljs-string">&quot;tr&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">&quot;UTF-8&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;viewport&quot;</span> <span class="hljs-attr">content</span>=<span class="hljs-string">&quot;width=device-width, initial-scale=1.0&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">title</span>&gt;</span>Benim Blogum<span class="hljs-tag">&lt;/<span class="hljs-name">title</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>Benim Kişisel Blogum<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Bu benim ilk web sayfam. Dönem boyunca bu projeyi geliştireceğiz.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></div><hr>
+<h3>D4: İlk HTML Sayfasını Tarayıcıda Görüntüler ve DevTools&#39;ta İnceler</h3>
+<h4>Giriş</h4>
+<p>Kodu yazmak işin yarısıdır; diğer yarısı ise sonucu görmek ve doğrulamaktır. Tarayıcıların sunduğu geliştirici araçları (DevTools), HTML yapısını incelememize, hataları bulmamıza ve sayfanın nasıl oluşturulduğunu anlamamıza yardımcı olur.</p>
+<h4>Konu Anlatımı</h4>
+<p>HTML dosyasını tarayıcıda görüntülemenin iki temel yolu vardır:</p>
+<ol>
+<li><p><strong>Doğrudan açma:</strong> HTML dosyasına çift tıklayarak varsayılan tarayıcıda açabilirsiniz. Ancak bu yöntemde her değişiklikte sayfayı manuel olarak yenilemeniz gerekir.</p>
+</li>
+<li><p><strong>Live Server ile açma:</strong> VS Code&#39;da HTML dosyasına sağ tıklayıp &quot;Open with Live Server&quot; seçildiğinde, dosya <code>http://127.0.0.1:5500</code> adresinde bir yerel sunucu üzerinde açılır. Dosyayı her kaydettiğinizde sayfa otomatik olarak yenilenir.</p>
+</li>
+</ol>
+<p>DevTools&#39;u açmak için F12 tuşuna veya sayfaya sağ tıklayıp &quot;İncele&quot; (Inspect) seçeneğine basabilirsiniz. Temel paneller şunlardır:</p>
+<ul>
+<li><strong>Elements:</strong> HTML ağaç yapısını (DOM) ve CSS stillerini gösterir. Herhangi bir elemana tıklayarak özelliklerini inceleyebilirsiniz.</li>
+<li><strong>Console:</strong> JavaScript hatalarını ve log mesajlarını gösterir. İleriki haftalarda sık kullanacağız.</li>
+<li><strong>Network:</strong> HTTP isteklerini ve yanıtlarını gösterir. D1&#39;de öğrendiğimiz istek-yanıt döngüsünü burada canlı olarak gözlemleyebilirsiniz.</li>
+</ul>
+<p>DevTools&#39;ta Elements panelinde HTML yapısının ağaç biçiminde gösterildiğini, her elemanın üzerine gelindiğinde sayfada vurgulandığını göreceksiniz. Bu araç, hata ayıklama (debugging) sürecinin en temel yardımcısıdır (MDN, 2025c).</p>
+<h4>Örnek Kod</h4>
+<p>Blog projemizin <code>index.html</code> dosyasını Live Server ile açtıktan sonra, DevTools Console paneline şu komutu yazarak sayfanın başlığını kontrol edebilirsiniz:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript"><span class="hljs-variable language_">document</span>.<span class="hljs-property">title</span>
+<span class="hljs-comment">// Çıktı: &quot;Benim Blogum&quot;</span>
+
+<span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&quot;h1&quot;</span>).<span class="hljs-property">textContent</span>
+<span class="hljs-comment">// Çıktı: &quot;Benim Kişisel Blogum&quot;</span></code></pre></div><p>Bu komutlar ileriki haftalarda JavaScript ile DOM manipülasyonu konusunda temel oluşturacaktır.</p>
+<hr>
+<h3>Özet</h3>
+<p>Bu hafta web&#39;in temelini oluşturan istemci-sunucu mimarisini ve HTTP protokolünü öğrendik. VS Code editörünü kurarak geliştirme ortamımızı hazırladık, Live Server eklentisiyle canlı önizleme yapabilir hale geldik. HTML5 belge iskeletinin zorunlu bileşenlerini (DOCTYPE, html, head, body) yazarak ilk web sayfamızı oluşturduk ve DevTools ile inceledik.</p>
+<p>Blog projemiz açısından bu hafta önemli bir temel attık: proje klasör yapımızı oluşturduk ve <code>index.html</code> dosyamızın iskeletini yazdık. Önümüzdeki haftalarda bu iskeleti başlıklar, paragraflar, bağlantılar ve görsellerle zenginleştireceğiz.</p>
+<p><strong>Bir sonraki hafta:</strong> HTML elementleri, nitelikler, başlık hiyerarşisi (h1-h6) ve paragraflar konusuna geçeceğiz. Blog sayfamıza içerik eklemeye başlayacağız.</p>
+<hr>
+<h3>Ek Kaynaklar</h3>
+<ul>
+<li>VS Code İndirme: <a href="https://code.visualstudio.com">https://code.visualstudio.com</a></li>
+<li>Live Server Eklentisi: <a href="https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer">https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer</a></li>
+<li>Chrome DevTools Rehberi: <a href="https://developer.chrome.com/docs/devtools">https://developer.chrome.com/docs/devtools</a></li>
+<li>HTML Doğrulama Aracı: <a href="https://validator.w3.org">https://validator.w3.org</a></li>
+</ul>
+<hr>
+<h3>Kaynakça</h3>
+<p>Mozilla Developer Network [MDN]. (2025a). An overview of HTTP. <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview">https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview</a></p>
+<p>Mozilla Developer Network [MDN]. (2025b). Introduction to the DOM. <a href="https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction">https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction</a></p>
+<p>Mozilla Developer Network [MDN]. (2025c). What are browser developer tools? <a href="https://developer.mozilla.org/en-US/docs/Learn/Common_questions/Tools_and_setup/What_are_browser_developer_tools">https://developer.mozilla.org/en-US/docs/Learn/Common_questions/Tools_and_setup/What_are_browser_developer_tools</a></p>
+<p>Stack Overflow. (2024). 2024 Developer Survey: Most popular technologies. <a href="https://survey.stackoverflow.co/2024/technology">https://survey.stackoverflow.co/2024/technology</a></p>
+<p>W3Schools. (t.y.-a). HTML introduction. <a href="https://www.w3schools.com/html/html_intro.asp">https://www.w3schools.com/html/html_intro.asp</a></p>
+<hr>
+<h3>Çalışma Soruları</h3>
+<p><strong>S1 (Çoktan Seçmeli):</strong> Bir kullanıcı tarayıcısına <code>https://www.ornek.com</code> yazdığında ilk olarak ne gerçekleşir?</p>
+<div class="choice-list"><div class="choice-item">a) Sunucu HTML dosyasını gönderir</div><div class="choice-item">b) Tarayıcı DNS aracılığıyla alan adını IP adresine çözümler</div><div class="choice-item">c) Tarayıcı CSS dosyasını indirir</div><div class="choice-item">d) Sunucu veritabanına bağlanır</div><div class="choice-item">e) JavaScript kodu çalıştırılır</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> b</p></div></div>
+<hr>
+<p><strong>S2 (Boşluk Doldurma):</strong> HTML5 belgesinin ilk satırında yer alan <code>&lt;!DOCTYPE ______&gt;</code> bildirimi, tarayıcıya belgenin hangi HTML sürümünde olduğunu bildirir.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> html</p></div></div>
+<hr>
+<p><strong>S3 (Doğru/Yanlış):</strong> <code>&lt;meta charset=&quot;UTF-8&quot;&gt;</code> etiketi <code>&lt;body&gt;</code> bölümünün içine yazılmalıdır.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Yanlış. <code>&lt;meta charset=&quot;UTF-8&quot;&gt;</code> etiketi <code>&lt;head&gt;</code> bölümünün içine yazılır.</p></div></div>
+<hr>
+<p><strong>S4 (Çoktan Seçmeli):</strong> Aşağıdakilerden hangisi HTML belge iskeletinde <code>&lt;head&gt;</code> bölümünün içine yazıl**<em>maz</em>**?</p>
+<div class="choice-list"><div class="choice-item">a) <code>&lt;meta charset=&quot;UTF-8&quot;&gt;</code></div><div class="choice-item">b) <code>&lt;title&gt;Sayfa Başlığı&lt;/title&gt;</code></div><div class="choice-item">c) <code>&lt;p&gt;Merhaba Dünya&lt;/p&gt;</code></div><div class="choice-item">d) <code>&lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;</code></div><div class="choice-item">e) <code>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width&quot;&gt;</code></div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> c — <code>&lt;p&gt;</code> etiketi görünür içerik olduğu için <code>&lt;body&gt;</code> bölümüne yazılır.</p></div></div>
+<hr>
+<p><strong>S5 (Eşleştirme):</strong> Aşağıdaki HTTP durum kodlarını anlamlarıyla eşleştirin.</p>
+<table>
+<thead>
+<tr>
+<th>Kod</th>
+<th>Anlam</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>200</td>
+<td>?</td>
+</tr>
+<tr>
+<td>404</td>
+<td>?</td>
+</tr>
+<tr>
+<td>500</td>
+<td>?</td>
+</tr>
+</tbody></table>
+<p>Seçenekler: Sunucu hatası, Başarılı yanıt, Kaynak bulunamadı</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> 200 → Başarılı yanıt, 404 → Kaynak bulunamadı, 500 → Sunucu hatası</p></div></div>
+</article>
+    <div class="week-nav"><span></span><a href="W02.html" class="week-nav-link">W02: Elementler, nitelikler, başlıklar, paragraflar &rarr;</a></div>
+</main>
+
+<script>
+// Theme
+function toggleTheme(){var d=document.documentElement.classList.toggle('dark');document.documentElement.classList.toggle('light',!d);localStorage.setItem('ocw-theme',d?'dark':'light');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)}
+(function(){var d=document.documentElement.classList.contains('dark');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)})();
+
+// Zoom — CSS zoom property, 80%-200%, step 20%
+var _z=parseInt(localStorage.getItem('ocw-zoom')||'100',10);
+function applyZoom(){var m=document.getElementById('content-area');if(!m)return;m.style.zoom=(_z/100);var l=document.getElementById('zoom-level');if(l)l.textContent=_z+'%'}
+function zoomIn(){_z=Math.min(200,_z+20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomOut(){_z=Math.max(80,_z-20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomReset(){_z=100;localStorage.setItem('ocw-zoom','100');applyZoom()}
+applyZoom();
+
+// Copy code
+function copyCode(btn){try{var c=btn.closest('.code-block').querySelector('code');navigator.clipboard.writeText(c.textContent).then(function(){btn.textContent='Kopyalandi';setTimeout(function(){btn.innerHTML='<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala'},1200)})}catch(e){}}
+
+// Sidebar toggle
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebar-overlay').classList.toggle('hidden')}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.add('hidden')}
+
+// Search
+var _si=null;
+function loadSearchIndex(cb){
+    if(_si)return cb(_si);
+    var depth=document.querySelector('meta[name="depth"]');
+    var prefix=(depth&&depth.content==='1')?'../':'';
+    var s=document.createElement('script');
+    s.src=prefix+'search-index.js';
+    s.onload=function(){_si=window.SEARCH_INDEX;cb(_si)};
+    document.head.appendChild(s);
+}
+function doSearch(q){
+    var box=document.getElementById('search-results');
+    if(!q||q.length<2){box.classList.add('hidden');return}
+    loadSearchIndex(function(idx){
+        var terms=q.toLowerCase().split(/\s+/);
+        var hits=idx.filter(function(item){
+            var hay=(item.code+' '+item.week+' '+item.title+' '+item.text).toLowerCase();
+            return terms.every(function(t){return hay.indexOf(t)!==-1});
+        }).slice(0,12);
+        if(!hits.length){box.innerHTML='<div class="search-empty">Sonuç bulunamadı</div>';box.classList.remove('hidden');return}
+        box.innerHTML=hits.map(function(h){
+            return '<a href="'+h.url+'" class="search-hit" onclick="closeSearch()"><span class="search-hit-badge">'+h.code+' W'+h.week+'</span><span class="search-hit-title">'+h.title+'</span><span class="search-hit-text">'+h.text.substring(0,100)+'...</span></a>'
+        }).join('');
+        box.classList.remove('hidden');
+    });
+}
+function closeSearch(){document.getElementById('search-results').classList.add('hidden');document.getElementById('search-input').value=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSearch();if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();document.getElementById('search-input').focus()}});
+</script>
+</body>
+</html>

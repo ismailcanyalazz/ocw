@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="tr" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="depth" content="1">
+<title>NMS239 W10 — Nallıhan MYO OCW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>(function(){var t=localStorage.getItem('ocw-theme');if(t==='dark')document.documentElement.classList.replace('light','dark')})()</script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased">
+
+<header class="header print:hidden">
+    <button type="button" class="hamburger lg:hidden" onclick="toggleSidebar()" aria-label="Menü aç/kapat"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="../index.html" class="header-brand"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Nallıhan MYO <small>OCW</small></span></a>
+
+    <div class="search-wrap">
+        <div class="search-box">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Ders notlarında ara... (Ctrl+K)" autocomplete="off" oninput="doSearch(this.value)">
+        </div>
+        <div id="search-results" class="search-results hidden"></div>
+    </div>
+
+    <div class="header-tools">
+        <button type="button" onclick="toggleTheme()" aria-label="Tema değiştir">
+            <span id="icon-sun" class="hidden"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span><span id="icon-moon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></span>
+        </button>
+        <div class="zoom-group">
+            <button type="button" onclick="zoomOut()" aria-label="Küçült" class="font-mono font-bold">&minus;</button>
+            <span id="zoom-level" class="zoom-label" onclick="zoomReset()" title="Sıfırla">100%</span>
+            <button type="button" onclick="zoomIn()" aria-label="Büyüt" class="font-mono font-bold">+</button>
+        </div>
+        <button type="button" onclick="window.print()" aria-label="Yazdır"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
+    </div>
+</header>
+
+<div id="sidebar-overlay" class="sidebar-overlay hidden" onclick="closeSidebar()"></div>
+<aside class="sidebar print:hidden" id="sidebar" role="navigation" aria-label="Ders navigasyonu">
+    <div class="sidebar-inner">
+        <a href="../index.html" class="sidebar-home"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Tüm Dersler</span></a><div class="sidebar-semester">1. Dönem</div><a href="../NBP119/index.html" class="sidebar-course">NBP119 <span class="sidebar-cname">Web Tasarım Temelleri</span></a><div class="sidebar-semester">2. Dönem</div><a href="../NBP124/index.html" class="sidebar-course">NBP124 <span class="sidebar-cname">Veri Tabanı Yönetim Sistemleri</span></a><a href="../NBP134/index.html" class="sidebar-course">NBP134 <span class="sidebar-cname">Web Arayüz Tasarımı ve Programlama</span></a><div class="sidebar-semester">3. Dönem</div><a href="../NMS239/index.html" class="sidebar-course active">NMS239 <span class="sidebar-cname">Veri Tabanı Uygulamaları</span></a><div class="sidebar-weeks"><a href="W01.html" class="sidebar-week " onclick="closeSidebar()">W01 <span>Tekrar: temel VT kavramları, CRUD</span></a><a href="W02.html" class="sidebar-week " onclick="closeSidebar()">W02 <span>Normalizasyon: 1NF, 2NF, 3NF</span></a><a href="W03.html" class="sidebar-week " onclick="closeSidebar()">W03 <span>Stored procedure, indeksler</span></a><a href="W04.html" class="sidebar-week " onclick="closeSidebar()">W04 <span>Triggers, cursors</span></a><a href="W05.html" class="sidebar-week " onclick="closeSidebar()">W05 <span>VT güvenliği: GRANT, REVOKE, SQL Injection</span></a><a href="W06.html" class="sidebar-week " onclick="closeSidebar()">W06 <span>Bağlantılı katman: PHP PDO ile DB bağlantısı</span></a><a href="W07.html" class="sidebar-week " onclick="closeSidebar()">W07 <span>Bağlantısız katman, transaction, ACID</span></a><a href="W08.html" class="sidebar-week exam" onclick="closeSidebar()">W08 <span>ARA SINAV</span></a><a href="W09.html" class="sidebar-week " onclick="closeSidebar()">W09 <span>Gelişmiş VT nesneleri: VIEW, CTE</span></a><a href="W10.html" class="sidebar-week active" onclick="closeSidebar()">W10 <span>İstemci taraf: Windows Form + DB</span></a><a href="W11.html" class="sidebar-week " onclick="closeSidebar()">W11 <span>Hata yönetimi, parameterized query</span></a><a href="W12.html" class="sidebar-week " onclick="closeSidebar()">W12 <span>Web'de VT: PHP+MySQL (PDO ile CRUD)</span></a><a href="W13.html" class="sidebar-week " onclick="closeSidebar()">W13 <span>XML, JSON işleme</span></a><a href="W14.html" class="sidebar-week " onclick="closeSidebar()">W14 <span>Proje: blog backend entegrasyonu</span></a></div><a href="../NMS247/index.html" class="sidebar-course">NMS247 <span class="sidebar-cname">İstemci Tabanlı Web Programlama</span></a><a href="../NMS269/index.html" class="sidebar-course">NMS269 <span class="sidebar-cname">Sunucu Tarafı Web Programlama</span></a></div></aside>
+
+<main class="main-content" id="content-area">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Ana Sayfa</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <a href="index.html">NMS239</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <span>W10</span></nav>
+    <article class="article-content"><h1>NMS239 — Veri Tabanı Uygulamaları</h1>
+<h2>W10: İstemci Taraf — Windows Form + DB</h2>
+<h3>Giriş</h3>
+<p>Geçen hafta VIEW ve CTE ile gelişmiş sorgu araçlarını öğrendik. Bu hafta farklı bir istemci platformuna geçiyoruz: Windows Form uygulaması. Web arayüzü dışında masaüstü uygulamalardan da veri tabanına bağlanılabilir. Windows Form (WinForms), C# veya VB.NET ile hızlı masaüstü uygulaması geliştirmek için kullanılan bir çerçevedir. DataGridView bileşeniyle veri tabanı verilerini tablo şeklinde görüntüleyecek ve form üzerinden CRUD işlemleri yapacağız.</p>
+<p><strong>Kazanılacak kavramlar:</strong> Windows Form, Visual Studio, MySQL Connector/NET, MySqlConnection, MySqlCommand, MySqlDataAdapter, DataGridView, DataTable, bağlantı dizesi (connection string), parameterized query (C#).</p>
+<p><strong>Ünitenin ilerleyişi:</strong> Önce Windows Form&#39;dan MySQL&#39;e bağlantı kuracak, ardından DataGridView ile veri görüntüleyecek ve form üzerinden CRUD işlemleri gerçekleştireceğiz.</p>
+<hr>
+<h3>D1: Windows Form Uygulamasından DB&#39;ye Bağlantı Kurar</h3>
+<h4>Giriş</h4>
+<p>Web uygulamaları PHP ile veri tabanına bağlanır. Masaüstü uygulamalar ise C# veya VB.NET gibi diller kullanır. MySQL&#39;e .NET ortamından bağlanmak için MySQL Connector/NET kütüphanesi gerekir. Bu kütüphane NuGet paket yöneticisiyle kolayca projeye eklenir.</p>
+<h4>Konu Anlatımı</h4>
+<p>Windows Form uygulamasından MySQL&#39;e bağlanma adımları (W3Schools, t.y.-a):</p>
+<ol>
+<li><strong>Visual Studio&#39;da proje oluştur:</strong> File &gt; New &gt; Project &gt; Windows Forms App (.NET).</li>
+<li><strong>MySQL Connector ekle:</strong> NuGet Package Manager&#39;dan <code>MySql.Data</code> paketini kur.</li>
+<li><strong>Bağlantı dizesi (connection string) hazırla:</strong> Sunucu, veritabanı, kullanıcı ve şifre bilgilerini içerir.</li>
+<li><strong>MySqlConnection ile bağlantı kur:</strong> <code>using</code> bloğu ile otomatik kaynak yönetimi.</li>
+</ol>
+<div class="code-block"><div class="code-header"><span class="code-lang">csharp</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-csharp"><span class="hljs-built_in">string</span> connStr = <span class="hljs-string">&quot;server=localhost;database=blog_db;user=blog_app;password=AppSifre456!;charset=utf8mb4;&quot;</span>;</code></pre></div><p>Bağlantı dizesi hassas bilgi içerdiğinden, kaynak kodda sabit yazılmak yerine yapılandırma dosyasından (app.config) okunmalıdır. Geliştirme aşamasında basitlik için doğrudan yazacağız (Elmasri ve Navathe, 2015).</p>
+<h4>Örnek Kod</h4>
+<p>C# Windows Form — MySQL bağlantısı:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">csharp</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-csharp"><span class="hljs-keyword">using</span> MySql.Data.MySqlClient;
+<span class="hljs-keyword">using</span> System;
+<span class="hljs-keyword">using</span> System.Windows.Forms;
+
+<span class="hljs-keyword">namespace</span> <span class="hljs-title">BlogYonetim</span>
+{
+    <span class="hljs-keyword">public</span> <span class="hljs-keyword">partial</span> <span class="hljs-keyword">class</span> <span class="hljs-title">MainForm</span> : <span class="hljs-title">Form</span>
+    {
+        <span class="hljs-keyword">private</span> <span class="hljs-built_in">string</span> connStr = <span class="hljs-string">&quot;server=localhost;database=blog_db;&quot;</span> +
+                                  <span class="hljs-string">&quot;user=blog_app;password=AppSifre456!;&quot;</span> +
+                                  <span class="hljs-string">&quot;charset=utf8mb4;&quot;</span>;
+
+        <span class="hljs-function"><span class="hljs-keyword">public</span> <span class="hljs-title">MainForm</span>()</span>
+        {
+            InitializeComponent();
+        }
+
+        <span class="hljs-function"><span class="hljs-keyword">private</span> <span class="hljs-keyword">void</span> <span class="hljs-title">btnBaglantiTest_Click</span>(<span class="hljs-params"><span class="hljs-built_in">object</span> sender, EventArgs e</span>)</span>
+        {
+            <span class="hljs-keyword">try</span>
+            {
+                <span class="hljs-keyword">using</span> (<span class="hljs-keyword">var</span> conn = <span class="hljs-keyword">new</span> MySqlConnection(connStr))
+                {
+                    conn.Open();
+                    MessageBox.Show(<span class="hljs-string">&quot;Baglanti basarili!&quot;</span>, <span class="hljs-string">&quot;Bilgi&quot;</span>,
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
+            <span class="hljs-keyword">catch</span> (MySqlException ex)
+            {
+                MessageBox.Show(<span class="hljs-string">&quot;Baglanti hatasi: &quot;</span> + ex.Message, <span class="hljs-string">&quot;Hata&quot;</span>,
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+    }
+}</code></pre></div><hr>
+<h3>D2: DataGridView ile Veri Görüntüler</h3>
+<h4>Giriş</h4>
+<p>DataGridView, Windows Form&#39;da tablo şeklinde veri göstermek için kullanılan güçlü bir bileşendir. Sütun başlıkları, sıralama, filtreleme ve hücre düzenleme gibi yerleşik özelliklere sahiptir.</p>
+<h4>Konu Anlatımı</h4>
+<p>DataGridView&#39;e veri bağlamanın iki yolu vardır:</p>
+<ol>
+<li><strong>DataTable + MySqlDataAdapter:</strong> Sorgu sonucunu DataTable&#39;a doldurur ve DataGridView&#39;e bağlar.</li>
+<li><strong>DataReader:</strong> Satır satır okuma; büyük veri setlerinde bellek tasarrufu sağlar.</li>
+</ol>
+<p>DataTable yöntemi daha yaygındır çünkü DataGridView ile doğal uyum sağlar. MySqlDataAdapter, SELECT sorgusunu çalıştırır ve sonucu DataTable&#39;a yazar (Ramakrishnan ve Gehrke, 2003).</p>
+<h4>Örnek Kod</h4>
+<p>Blog yazılarını DataGridView&#39;de gösterme:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">csharp</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-csharp"><span class="hljs-function"><span class="hljs-keyword">private</span> <span class="hljs-keyword">void</span> <span class="hljs-title">YazilariYukle</span>()</span>
+{
+    <span class="hljs-keyword">try</span>
+    {
+        <span class="hljs-keyword">using</span> (<span class="hljs-keyword">var</span> conn = <span class="hljs-keyword">new</span> MySqlConnection(connStr))
+        {
+            conn.Open();
+
+            <span class="hljs-built_in">string</span> sql = <span class="hljs-string">@&quot;SELECT y.id, y.baslik,
+                           CONCAT(k.ad, &#x27; &#x27;, k.soyad) AS yazar,
+                           kat.kategori_adi AS kategori,
+                           y.tarih, y.durum
+                           FROM yazilar y
+                           INNER JOIN kullanicilar k ON y.yazar_id = k.id
+                           INNER JOIN kategoriler kat ON y.kategori_id = kat.id
+                           ORDER BY y.tarih DESC&quot;</span>;
+
+            <span class="hljs-keyword">var</span> adapter = <span class="hljs-keyword">new</span> MySqlDataAdapter(sql, conn);
+            <span class="hljs-keyword">var</span> dt = <span class="hljs-keyword">new</span> DataTable();
+            adapter.Fill(dt);
+
+            dgvYazilar.DataSource = dt;
+
+            dgvYazilar.Columns[<span class="hljs-string">&quot;id&quot;</span>].HeaderText = <span class="hljs-string">&quot;ID&quot;</span>;
+            dgvYazilar.Columns[<span class="hljs-string">&quot;baslik&quot;</span>].HeaderText = <span class="hljs-string">&quot;Baslik&quot;</span>;
+            dgvYazilar.Columns[<span class="hljs-string">&quot;yazar&quot;</span>].HeaderText = <span class="hljs-string">&quot;Yazar&quot;</span>;
+            dgvYazilar.Columns[<span class="hljs-string">&quot;kategori&quot;</span>].HeaderText = <span class="hljs-string">&quot;Kategori&quot;</span>;
+            dgvYazilar.Columns[<span class="hljs-string">&quot;tarih&quot;</span>].HeaderText = <span class="hljs-string">&quot;Tarih&quot;</span>;
+            dgvYazilar.Columns[<span class="hljs-string">&quot;durum&quot;</span>].HeaderText = <span class="hljs-string">&quot;Durum&quot;</span>;
+        }
+    }
+    <span class="hljs-keyword">catch</span> (MySqlException ex)
+    {
+        MessageBox.Show(<span class="hljs-string">&quot;Veri yukleme hatasi: &quot;</span> + ex.Message);
+    }
+}</code></pre></div><hr>
+<h3>D3: Form Üzerinden CRUD İşlemlerini Gerçekleştirir</h3>
+<h4>Giriş</h4>
+<p>DataGridView&#39;de veri görüntüledik. Şimdi form elemanları (TextBox, ComboBox, Button) ile veri ekleme, güncelleme ve silme işlemleri yapacağız. PHP&#39;deki prepared statement mantığı burada da geçerli: C#&#39;ta <code>MySqlCommand.Parameters</code> ile parameterized query kullanılır.</p>
+<h4>Konu Anlatımı</h4>
+<p>C#&#39;ta parameterized query güvenlik ve performans açısından zorunludur. PHP PDO&#39;daki <code>:parametre</code> mantığına benzer şekilde, C#&#39;ta <code>@parametre</code> yer tutucuları kullanılır (W3Schools, t.y.-a).</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">csharp</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-csharp"><span class="hljs-keyword">var</span> cmd = <span class="hljs-keyword">new</span> MySqlCommand(<span class="hljs-string">&quot;INSERT INTO yazilar (baslik) VALUES (@baslik)&quot;</span>, conn);
+cmd.Parameters.AddWithValue(<span class="hljs-string">&quot;@baslik&quot;</span>, txtBaslik.Text);
+cmd.ExecuteNonQuery();</code></pre></div><p>CRUD işlemlerinde form akışı:</p>
+<ol>
+<li><strong>Listeleme:</strong> Form yüklendiğinde DataGridView&#39;e veri doldur.</li>
+<li><strong>Ekleme:</strong> TextBox&#39;lardan veri al, INSERT çalıştır, listeyi yenile.</li>
+<li><strong>Güncelleme:</strong> DataGridView&#39;den seçilen satırı TextBox&#39;lara doldur, değiştir, UPDATE çalıştır.</li>
+<li><strong>Silme:</strong> Seçilen satırın ID&#39;sini al, onay iste, DELETE çalıştır.</li>
+</ol>
+<h4>Örnek Kod</h4>
+<p>Blog CRUD işlemleri (C# Windows Form):</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">csharp</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-csharp"><span class="hljs-comment">// EKLEME</span>
+<span class="hljs-function"><span class="hljs-keyword">private</span> <span class="hljs-keyword">void</span> <span class="hljs-title">btnEkle_Click</span>(<span class="hljs-params"><span class="hljs-built_in">object</span> sender, EventArgs e</span>)</span>
+{
+    <span class="hljs-keyword">try</span>
+    {
+        <span class="hljs-keyword">using</span> (<span class="hljs-keyword">var</span> conn = <span class="hljs-keyword">new</span> MySqlConnection(connStr))
+        {
+            conn.Open();
+            <span class="hljs-built_in">string</span> sql = <span class="hljs-string">@&quot;INSERT INTO yazilar (baslik, icerik, yazar_id, kategori_id, durum)
+                           VALUES (@baslik, @icerik, @yazar, @kategori, @durum)&quot;</span>;
+
+            <span class="hljs-keyword">var</span> cmd = <span class="hljs-keyword">new</span> MySqlCommand(sql, conn);
+            cmd.Parameters.AddWithValue(<span class="hljs-string">&quot;@baslik&quot;</span>, txtBaslik.Text);
+            cmd.Parameters.AddWithValue(<span class="hljs-string">&quot;@icerik&quot;</span>, txtIcerik.Text);
+            cmd.Parameters.AddWithValue(<span class="hljs-string">&quot;@yazar&quot;</span>, cmbYazar.SelectedValue);
+            cmd.Parameters.AddWithValue(<span class="hljs-string">&quot;@kategori&quot;</span>, cmbKategori.SelectedValue);
+            cmd.Parameters.AddWithValue(<span class="hljs-string">&quot;@durum&quot;</span>, cmbDurum.SelectedItem.ToString());
+
+            cmd.ExecuteNonQuery();
+            MessageBox.Show(<span class="hljs-string">&quot;Yazi eklendi.&quot;</span>);
+            YazilariYukle();
+        }
+    }
+    <span class="hljs-keyword">catch</span> (MySqlException ex)
+    {
+        MessageBox.Show(<span class="hljs-string">&quot;Ekleme hatasi: &quot;</span> + ex.Message);
+    }
+}
+
+<span class="hljs-comment">// GUNCELLEME</span>
+<span class="hljs-function"><span class="hljs-keyword">private</span> <span class="hljs-keyword">void</span> <span class="hljs-title">btnGuncelle_Click</span>(<span class="hljs-params"><span class="hljs-built_in">object</span> sender, EventArgs e</span>)</span>
+{
+    <span class="hljs-keyword">if</span> (dgvYazilar.SelectedRows.Count == <span class="hljs-number">0</span>) <span class="hljs-keyword">return</span>;
+    <span class="hljs-built_in">int</span> id = Convert.ToInt32(dgvYazilar.SelectedRows[<span class="hljs-number">0</span>].Cells[<span class="hljs-string">&quot;id&quot;</span>].Value);
+
+    <span class="hljs-keyword">try</span>
+    {
+        <span class="hljs-keyword">using</span> (<span class="hljs-keyword">var</span> conn = <span class="hljs-keyword">new</span> MySqlConnection(connStr))
+        {
+            conn.Open();
+            <span class="hljs-built_in">string</span> sql = <span class="hljs-string">&quot;UPDATE yazilar SET baslik=@baslik, durum=@durum WHERE id=@id&quot;</span>;
+            <span class="hljs-keyword">var</span> cmd = <span class="hljs-keyword">new</span> MySqlCommand(sql, conn);
+            cmd.Parameters.AddWithValue(<span class="hljs-string">&quot;@baslik&quot;</span>, txtBaslik.Text);
+            cmd.Parameters.AddWithValue(<span class="hljs-string">&quot;@durum&quot;</span>, cmbDurum.SelectedItem.ToString());
+            cmd.Parameters.AddWithValue(<span class="hljs-string">&quot;@id&quot;</span>, id);
+            cmd.ExecuteNonQuery();
+            MessageBox.Show(<span class="hljs-string">&quot;Yazi guncellendi.&quot;</span>);
+            YazilariYukle();
+        }
+    }
+    <span class="hljs-keyword">catch</span> (MySqlException ex)
+    {
+        MessageBox.Show(<span class="hljs-string">&quot;Guncelleme hatasi: &quot;</span> + ex.Message);
+    }
+}
+
+<span class="hljs-comment">// SILME</span>
+<span class="hljs-function"><span class="hljs-keyword">private</span> <span class="hljs-keyword">void</span> <span class="hljs-title">btnSil_Click</span>(<span class="hljs-params"><span class="hljs-built_in">object</span> sender, EventArgs e</span>)</span>
+{
+    <span class="hljs-keyword">if</span> (dgvYazilar.SelectedRows.Count == <span class="hljs-number">0</span>) <span class="hljs-keyword">return</span>;
+    <span class="hljs-built_in">int</span> id = Convert.ToInt32(dgvYazilar.SelectedRows[<span class="hljs-number">0</span>].Cells[<span class="hljs-string">&quot;id&quot;</span>].Value);
+
+    <span class="hljs-keyword">var</span> onay = MessageBox.Show(<span class="hljs-string">&quot;Silmek istediginize emin misiniz?&quot;</span>,
+        <span class="hljs-string">&quot;Silme Onayi&quot;</span>, MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+
+    <span class="hljs-keyword">if</span> (onay == DialogResult.Yes)
+    {
+        <span class="hljs-keyword">try</span>
+        {
+            <span class="hljs-keyword">using</span> (<span class="hljs-keyword">var</span> conn = <span class="hljs-keyword">new</span> MySqlConnection(connStr))
+            {
+                conn.Open();
+                <span class="hljs-keyword">var</span> cmd = <span class="hljs-keyword">new</span> MySqlCommand(<span class="hljs-string">&quot;DELETE FROM yazilar WHERE id=@id&quot;</span>, conn);
+                cmd.Parameters.AddWithValue(<span class="hljs-string">&quot;@id&quot;</span>, id);
+                cmd.ExecuteNonQuery();
+                MessageBox.Show(<span class="hljs-string">&quot;Yazi silindi.&quot;</span>);
+                YazilariYukle();
+            }
+        }
+        <span class="hljs-keyword">catch</span> (MySqlException ex)
+        {
+            MessageBox.Show(<span class="hljs-string">&quot;Silme hatasi: &quot;</span> + ex.Message);
+        }
+    }
+}</code></pre></div><hr>
+<h3>Özet</h3>
+<p>Bu hafta masaüstü uygulama tarafından veri tabanına erişimi öğrendik. Windows Form uygulamasından MySQL Connector/NET ile bağlantı kurduk. DataGridView bileşeniyle blog yazılarını tablo formatında görüntüledik. Form elemanlarıyla tam CRUD işlemleri gerçekleştirdik ve C#&#39;ta parameterized query kullanarak SQL Injection&#39;ı önledik.</p>
+<p>Blog projemiz açısından artık hem web (PHP) hem de masaüstü (C#) istemcilerden veri tabanına erişebiliyoruz. Her iki platformda da prepared statement kullanarak güvenliği sağlıyoruz.</p>
+<p><strong>Bir sonraki hafta:</strong> Hata yönetimi ve parameterized query konularını derinleştireceğiz. Blog backend&#39;indeki tüm sorguları parameterized hale getireceğiz.</p>
+<hr>
+<h3>Ek Kaynaklar</h3>
+<ul>
+<li>MySQL Connector/NET: <a href="https://dev.mysql.com/doc/connector-net/en/">https://dev.mysql.com/doc/connector-net/en/</a></li>
+<li>DataGridView Kullanımı: <a href="https://learn.microsoft.com/en-us/dotnet/desktop/winforms/controls/datagridview-control-overview-windows-forms">https://learn.microsoft.com/en-us/dotnet/desktop/winforms/controls/datagridview-control-overview-windows-forms</a></li>
+<li>NuGet MySql.Data: <a href="https://www.nuget.org/packages/MySql.Data">https://www.nuget.org/packages/MySql.Data</a></li>
+</ul>
+<hr>
+<h3>Kaynakça</h3>
+<p>Elmasri, R. ve Navathe, S. B. (2015). <em>Fundamentals of database systems</em> (7. baskı). Pearson.</p>
+<p>Ramakrishnan, R. ve Gehrke, J. (2003). <em>Database management systems</em> (3. baskı). McGraw-Hill.</p>
+<p>W3Schools. (t.y.-a). C# MySQL database. <a href="https://www.w3schools.com/cs/cs_mysql.php">https://www.w3schools.com/cs/cs_mysql.php</a></p>
+<hr>
+<h3>Çalışma Soruları</h3>
+<p><strong>S1 (Çoktan Seçmeli):</strong> Windows Form&#39;dan MySQL&#39;e bağlanmak için hangi NuGet paketi gereklidir?</p>
+<div class="choice-list"><div class="choice-item">a) System.Data</div><div class="choice-item">b) MySql.Data</div><div class="choice-item">c) EntityFramework</div><div class="choice-item">d) Npgsql</div><div class="choice-item">e) MongoDB.Driver</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> b</p></div></div>
+<hr>
+<p><strong>S2 (Boşluk Doldurma):</strong> C#&#39;ta DataGridView&#39;e veri bağlamak için sorgu sonucunu ______ nesnesine dolduran ______ sınıfı kullanılır.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> DataTable, MySqlDataAdapter</p></div></div>
+<hr>
+<p><strong>S3 (Doğru/Yanlış):</strong> C#&#39;ta <code>cmd.Parameters.AddWithValue(&quot;@baslik&quot;, txtBaslik.Text)</code> kullanımı SQL Injection&#39;ı önler.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Doğru. Parameterized query, kullanıcı girdisini SQL komutu olarak değil veri olarak işler.</p></div></div>
+<hr>
+<p><strong>S4 (Kısa Cevap):</strong> Windows Form uygulamasında <code>using</code> bloğunun bağlantı yönetimindeki rolü nedir?</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> <code>using</code> bloğu, blok sonunda MySqlConnection nesnesinin otomatik olarak kapatılmasını ve kaynakların serbest bırakılmasını garanti eder. Hata oluşsa bile bağlantı kapatılır.</p></div></div>
+<hr>
+<p><strong>S5 (Çoktan Seçmeli):</strong> DataGridView&#39;den seçili satırın belirli bir sütun değerine erişmek için hangisi kullanılır?</p>
+<div class="choice-list"><div class="choice-item">a) <code>dgvYazilar.SelectedCells[0].Value</code></div><div class="choice-item">b) <code>dgvYazilar.SelectedRows[0].Cells[&quot;id&quot;].Value</code></div><div class="choice-item">c) <code>dgvYazilar.Rows[0].Text</code></div><div class="choice-item">d) <code>dgvYazilar.DataSource[&quot;id&quot;]</code></div><div class="choice-item">e) <code>dgvYazilar.CurrentRow.Value</code></div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> b</p></div></div>
+</article>
+    <div class="week-nav"><a href="W09.html" class="week-nav-link">&larr; W09: Gelişmiş VT nesneleri: VIEW, CTE</a><a href="W11.html" class="week-nav-link">W11: Hata yönetimi, parameterized query &rarr;</a></div>
+</main>
+
+<script>
+// Theme
+function toggleTheme(){var d=document.documentElement.classList.toggle('dark');document.documentElement.classList.toggle('light',!d);localStorage.setItem('ocw-theme',d?'dark':'light');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)}
+(function(){var d=document.documentElement.classList.contains('dark');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)})();
+
+// Zoom — CSS zoom property, 80%-200%, step 20%
+var _z=parseInt(localStorage.getItem('ocw-zoom')||'100',10);
+function applyZoom(){var m=document.getElementById('content-area');if(!m)return;m.style.zoom=(_z/100);var l=document.getElementById('zoom-level');if(l)l.textContent=_z+'%'}
+function zoomIn(){_z=Math.min(200,_z+20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomOut(){_z=Math.max(80,_z-20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomReset(){_z=100;localStorage.setItem('ocw-zoom','100');applyZoom()}
+applyZoom();
+
+// Copy code
+function copyCode(btn){try{var c=btn.closest('.code-block').querySelector('code');navigator.clipboard.writeText(c.textContent).then(function(){btn.textContent='Kopyalandi';setTimeout(function(){btn.innerHTML='<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala'},1200)})}catch(e){}}
+
+// Sidebar toggle
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebar-overlay').classList.toggle('hidden')}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.add('hidden')}
+
+// Search
+var _si=null;
+function loadSearchIndex(cb){
+    if(_si)return cb(_si);
+    var depth=document.querySelector('meta[name="depth"]');
+    var prefix=(depth&&depth.content==='1')?'../':'';
+    var s=document.createElement('script');
+    s.src=prefix+'search-index.js';
+    s.onload=function(){_si=window.SEARCH_INDEX;cb(_si)};
+    document.head.appendChild(s);
+}
+function doSearch(q){
+    var box=document.getElementById('search-results');
+    if(!q||q.length<2){box.classList.add('hidden');return}
+    loadSearchIndex(function(idx){
+        var terms=q.toLowerCase().split(/\s+/);
+        var hits=idx.filter(function(item){
+            var hay=(item.code+' '+item.week+' '+item.title+' '+item.text).toLowerCase();
+            return terms.every(function(t){return hay.indexOf(t)!==-1});
+        }).slice(0,12);
+        if(!hits.length){box.innerHTML='<div class="search-empty">Sonuç bulunamadı</div>';box.classList.remove('hidden');return}
+        box.innerHTML=hits.map(function(h){
+            return '<a href="'+h.url+'" class="search-hit" onclick="closeSearch()"><span class="search-hit-badge">'+h.code+' W'+h.week+'</span><span class="search-hit-title">'+h.title+'</span><span class="search-hit-text">'+h.text.substring(0,100)+'...</span></a>'
+        }).join('');
+        box.classList.remove('hidden');
+    });
+}
+function closeSearch(){document.getElementById('search-results').classList.add('hidden');document.getElementById('search-input').value=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSearch();if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();document.getElementById('search-input').focus()}});
+</script>
+</body>
+</html>

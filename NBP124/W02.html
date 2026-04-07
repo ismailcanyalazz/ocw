@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="tr" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="depth" content="1">
+<title>NBP124 W02 — Nallıhan MYO OCW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>(function(){var t=localStorage.getItem('ocw-theme');if(t==='dark')document.documentElement.classList.replace('light','dark')})()</script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased">
+
+<header class="header print:hidden">
+    <button type="button" class="hamburger lg:hidden" onclick="toggleSidebar()" aria-label="Menü aç/kapat"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="../index.html" class="header-brand"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Nallıhan MYO <small>OCW</small></span></a>
+
+    <div class="search-wrap">
+        <div class="search-box">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Ders notlarında ara... (Ctrl+K)" autocomplete="off" oninput="doSearch(this.value)">
+        </div>
+        <div id="search-results" class="search-results hidden"></div>
+    </div>
+
+    <div class="header-tools">
+        <button type="button" onclick="toggleTheme()" aria-label="Tema değiştir">
+            <span id="icon-sun" class="hidden"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span><span id="icon-moon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></span>
+        </button>
+        <div class="zoom-group">
+            <button type="button" onclick="zoomOut()" aria-label="Küçült" class="font-mono font-bold">&minus;</button>
+            <span id="zoom-level" class="zoom-label" onclick="zoomReset()" title="Sıfırla">100%</span>
+            <button type="button" onclick="zoomIn()" aria-label="Büyüt" class="font-mono font-bold">+</button>
+        </div>
+        <button type="button" onclick="window.print()" aria-label="Yazdır"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
+    </div>
+</header>
+
+<div id="sidebar-overlay" class="sidebar-overlay hidden" onclick="closeSidebar()"></div>
+<aside class="sidebar print:hidden" id="sidebar" role="navigation" aria-label="Ders navigasyonu">
+    <div class="sidebar-inner">
+        <a href="../index.html" class="sidebar-home"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Tüm Dersler</span></a><div class="sidebar-semester">1. Dönem</div><a href="../NBP119/index.html" class="sidebar-course">NBP119 <span class="sidebar-cname">Web Tasarım Temelleri</span></a><div class="sidebar-semester">2. Dönem</div><a href="../NBP124/index.html" class="sidebar-course active">NBP124 <span class="sidebar-cname">Veri Tabanı Yönetim Sistemleri</span></a><div class="sidebar-weeks"><a href="W01.html" class="sidebar-week " onclick="closeSidebar()">W01 <span>Veri tabanına giriş, dosya sistemi vs VTYS</span></a><a href="W02.html" class="sidebar-week active" onclick="closeSidebar()">W02 <span>Temel kavramlar: tablo, alan, kayıt, anahtar</span></a><a href="W03.html" class="sidebar-week " onclick="closeSidebar()">W03 <span>Varlık-Bağıntı (ER) diyagramı</span></a><a href="W04.html" class="sidebar-week " onclick="closeSidebar()">W04 <span>CREATE DATABASE, CREATE TABLE, kısıtlamalar</span></a><a href="W05.html" class="sidebar-week " onclick="closeSidebar()">W05 <span>DML: INSERT, UPDATE, DELETE</span></a><a href="W06.html" class="sidebar-week " onclick="closeSidebar()">W06 <span>Temel sorgulama: SELECT, WHERE, ORDER BY</span></a><a href="W07.html" class="sidebar-week " onclick="closeSidebar()">W07 <span>SELECT: LIKE, IN, NOT IN, BETWEEN</span></a><a href="W08.html" class="sidebar-week exam" onclick="closeSidebar()">W08 <span>ARA SINAV</span></a><a href="W09.html" class="sidebar-week " onclick="closeSidebar()">W09 <span>SELECT: DISTINCT, TOP/LIMIT, AS</span></a><a href="W10.html" class="sidebar-week " onclick="closeSidebar()">W10 <span>JOIN I: INNER JOIN</span></a><a href="W11.html" class="sidebar-week " onclick="closeSidebar()">W11 <span>JOIN II: LEFT/RIGHT JOIN</span></a><a href="W12.html" class="sidebar-week " onclick="closeSidebar()">W12 <span>Aggregate: COUNT, SUM, AVG</span></a><a href="W13.html" class="sidebar-week " onclick="closeSidebar()">W13 <span>GROUP BY ve HAVING</span></a><a href="W14.html" class="sidebar-week " onclick="closeSidebar()">W14 <span>Genel tekrar ve kapsamlı uygulama</span></a></div><a href="../NBP134/index.html" class="sidebar-course">NBP134 <span class="sidebar-cname">Web Arayüz Tasarımı ve Programlama</span></a><div class="sidebar-semester">3. Dönem</div><a href="../NMS239/index.html" class="sidebar-course">NMS239 <span class="sidebar-cname">Veri Tabanı Uygulamaları</span></a><a href="../NMS247/index.html" class="sidebar-course">NMS247 <span class="sidebar-cname">İstemci Tabanlı Web Programlama</span></a><a href="../NMS269/index.html" class="sidebar-course">NMS269 <span class="sidebar-cname">Sunucu Tarafı Web Programlama</span></a></div></aside>
+
+<main class="main-content" id="content-area">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Ana Sayfa</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <a href="index.html">NBP124</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <span>W02</span></nav>
+    <article class="article-content"><h1>NBP124 — Veri Tabanı Yönetim Sistemleri</h1>
+<h2>W02: Temel Kavramlar — Tablo, Alan, Kayıt, Anahtar</h2>
+<h3>Giriş</h3>
+<p>Geçen hafta veri tabanının ne olduğunu ve neden gerekli olduğunu öğrendik. Bu hafta ilişkisel veri tabanının yapı taşlarına iniyoruz: tablolar, alanlar (sütunlar), kayıtlar (satırlar), veri tipleri ve anahtar kavramları. Bu kavramlar SQL yazmanın ve veri tabanı tasarlamanın temelidir. Blog projemiz için hangi tabloların gerektiğini kavramsal olarak planlayacağız.</p>
+<p><strong>Kazanılacak kavramlar:</strong> Tablo (table/relation), alan (field/column/attribute), kayıt (record/row/tuple), veri tipi (INT, VARCHAR, TEXT, DATE, FLOAT, BOOLEAN), primary key (birincil anahtar), foreign key (yabancı anahtar), unique, null, not null.</p>
+<p><strong>Ünitenin ilerleyişi:</strong> Önce tablo-satır-sütun yapısını tanımlayacak, ardından anahtar kavramlarını öğrenecek, veri tiplerini inceleyecek ve blog veri tabanı tablolarını planlayacağız.</p>
+<hr>
+<h3>D1: Tablo, Satır (Kayıt), Sütun (Alan) Kavramlarını Tanımlar</h3>
+<h4>Giriş</h4>
+<p>İlişkisel veri tabanının temel birimi tablodur. Tablo, bir elektronik tabloya (Excel) benzer şekilde satır ve sütunlardan oluşur; ancak arkasında çok daha güçlü kurallar ve mekanizmalar barındırır.</p>
+<h4>Konu Anlatımı</h4>
+<p>İlişkisel veri tabanında terminoloji iki farklı gelenek üzerinden kullanılır (Elmasri ve Navathe, 2015):</p>
+<table>
+<thead>
+<tr>
+<th>Resmi (İlişkisel Teori)</th>
+<th>Yaygın Kullanım</th>
+<th>Anlamı</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Relation</td>
+<td>Table (Tablo)</td>
+<td>Veri kümesi</td>
+</tr>
+<tr>
+<td>Tuple</td>
+<td>Row (Satır) / Record (Kayıt)</td>
+<td>Tek bir veri girişi</td>
+</tr>
+<tr>
+<td>Attribute</td>
+<td>Column (Sütun) / Field (Alan)</td>
+<td>Veri özelliği</td>
+</tr>
+</tbody></table>
+<p><strong>Tablo (table):</strong> Belirli bir varlığa (entity) ait verileri saklayan yapıdır. Her tablo bir isimle tanımlanır: <code>kullanicilar</code>, <code>yazilar</code>, <code>kategoriler</code> gibi. Tablo isimleri genellikle küçük harf, çoğul ve Türkçe karakter içermeyen (İngilizce veya ascii Türkçe) biçimde yazılır.</p>
+<p><strong>Satır (row/record):</strong> Tablodaki tek bir veri girişidir. Örneğin <code>yazilar</code> tablosundaki bir satır, tek bir blog yazısını temsil eder.</p>
+<p><strong>Sütun (column/field):</strong> Veri özelliğidir. Örneğin <code>yazilar</code> tablosundaki <code>baslik</code>, <code>icerik</code>, <code>tarih</code> sütunları yazının farklı özelliklerini tutar.</p>
+<p>Her sütunun bir veri tipi vardır ve bu tip, sütuna yazılabilecek değerlerin türünü ve sınırını belirler. Aynı sütundaki tüm değerler aynı veri tipindedir (Ramakrishnan ve Gehrke, 2003).</p>
+<h4>Örnek Kod</h4>
+<p>Blog projemizin <code>yazilar</code> tablosunu kavramsal olarak görelim:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-text">Tablo adı: yazilar
+
+|<span class="hljs-string"> id  </span>|<span class="hljs-string"> baslik              </span>|<span class="hljs-string"> icerik            </span>|<span class="hljs-string"> yazar_id </span>|<span class="hljs-string"> kategori_id </span>|<span class="hljs-string"> tarih      </span>|<span class="hljs-string"> durum     </span>|
+|<span class="hljs-string">-----</span>|<span class="hljs-string">---------------------</span>|<span class="hljs-string">-------------------</span>|<span class="hljs-string">----------</span>|<span class="hljs-string">-------------</span>|<span class="hljs-string">------------</span>|<span class="hljs-string">-----------</span>|
+|<span class="hljs-string"> 1   </span>|<span class="hljs-string"> HTML Nedir          </span>|<span class="hljs-string"> HTML, web say...  </span>|<span class="hljs-string"> 1        </span>|<span class="hljs-string"> 1           </span>|<span class="hljs-string"> 2025-09-15 </span>|<span class="hljs-string"> yayinda   </span>|
+|<span class="hljs-string"> 2   </span>|<span class="hljs-string"> CSS Temelleri       </span>|<span class="hljs-string"> CSS, sayfalara... </span>|<span class="hljs-string"> 1        </span>|<span class="hljs-string"> 1           </span>|<span class="hljs-string"> 2025-09-22 </span>|<span class="hljs-string"> yayinda   </span>|
+|<span class="hljs-string"> 3   </span>|<span class="hljs-string"> SQL&#x27;e Giriş         </span>|<span class="hljs-string"> SQL, veri tab...  </span>|<span class="hljs-string"> 1        </span>|<span class="hljs-string"> 2           </span>|<span class="hljs-string"> 2025-10-01 </span>|<span class="hljs-string"> taslak    </span>|
+
+Sütunlar (alanlar): id, baslik, icerik, yazar_id, kategori_id, tarih, durum
+Satırlar (kayıtlar): 3 adet blog yazısı</code></pre></div><hr>
+<h3>D2: Primary Key ve Foreign Key Kavramlarını Örnekle Açıklar</h3>
+<h4>Giriş</h4>
+<p>Bir tablodaki her satırı benzersiz kılan şey nedir? Tablolar arasındaki bağlantılar nasıl kurulur? Bu soruların yanıtı anahtar (key) kavramında gizlidir. Primary key ve foreign key, ilişkisel veri tabanının en kritik iki kavramıdır.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong>Primary Key (Birincil Anahtar — PK):</strong> Tablodaki her satırı benzersiz olarak tanımlayan sütun veya sütun grubudur. Kuralları (Elmasri ve Navathe, 2015):</p>
+<ul>
+<li>Her tabloda yalnızca bir primary key olabilir.</li>
+<li>PK değeri benzersiz (unique) olmalıdır; iki satır aynı PK değerini taşıyamaz.</li>
+<li>PK değeri boş (NULL) olamaz.</li>
+<li>Genellikle <code>id</code> adında otomatik artan (auto-increment) bir sayısal sütun kullanılır.</li>
+</ul>
+<p><strong>Foreign Key (Yabancı Anahtar — FK):</strong> Bir tablodaki sütunun başka bir tablonun primary key&#39;ine referans vermesidir. Tablolar arası ilişkiyi kurar. Kuralları:</p>
+<ul>
+<li>FK değeri, referans verdiği tablodaki PK değerlerinden biri olmalıdır (referans bütünlüğü — referential integrity).</li>
+<li>FK değeri NULL olabilir (ilişki isteğe bağlıysa).</li>
+<li>Bir tabloda birden fazla FK olabilir.</li>
+</ul>
+<p>Anahtar-referans ilişkisi, veritabanının tutarlılığını garanti eder. Örneğin <code>yazilar</code> tablosundaki <code>kategori_id</code> değeri, <code>kategoriler</code> tablosunda var olmayan bir değer olamaz.</p>
+<h4>Örnek Kod</h4>
+<p>Blog tablolarında PK ve FK ilişkisini görelim:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-text">Tablo: kategoriler
+|<span class="hljs-string"> id (PK) </span>|<span class="hljs-string"> kategori_adi </span>|
+|<span class="hljs-string">---------</span>|<span class="hljs-string">-------------</span>|
+|<span class="hljs-string"> 1       </span>|<span class="hljs-string"> Web Tasarım </span>|
+|<span class="hljs-string"> 2       </span>|<span class="hljs-string"> Veritabanı  </span>|
+|<span class="hljs-string"> 3       </span>|<span class="hljs-string"> JavaScript  </span>|
+
+Tablo: yazilar
+|<span class="hljs-string"> id (PK) </span>|<span class="hljs-string"> baslik         </span>|<span class="hljs-string"> kategori_id (FK) </span>|<span class="hljs-string"> yazar_id (FK) </span>|
+|<span class="hljs-string">---------</span>|<span class="hljs-string">----------------</span>|<span class="hljs-string">-------------------</span>|<span class="hljs-string">---------------</span>|
+|<span class="hljs-string"> 1       </span>|<span class="hljs-string"> HTML Nedir     </span>|<span class="hljs-string"> 1                 </span>|<span class="hljs-string"> 1             </span>|
+|<span class="hljs-string"> 2       </span>|<span class="hljs-string"> CSS Temelleri  </span>|<span class="hljs-string"> 1                 </span>|<span class="hljs-string"> 1             </span>|
+|<span class="hljs-string"> 3       </span>|<span class="hljs-string"> SQL Giriş      </span>|<span class="hljs-string"> 2                 </span>|<span class="hljs-string"> 1             </span>|
+
+Tablo: kullanicilar
+|<span class="hljs-string"> id (PK) </span>|<span class="hljs-string"> ad       </span>|<span class="hljs-string"> email              </span>|
+|<span class="hljs-string">---------</span>|<span class="hljs-string">----------</span>|<span class="hljs-string">--------------------</span>|
+|<span class="hljs-string"> 1       </span>|<span class="hljs-string"> Öğrenci  </span>|<span class="hljs-string"> ogrenci@mail.com   </span>|
+
+İlişkiler:
+  yazilar.kategori_id → kategoriler.id
+  yazilar.yazar_id    → kullanicilar.id</code></pre></div><p>Bu yapıda &quot;Web Tasarım&quot; kategori adını değiştirirseniz yalnızca <code>kategoriler</code> tablosundaki tek satırı güncellemeniz yeterlidir. <code>yazilar</code> tablosunda değişiklik gerekmez çünkü orada yalnızca <code>kategori_id</code> (sayı) saklanır.</p>
+<hr>
+<h3>D3: Temel Veri Tiplerini Sıralar</h3>
+<h4>Giriş</h4>
+<p>Her sütun belirli bir veri tipine sahiptir. Doğru veri tipi seçimi hem depolama alanını optimize eder hem de veri bütünlüğünü sağlar. Bir tarih sütununa metin yazmak veya bir sayı sütununa harf girmek, yanlış veri tipi seçiminin sonucudur.</p>
+<h4>Konu Anlatımı</h4>
+<p>MySQL&#39;de yaygın kullanılan veri tipleri (W3Schools, t.y.-a):</p>
+<p><strong>Sayısal tipler:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tip</th>
+<th>Aralık</th>
+<th>Kullanım</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>INT</code></td>
+<td>-2.1 milyar ~ 2.1 milyar</td>
+<td>ID, sayaç, yaş</td>
+</tr>
+<tr>
+<td><code>TINYINT</code></td>
+<td>-128 ~ 127 (veya 0-255 unsigned)</td>
+<td>Durum kodları, bayraklar</td>
+</tr>
+<tr>
+<td><code>BIGINT</code></td>
+<td>Çok büyük sayılar</td>
+<td>Büyük ölçekli ID&#39;ler</td>
+</tr>
+<tr>
+<td><code>FLOAT</code> / <code>DOUBLE</code></td>
+<td>Ondalıklı sayılar</td>
+<td>Fiyat, oran (hassasiyet sorunu olabilir)</td>
+</tr>
+<tr>
+<td><code>DECIMAL(m,d)</code></td>
+<td>Kesin ondalıklı</td>
+<td>Para birimi (DECIMAL(10,2))</td>
+</tr>
+</tbody></table>
+<p><strong>Metin tipleri:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tip</th>
+<th>Maksimum</th>
+<th>Kullanım</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>VARCHAR(n)</code></td>
+<td>n karakter (1-65535)</td>
+<td>Ad, başlık, email</td>
+</tr>
+<tr>
+<td><code>TEXT</code></td>
+<td>~65.000 karakter</td>
+<td>Blog yazı içeriği</td>
+</tr>
+<tr>
+<td><code>MEDIUMTEXT</code></td>
+<td>~16 milyon karakter</td>
+<td>Çok uzun içerik</td>
+</tr>
+<tr>
+<td><code>CHAR(n)</code></td>
+<td>Sabit n karakter</td>
+<td>Telefon kodu, ülke kodu</td>
+</tr>
+</tbody></table>
+<p><strong>Tarih/saat tipleri:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tip</th>
+<th>Format</th>
+<th>Kullanım</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>DATE</code></td>
+<td>YYYY-MM-DD</td>
+<td>Doğum tarihi, yayın tarihi</td>
+</tr>
+<tr>
+<td><code>DATETIME</code></td>
+<td>YYYY-MM-DD HH:MM:SS</td>
+<td>Tam zaman damgası</td>
+</tr>
+<tr>
+<td><code>TIMESTAMP</code></td>
+<td>YYYY-MM-DD HH:MM:SS</td>
+<td>Otomatik güncellenen zaman</td>
+</tr>
+</tbody></table>
+<p><strong>Diğer:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tip</th>
+<th>Kullanım</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>BOOLEAN</code></td>
+<td>true/false (MySQL&#39;de TINYINT(1))</td>
+</tr>
+<tr>
+<td><code>ENUM(&#39;a&#39;,&#39;b&#39;,&#39;c&#39;)</code></td>
+<td>Sabit seçenekler listesi</td>
+</tr>
+</tbody></table>
+<p>Veri tipi seçim kuralları:</p>
+<ul>
+<li>Mümkün olan en küçük tipi seçin (INT yetersizse BIGINT kullanın, baştan BIGINT kullanmayın).</li>
+<li>Para için DECIMAL kullanın, FLOAT kullanmayın (hassasiyet kaybı).</li>
+<li>Değişken uzunluklu metin için VARCHAR, çok uzun metin için TEXT kullanın (Ramakrishnan ve Gehrke, 2003).</li>
+</ul>
+<h4>Örnek Kod</h4>
+<p>Blog veri tabanı tablolarının veri tipleriyle birlikte planı:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-text">Tablo: kullanicilar
+  id          <span class="hljs-title function_">INT</span>          <span class="hljs-params">(PK, otomatik artan)</span>
+  ad          <span class="hljs-title function_">VARCHAR</span><span class="hljs-params">(<span class="hljs-number">50</span>)</span>  (zorunlu)
+  soyad       <span class="hljs-title function_">VARCHAR</span><span class="hljs-params">(<span class="hljs-number">50</span>)</span>  (zorunlu)
+  email       <span class="hljs-title function_">VARCHAR</span><span class="hljs-params">(<span class="hljs-number">100</span>)</span> (benzersiz, zorunlu)
+  sifre       <span class="hljs-title function_">VARCHAR</span><span class="hljs-params">(<span class="hljs-number">255</span>)</span> (hashlenmiş şifre)
+  kayit_tarihi <span class="hljs-title function_">DATETIME</span>    <span class="hljs-params">(varsayılan: şimdiki zaman)</span>
+
+Tablo: kategoriler
+  id            <span class="hljs-title function_">INT</span>          <span class="hljs-params">(PK, otomatik artan)</span>
+  kategori_adi  <span class="hljs-title function_">VARCHAR</span><span class="hljs-params">(<span class="hljs-number">50</span>)</span>  (benzersiz, zorunlu)
+  aciklama      <span class="hljs-title function_">VARCHAR</span><span class="hljs-params">(<span class="hljs-number">255</span>)</span> (isteğe bağlı)
+
+Tablo: yazilar
+  id            <span class="hljs-title function_">INT</span>          <span class="hljs-params">(PK, otomatik artan)</span>
+  baslik        <span class="hljs-title function_">VARCHAR</span><span class="hljs-params">(<span class="hljs-number">200</span>)</span> (zorunlu)
+  icerik        <span class="hljs-title function_">TEXT</span>         <span class="hljs-params">(zorunlu)</span>
+  yazar_id      <span class="hljs-title function_">INT</span>          <span class="hljs-params">(FK → kullanicilar.id)</span>
+  kategori_id   <span class="hljs-title function_">INT</span>          <span class="hljs-params">(FK → kategoriler.id)</span>
+  tarih         <span class="hljs-title function_">DATETIME</span>     <span class="hljs-params">(varsayılan: şimdiki zaman)</span>
+  durum         <span class="hljs-title function_">ENUM</span><span class="hljs-params">(<span class="hljs-string">&#x27;taslak&#x27;</span>,<span class="hljs-string">&#x27;yayinda&#x27;</span>,<span class="hljs-string">&#x27;arsiv&#x27;</span>)</span> (varsayılan: <span class="hljs-string">&#x27;taslak&#x27;</span>)
+
+Tablo: yorumlar
+  id            <span class="hljs-title function_">INT</span>          <span class="hljs-params">(PK, otomatik artan)</span>
+  yazi_id       <span class="hljs-title function_">INT</span>          <span class="hljs-params">(FK → yazilar.id)</span>
+  yazar_adi     <span class="hljs-title function_">VARCHAR</span><span class="hljs-params">(<span class="hljs-number">50</span>)</span>  (zorunlu)
+  email         <span class="hljs-title function_">VARCHAR</span><span class="hljs-params">(<span class="hljs-number">100</span>)</span> (zorunlu)
+  yorum         <span class="hljs-title function_">TEXT</span>         <span class="hljs-params">(zorunlu)</span>
+  tarih         <span class="hljs-title function_">DATETIME</span>     <span class="hljs-params">(varsayılan: şimdiki zaman)</span>
+  onay_durumu   <span class="hljs-title function_">BOOLEAN</span>      <span class="hljs-params">(varsayılan: <span class="hljs-literal">false</span>)</span></code></pre></div><hr>
+<h3>D4: Blog Veri Tabanı Tablolarını Kavramsal Olarak Planlar</h3>
+<h4>Giriş</h4>
+<p>Önceki davranışlarda öğrendiğimiz tüm kavramları birleştirerek blog projemizin veri tabanı yapısını tasarlıyoruz. Henüz SQL yazmıyoruz; önce hangi tabloların gerektiğini, tabloların hangi sütunları taşıyacağını ve tablolar arası ilişkileri belirliyoruz.</p>
+<h4>Konu Anlatımı</h4>
+<p>Veri tabanı tasarımının ilk adımı, uygulamanın veri ihtiyaçlarını analiz etmektir. Blog projemiz için şu sorular sorulur:</p>
+<ul>
+<li>Hangi varlıklar (entity) var? → Kullanıcılar, yazılar, kategoriler, yorumlar.</li>
+<li>Her varlığın hangi özellikleri (attribute) var? → Yazının başlığı, içeriği, tarihi vb.</li>
+<li>Varlıklar arasında ne tür ilişkiler var? → Bir yazı bir kategoriye aittir, bir yazının birden fazla yorumu olabilir (Elmasri ve Navathe, 2015).</li>
+</ul>
+<p>İlişki türleri:</p>
+<ul>
+<li><strong>1:N (bire çok):</strong> Bir kategori birden fazla yazıya sahip olabilir, ancak bir yazı yalnızca bir kategoriye aittir.</li>
+<li><strong>1:N:</strong> Bir kullanıcı birden fazla yazı yazabilir, bir yazının bir yazarı vardır.</li>
+<li><strong>1:N:</strong> Bir yazının birden fazla yorumu olabilir, bir yorum bir yazıya aittir.</li>
+</ul>
+<p>Bu aşamada karar verilmesi gereken tasarım soruları:</p>
+<ul>
+<li>Etiketler (tag) ayrı bir tablo mu olsun? (N:M ilişkisi gerektirir — ileriki haftalarda.)</li>
+<li>Yorum yapan kişi kayıtlı kullanıcı mı olmalı? (Şimdilik ad+email yeterli, ileride FK yapılabilir.)</li>
+</ul>
+<h4>Örnek Kod</h4>
+<p>Blog veri tabanı kavramsal şeması:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-text">┌──────────────┐       ┌──────────────┐
+│ <span class="hljs-variable">kullanicilar</span> │       │ <span class="hljs-variable">kategoriler</span>  │
+├──────────────┤       ├──────────────┤
+│ <span class="hljs-variable">id</span> <span class="hljs-punctuation">(</span><span class="hljs-variable">PK</span><span class="hljs-punctuation">)</span>      │       │ <span class="hljs-variable">id</span> <span class="hljs-punctuation">(</span><span class="hljs-variable">PK</span><span class="hljs-punctuation">)</span>      │
+│ <span class="hljs-variable">ad</span>           │       │ <span class="hljs-type">kategori_adi</span> │
+│ <span class="hljs-variable">soyad</span>        │       │ <span class="hljs-variable">aciklama</span>     │
+│ <span class="hljs-variable">email</span>        │       └──────┬───────┘
+│ <span class="hljs-variable">sifre</span>        │              │
+│ <span class="hljs-type">kayit_tarihi</span> │              │ <span class="hljs-number">1</span><span class="hljs-operator">:</span><span class="hljs-built_in">N</span>
+└──────┬───────┘              │
+       │                      │
+       │ <span class="hljs-number">1</span><span class="hljs-operator">:</span><span class="hljs-built_in">N</span>                  │
+       │                      │
+┌──────┴───────────────────────┴──┐
+│            <span class="hljs-variable">yazilar</span>              │
+├─────────────────────────────────┤
+│ <span class="hljs-variable">id</span> <span class="hljs-punctuation">(</span><span class="hljs-variable">PK</span><span class="hljs-punctuation">)</span>                        │
+│ <span class="hljs-variable">baslik</span>                         │
+│ <span class="hljs-variable">icerik</span>                         │
+│ <span class="hljs-type">yazar_id</span> <span class="hljs-punctuation">(</span><span class="hljs-variable">FK</span> → <span class="hljs-variable">kullanicilar</span><span class="hljs-punctuation">)</span>   │
+│ <span class="hljs-type">kategori_id</span> <span class="hljs-punctuation">(</span><span class="hljs-variable">FK</span> → <span class="hljs-variable">kategoriler</span><span class="hljs-punctuation">)</span> │
+│ <span class="hljs-variable">tarih</span>                          │
+│ <span class="hljs-variable">durum</span>                          │
+└──────────────┬──────────────────┘
+               │
+               │ <span class="hljs-number">1</span><span class="hljs-operator">:</span><span class="hljs-built_in">N</span>
+               │
+┌──────────────┴──┐
+│    <span class="hljs-variable">yorumlar</span>     │
+├─────────────────┤
+│ <span class="hljs-variable">id</span> <span class="hljs-punctuation">(</span><span class="hljs-variable">PK</span><span class="hljs-punctuation">)</span>         │
+│ <span class="hljs-type">yazi_id</span> <span class="hljs-punctuation">(</span><span class="hljs-variable">FK</span><span class="hljs-punctuation">)</span>    │
+│ <span class="hljs-type">yazar_adi</span>       │
+│ <span class="hljs-variable">email</span>           │
+│ <span class="hljs-variable">yorum</span>           │
+│ <span class="hljs-variable">tarih</span>           │
+│ <span class="hljs-type">onay_durumu</span>     │
+└─────────────────┘
+
+İ<span class="hljs-variable">li</span>ş<span class="hljs-variable">kiler</span><span class="hljs-operator">:</span>
+  <span class="hljs-variable">kullanicilar</span> <span class="hljs-punctuation">(</span><span class="hljs-number">1</span><span class="hljs-punctuation">)</span> ──→ <span class="hljs-punctuation">(</span><span class="hljs-built_in">N</span><span class="hljs-punctuation">)</span> <span class="hljs-variable">yazilar</span>
+  <span class="hljs-variable">kategoriler</span>  <span class="hljs-punctuation">(</span><span class="hljs-number">1</span><span class="hljs-punctuation">)</span> ──→ <span class="hljs-punctuation">(</span><span class="hljs-built_in">N</span><span class="hljs-punctuation">)</span> <span class="hljs-variable">yazilar</span>
+  <span class="hljs-variable">yazilar</span>      <span class="hljs-punctuation">(</span><span class="hljs-number">1</span><span class="hljs-punctuation">)</span> ──→ <span class="hljs-punctuation">(</span><span class="hljs-built_in">N</span><span class="hljs-punctuation">)</span> <span class="hljs-variable">yorumlar</span></code></pre></div><hr>
+<h3>Özet</h3>
+<p>Bu hafta ilişkisel veri tabanının temel yapı taşlarını öğrendik. Tablo, satır ve sütun kavramlarını tanımladık; primary key (benzersiz tanımlayıcı) ve foreign key (tablolar arası bağlantı) kavramlarını örneklerle inceledik. MySQL&#39;deki temel veri tiplerini (INT, VARCHAR, TEXT, DATE, DATETIME, BOOLEAN, ENUM, DECIMAL) ve doğru seçim kriterlerini kavradık.</p>
+<p>Blog projemiz açısından dört tabloluk (kullanicilar, kategoriler, yazilar, yorumlar) veri tabanı yapısını kavramsal olarak tasarladık. Tablolar arasındaki 1:N ilişkilerini belirledik.</p>
+<p><strong>Bir sonraki hafta:</strong> Varlık-Bağıntı (ER) diyagramı konusuna geçeceğiz. Blog veri tabanımızı görsel olarak modelleyeceğiz.</p>
+<hr>
+<h3>Ek Kaynaklar</h3>
+<ul>
+<li>MySQL Veri Tipleri: <a href="https://dev.mysql.com/doc/refman/8.0/en/data-types.html">https://dev.mysql.com/doc/refman/8.0/en/data-types.html</a></li>
+<li>SQL Veri Tipleri Karşılaştırma: <a href="https://www.w3schools.com/sql/sql_datatypes.asp">https://www.w3schools.com/sql/sql_datatypes.asp</a></li>
+<li>DB Designer (çevrimiçi tasarım aracı): <a href="https://www.dbdesigner.net">https://www.dbdesigner.net</a></li>
+</ul>
+<hr>
+<h3>Kaynakça</h3>
+<p>Elmasri, R. ve Navathe, S. B. (2015). <em>Fundamentals of database systems</em> (7. baskı). Pearson.</p>
+<p>Ramakrishnan, R. ve Gehrke, J. (2003). <em>Database management systems</em> (3. baskı). McGraw-Hill.</p>
+<p>W3Schools. (t.y.-a). SQL data types. <a href="https://www.w3schools.com/sql/sql_datatypes.asp">https://www.w3schools.com/sql/sql_datatypes.asp</a></p>
+<hr>
+<h3>Çalışma Soruları</h3>
+<p><strong>S1 (Çoktan Seçmeli):</strong> Bir tablodaki her satırı benzersiz olarak tanımlayan sütuna ne ad verilir?</p>
+<div class="choice-list"><div class="choice-item">a) Foreign Key</div><div class="choice-item">b) Unique Key</div><div class="choice-item">c) Primary Key</div><div class="choice-item">d) Index Key</div><div class="choice-item">e) Candidate Key</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> c</p></div></div>
+<hr>
+<p><strong>S2 (Boşluk Doldurma):</strong> Bir tablodaki sütunun başka bir tablonun primary key&#39;ine referans vermesine ______ denir.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Foreign Key (Yabancı Anahtar)</p></div></div>
+<hr>
+<p><strong>S3 (Doğru/Yanlış):</strong> VARCHAR(100) veri tipinde saklanan bir metin her zaman tam 100 karakter yer kaplar.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Yanlış. VARCHAR değişken uzunluklu bir tiptir; yalnızca girilen metnin uzunluğu kadar yer kaplar (artı 1-2 byte uzunluk bilgisi). Sabit uzunluk CHAR tipine aittir.</p></div></div>
+<hr>
+<p><strong>S4 (Eşleştirme):</strong> Aşağıdaki veri tiplerini uygun kullanım alanlarıyla eşleştirin.</p>
+<table>
+<thead>
+<tr>
+<th>Veri Tipi</th>
+<th>Kullanım</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>INT</td>
+<td>?</td>
+</tr>
+<tr>
+<td>VARCHAR(100)</td>
+<td>?</td>
+</tr>
+<tr>
+<td>TEXT</td>
+<td>?</td>
+</tr>
+<tr>
+<td>DATE</td>
+<td>?</td>
+</tr>
+</tbody></table>
+<p>Seçenekler: Blog yazı içeriği, Kullanıcı ID&#39;si, E-posta adresi, Yayın tarihi</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> INT → Kullanıcı ID&#39;si, VARCHAR(100) → E-posta adresi, TEXT → Blog yazı içeriği, DATE → Yayın tarihi</p></div></div>
+<hr>
+<p><strong>S5 (Kısa Cevap):</strong> Blog veri tabanında <code>yazilar</code> tablosundaki <code>kategori_id</code> sütunu neden Foreign Key olarak tanımlanır?</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> <code>kategori_id</code> sütunu, <code>kategoriler</code> tablosundaki <code>id</code> sütununa referans verir. Bu ilişki, her yazının geçerli bir kategoriye ait olmasını garanti eder (referans bütünlüğü). Var olmayan bir kategori ID&#39;si yazılmaya çalışıldığında VTYS hata verir.</p></div></div>
+</article>
+    <div class="week-nav"><a href="W01.html" class="week-nav-link">&larr; W01: Veri tabanına giriş, dosya sistemi vs VTYS</a><a href="W03.html" class="week-nav-link">W03: Varlık-Bağıntı (ER) diyagramı &rarr;</a></div>
+</main>
+
+<script>
+// Theme
+function toggleTheme(){var d=document.documentElement.classList.toggle('dark');document.documentElement.classList.toggle('light',!d);localStorage.setItem('ocw-theme',d?'dark':'light');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)}
+(function(){var d=document.documentElement.classList.contains('dark');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)})();
+
+// Zoom — CSS zoom property, 80%-200%, step 20%
+var _z=parseInt(localStorage.getItem('ocw-zoom')||'100',10);
+function applyZoom(){var m=document.getElementById('content-area');if(!m)return;m.style.zoom=(_z/100);var l=document.getElementById('zoom-level');if(l)l.textContent=_z+'%'}
+function zoomIn(){_z=Math.min(200,_z+20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomOut(){_z=Math.max(80,_z-20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomReset(){_z=100;localStorage.setItem('ocw-zoom','100');applyZoom()}
+applyZoom();
+
+// Copy code
+function copyCode(btn){try{var c=btn.closest('.code-block').querySelector('code');navigator.clipboard.writeText(c.textContent).then(function(){btn.textContent='Kopyalandi';setTimeout(function(){btn.innerHTML='<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala'},1200)})}catch(e){}}
+
+// Sidebar toggle
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebar-overlay').classList.toggle('hidden')}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.add('hidden')}
+
+// Search
+var _si=null;
+function loadSearchIndex(cb){
+    if(_si)return cb(_si);
+    var depth=document.querySelector('meta[name="depth"]');
+    var prefix=(depth&&depth.content==='1')?'../':'';
+    var s=document.createElement('script');
+    s.src=prefix+'search-index.js';
+    s.onload=function(){_si=window.SEARCH_INDEX;cb(_si)};
+    document.head.appendChild(s);
+}
+function doSearch(q){
+    var box=document.getElementById('search-results');
+    if(!q||q.length<2){box.classList.add('hidden');return}
+    loadSearchIndex(function(idx){
+        var terms=q.toLowerCase().split(/\s+/);
+        var hits=idx.filter(function(item){
+            var hay=(item.code+' '+item.week+' '+item.title+' '+item.text).toLowerCase();
+            return terms.every(function(t){return hay.indexOf(t)!==-1});
+        }).slice(0,12);
+        if(!hits.length){box.innerHTML='<div class="search-empty">Sonuç bulunamadı</div>';box.classList.remove('hidden');return}
+        box.innerHTML=hits.map(function(h){
+            return '<a href="'+h.url+'" class="search-hit" onclick="closeSearch()"><span class="search-hit-badge">'+h.code+' W'+h.week+'</span><span class="search-hit-title">'+h.title+'</span><span class="search-hit-text">'+h.text.substring(0,100)+'...</span></a>'
+        }).join('');
+        box.classList.remove('hidden');
+    });
+}
+function closeSearch(){document.getElementById('search-results').classList.add('hidden');document.getElementById('search-input').value=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSearch();if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();document.getElementById('search-input').focus()}});
+</script>
+</body>
+</html>

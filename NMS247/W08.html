@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="tr" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="depth" content="1">
+<title>NMS247 W08 — Nallıhan MYO OCW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>(function(){var t=localStorage.getItem('ocw-theme');if(t==='dark')document.documentElement.classList.replace('light','dark')})()</script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased">
+
+<header class="header print:hidden">
+    <button type="button" class="hamburger lg:hidden" onclick="toggleSidebar()" aria-label="Menü aç/kapat"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="../index.html" class="header-brand"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Nallıhan MYO <small>OCW</small></span></a>
+
+    <div class="search-wrap">
+        <div class="search-box">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Ders notlarında ara... (Ctrl+K)" autocomplete="off" oninput="doSearch(this.value)">
+        </div>
+        <div id="search-results" class="search-results hidden"></div>
+    </div>
+
+    <div class="header-tools">
+        <button type="button" onclick="toggleTheme()" aria-label="Tema değiştir">
+            <span id="icon-sun" class="hidden"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span><span id="icon-moon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></span>
+        </button>
+        <div class="zoom-group">
+            <button type="button" onclick="zoomOut()" aria-label="Küçült" class="font-mono font-bold">&minus;</button>
+            <span id="zoom-level" class="zoom-label" onclick="zoomReset()" title="Sıfırla">100%</span>
+            <button type="button" onclick="zoomIn()" aria-label="Büyüt" class="font-mono font-bold">+</button>
+        </div>
+        <button type="button" onclick="window.print()" aria-label="Yazdır"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
+    </div>
+</header>
+
+<div id="sidebar-overlay" class="sidebar-overlay hidden" onclick="closeSidebar()"></div>
+<aside class="sidebar print:hidden" id="sidebar" role="navigation" aria-label="Ders navigasyonu">
+    <div class="sidebar-inner">
+        <a href="../index.html" class="sidebar-home"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Tüm Dersler</span></a><div class="sidebar-semester">1. Dönem</div><a href="../NBP119/index.html" class="sidebar-course">NBP119 <span class="sidebar-cname">Web Tasarım Temelleri</span></a><div class="sidebar-semester">2. Dönem</div><a href="../NBP124/index.html" class="sidebar-course">NBP124 <span class="sidebar-cname">Veri Tabanı Yönetim Sistemleri</span></a><a href="../NBP134/index.html" class="sidebar-course">NBP134 <span class="sidebar-cname">Web Arayüz Tasarımı ve Programlama</span></a><div class="sidebar-semester">3. Dönem</div><a href="../NMS239/index.html" class="sidebar-course">NMS239 <span class="sidebar-cname">Veri Tabanı Uygulamaları</span></a><a href="../NMS247/index.html" class="sidebar-course active">NMS247 <span class="sidebar-cname">İstemci Tabanlı Web Programlama</span></a><div class="sidebar-weeks"><a href="W01.html" class="sidebar-week " onclick="closeSidebar()">W01 <span>JS tekrar: veri tipleri, operatörler, koşullar, döngüler</span></a><a href="W02.html" class="sidebar-week " onclick="closeSidebar()">W02 <span>Fonksiyonlar, scope, arrow functions, diziler</span></a><a href="W03.html" class="sidebar-week " onclick="closeSidebar()">W03 <span>DOM manipülasyonu: createElement, classList</span></a><a href="W04.html" class="sidebar-week " onclick="closeSidebar()">W04 <span>Olay yönetimi: event object, bubbling, delegation</span></a><a href="W05.html" class="sidebar-week " onclick="closeSidebar()">W05 <span>Form doğrulama: regex, gerçek zamanlı kontrol</span></a><a href="W06.html" class="sidebar-week " onclick="closeSidebar()">W06 <span>Fetch API: GET/POST, JSON parse/stringify</span></a><a href="W07.html" class="sidebar-week exam" onclick="closeSidebar()">W07 <span>ARA SINAV</span></a><a href="W08.html" class="sidebar-week active" onclick="closeSidebar()">W08 <span>localStorage, sessionStorage, JSON</span></a><a href="W09.html" class="sidebar-week " onclick="closeSidebar()">W09 <span>Dinamik arayüz: tab panel, modal, accordion</span></a><a href="W10.html" class="sidebar-week " onclick="closeSidebar()">W10 <span>API projesi: harici API'den veri çekme, arama</span></a><a href="W11.html" class="sidebar-week " onclick="closeSidebar()">W11 <span>API projesi: sayfalama, detay, favoriler</span></a><a href="W12.html" class="sidebar-week " onclick="closeSidebar()">W12 <span>ES6+: template literals, destructuring, map/filter/reduce</span></a><a href="W13.html" class="sidebar-week " onclick="closeSidebar()">W13 <span>Final projesi: API entegrasyonlu blog kodlama</span></a><a href="W14.html" class="sidebar-week " onclick="closeSidebar()">W14 <span>Final projesi: tamamlama, code review, sunum</span></a></div><a href="../NMS269/index.html" class="sidebar-course">NMS269 <span class="sidebar-cname">Sunucu Tarafı Web Programlama</span></a></div></aside>
+
+<main class="main-content" id="content-area">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Ana Sayfa</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <a href="index.html">NMS247</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <span>W08</span></nav>
+    <article class="article-content"><h1>NMS247 — İstemci Tabanlı Web Programlama</h1>
+<h2>W08: localStorage, sessionStorage, JSON ile Veri Saklama</h2>
+<h3>Giriş</h3>
+<p>Ara sınavı geride bıraktık. Bu hafta istemci tarafında veri saklamayı öğreniyoruz: localStorage ve sessionStorage. Bu API&#39;ler sayesinde kullanıcı tercihleri, favori yazılar ve tema seçimi gibi verileri tarayıcıda kalıcı olarak saklayabileceğiz. Blog projemize &quot;favori yazılar&quot; özelliğini ekleyeceğiz.</p>
+<p><strong>Kazanılacak kavramlar:</strong> Web Storage API, localStorage, sessionStorage, setItem, getItem, removeItem, clear, JSON ile nesne saklama, storage event, veri boyutu limiti (5MB).</p>
+<p><strong>Ünitenin ilerleyişi:</strong> Önce localStorage kullanımını öğrenecek, sessionStorage ile farkını kavrayacak, JSON ile nesne saklama tekniğini uygulayacak ve blog&#39;a favori yazılar özelliği ekleyeceğiz.</p>
+<hr>
+<h3>D1: localStorage.setItem/getItem/removeItem Kullanır</h3>
+<h4>Giriş</h4>
+<p>HTTP protokolü durumsuz (stateless) olduğundan tarayıcı sayfayı kapattığında tüm veri kaybolur. localStorage bu sorunu çözer — anahtar-değer çiftlerini tarayıcıda kalıcı olarak saklar. Süre sınırı yoktur; kullanıcı silene veya kod silene kadar kalır.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong>localStorage metotları</strong> (MDN, 2025a):</p>
+<table>
+<thead>
+<tr>
+<th>Metot</th>
+<th>İşlev</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>setItem(key, value)</code></td>
+<td>Veri saklar</td>
+</tr>
+<tr>
+<td><code>getItem(key)</code></td>
+<td>Veri okur (yoksa null)</td>
+</tr>
+<tr>
+<td><code>removeItem(key)</code></td>
+<td>Belirli anahtarı siler</td>
+</tr>
+<tr>
+<td><code>clear()</code></td>
+<td>Tüm verileri siler</td>
+</tr>
+<tr>
+<td><code>key(index)</code></td>
+<td>İndekse göre anahtar döner</td>
+</tr>
+<tr>
+<td><code>length</code></td>
+<td>Kayıt sayısı</td>
+</tr>
+</tbody></table>
+<p><strong>Önemli:</strong> localStorage yalnızca string saklar! Nesne/dizi saklamak için <code>JSON.stringify()</code>, okumak için <code>JSON.parse()</code> kullanılır.</p>
+<h4>Örnek Kod</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript"><span class="hljs-comment">// ═══ Temel kullanım ═══</span>
+<span class="hljs-variable language_">localStorage</span>.<span class="hljs-title function_">setItem</span>(<span class="hljs-string">&quot;tema&quot;</span>, <span class="hljs-string">&quot;karanlik&quot;</span>);
+<span class="hljs-variable language_">localStorage</span>.<span class="hljs-title function_">setItem</span>(<span class="hljs-string">&quot;fontSize&quot;</span>, <span class="hljs-string">&quot;16&quot;</span>);
+
+<span class="hljs-keyword">const</span> tema = <span class="hljs-variable language_">localStorage</span>.<span class="hljs-title function_">getItem</span>(<span class="hljs-string">&quot;tema&quot;</span>);
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(tema); <span class="hljs-comment">// &quot;karanlik&quot;</span>
+
+<span class="hljs-variable language_">localStorage</span>.<span class="hljs-title function_">removeItem</span>(<span class="hljs-string">&quot;fontSize&quot;</span>);
+
+<span class="hljs-comment">// ═══ Tema kaydetme ve yükleme ═══</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">temayiKaydet</span>(<span class="hljs-params">tema</span>) {
+    <span class="hljs-variable language_">localStorage</span>.<span class="hljs-title function_">setItem</span>(<span class="hljs-string">&quot;blog-tema&quot;</span>, tema);
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">temayiYukle</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-keyword">const</span> tema = <span class="hljs-variable language_">localStorage</span>.<span class="hljs-title function_">getItem</span>(<span class="hljs-string">&quot;blog-tema&quot;</span>);
+    <span class="hljs-keyword">if</span> (tema === <span class="hljs-string">&quot;karanlik&quot;</span>) {
+        <span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-property">classList</span>.<span class="hljs-title function_">add</span>(<span class="hljs-string">&quot;karanlik&quot;</span>);
+    }
+}
+
+<span class="hljs-variable language_">document</span>.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;DOMContentLoaded&quot;</span>, temayiYukle);</code></pre></div><hr>
+<h3>D2: sessionStorage ile localStorage Arasındaki Farkı Açıklar</h3>
+<h4>Giriş</h4>
+<p>sessionStorage, localStorage ile aynı API&#39;yi kullanır ancak yaşam süresi farklıdır.</p>
+<h4>Konu Anlatımı</h4>
+<table>
+<thead>
+<tr>
+<th>Özellik</th>
+<th>localStorage</th>
+<th>sessionStorage</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Yaşam süresi</td>
+<td>Kalıcı (kullanıcı silene kadar)</td>
+<td>Sekme/pencere kapanınca silinir</td>
+</tr>
+<tr>
+<td>Kapsam</td>
+<td>Aynı origin (domain+port+protocol)</td>
+<td>Aynı sekme</td>
+</tr>
+<tr>
+<td>Boyut</td>
+<td>~5MB</td>
+<td>~5MB</td>
+</tr>
+<tr>
+<td>Sekmeler arası</td>
+<td>Paylaşılır</td>
+<td>Paylaşılmaz</td>
+</tr>
+</tbody></table>
+<p><strong>Kullanım senaryoları:</strong></p>
+<ul>
+<li><code>localStorage</code>: Tema tercihi, favori yazılar, kullanıcı ayarları.</li>
+<li><code>sessionStorage</code>: Geçici form verileri, tek oturumluk tercihler, alışveriş sepeti.</li>
+</ul>
+<h4>Örnek Kod</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript"><span class="hljs-comment">// ═══ sessionStorage — geçici veri ═══</span>
+<span class="hljs-variable language_">sessionStorage</span>.<span class="hljs-title function_">setItem</span>(<span class="hljs-string">&quot;sonAranan&quot;</span>, <span class="hljs-string">&quot;javascript&quot;</span>);
+<span class="hljs-keyword">const</span> sonAranan = <span class="hljs-variable language_">sessionStorage</span>.<span class="hljs-title function_">getItem</span>(<span class="hljs-string">&quot;sonAranan&quot;</span>);
+
+<span class="hljs-comment">// Sekme kapanınca silinir, yeni sekmede erişilemez</span>
+
+<span class="hljs-comment">// ═══ localStorage — kalıcı veri ═══</span>
+<span class="hljs-variable language_">localStorage</span>.<span class="hljs-title function_">setItem</span>(<span class="hljs-string">&quot;tercihDil&quot;</span>, <span class="hljs-string">&quot;tr&quot;</span>);
+<span class="hljs-comment">// Tarayıcı kapatılıp açılsa bile kalır</span></code></pre></div><hr>
+<h3>D3: JSON ile Nesne Saklama/Okuma Yapar</h3>
+<h4>Giriş</h4>
+<p>localStorage yalnızca string saklar. Dizi veya nesne saklamak için JSON dönüşümü şarttır.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong>Saklama:</strong> <code>JSON.stringify(nesne)</code> → <code>setItem()</code>
+<strong>Okuma:</strong> <code>getItem()</code> → <code>JSON.parse(string)</code></p>
+<p>Hata yönetimi önemlidir — bozuk JSON <code>parse</code> hatası fırlatır.</p>
+<h4>Örnek Kod</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript"><span class="hljs-comment">// ═══ Nesne saklama ═══</span>
+<span class="hljs-keyword">const</span> ayarlar = { <span class="hljs-attr">tema</span>: <span class="hljs-string">&quot;karanlik&quot;</span>, <span class="hljs-attr">fontSize</span>: <span class="hljs-number">16</span>, <span class="hljs-attr">bildirimler</span>: <span class="hljs-literal">true</span> };
+<span class="hljs-variable language_">localStorage</span>.<span class="hljs-title function_">setItem</span>(<span class="hljs-string">&quot;blog-ayarlar&quot;</span>, <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(ayarlar));
+
+<span class="hljs-comment">// ═══ Nesne okuma ═══</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">ayarlariOku</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-keyword">try</span> {
+        <span class="hljs-keyword">const</span> json = <span class="hljs-variable language_">localStorage</span>.<span class="hljs-title function_">getItem</span>(<span class="hljs-string">&quot;blog-ayarlar&quot;</span>);
+        <span class="hljs-keyword">return</span> json ? <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">parse</span>(json) : { <span class="hljs-attr">tema</span>: <span class="hljs-string">&quot;aydinlik&quot;</span>, <span class="hljs-attr">fontSize</span>: <span class="hljs-number">14</span>, <span class="hljs-attr">bildirimler</span>: <span class="hljs-literal">true</span> };
+    } <span class="hljs-keyword">catch</span> (e) {
+        <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">warn</span>(<span class="hljs-string">&quot;Ayarlar okunamadı:&quot;</span>, e.<span class="hljs-property">message</span>);
+        <span class="hljs-keyword">return</span> { <span class="hljs-attr">tema</span>: <span class="hljs-string">&quot;aydinlik&quot;</span>, <span class="hljs-attr">fontSize</span>: <span class="hljs-number">14</span>, <span class="hljs-attr">bildirimler</span>: <span class="hljs-literal">true</span> };
+    }
+}
+
+<span class="hljs-comment">// ═══ Dizi saklama — Favori ID&#x27;leri ═══</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">favorileriOku</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-keyword">try</span> {
+        <span class="hljs-keyword">return</span> <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">parse</span>(<span class="hljs-variable language_">localStorage</span>.<span class="hljs-title function_">getItem</span>(<span class="hljs-string">&quot;favoriler&quot;</span>)) || [];
+    } <span class="hljs-keyword">catch</span> { <span class="hljs-keyword">return</span> []; }
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">favorileriKaydet</span>(<span class="hljs-params">favoriler</span>) {
+    <span class="hljs-variable language_">localStorage</span>.<span class="hljs-title function_">setItem</span>(<span class="hljs-string">&quot;favoriler&quot;</span>, <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(favoriler));
+}
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">favoriToggle</span>(<span class="hljs-params">yaziId</span>) {
+    <span class="hljs-keyword">const</span> fav = <span class="hljs-title function_">favorileriOku</span>();
+    <span class="hljs-keyword">const</span> index = fav.<span class="hljs-title function_">indexOf</span>(yaziId);
+    <span class="hljs-keyword">if</span> (index === -<span class="hljs-number">1</span>) {
+        fav.<span class="hljs-title function_">push</span>(yaziId);
+    } <span class="hljs-keyword">else</span> {
+        fav.<span class="hljs-title function_">splice</span>(index, <span class="hljs-number">1</span>);
+    }
+    <span class="hljs-title function_">favorileriKaydet</span>(fav);
+    <span class="hljs-keyword">return</span> fav.<span class="hljs-title function_">includes</span>(yaziId);
+}</code></pre></div><hr>
+<h3>D4: Blog&#39;da &#39;Favori Yazılar&#39; Özelliğini localStorage ile Ekler</h3>
+<h4>Giriş</h4>
+<p>Blog yazı kartlarına favori butonu ekliyoruz. Kullanıcı bir yazıyı favorilediğinde ID&#39;si localStorage&#39;a kaydedilir. Sayfa yenilendiğinde favoriler korunur.</p>
+<h4>Konu Anlatımı</h4>
+<p>Favori sistemi akışı: kart render → favori buton ekle → tıklamada toggle → localStorage güncelle → UI güncelle.</p>
+<h4>Örnek Kod</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript"><span class="hljs-comment">// js/storage.js — Favori sistemi</span>
+<span class="hljs-meta">&quot;use strict&quot;</span>;
+
+<span class="hljs-keyword">const</span> <span class="hljs-title class_">FavoriYonetici</span> = {
+    <span class="hljs-attr">ANAHTAR</span>: <span class="hljs-string">&quot;blog-favoriler&quot;</span>,
+
+    <span class="hljs-title function_">getir</span>(<span class="hljs-params"></span>) {
+        <span class="hljs-keyword">try</span> {
+            <span class="hljs-keyword">return</span> <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">parse</span>(<span class="hljs-variable language_">localStorage</span>.<span class="hljs-title function_">getItem</span>(<span class="hljs-variable language_">this</span>.<span class="hljs-property">ANAHTAR</span>)) || [];
+        } <span class="hljs-keyword">catch</span> { <span class="hljs-keyword">return</span> []; }
+    },
+
+    <span class="hljs-title function_">kaydet</span>(<span class="hljs-params">favoriler</span>) {
+        <span class="hljs-variable language_">localStorage</span>.<span class="hljs-title function_">setItem</span>(<span class="hljs-variable language_">this</span>.<span class="hljs-property">ANAHTAR</span>, <span class="hljs-title class_">JSON</span>.<span class="hljs-title function_">stringify</span>(favoriler));
+    },
+
+    <span class="hljs-title function_">toggle</span>(<span class="hljs-params">yaziId</span>) {
+        <span class="hljs-keyword">const</span> fav = <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">getir</span>();
+        <span class="hljs-keyword">const</span> idx = fav.<span class="hljs-title function_">indexOf</span>(yaziId);
+        <span class="hljs-keyword">if</span> (idx === -<span class="hljs-number">1</span>) fav.<span class="hljs-title function_">push</span>(yaziId);
+        <span class="hljs-keyword">else</span> fav.<span class="hljs-title function_">splice</span>(idx, <span class="hljs-number">1</span>);
+        <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">kaydet</span>(fav);
+        <span class="hljs-keyword">return</span> idx === -<span class="hljs-number">1</span>; <span class="hljs-comment">// true=eklendi, false=çıkarıldı</span>
+    },
+
+    <span class="hljs-title function_">mi</span>(<span class="hljs-params">yaziId</span>) {
+        <span class="hljs-keyword">return</span> <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">getir</span>().<span class="hljs-title function_">includes</span>(yaziId);
+    }
+};
+
+<span class="hljs-comment">// Yazı kartına favori butonu ekle (yaziKartiOlustur&#x27;u güncelle)</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">yaziKartiOlusturV2</span>(<span class="hljs-params">yazi</span>) {
+    <span class="hljs-keyword">const</span> article = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&quot;article&quot;</span>);
+    article.<span class="hljs-property">classList</span>.<span class="hljs-title function_">add</span>(<span class="hljs-string">&quot;yazi-karti&quot;</span>);
+    article.<span class="hljs-property">dataset</span>.<span class="hljs-property">id</span> = yazi.<span class="hljs-property">id</span>;
+
+    <span class="hljs-keyword">const</span> h3 = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&quot;h3&quot;</span>);
+    h3.<span class="hljs-property">textContent</span> = yazi.<span class="hljs-property">baslik</span>;
+
+    <span class="hljs-keyword">const</span> meta = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&quot;p&quot;</span>);
+    meta.<span class="hljs-property">classList</span>.<span class="hljs-title function_">add</span>(<span class="hljs-string">&quot;meta&quot;</span>);
+    meta.<span class="hljs-property">textContent</span> = <span class="hljs-string">`<span class="hljs-subst">${yazi.yazar}</span> — <span class="hljs-subst">${yazi.tarih}</span>`</span>;
+
+    <span class="hljs-keyword">const</span> ozet = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&quot;p&quot;</span>);
+    ozet.<span class="hljs-property">textContent</span> = yazi.<span class="hljs-property">ozet</span>;
+
+    <span class="hljs-keyword">const</span> favBtn = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&quot;button&quot;</span>);
+    favBtn.<span class="hljs-property">classList</span>.<span class="hljs-title function_">add</span>(<span class="hljs-string">&quot;favori-btn&quot;</span>);
+    favBtn.<span class="hljs-property">textContent</span> = <span class="hljs-title class_">FavoriYonetici</span>.<span class="hljs-title function_">mi</span>(yazi.<span class="hljs-property">id</span>) ? <span class="hljs-string">&quot;★ Favorilerden Çıkar&quot;</span> : <span class="hljs-string">&quot;☆ Favorilere Ekle&quot;</span>;
+    <span class="hljs-keyword">if</span> (<span class="hljs-title class_">FavoriYonetici</span>.<span class="hljs-title function_">mi</span>(yazi.<span class="hljs-property">id</span>)) favBtn.<span class="hljs-property">classList</span>.<span class="hljs-title function_">add</span>(<span class="hljs-string">&quot;favorili&quot;</span>);
+
+    article.<span class="hljs-title function_">append</span>(h3, meta, ozet, favBtn);
+    <span class="hljs-keyword">return</span> article;
+}
+
+<span class="hljs-comment">// Event delegation ile favori buton tıklaması</span>
+<span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&quot;yazi-listesi&quot;</span>)?.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;click&quot;</span>, <span class="hljs-function">(<span class="hljs-params">e</span>) =&gt;</span> {
+    <span class="hljs-keyword">if</span> (e.<span class="hljs-property">target</span>.<span class="hljs-property">classList</span>.<span class="hljs-title function_">contains</span>(<span class="hljs-string">&quot;favori-btn&quot;</span>)) {
+        <span class="hljs-keyword">const</span> kart = e.<span class="hljs-property">target</span>.<span class="hljs-title function_">closest</span>(<span class="hljs-string">&quot;.yazi-karti&quot;</span>);
+        <span class="hljs-keyword">const</span> yaziId = <span class="hljs-built_in">parseInt</span>(kart.<span class="hljs-property">dataset</span>.<span class="hljs-property">id</span>);
+        <span class="hljs-keyword">const</span> eklendi = <span class="hljs-title class_">FavoriYonetici</span>.<span class="hljs-title function_">toggle</span>(yaziId);
+
+        e.<span class="hljs-property">target</span>.<span class="hljs-property">textContent</span> = eklendi ? <span class="hljs-string">&quot;★ Favorilerden Çıkar&quot;</span> : <span class="hljs-string">&quot;☆ Favorilere Ekle&quot;</span>;
+        e.<span class="hljs-property">target</span>.<span class="hljs-property">classList</span>.<span class="hljs-title function_">toggle</span>(<span class="hljs-string">&quot;favorili&quot;</span>, eklendi);
+        <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`Yazı <span class="hljs-subst">${yaziId}</span>: <span class="hljs-subst">${eklendi ? <span class="hljs-string">&quot;favorilendi&quot;</span> : <span class="hljs-string">&quot;favoriden çıkarıldı&quot;</span>}</span>`</span>);
+    }
+});</code></pre></div><hr>
+<h3>Özet</h3>
+<p>Bu hafta Web Storage API&#39;yi öğrendik. localStorage ile kalıcı veri saklama, sessionStorage ile geçici veri saklama, JSON ile nesne/dizi dönüşümü ve hata yönetimini kavradık. Blog&#39;a favori yazılar özelliğini ekledik — kullanıcı tercihlerinin sayfa yenilemelerinde bile korunmasını sağladık.</p>
+<p><strong>Bir sonraki hafta:</strong> Dinamik arayüz bileşenleri — tab panel, modal ve accordion oluşturacağız.</p>
+<hr>
+<h3>Ek Kaynaklar</h3>
+<ul>
+<li>MDN Web Storage API: <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API">https://developer.mozilla.org/en-US/docs/Web/API/Web_Storage_API</a></li>
+<li>JavaScript.info localStorage: <a href="https://javascript.info/localstorage">https://javascript.info/localstorage</a></li>
+</ul>
+<hr>
+<h3>Kaynakça</h3>
+<p>MDN. (2025a). Window.localStorage. <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage">https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage</a></p>
+<hr>
+<h3>Çalışma Soruları</h3>
+<p><strong>S1 (Çoktan Seçmeli):</strong> localStorage ve sessionStorage arasındaki temel fark nedir?</p>
+<div class="choice-list"><div class="choice-item">a) localStorage daha fazla veri saklar</div><div class="choice-item">b) sessionStorage yalnızca JSON saklar</div><div class="choice-item">c) localStorage kalıcıdır, sessionStorage sekme kapanınca silinir</div><div class="choice-item">d) sessionStorage daha güvenlidir</div><div class="choice-item">e) localStorage yalnızca HTTPS&#39;de çalışır</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> c — localStorage kalıcıdır ve kullanıcı silene kadar kalır. sessionStorage sekme veya pencere kapandığında otomatik silinir.</p></div></div>
+<hr>
+<p><strong>S2 (Doğru/Yanlış):</strong> localStorage&#39;a doğrudan JavaScript nesnesi kaydedilebilir.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Yanlış. localStorage yalnızca string saklar. Nesne kaydetmek için <code>JSON.stringify()</code>, okumak için <code>JSON.parse()</code> kullanılmalıdır. Doğrudan nesne atanırsa <code>&quot;[object Object]&quot;</code> string&#39;i kaydedilir.</p></div></div>
+<hr>
+<p><strong>S3 (Boşluk Doldurma):</strong> localStorage&#39;dan veri okumak için ______ metodu, silmek için ______ metodu kullanılır.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> getItem(), removeItem()</p></div></div>
+</article>
+    <div class="week-nav"><a href="W07.html" class="week-nav-link">&larr; W07: ARA SINAV</a><a href="W09.html" class="week-nav-link">W09: Dinamik arayüz: tab panel, modal, accordion &rarr;</a></div>
+</main>
+
+<script>
+// Theme
+function toggleTheme(){var d=document.documentElement.classList.toggle('dark');document.documentElement.classList.toggle('light',!d);localStorage.setItem('ocw-theme',d?'dark':'light');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)}
+(function(){var d=document.documentElement.classList.contains('dark');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)})();
+
+// Zoom — CSS zoom property, 80%-200%, step 20%
+var _z=parseInt(localStorage.getItem('ocw-zoom')||'100',10);
+function applyZoom(){var m=document.getElementById('content-area');if(!m)return;m.style.zoom=(_z/100);var l=document.getElementById('zoom-level');if(l)l.textContent=_z+'%'}
+function zoomIn(){_z=Math.min(200,_z+20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomOut(){_z=Math.max(80,_z-20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomReset(){_z=100;localStorage.setItem('ocw-zoom','100');applyZoom()}
+applyZoom();
+
+// Copy code
+function copyCode(btn){try{var c=btn.closest('.code-block').querySelector('code');navigator.clipboard.writeText(c.textContent).then(function(){btn.textContent='Kopyalandi';setTimeout(function(){btn.innerHTML='<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala'},1200)})}catch(e){}}
+
+// Sidebar toggle
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebar-overlay').classList.toggle('hidden')}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.add('hidden')}
+
+// Search
+var _si=null;
+function loadSearchIndex(cb){
+    if(_si)return cb(_si);
+    var depth=document.querySelector('meta[name="depth"]');
+    var prefix=(depth&&depth.content==='1')?'../':'';
+    var s=document.createElement('script');
+    s.src=prefix+'search-index.js';
+    s.onload=function(){_si=window.SEARCH_INDEX;cb(_si)};
+    document.head.appendChild(s);
+}
+function doSearch(q){
+    var box=document.getElementById('search-results');
+    if(!q||q.length<2){box.classList.add('hidden');return}
+    loadSearchIndex(function(idx){
+        var terms=q.toLowerCase().split(/\s+/);
+        var hits=idx.filter(function(item){
+            var hay=(item.code+' '+item.week+' '+item.title+' '+item.text).toLowerCase();
+            return terms.every(function(t){return hay.indexOf(t)!==-1});
+        }).slice(0,12);
+        if(!hits.length){box.innerHTML='<div class="search-empty">Sonuç bulunamadı</div>';box.classList.remove('hidden');return}
+        box.innerHTML=hits.map(function(h){
+            return '<a href="'+h.url+'" class="search-hit" onclick="closeSearch()"><span class="search-hit-badge">'+h.code+' W'+h.week+'</span><span class="search-hit-title">'+h.title+'</span><span class="search-hit-text">'+h.text.substring(0,100)+'...</span></a>'
+        }).join('');
+        box.classList.remove('hidden');
+    });
+}
+function closeSearch(){document.getElementById('search-results').classList.add('hidden');document.getElementById('search-input').value=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSearch();if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();document.getElementById('search-input').focus()}});
+</script>
+</body>
+</html>

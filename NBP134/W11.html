@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="tr" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="depth" content="1">
+<title>NBP134 W11 — Nallıhan MYO OCW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>(function(){var t=localStorage.getItem('ocw-theme');if(t==='dark')document.documentElement.classList.replace('light','dark')})()</script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased">
+
+<header class="header print:hidden">
+    <button type="button" class="hamburger lg:hidden" onclick="toggleSidebar()" aria-label="Menü aç/kapat"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="../index.html" class="header-brand"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Nallıhan MYO <small>OCW</small></span></a>
+
+    <div class="search-wrap">
+        <div class="search-box">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Ders notlarında ara... (Ctrl+K)" autocomplete="off" oninput="doSearch(this.value)">
+        </div>
+        <div id="search-results" class="search-results hidden"></div>
+    </div>
+
+    <div class="header-tools">
+        <button type="button" onclick="toggleTheme()" aria-label="Tema değiştir">
+            <span id="icon-sun" class="hidden"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span><span id="icon-moon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></span>
+        </button>
+        <div class="zoom-group">
+            <button type="button" onclick="zoomOut()" aria-label="Küçült" class="font-mono font-bold">&minus;</button>
+            <span id="zoom-level" class="zoom-label" onclick="zoomReset()" title="Sıfırla">100%</span>
+            <button type="button" onclick="zoomIn()" aria-label="Büyüt" class="font-mono font-bold">+</button>
+        </div>
+        <button type="button" onclick="window.print()" aria-label="Yazdır"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
+    </div>
+</header>
+
+<div id="sidebar-overlay" class="sidebar-overlay hidden" onclick="closeSidebar()"></div>
+<aside class="sidebar print:hidden" id="sidebar" role="navigation" aria-label="Ders navigasyonu">
+    <div class="sidebar-inner">
+        <a href="../index.html" class="sidebar-home"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Tüm Dersler</span></a><div class="sidebar-semester">1. Dönem</div><a href="../NBP119/index.html" class="sidebar-course">NBP119 <span class="sidebar-cname">Web Tasarım Temelleri</span></a><div class="sidebar-semester">2. Dönem</div><a href="../NBP124/index.html" class="sidebar-course">NBP124 <span class="sidebar-cname">Veri Tabanı Yönetim Sistemleri</span></a><a href="../NBP134/index.html" class="sidebar-course active">NBP134 <span class="sidebar-cname">Web Arayüz Tasarımı ve Programlama</span></a><div class="sidebar-weeks"><a href="W01.html" class="sidebar-week " onclick="closeSidebar()">W01 <span>Gelişmiş CSS seçiciler, CSS değişkenleri</span></a><a href="W02.html" class="sidebar-week " onclick="closeSidebar()">W02 <span>Flexbox: yön, hizalama, sarmalama</span></a><a href="W03.html" class="sidebar-week " onclick="closeSidebar()">W03 <span>CSS Grid: template, gap, area</span></a><a href="W04.html" class="sidebar-week " onclick="closeSidebar()">W04 <span>Responsive tasarım: media queries, mobile-first</span></a><a href="W05.html" class="sidebar-week " onclick="closeSidebar()">W05 <span>Geçişler, animasyonlar, transform</span></a><a href="W06.html" class="sidebar-week " onclick="closeSidebar()">W06 <span>Bileşen tasarımı: navbar, card, hero</span></a><a href="W07.html" class="sidebar-week exam" onclick="closeSidebar()">W07 <span>ARA SINAV</span></a><a href="W08.html" class="sidebar-week " onclick="closeSidebar()">W08 <span>JavaScript giriş: değişkenler, veri tipleri</span></a><a href="W09.html" class="sidebar-week " onclick="closeSidebar()">W09 <span>Koşullar, döngüler, fonksiyonlar</span></a><a href="W10.html" class="sidebar-week " onclick="closeSidebar()">W10 <span>DOM: querySelector, createElement, removeChild</span></a><a href="W11.html" class="sidebar-week active" onclick="closeSidebar()">W11 <span>Olay yönetimi: addEventListener, click, submit</span></a><a href="W12.html" class="sidebar-week " onclick="closeSidebar()">W12 <span>Form doğrulama, Bootstrap/Tailwind giriş</span></a><a href="W13.html" class="sidebar-week " onclick="closeSidebar()">W13 <span>Mini proje: responsive blog tasarım + kodlama</span></a><a href="W14.html" class="sidebar-week " onclick="closeSidebar()">W14 <span>Mini proje: tamamlama, test, sunum</span></a></div><div class="sidebar-semester">3. Dönem</div><a href="../NMS239/index.html" class="sidebar-course">NMS239 <span class="sidebar-cname">Veri Tabanı Uygulamaları</span></a><a href="../NMS247/index.html" class="sidebar-course">NMS247 <span class="sidebar-cname">İstemci Tabanlı Web Programlama</span></a><a href="../NMS269/index.html" class="sidebar-course">NMS269 <span class="sidebar-cname">Sunucu Tarafı Web Programlama</span></a></div></aside>
+
+<main class="main-content" id="content-area">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Ana Sayfa</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <a href="index.html">NBP134</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <span>W11</span></nav>
+    <article class="article-content"><h1>NBP134 — Web Arayüz Tasarımı ve Programlama</h1>
+<h2>W11: Olay Yönetimi — addEventListener, click, submit</h2>
+<h3>Giriş</h3>
+<p>Geçen hafta DOM erişimi ve manipülasyonu ile blog kartlarını dinamik oluşturduk. Ancak bu kartlara tıklamak, form göndermek, menüyü açıp kapatmak — yani kullanıcı etkileşimi — için olay yönetimi (event handling) gerekir. Bu hafta addEventListener ile olayları yakalayıp yanıtlamayı öğreniyoruz.</p>
+<p><strong>Kazanılacak kavramlar:</strong> addEventListener, removeEventListener, event object, event.target, event.type, event.preventDefault(), click event, submit event, input event, keydown event, anonim fonksiyon, isimli fonksiyon, olay dinleyici kaldırma.</p>
+<p><strong>Ünitenin ilerleyişi:</strong> Önce addEventListener ile olay dinleyici eklemeyi, ardından farklı olay türlerini, sonra preventDefault() ile varsayılan davranış engellemeyi ve blog iletişim formuna JS doğrulama eklemeyi öğreneceğiz.</p>
+<hr>
+<h3>D1: addEventListener ile Olay Dinleyici Ekler, Anonim ve İsimli Fonksiyon Kullanır</h3>
+<h4>Giriş</h4>
+<p>JavaScript&#39;te bir elemente olay dinleyici eklemek &quot;bu elemente tıklanırsa şu fonksiyonu çalıştır&quot; demektir. <code>addEventListener</code> modern ve esnek yöntemdir.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong>addEventListener söz dizimi</strong> (MDN, 2025a):</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript">element.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;olayTuru&quot;</span>, fonksiyon);</code></pre></div><p>İki parametre alır: olay türü (string) ve olay gerçekleştiğinde çalışacak fonksiyon (callback).</p>
+<p><strong>İsimli fonksiyon ile:</strong></p>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript"><span class="hljs-keyword">function</span> <span class="hljs-title function_">temaToggle</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;Tema değiştirildi!&quot;</span>);
+}
+<span class="hljs-keyword">const</span> buton = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&quot;#tema-btn&quot;</span>);
+buton.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;click&quot;</span>, temaToggle);</code></pre></div><p><strong>Anonim fonksiyon ile:</strong></p>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript">buton.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;click&quot;</span>, <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;Tıklandı!&quot;</span>);
+});</code></pre></div><p>İsimli fonksiyon avantajı: <code>removeEventListener</code> ile kaldırılabilir. Anonim fonksiyon kaldırılamaz çünkü referansı yoktur.</p>
+<p><strong>removeEventListener:</strong> Dinleyiciyi kaldırır:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript">buton.<span class="hljs-title function_">removeEventListener</span>(<span class="hljs-string">&quot;click&quot;</span>, temaToggle);</code></pre></div><p><strong>Event object:</strong> Olay dinleyici fonksiyonuna otomatik olarak bir event nesnesi geçirilir. Bu nesne olayın detaylarını içerir (W3Schools, t.y.-a):</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript">buton.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;click&quot;</span>, <span class="hljs-keyword">function</span>(<span class="hljs-params">event</span>) {
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(event.<span class="hljs-property">type</span>);    <span class="hljs-comment">// &quot;click&quot;</span>
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(event.<span class="hljs-property">target</span>);  <span class="hljs-comment">// tıklanan element</span>
+});</code></pre></div><p><strong>Birden fazla dinleyici:</strong> Aynı elemente birden fazla olay dinleyici eklenebilir, birbirini ezmez:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript">buton.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;click&quot;</span>, fonksiyon1);
+buton.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;click&quot;</span>, fonksiyon2); <span class="hljs-comment">// ikisi de çalışır</span></code></pre></div><h4>Örnek Kod</h4>
+<p>Blog&#39;da olay dinleyici örnekleri:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript"><span class="hljs-comment">// Tema butonu — isimli fonksiyon</span>
+<span class="hljs-keyword">const</span> temaBtn = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&quot;#tema-btn&quot;</span>);
+
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">temaToggle</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-keyword">const</span> html = <span class="hljs-variable language_">document</span>.<span class="hljs-property">documentElement</span>;
+    <span class="hljs-keyword">const</span> karanlikMi = html.<span class="hljs-title function_">getAttribute</span>(<span class="hljs-string">&quot;data-tema&quot;</span>) === <span class="hljs-string">&quot;karanlik&quot;</span>;
+
+    <span class="hljs-keyword">if</span> (karanlikMi) {
+        html.<span class="hljs-title function_">removeAttribute</span>(<span class="hljs-string">&quot;data-tema&quot;</span>);
+        temaBtn.<span class="hljs-property">textContent</span> = <span class="hljs-string">&quot;Karanlık Mod&quot;</span>;
+    } <span class="hljs-keyword">else</span> {
+        html.<span class="hljs-title function_">setAttribute</span>(<span class="hljs-string">&quot;data-tema&quot;</span>, <span class="hljs-string">&quot;karanlik&quot;</span>);
+        temaBtn.<span class="hljs-property">textContent</span> = <span class="hljs-string">&quot;Açık Mod&quot;</span>;
+    }
+}
+
+temaBtn.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;click&quot;</span>, temaToggle);
+
+<span class="hljs-comment">// Yazı kartlarına tıklama — anonim fonksiyon</span>
+<span class="hljs-keyword">const</span> kartlar = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelectorAll</span>(<span class="hljs-string">&quot;.yazi-karti&quot;</span>);
+kartlar.<span class="hljs-title function_">forEach</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params">kart</span>) {
+    kart.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;click&quot;</span>, <span class="hljs-keyword">function</span>(<span class="hljs-params">event</span>) {
+        <span class="hljs-keyword">const</span> yaziId = kart.<span class="hljs-title function_">getAttribute</span>(<span class="hljs-string">&quot;data-id&quot;</span>);
+        <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;Yazı ID:&quot;</span>, yaziId);
+        <span class="hljs-comment">// İleride: detay sayfasına yönlendirme</span>
+    });
+});</code></pre></div><hr>
+<h3>D2: click, submit, input, keydown Olaylarını Yakalar</h3>
+<h4>Giriş</h4>
+<p>Farklı etkileşimler farklı olay türleri tetikler. Butona tıklamak <code>click</code>, form göndermek <code>submit</code>, metin yazmak <code>input</code>, klavye tuşuna basmak <code>keydown</code> olayı oluşturur.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong>Yaygın olay türleri</strong> (MDN, 2025b):</p>
+<table>
+<thead>
+<tr>
+<th>Olay</th>
+<th>Tetiklenme Anı</th>
+<th>Kullanım Alanı</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>click</code></td>
+<td>Element tıklandığında</td>
+<td>Buton, bağlantı, kart</td>
+</tr>
+<tr>
+<td><code>submit</code></td>
+<td>Form gönderildiğinde</td>
+<td>Form doğrulama</td>
+</tr>
+<tr>
+<td><code>input</code></td>
+<td>Input değeri her değiştiğinde</td>
+<td>Gerçek zamanlı arama</td>
+</tr>
+<tr>
+<td><code>change</code></td>
+<td>Input değeri değişip odak kaybolduğunda</td>
+<td>Select, checkbox</td>
+</tr>
+<tr>
+<td><code>keydown</code></td>
+<td>Klavye tuşuna basıldığında</td>
+<td>Kısayol tuşları, ESC ile kapatma</td>
+</tr>
+<tr>
+<td><code>focus</code> / <code>blur</code></td>
+<td>Input odaklandığında / kaybettiğinde</td>
+<td>Form stili değiştirme</td>
+</tr>
+<tr>
+<td><code>DOMContentLoaded</code></td>
+<td>HTML yüklendiğinde (görseller beklenmez)</td>
+<td>Sayfa başlangıç kodları</td>
+</tr>
+</tbody></table>
+<p><strong>DOMContentLoaded:</strong> JavaScript&#39;in DOM hazır olduğunda çalışmasını sağlar. Script <code>&lt;head&gt;</code> içinde yüklendiyse zorunludur:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript"><span class="hljs-variable language_">document</span>.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;DOMContentLoaded&quot;</span>, <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-comment">// DOM hazır, elementlere güvenle erişilebilir</span>
+    <span class="hljs-keyword">const</span> baslik = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&quot;h1&quot;</span>);
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(baslik.<span class="hljs-property">textContent</span>);
+});</code></pre></div><p>Alternatif: <code>&lt;script&gt;</code> etiketini <code>&lt;/body&gt;</code> öncesine koymak. Bu durumda DOM zaten hazırdır (W3Schools, t.y.-b).</p>
+<p><strong>input olayı:</strong> Her tuş vuruşunda tetiklenir, gerçek zamanlı arama için ideal:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript"><span class="hljs-keyword">const</span> aramaInput = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&quot;#arama&quot;</span>);
+aramaInput.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;input&quot;</span>, <span class="hljs-keyword">function</span>(<span class="hljs-params">event</span>) {
+    <span class="hljs-keyword">const</span> sorgu = event.<span class="hljs-property">target</span>.<span class="hljs-property">value</span>;
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;Aranıyor:&quot;</span>, sorgu);
+});</code></pre></div><p><strong>keydown olayı:</strong> ESC tuşu ile menü veya modal kapatma:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript"><span class="hljs-variable language_">document</span>.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;keydown&quot;</span>, <span class="hljs-keyword">function</span>(<span class="hljs-params">event</span>) {
+    <span class="hljs-keyword">if</span> (event.<span class="hljs-property">key</span> === <span class="hljs-string">&quot;Escape&quot;</span>) {
+        <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;ESC tuşuna basıldı&quot;</span>);
+    }
+});</code></pre></div><h4>Örnek Kod</h4>
+<p>Blog&#39;da farklı olay türleri:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript"><span class="hljs-comment">// Sayfa hazır olduğunda</span>
+<span class="hljs-variable language_">document</span>.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;DOMContentLoaded&quot;</span>, <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+
+    <span class="hljs-comment">// Arama kutusu: gerçek zamanlı filtreleme</span>
+    <span class="hljs-keyword">const</span> aramaInput = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&quot;#arama-input&quot;</span>);
+    <span class="hljs-keyword">if</span> (aramaInput) {
+        aramaInput.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;input&quot;</span>, <span class="hljs-keyword">function</span>(<span class="hljs-params">event</span>) {
+            <span class="hljs-keyword">const</span> sorgu = event.<span class="hljs-property">target</span>.<span class="hljs-property">value</span>.<span class="hljs-title function_">trim</span>().<span class="hljs-title function_">toLowerCase</span>();
+            <span class="hljs-keyword">const</span> kartlar = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelectorAll</span>(<span class="hljs-string">&quot;.yazi-karti&quot;</span>);
+
+            kartlar.<span class="hljs-title function_">forEach</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params">kart</span>) {
+                <span class="hljs-keyword">const</span> baslik = kart.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&quot;.yazi-karti-baslik&quot;</span>).<span class="hljs-property">textContent</span>.<span class="hljs-title function_">toLowerCase</span>();
+                <span class="hljs-keyword">if</span> (baslik.<span class="hljs-title function_">includes</span>(sorgu)) {
+                    kart.<span class="hljs-property">style</span>.<span class="hljs-property">display</span> = <span class="hljs-string">&quot;&quot;</span>;
+                } <span class="hljs-keyword">else</span> {
+                    kart.<span class="hljs-property">style</span>.<span class="hljs-property">display</span> = <span class="hljs-string">&quot;none&quot;</span>;
+                }
+            });
+        });
+    }
+
+    <span class="hljs-comment">// ESC ile arama temizleme</span>
+    <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;keydown&quot;</span>, <span class="hljs-keyword">function</span>(<span class="hljs-params">event</span>) {
+        <span class="hljs-keyword">if</span> (event.<span class="hljs-property">key</span> === <span class="hljs-string">&quot;Escape&quot;</span> &amp;&amp; aramaInput) {
+            aramaInput.<span class="hljs-property">value</span> = <span class="hljs-string">&quot;&quot;</span>;
+            aramaInput.<span class="hljs-title function_">dispatchEvent</span>(<span class="hljs-keyword">new</span> <span class="hljs-title class_">Event</span>(<span class="hljs-string">&quot;input&quot;</span>));
+        }
+    });
+});</code></pre></div><hr>
+<h3>D3: event.preventDefault() ile Varsayılan Davranışı Engeller</h3>
+<h4>Giriş</h4>
+<p>Bazı HTML elementlerinin varsayılan davranışları vardır: bağlantılar sayfayı yönlendirir, formlar sayfayı yeniden yükler. JavaScript ile bu varsayılan davranışları engelleyip kendi mantığımızı uygulayabiliriz.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong>preventDefault():</strong> Olayın varsayılan etkisini engeller (MDN, 2025c):</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript"><span class="hljs-comment">// Form gönderiminde sayfa yenilenmesini engelle</span>
+form.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;submit&quot;</span>, <span class="hljs-keyword">function</span>(<span class="hljs-params">event</span>) {
+    event.<span class="hljs-title function_">preventDefault</span>();
+    <span class="hljs-comment">// Kendi doğrulama ve gönderim mantığımız</span>
+});</code></pre></div><p>Yaygın kullanım senaryoları:</p>
+<ul>
+<li><strong>Form submit:</strong> Sayfa yenilenmesini engelleyip JS ile doğrulama yapmak.</li>
+<li><strong>Bağlantı click:</strong> Sayfayı değiştirmeden JavaScript eylemi çalıştırmak.</li>
+<li><strong>Sağ tıklama:</strong> Özel bağlam menüsü göstermek (nadiren gerekli).</li>
+</ul>
+<p><strong>event.target vs event.currentTarget:</strong></p>
+<ul>
+<li><code>event.target</code> → olayın gerçekte tetiklendiği element (tıklanan element).</li>
+<li><code>event.currentTarget</code> → dinleyicinin bağlı olduğu element (W3Schools, t.y.-c).</li>
+</ul>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript"><span class="hljs-comment">// Form&#x27;a tıklama: target input olabilir, currentTarget her zaman form</span>
+form.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;click&quot;</span>, <span class="hljs-keyword">function</span>(<span class="hljs-params">event</span>) {
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;Target:&quot;</span>, event.<span class="hljs-property">target</span>.<span class="hljs-property">tagName</span>);         <span class="hljs-comment">// INPUT, BUTTON vb.</span>
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;CurrentTarget:&quot;</span>, event.<span class="hljs-property">currentTarget</span>.<span class="hljs-property">tagName</span>); <span class="hljs-comment">// FORM</span>
+});</code></pre></div><h4>Örnek Kod</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript"><span class="hljs-comment">// Form submit engelleme ve doğrulama</span>
+<span class="hljs-keyword">const</span> iletisimForm = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&quot;#iletisim-form&quot;</span>);
+
+iletisimForm.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;submit&quot;</span>, <span class="hljs-keyword">function</span>(<span class="hljs-params">event</span>) {
+    event.<span class="hljs-title function_">preventDefault</span>(); <span class="hljs-comment">// Sayfa yenilenmesini engelle</span>
+
+    <span class="hljs-keyword">const</span> isim = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&quot;#isim&quot;</span>).<span class="hljs-property">value</span>.<span class="hljs-title function_">trim</span>();
+    <span class="hljs-keyword">const</span> email = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&quot;#email&quot;</span>).<span class="hljs-property">value</span>.<span class="hljs-title function_">trim</span>();
+    <span class="hljs-keyword">const</span> mesaj = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&quot;#mesaj&quot;</span>).<span class="hljs-property">value</span>.<span class="hljs-title function_">trim</span>();
+
+    <span class="hljs-comment">// Basit doğrulama</span>
+    <span class="hljs-keyword">if</span> (isim === <span class="hljs-string">&quot;&quot;</span>) {
+        <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;İsim alanı boş olamaz.&quot;</span>);
+        <span class="hljs-keyword">return</span>;
+    }
+    <span class="hljs-keyword">if</span> (!email.<span class="hljs-title function_">includes</span>(<span class="hljs-string">&quot;@&quot;</span>)) {
+        <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;Geçerli bir e-posta adresi girin.&quot;</span>);
+        <span class="hljs-keyword">return</span>;
+    }
+    <span class="hljs-keyword">if</span> (mesaj.<span class="hljs-property">length</span> &lt; <span class="hljs-number">10</span>) {
+        <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;Mesaj en az 10 karakter olmalı.&quot;</span>);
+        <span class="hljs-keyword">return</span>;
+    }
+
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;Form verileri:&quot;</span>, { isim, email, mesaj });
+    <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;Mesajınız gönderildi!&quot;</span>);
+    iletisimForm.<span class="hljs-title function_">reset</span>(); <span class="hljs-comment">// formu temizle</span>
+});</code></pre></div><hr>
+<h3>D4: Blog İletişim Formuna JS Doğrulama Ekler</h3>
+<h4>Giriş</h4>
+<p>Haftanın tüm kavramlarını birleştirerek blog&#39;un iletişim formuna tam bir JavaScript doğrulama sistemi ekliyoruz. Bu, W12&#39;de yapılacak gelişmiş form doğrulamanın temelini oluşturur.</p>
+<h4>Konu Anlatımı</h4>
+<p>İyi bir form doğrulama sistemi şu özelliklere sahip olmalıdır:</p>
+<ul>
+<li>Hata mesajları anlık gösterilir (submit beklemeden).</li>
+<li>Hatalı alanlar görsel olarak vurgulanır (kırmızı çerçeve, hata ikonu).</li>
+<li>Hata düzeltiğinde vurgu kalkar.</li>
+<li>Tüm alanlar doğrulandıktan sonra form gönderilir.</li>
+</ul>
+<p>Burada basit bir sürüm uyguluyoruz; W12&#39;de regex ile gelişmiş doğrulama yapılacak (MDN, 2025d).</p>
+<h4>Örnek Kod</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">html</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-html"><span class="hljs-tag">&lt;<span class="hljs-name">form</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;iletisim-form&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;form-grup&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">label</span> <span class="hljs-attr">for</span>=<span class="hljs-string">&quot;isim&quot;</span>&gt;</span>Ad Soyad<span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;text&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;isim&quot;</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;isim&quot;</span> <span class="hljs-attr">required</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;hata-mesaj&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;form-grup&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">label</span> <span class="hljs-attr">for</span>=<span class="hljs-string">&quot;email&quot;</span>&gt;</span>E-posta<span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;email&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;email&quot;</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;email&quot;</span> <span class="hljs-attr">required</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;hata-mesaj&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;form-grup&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">label</span> <span class="hljs-attr">for</span>=<span class="hljs-string">&quot;mesaj&quot;</span>&gt;</span>Mesaj<span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">textarea</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;mesaj&quot;</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;mesaj&quot;</span> <span class="hljs-attr">rows</span>=<span class="hljs-string">&quot;5&quot;</span> <span class="hljs-attr">required</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">textarea</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;hata-mesaj&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;submit&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;buton buton-birincil&quot;</span>&gt;</span>Gönder<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">form</span>&gt;</span></code></pre></div><div class="code-block"><div class="code-header"><span class="code-lang">css</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-css"><span class="hljs-comment">/* Form doğrulama stilleri */</span>
+<span class="hljs-selector-class">.form-grup</span> { <span class="hljs-attribute">margin-bottom</span>: <span class="hljs-built_in">var</span>(--bosluk-md); }
+
+<span class="hljs-selector-class">.form-grup</span> <span class="hljs-selector-tag">input</span>,
+<span class="hljs-selector-class">.form-grup</span> <span class="hljs-selector-tag">textarea</span> {
+    <span class="hljs-attribute">width</span>: <span class="hljs-number">100%</span>;
+    <span class="hljs-attribute">padding</span>: <span class="hljs-number">10px</span> <span class="hljs-number">12px</span>;
+    <span class="hljs-attribute">border</span>: <span class="hljs-number">1px</span> solid <span class="hljs-built_in">var</span>(--renk-sinir);
+    <span class="hljs-attribute">border-radius</span>: <span class="hljs-built_in">var</span>(--yuvarlaklık);
+    <span class="hljs-attribute">font-family</span>: <span class="hljs-built_in">var</span>(--font-govde);
+    <span class="hljs-attribute">transition</span>: border-color <span class="hljs-number">0.2s</span> ease;
+}
+
+<span class="hljs-selector-class">.form-grup</span> <span class="hljs-selector-tag">input</span><span class="hljs-selector-pseudo">:focus</span>,
+<span class="hljs-selector-class">.form-grup</span> <span class="hljs-selector-tag">textarea</span><span class="hljs-selector-pseudo">:focus</span> {
+    <span class="hljs-attribute">border-color</span>: <span class="hljs-built_in">var</span>(--renk-ikincil);
+    <span class="hljs-attribute">outline</span>: none;
+}
+
+<span class="hljs-selector-class">.form-grup</span><span class="hljs-selector-class">.hata</span> <span class="hljs-selector-tag">input</span>,
+<span class="hljs-selector-class">.form-grup</span><span class="hljs-selector-class">.hata</span> <span class="hljs-selector-tag">textarea</span> {
+    <span class="hljs-attribute">border-color</span>: <span class="hljs-number">#dc2626</span>;
+}
+
+<span class="hljs-selector-class">.hata-mesaj</span> {
+    <span class="hljs-attribute">display</span>: block;
+    <span class="hljs-attribute">color</span>: <span class="hljs-number">#dc2626</span>;
+    <span class="hljs-attribute">font-size</span>: <span class="hljs-number">0.8rem</span>;
+    <span class="hljs-attribute">margin-top</span>: <span class="hljs-number">4px</span>;
+    <span class="hljs-attribute">min-height</span>: <span class="hljs-number">1.2em</span>;
+}</code></pre></div><div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript"><span class="hljs-comment">// js/main.js — Form Doğrulama</span>
+<span class="hljs-variable language_">document</span>.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;DOMContentLoaded&quot;</span>, <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+    <span class="hljs-keyword">const</span> form = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&quot;#iletisim-form&quot;</span>);
+    <span class="hljs-keyword">if</span> (!form) <span class="hljs-keyword">return</span>;
+
+    <span class="hljs-comment">// Doğrulama fonksiyonu</span>
+    <span class="hljs-keyword">function</span> <span class="hljs-title function_">dogrula</span>(<span class="hljs-params">input, kosul, mesaj</span>) {
+        <span class="hljs-keyword">const</span> grup = input.<span class="hljs-title function_">closest</span>(<span class="hljs-string">&quot;.form-grup&quot;</span>);
+        <span class="hljs-keyword">const</span> hataMesaj = grup.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&quot;.hata-mesaj&quot;</span>);
+
+        <span class="hljs-keyword">if</span> (!kosul) {
+            grup.<span class="hljs-property">classList</span>.<span class="hljs-title function_">add</span>(<span class="hljs-string">&quot;hata&quot;</span>);
+            hataMesaj.<span class="hljs-property">textContent</span> = mesaj;
+            <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+        } <span class="hljs-keyword">else</span> {
+            grup.<span class="hljs-property">classList</span>.<span class="hljs-title function_">remove</span>(<span class="hljs-string">&quot;hata&quot;</span>);
+            hataMesaj.<span class="hljs-property">textContent</span> = <span class="hljs-string">&quot;&quot;</span>;
+            <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+        }
+    }
+
+    <span class="hljs-comment">// Anlık doğrulama (input olayı)</span>
+    <span class="hljs-keyword">const</span> isimInput = form.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&quot;#isim&quot;</span>);
+    <span class="hljs-keyword">const</span> emailInput = form.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&quot;#email&quot;</span>);
+    <span class="hljs-keyword">const</span> mesajInput = form.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&quot;#mesaj&quot;</span>);
+
+    isimInput.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;input&quot;</span>, <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+        <span class="hljs-title function_">dogrula</span>(isimInput, isimInput.<span class="hljs-property">value</span>.<span class="hljs-title function_">trim</span>().<span class="hljs-property">length</span> &gt;= <span class="hljs-number">2</span>, <span class="hljs-string">&quot;İsim en az 2 karakter olmalı.&quot;</span>);
+    });
+
+    emailInput.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;input&quot;</span>, <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+        <span class="hljs-title function_">dogrula</span>(emailInput, emailInput.<span class="hljs-property">value</span>.<span class="hljs-title function_">includes</span>(<span class="hljs-string">&quot;@&quot;</span>), <span class="hljs-string">&quot;Geçerli bir e-posta girin.&quot;</span>);
+    });
+
+    mesajInput.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;input&quot;</span>, <span class="hljs-keyword">function</span>(<span class="hljs-params"></span>) {
+        <span class="hljs-title function_">dogrula</span>(mesajInput, mesajInput.<span class="hljs-property">value</span>.<span class="hljs-title function_">trim</span>().<span class="hljs-property">length</span> &gt;= <span class="hljs-number">10</span>, <span class="hljs-string">&quot;Mesaj en az 10 karakter olmalı.&quot;</span>);
+    });
+
+    <span class="hljs-comment">// Form gönderimi</span>
+    form.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;submit&quot;</span>, <span class="hljs-keyword">function</span>(<span class="hljs-params">event</span>) {
+        event.<span class="hljs-title function_">preventDefault</span>();
+
+        <span class="hljs-keyword">const</span> isimOk = <span class="hljs-title function_">dogrula</span>(isimInput, isimInput.<span class="hljs-property">value</span>.<span class="hljs-title function_">trim</span>().<span class="hljs-property">length</span> &gt;= <span class="hljs-number">2</span>, <span class="hljs-string">&quot;İsim en az 2 karakter olmalı.&quot;</span>);
+        <span class="hljs-keyword">const</span> emailOk = <span class="hljs-title function_">dogrula</span>(emailInput, emailInput.<span class="hljs-property">value</span>.<span class="hljs-title function_">includes</span>(<span class="hljs-string">&quot;@&quot;</span>), <span class="hljs-string">&quot;Geçerli bir e-posta girin.&quot;</span>);
+        <span class="hljs-keyword">const</span> mesajOk = <span class="hljs-title function_">dogrula</span>(mesajInput, mesajInput.<span class="hljs-property">value</span>.<span class="hljs-title function_">trim</span>().<span class="hljs-property">length</span> &gt;= <span class="hljs-number">10</span>, <span class="hljs-string">&quot;Mesaj en az 10 karakter olmalı.&quot;</span>);
+
+        <span class="hljs-keyword">if</span> (isimOk &amp;&amp; emailOk &amp;&amp; mesajOk) {
+            <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;Form gönderildi:&quot;</span>, {
+                <span class="hljs-attr">isim</span>: isimInput.<span class="hljs-property">value</span>.<span class="hljs-title function_">trim</span>(),
+                <span class="hljs-attr">email</span>: emailInput.<span class="hljs-property">value</span>.<span class="hljs-title function_">trim</span>(),
+                <span class="hljs-attr">mesaj</span>: mesajInput.<span class="hljs-property">value</span>.<span class="hljs-title function_">trim</span>()
+            });
+            <span class="hljs-title function_">alert</span>(<span class="hljs-string">&quot;Mesajınız başarıyla gönderildi!&quot;</span>);
+            form.<span class="hljs-title function_">reset</span>();
+            <span class="hljs-comment">// Hata sınıflarını temizle</span>
+            form.<span class="hljs-title function_">querySelectorAll</span>(<span class="hljs-string">&quot;.form-grup&quot;</span>).<span class="hljs-title function_">forEach</span>(<span class="hljs-keyword">function</span>(<span class="hljs-params">grup</span>) {
+                grup.<span class="hljs-property">classList</span>.<span class="hljs-title function_">remove</span>(<span class="hljs-string">&quot;hata&quot;</span>);
+                grup.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&quot;.hata-mesaj&quot;</span>).<span class="hljs-property">textContent</span> = <span class="hljs-string">&quot;&quot;</span>;
+            });
+        }
+    });
+});</code></pre></div><hr>
+<h3>Özet</h3>
+<p>Bu hafta JavaScript olay yönetimini öğrendik. <code>addEventListener</code> ile click, submit, input, keydown olaylarını yakaladık. İsimli ve anonim fonksiyon farkını, <code>removeEventListener</code> ile dinleyici kaldırmayı kavradık. <code>event.preventDefault()</code> ile form gönderiminde sayfa yenilenmesini engelledik. Blog iletişim formuna anlık doğrulama sistemi ekledik: hatalı alanlar görsel olarak vurgulanıyor, hata düzelince vurgu kalkıyor.</p>
+<p><strong>Bir sonraki hafta:</strong> Form doğrulamayı regex ile güçlendireceğiz ve Bootstrap/Tailwind CSS framework&#39;lerine giriş yapacağız.</p>
+<hr>
+<h3>Ek Kaynaklar</h3>
+<ul>
+<li>Event Referansı: <a href="https://developer.mozilla.org/en-US/docs/Web/Events">https://developer.mozilla.org/en-US/docs/Web/Events</a></li>
+<li>addEventListener: <a href="https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener">https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener</a></li>
+<li>Form Doğrulama: <a href="https://developer.mozilla.org/en-US/docs/Learn/Forms/Form_validation">https://developer.mozilla.org/en-US/docs/Learn/Forms/Form_validation</a></li>
+</ul>
+<hr>
+<h3>Kaynakça</h3>
+<p>Mozilla Developer Network [MDN]. (2025a). EventTarget.addEventListener(). <a href="https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener">https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener</a></p>
+<p>Mozilla Developer Network [MDN]. (2025b). Event reference. <a href="https://developer.mozilla.org/en-US/docs/Web/Events">https://developer.mozilla.org/en-US/docs/Web/Events</a></p>
+<p>Mozilla Developer Network [MDN]. (2025c). Event.preventDefault(). <a href="https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault">https://developer.mozilla.org/en-US/docs/Web/API/Event/preventDefault</a></p>
+<p>Mozilla Developer Network [MDN]. (2025d). Client-side form validation. <a href="https://developer.mozilla.org/en-US/docs/Learn/Forms/Form_validation">https://developer.mozilla.org/en-US/docs/Learn/Forms/Form_validation</a></p>
+<p>W3Schools. (t.y.-a). JavaScript addEventListener. <a href="https://www.w3schools.com/js/js_htmldom_eventlistener.asp">https://www.w3schools.com/js/js_htmldom_eventlistener.asp</a></p>
+<p>W3Schools. (t.y.-b). JavaScript events. <a href="https://www.w3schools.com/js/js_events.asp">https://www.w3schools.com/js/js_events.asp</a></p>
+<p>W3Schools. (t.y.-c). JavaScript event objects. <a href="https://www.w3schools.com/jsref/obj_event.asp">https://www.w3schools.com/jsref/obj_event.asp</a></p>
+<hr>
+<h3>Çalışma Soruları</h3>
+<p><strong>S1 (Çoktan Seçmeli):</strong> <code>event.preventDefault()</code> ne yapar?</p>
+<div class="choice-list"><div class="choice-item">a) Olayı tamamen iptal eder, hiçbir fonksiyon çalışmaz</div><div class="choice-item">b) Olayın varsayılan tarayıcı davranışını engeller</div><div class="choice-item">c) Tüm olay dinleyicilerini kaldırır</div><div class="choice-item">d) Sayfayı yeniden yükler</div><div class="choice-item">e) Elementi DOM&#39;dan siler</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> b — <code>preventDefault()</code> yalnızca varsayılan davranışı engeller (form&#39;un sayfa yenilemesi, bağlantının yönlendirmesi). Olay dinleyici fonksiyonları normal çalışmaya devam eder.</p></div></div>
+<hr>
+<p><strong>S2 (Boşluk Doldurma):</strong> Bir olay dinleyicisini kaldırabilmek için fonksiyon ______ olarak tanımlanmalıdır. ______ fonksiyonlar kaldırılamaz.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> isimli, Anonim</p></div></div>
+<hr>
+<p><strong>S3 (Doğru/Yanlış):</strong> <code>addEventListener</code> ile aynı elemente birden fazla olay dinleyici eklendiğinde sonraki öncekini ezer.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Yanlış. <code>addEventListener</code> ile eklenen dinleyiciler birbirini ezmez, hepsi sırayla çalışır. Bu, eski <code>onclick</code> atamasından farklıdır.</p></div></div>
+<hr>
+<p><strong>S4 (Çoktan Seçmeli):</strong> Aşağıdaki olaylardan hangisi her tuş vuruşunda tetiklenir?</p>
+<div class="choice-list"><div class="choice-item">a) change</div><div class="choice-item">b) submit</div><div class="choice-item">c) input</div><div class="choice-item">d) blur</div><div class="choice-item">e) click</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> c — <code>input</code> olayı bir input alanının değeri her değiştiğinde tetiklenir. <code>change</code> ise yalnızca odak kaybolduğunda tetiklenir.</p></div></div>
+<hr>
+<p><strong>S5 (Kısa Cevap):</strong> Form doğrulamada neden submit olayını engellemek (<code>preventDefault</code>) gerekir?</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Form&#39;un varsayılan submit davranışı sayfayı yenileyerek formu sunucuya gönderir. Bu olursa JavaScript&#39;in yaptığı doğrulama sonuçları kaybolur, kullanıcı hata mesajlarını göremez. <code>preventDefault()</code> ile sayfanın yenilenmesini engelleyip önce JavaScript ile doğrulama yapar, sorun yoksa programatik olarak gönderim yaparız.</p></div></div>
+</article>
+    <div class="week-nav"><a href="W10.html" class="week-nav-link">&larr; W10: DOM: querySelector, createElement, removeChild</a><a href="W12.html" class="week-nav-link">W12: Form doğrulama, Bootstrap/Tailwind giriş &rarr;</a></div>
+</main>
+
+<script>
+// Theme
+function toggleTheme(){var d=document.documentElement.classList.toggle('dark');document.documentElement.classList.toggle('light',!d);localStorage.setItem('ocw-theme',d?'dark':'light');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)}
+(function(){var d=document.documentElement.classList.contains('dark');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)})();
+
+// Zoom — CSS zoom property, 80%-200%, step 20%
+var _z=parseInt(localStorage.getItem('ocw-zoom')||'100',10);
+function applyZoom(){var m=document.getElementById('content-area');if(!m)return;m.style.zoom=(_z/100);var l=document.getElementById('zoom-level');if(l)l.textContent=_z+'%'}
+function zoomIn(){_z=Math.min(200,_z+20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomOut(){_z=Math.max(80,_z-20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomReset(){_z=100;localStorage.setItem('ocw-zoom','100');applyZoom()}
+applyZoom();
+
+// Copy code
+function copyCode(btn){try{var c=btn.closest('.code-block').querySelector('code');navigator.clipboard.writeText(c.textContent).then(function(){btn.textContent='Kopyalandi';setTimeout(function(){btn.innerHTML='<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala'},1200)})}catch(e){}}
+
+// Sidebar toggle
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebar-overlay').classList.toggle('hidden')}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.add('hidden')}
+
+// Search
+var _si=null;
+function loadSearchIndex(cb){
+    if(_si)return cb(_si);
+    var depth=document.querySelector('meta[name="depth"]');
+    var prefix=(depth&&depth.content==='1')?'../':'';
+    var s=document.createElement('script');
+    s.src=prefix+'search-index.js';
+    s.onload=function(){_si=window.SEARCH_INDEX;cb(_si)};
+    document.head.appendChild(s);
+}
+function doSearch(q){
+    var box=document.getElementById('search-results');
+    if(!q||q.length<2){box.classList.add('hidden');return}
+    loadSearchIndex(function(idx){
+        var terms=q.toLowerCase().split(/\s+/);
+        var hits=idx.filter(function(item){
+            var hay=(item.code+' '+item.week+' '+item.title+' '+item.text).toLowerCase();
+            return terms.every(function(t){return hay.indexOf(t)!==-1});
+        }).slice(0,12);
+        if(!hits.length){box.innerHTML='<div class="search-empty">Sonuç bulunamadı</div>';box.classList.remove('hidden');return}
+        box.innerHTML=hits.map(function(h){
+            return '<a href="'+h.url+'" class="search-hit" onclick="closeSearch()"><span class="search-hit-badge">'+h.code+' W'+h.week+'</span><span class="search-hit-title">'+h.title+'</span><span class="search-hit-text">'+h.text.substring(0,100)+'...</span></a>'
+        }).join('');
+        box.classList.remove('hidden');
+    });
+}
+function closeSearch(){document.getElementById('search-results').classList.add('hidden');document.getElementById('search-input').value=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSearch();if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();document.getElementById('search-input').focus()}});
+</script>
+</body>
+</html>

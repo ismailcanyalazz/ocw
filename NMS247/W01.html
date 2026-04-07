@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="tr" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="depth" content="1">
+<title>NMS247 W01 — Nallıhan MYO OCW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>(function(){var t=localStorage.getItem('ocw-theme');if(t==='dark')document.documentElement.classList.replace('light','dark')})()</script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased">
+
+<header class="header print:hidden">
+    <button type="button" class="hamburger lg:hidden" onclick="toggleSidebar()" aria-label="Menü aç/kapat"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="../index.html" class="header-brand"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Nallıhan MYO <small>OCW</small></span></a>
+
+    <div class="search-wrap">
+        <div class="search-box">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Ders notlarında ara... (Ctrl+K)" autocomplete="off" oninput="doSearch(this.value)">
+        </div>
+        <div id="search-results" class="search-results hidden"></div>
+    </div>
+
+    <div class="header-tools">
+        <button type="button" onclick="toggleTheme()" aria-label="Tema değiştir">
+            <span id="icon-sun" class="hidden"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span><span id="icon-moon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></span>
+        </button>
+        <div class="zoom-group">
+            <button type="button" onclick="zoomOut()" aria-label="Küçült" class="font-mono font-bold">&minus;</button>
+            <span id="zoom-level" class="zoom-label" onclick="zoomReset()" title="Sıfırla">100%</span>
+            <button type="button" onclick="zoomIn()" aria-label="Büyüt" class="font-mono font-bold">+</button>
+        </div>
+        <button type="button" onclick="window.print()" aria-label="Yazdır"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
+    </div>
+</header>
+
+<div id="sidebar-overlay" class="sidebar-overlay hidden" onclick="closeSidebar()"></div>
+<aside class="sidebar print:hidden" id="sidebar" role="navigation" aria-label="Ders navigasyonu">
+    <div class="sidebar-inner">
+        <a href="../index.html" class="sidebar-home"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Tüm Dersler</span></a><div class="sidebar-semester">1. Dönem</div><a href="../NBP119/index.html" class="sidebar-course">NBP119 <span class="sidebar-cname">Web Tasarım Temelleri</span></a><div class="sidebar-semester">2. Dönem</div><a href="../NBP124/index.html" class="sidebar-course">NBP124 <span class="sidebar-cname">Veri Tabanı Yönetim Sistemleri</span></a><a href="../NBP134/index.html" class="sidebar-course">NBP134 <span class="sidebar-cname">Web Arayüz Tasarımı ve Programlama</span></a><div class="sidebar-semester">3. Dönem</div><a href="../NMS239/index.html" class="sidebar-course">NMS239 <span class="sidebar-cname">Veri Tabanı Uygulamaları</span></a><a href="../NMS247/index.html" class="sidebar-course active">NMS247 <span class="sidebar-cname">İstemci Tabanlı Web Programlama</span></a><div class="sidebar-weeks"><a href="W01.html" class="sidebar-week active" onclick="closeSidebar()">W01 <span>JS tekrar: veri tipleri, operatörler, koşullar, döngüler</span></a><a href="W02.html" class="sidebar-week " onclick="closeSidebar()">W02 <span>Fonksiyonlar, scope, arrow functions, diziler</span></a><a href="W03.html" class="sidebar-week " onclick="closeSidebar()">W03 <span>DOM manipülasyonu: createElement, classList</span></a><a href="W04.html" class="sidebar-week " onclick="closeSidebar()">W04 <span>Olay yönetimi: event object, bubbling, delegation</span></a><a href="W05.html" class="sidebar-week " onclick="closeSidebar()">W05 <span>Form doğrulama: regex, gerçek zamanlı kontrol</span></a><a href="W06.html" class="sidebar-week " onclick="closeSidebar()">W06 <span>Fetch API: GET/POST, JSON parse/stringify</span></a><a href="W07.html" class="sidebar-week exam" onclick="closeSidebar()">W07 <span>ARA SINAV</span></a><a href="W08.html" class="sidebar-week " onclick="closeSidebar()">W08 <span>localStorage, sessionStorage, JSON</span></a><a href="W09.html" class="sidebar-week " onclick="closeSidebar()">W09 <span>Dinamik arayüz: tab panel, modal, accordion</span></a><a href="W10.html" class="sidebar-week " onclick="closeSidebar()">W10 <span>API projesi: harici API'den veri çekme, arama</span></a><a href="W11.html" class="sidebar-week " onclick="closeSidebar()">W11 <span>API projesi: sayfalama, detay, favoriler</span></a><a href="W12.html" class="sidebar-week " onclick="closeSidebar()">W12 <span>ES6+: template literals, destructuring, map/filter/reduce</span></a><a href="W13.html" class="sidebar-week " onclick="closeSidebar()">W13 <span>Final projesi: API entegrasyonlu blog kodlama</span></a><a href="W14.html" class="sidebar-week " onclick="closeSidebar()">W14 <span>Final projesi: tamamlama, code review, sunum</span></a></div><a href="../NMS269/index.html" class="sidebar-course">NMS269 <span class="sidebar-cname">Sunucu Tarafı Web Programlama</span></a></div></aside>
+
+<main class="main-content" id="content-area">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Ana Sayfa</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <a href="index.html">NMS247</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <span>W01</span></nav>
+    <article class="article-content"><h1>NMS247 — İstemci Tabanlı Web Programlama</h1>
+<h2>W01: JS Tekrar — Veri Tipleri, Operatörler, Koşullar, Döngüler</h2>
+<h3>Giriş</h3>
+<p>NMS247 İstemci Tabanlı Web Programlama dersine hoş geldiniz! Bu ders boyunca JavaScript&#39;in ileri düzey özelliklerini kullanarak blog projemize interaktif özellikler ekleyeceğiz: dinamik içerik, API entegrasyonu, form doğrulama, localStorage ile veri saklama ve çok daha fazlası. İlk haftada NBP134 dersinde öğrendiğimiz JavaScript temellerini hızlıca tekrar ediyoruz — değişkenler, veri tipleri, operatörler, koşullar ve döngüler. Bu hafta aynı zamanda blog proje ortamını hazırlayacağız.</p>
+<p><strong>Kazanılacak kavramlar:</strong> let, const, var, string, number, boolean, array, object, null, undefined, aritmetik operatörler, karşılaştırma operatörleri (=== vs ==), mantıksal operatörler, if/else, switch, for, while, for...of, console.log, console.table.</p>
+<p><strong>Ünitenin ilerleyişi:</strong> Önce JS temel yapılarını hızlıca uygulayacak, ardından console üzerinden debug yapacak ve blog proje ortamını hazırlayacağız.</p>
+<hr>
+<h3>D1: JS Temel Yapılarını (Değişken, Tip, Operatör, Koşul, Döngü) Hızlıca Uygular</h3>
+<h4>Giriş</h4>
+<p>JavaScript, web&#39;in programlama dilidir. Tarayıcıda çalışır ve sayfaları interaktif hale getirir. Bu derste istemci tarafı (client-side) programlamaya odaklanıyoruz — yani JavaScript kodu kullanıcının tarayıcısında çalışacak, sunucuya gerek kalmadan arayüzü dinamik hale getirecek.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong>Değişken tanımlama</strong> — üç yol vardır (MDN, 2025a):</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript"><span class="hljs-keyword">let</span> sayi = <span class="hljs-number">10</span>;        <span class="hljs-comment">// Değiştirilebilir, blok kapsamlı</span>
+<span class="hljs-keyword">const</span> <span class="hljs-variable constant_">PI</span> = <span class="hljs-number">3.14</span>;      <span class="hljs-comment">// Değiştirilemez (sabit), blok kapsamlı</span>
+<span class="hljs-keyword">var</span> eski = <span class="hljs-string">&quot;kullanma&quot;</span>; <span class="hljs-comment">// Fonksiyon kapsamlı, eski yöntem</span></code></pre></div><p>Modern JavaScript&#39;te <code>let</code> ve <code>const</code> kullanılır. <code>var</code> eski projelerle uyumluluk için bilinmeli ama yeni kodda tercih edilmemelidir.</p>
+<p><strong>Veri tipleri:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tip</th>
+<th>Örnek</th>
+<th>typeof</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>String</td>
+<td><code>&quot;Merhaba&quot;</code></td>
+<td><code>&quot;string&quot;</code></td>
+</tr>
+<tr>
+<td>Number</td>
+<td><code>42</code>, <code>3.14</code></td>
+<td><code>&quot;number&quot;</code></td>
+</tr>
+<tr>
+<td>Boolean</td>
+<td><code>true</code>, <code>false</code></td>
+<td><code>&quot;boolean&quot;</code></td>
+</tr>
+<tr>
+<td>Array</td>
+<td><code>[1, 2, 3]</code></td>
+<td><code>&quot;object&quot;</code></td>
+</tr>
+<tr>
+<td>Object</td>
+<td><code>{ad: &quot;Ali&quot;}</code></td>
+<td><code>&quot;object&quot;</code></td>
+</tr>
+<tr>
+<td>null</td>
+<td><code>null</code></td>
+<td><code>&quot;object&quot;</code></td>
+</tr>
+<tr>
+<td>undefined</td>
+<td><code>undefined</code></td>
+<td><code>&quot;undefined&quot;</code></td>
+</tr>
+</tbody></table>
+<p><strong>Operatörler:</strong></p>
+<ul>
+<li>Aritmetik: <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code>, <code>**</code></li>
+<li>Karşılaştırma: <code>===</code> (tam eşit), <code>!==</code> (tam eşit değil), <code>==</code> (gevşek eşit, tip dönüşümü yapar)</li>
+<li>Mantıksal: <code>&amp;&amp;</code> (ve), <code>||</code> (veya), <code>!</code> (değil)</li>
+</ul>
+<p><strong>Kural:</strong> Her zaman <code>===</code> ve <code>!==</code> kullanın. <code>==</code> tip dönüşümü yapar ve beklenmedik sonuçlar üretebilir: <code>0 == &quot;&quot;</code> → <code>true</code>, <code>0 === &quot;&quot;</code> → <code>false</code> (MDN, 2025b).</p>
+<p><strong>Koşullar ve döngüler:</strong></p>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript"><span class="hljs-comment">// Koşul</span>
+<span class="hljs-keyword">if</span> (puan &gt;= <span class="hljs-number">90</span>) {
+    harf = <span class="hljs-string">&quot;AA&quot;</span>;
+} <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (puan &gt;= <span class="hljs-number">80</span>) {
+    harf = <span class="hljs-string">&quot;BA&quot;</span>;
+} <span class="hljs-keyword">else</span> {
+    harf = <span class="hljs-string">&quot;FF&quot;</span>;
+}
+
+<span class="hljs-comment">// Döngüler</span>
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">5</span>; i++) { ... }
+<span class="hljs-keyword">while</span> (kosul) { ... }
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> eleman <span class="hljs-keyword">of</span> dizi) { ... }</code></pre></div><h4>Örnek Kod</h4>
+<p>JavaScript temel yapıları — hızlı tekrar:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript"><span class="hljs-comment">// ═══ Değişkenler ve Tipler ═══</span>
+<span class="hljs-keyword">const</span> blogAdi = <span class="hljs-string">&quot;Kişisel Blog&quot;</span>;
+<span class="hljs-keyword">let</span> yaziSayisi = <span class="hljs-number">0</span>;
+<span class="hljs-keyword">const</span> etiketler = [<span class="hljs-string">&quot;php&quot;</span>, <span class="hljs-string">&quot;javascript&quot;</span>, <span class="hljs-string">&quot;mysql&quot;</span>];
+<span class="hljs-keyword">const</span> yazar = {
+    <span class="hljs-attr">ad</span>: <span class="hljs-string">&quot;Ahmet&quot;</span>,
+    <span class="hljs-attr">soyad</span>: <span class="hljs-string">&quot;Yılmaz&quot;</span>,
+    <span class="hljs-attr">yas</span>: <span class="hljs-number">21</span>
+};
+
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-keyword">typeof</span> blogAdi);     <span class="hljs-comment">// &quot;string&quot;</span>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-keyword">typeof</span> yaziSayisi);  <span class="hljs-comment">// &quot;number&quot;</span>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-keyword">typeof</span> etiketler);   <span class="hljs-comment">// &quot;object&quot; (dizi de object)</span>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-title class_">Array</span>.<span class="hljs-title function_">isArray</span>(etiketler)); <span class="hljs-comment">// true</span>
+
+<span class="hljs-comment">// ═══ Operatörler ═══</span>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">10</span> === <span class="hljs-string">&quot;10&quot;</span>);  <span class="hljs-comment">// false (tip farklı)</span>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">10</span> == <span class="hljs-string">&quot;10&quot;</span>);   <span class="hljs-comment">// true (gevşek, tip dönüşümü)</span>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-number">5</span> &gt; <span class="hljs-number">3</span> &amp;&amp; <span class="hljs-number">2</span> &lt; <span class="hljs-number">4</span>); <span class="hljs-comment">// true</span>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(!<span class="hljs-literal">false</span>);          <span class="hljs-comment">// true</span>
+
+<span class="hljs-comment">// ═══ Koşullar ═══</span>
+<span class="hljs-keyword">const</span> durum = <span class="hljs-string">&quot;yayinda&quot;</span>;
+
+<span class="hljs-keyword">if</span> (durum === <span class="hljs-string">&quot;yayinda&quot;</span>) {
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;Yazı görünür.&quot;</span>);
+} <span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (durum === <span class="hljs-string">&quot;taslak&quot;</span>) {
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;Yazı taslakta.&quot;</span>);
+} <span class="hljs-keyword">else</span> {
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;Bilinmeyen durum.&quot;</span>);
+}
+
+<span class="hljs-comment">// switch ile kategori kontrolü</span>
+<span class="hljs-keyword">const</span> kategoriId = <span class="hljs-number">2</span>;
+<span class="hljs-keyword">switch</span> (kategoriId) {
+    <span class="hljs-keyword">case</span> <span class="hljs-number">1</span>:
+        <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;Teknoloji&quot;</span>);
+        <span class="hljs-keyword">break</span>;
+    <span class="hljs-keyword">case</span> <span class="hljs-number">2</span>:
+        <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;Günlük&quot;</span>);
+        <span class="hljs-keyword">break</span>;
+    <span class="hljs-keyword">case</span> <span class="hljs-number">3</span>:
+        <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;Eğitim&quot;</span>);
+        <span class="hljs-keyword">break</span>;
+    <span class="hljs-attr">default</span>:
+        <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;Diğer&quot;</span>);
+}
+
+<span class="hljs-comment">// ═══ Döngüler ═══</span>
+<span class="hljs-comment">// for döngüsü — klasik</span>
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; etiketler.<span class="hljs-property">length</span>; i++) {
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`Etiket <span class="hljs-subst">${i + <span class="hljs-number">1</span>}</span>: <span class="hljs-subst">${etiketler[i]}</span>`</span>);
+}
+
+<span class="hljs-comment">// for...of — modern</span>
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">const</span> etiket <span class="hljs-keyword">of</span> etiketler) {
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;Etiket:&quot;</span>, etiket);
+}
+
+<span class="hljs-comment">// while</span>
+<span class="hljs-keyword">let</span> sayac = <span class="hljs-number">3</span>;
+<span class="hljs-keyword">while</span> (sayac &gt; <span class="hljs-number">0</span>) {
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">`Geri sayım: <span class="hljs-subst">${sayac}</span>`</span>);
+    sayac--;
+}</code></pre></div><hr>
+<h3>D2: Console Üzerinden Debug Yapar, console.log/table/error Kullanır</h3>
+<h4>Giriş</h4>
+<p>Programlama öğrenmenin en önemli aracı tarayıcının geliştirici konsoludur (DevTools Console). Kod yazarken hataları bulmak ve değişkenlerin değerini kontrol etmek için console metotlarını kullanıyoruz.</p>
+<h4>Konu Anlatımı</h4>
+<p>Chrome DevTools Console&#39;a erişim: <code>F12</code> veya <code>Ctrl+Shift+J</code> (Windows/Linux).</p>
+<p><strong>Console metotları</strong> (MDN, 2025c):</p>
+<ul>
+<li><code>console.log()</code> — Genel bilgi yazdırma.</li>
+<li><code>console.table()</code> — Dizi veya nesneyi tablo formatında gösterme.</li>
+<li><code>console.error()</code> — Kırmızı hata mesajı.</li>
+<li><code>console.warn()</code> — Sarı uyarı mesajı.</li>
+<li><code>console.group()</code> / <code>console.groupEnd()</code> — Mesajları gruplama.</li>
+<li><code>console.time()</code> / <code>console.timeEnd()</code> — Süre ölçme.</li>
+</ul>
+<p><strong>Debug stratejisi:</strong></p>
+<ol>
+<li>Değişkenlerin değerini kontrol etmek için <code>console.log()</code> ekle.</li>
+<li>Dizileri ve nesneleri <code>console.table()</code> ile görselleştir.</li>
+<li>Hata yakaladığında <code>console.error()</code> kullan.</li>
+<li>Debug bittikten sonra console satırlarını kaldır veya yorum satırına al.</li>
+</ol>
+<h4>Örnek Kod</h4>
+<p>Console ile debug örnekleri:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript"><span class="hljs-comment">// ═══ console.log — Temel yazdırma ═══</span>
+<span class="hljs-keyword">const</span> yazilar = [
+    { <span class="hljs-attr">id</span>: <span class="hljs-number">1</span>, <span class="hljs-attr">baslik</span>: <span class="hljs-string">&quot;PHP&#x27;ye Giriş&quot;</span>, <span class="hljs-attr">kategori</span>: <span class="hljs-string">&quot;Teknoloji&quot;</span> },
+    { <span class="hljs-attr">id</span>: <span class="hljs-number">2</span>, <span class="hljs-attr">baslik</span>: <span class="hljs-string">&quot;Günlük Notlar&quot;</span>, <span class="hljs-attr">kategori</span>: <span class="hljs-string">&quot;Günlük&quot;</span> },
+    { <span class="hljs-attr">id</span>: <span class="hljs-number">3</span>, <span class="hljs-attr">baslik</span>: <span class="hljs-string">&quot;SQL Temelleri&quot;</span>, <span class="hljs-attr">kategori</span>: <span class="hljs-string">&quot;Eğitim&quot;</span> }
+];
+
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;Yazı sayısı:&quot;</span>, yazilar.<span class="hljs-property">length</span>);
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;İlk yazı:&quot;</span>, yazilar[<span class="hljs-number">0</span>]);
+
+<span class="hljs-comment">// ═══ console.table — Tablo görünümü ═══</span>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">table</span>(yazilar);
+<span class="hljs-comment">// ┌─────────┬────┬──────────────────┬─────────────┐</span>
+<span class="hljs-comment">// │ (index) │ id │ baslik           │ kategori    │</span>
+<span class="hljs-comment">// ├─────────┼────┼──────────────────┼─────────────┤</span>
+<span class="hljs-comment">// │    0    │ 1  │ &quot;PHP&#x27;ye Giriş&quot;   │ &quot;Teknoloji&quot; │</span>
+<span class="hljs-comment">// │    1    │ 2  │ &quot;Günlük Notlar&quot;  │ &quot;Günlük&quot;    │</span>
+<span class="hljs-comment">// │    2    │ 3  │ &quot;SQL Temelleri&quot;  │ &quot;Eğitim&quot;    │</span>
+<span class="hljs-comment">// └─────────┴────┴──────────────────┴─────────────┘</span>
+
+<span class="hljs-comment">// ═══ console.error / console.warn ═══</span>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">error</span>(<span class="hljs-string">&quot;Veritabanı bağlantı hatası!&quot;</span>);
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">warn</span>(<span class="hljs-string">&quot;Bu fonksiyon ileride kaldırılacak.&quot;</span>);
+
+<span class="hljs-comment">// ═══ console.group — Gruplama ═══</span>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">group</span>(<span class="hljs-string">&quot;Blog Verileri&quot;</span>);
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;Toplam yazı:&quot;</span>, yazilar.<span class="hljs-property">length</span>);
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;Kategoriler:&quot;</span>, [...<span class="hljs-keyword">new</span> <span class="hljs-title class_">Set</span>(yazilar.<span class="hljs-title function_">map</span>(<span class="hljs-function"><span class="hljs-params">y</span> =&gt;</span> y.<span class="hljs-property">kategori</span>))]);
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">groupEnd</span>();
+
+<span class="hljs-comment">// ═══ console.time — Süre ölçme ═══</span>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">time</span>(<span class="hljs-string">&quot;Döngü süresi&quot;</span>);
+<span class="hljs-keyword">for</span> (<span class="hljs-keyword">let</span> i = <span class="hljs-number">0</span>; i &lt; <span class="hljs-number">100000</span>; i++) {
+    <span class="hljs-comment">// İşlem</span>
+}
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">timeEnd</span>(<span class="hljs-string">&quot;Döngü süresi&quot;</span>);
+<span class="hljs-comment">// Döngü süresi: 2.345ms</span></code></pre></div><hr>
+<h3>D3: Blog Proje Ortamını Hazırlar, Klasör Yapısını Oluşturur</h3>
+<h4>Giriş</h4>
+<p>Bu derste blog projemizin frontend (istemci tarafı) yapısını oluşturuyoruz. JavaScript dosyalarımızı düzenli bir klasör yapısında organize edecek ve temel HTML iskeletini hazırlayacağız. Bu yapı dönem boyunca geliştireceğimiz tüm JS özelliklerinin temeli olacak.</p>
+<h4>Konu Anlatımı</h4>
+<p>NMS247 dersinde blog&#39;un istemci tarafına odaklanıyoruz. Backend (PHP+MySQL) NMS239 veya NMS269 dersinde geliştirildi/geliştirilecek. Biz bu derste JavaScript ile şunları yapacağız:</p>
+<ul>
+<li>DOM manipülasyonu ile dinamik içerik</li>
+<li>Fetch API ile backend API&#39;den veri çekme</li>
+<li>localStorage ile istemci tarafı veri saklama</li>
+<li>Form doğrulama ve olay yönetimi</li>
+<li>UI bileşenleri (modal, tab, accordion)</li>
+</ul>
+<p><strong>Klasör yapısı:</strong></p>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-text">kisisel-blog/
+├── index<span class="hljs-selector-class">.html</span>         ← Ana sayfa
+├── pages/
+│   ├── hakkimda<span class="hljs-selector-class">.html</span>
+│   └── iletisim<span class="hljs-selector-class">.html</span>
+├── css/
+│   └── style<span class="hljs-selector-class">.css</span>
+├── js/
+│   ├── <span class="hljs-selector-tag">main</span><span class="hljs-selector-class">.js</span>        ← Genel JS (navbar, tema)
+│   ├── posts<span class="hljs-selector-class">.js</span>       ← Yazı listeleme/arama
+│   ├── <span class="hljs-selector-tag">form</span><span class="hljs-selector-class">.js</span>        ← Form doğrulama
+│   └── storage<span class="hljs-selector-class">.js</span>     ← localStorage işlemleri
+├── data/
+│   └── posts<span class="hljs-selector-class">.json</span>     ← Mock veri (API hazı<span class="hljs-attribute">r</span> olana kadar)
+└── README.md</code></pre></div><p><strong>Mock veri yaklaşımı:</strong> Backend API hazır olana kadar <code>data/posts.json</code> dosyasından statik veri okuyacağız. API hazır olduğunda <code>fetch()</code> URL&#39;sini değiştirmek yeterli olacak. Bu yaklaşım frontend ve backend geliştirmeyi birbirinden bağımsız kılar (W3Schools, t.y.-a).</p>
+<h4>Örnek Kod</h4>
+<p>Proje başlangıç dosyaları:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">json</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-json"><span class="hljs-comment">// data/posts.json — Mock veri</span>
+<span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;yazilar&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+        <span class="hljs-punctuation">{</span>
+            <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-attr">&quot;baslik&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;JavaScript&#x27;e Giriş&quot;</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-attr">&quot;ozet&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;JavaScript web&#x27;in programlama dilidir...&quot;</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-attr">&quot;yazar&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Ahmet Yılmaz&quot;</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-attr">&quot;kategori&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Teknoloji&quot;</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-attr">&quot;tarih&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2025-03-15&quot;</span>
+        <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-punctuation">{</span>
+            <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-attr">&quot;baslik&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Blog Yazmaya Başlamak&quot;</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-attr">&quot;ozet&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Blog yazmak düşüncelerinizi organize etmenizi sağlar...&quot;</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-attr">&quot;yazar&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Ahmet Yılmaz&quot;</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-attr">&quot;kategori&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Günlük&quot;</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-attr">&quot;tarih&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2025-03-18&quot;</span>
+        <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-punctuation">{</span>
+            <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">3</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-attr">&quot;baslik&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;CSS Grid ile Düzen&quot;</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-attr">&quot;ozet&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Grid layout modern web tasarımın temel aracıdır...&quot;</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-attr">&quot;yazar&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Ahmet Yılmaz&quot;</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-attr">&quot;kategori&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Eğitim&quot;</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-attr">&quot;tarih&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2025-03-20&quot;</span>
+        <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;kategoriler&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">&quot;Teknoloji&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;Günlük&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-string">&quot;Eğitim&quot;</span><span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span></code></pre></div><div class="code-block"><div class="code-header"><span class="code-lang">html</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-html"><span class="hljs-comment">&lt;!-- index.html — Blog Ana Sayfa (NMS247 başlangıç) --&gt;</span>
+<span class="hljs-meta">&lt;!DOCTYPE <span class="hljs-keyword">html</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">html</span> <span class="hljs-attr">lang</span>=<span class="hljs-string">&quot;tr&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">head</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">charset</span>=<span class="hljs-string">&quot;UTF-8&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">meta</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;viewport&quot;</span> <span class="hljs-attr">content</span>=<span class="hljs-string">&quot;width=device-width, initial-scale=1.0&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">title</span>&gt;</span>Kişisel Blog<span class="hljs-tag">&lt;/<span class="hljs-name">title</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">link</span> <span class="hljs-attr">rel</span>=<span class="hljs-string">&quot;stylesheet&quot;</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;css/style.css&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">head</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">header</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>Kişisel Blog<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">nav</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;index.html&quot;</span>&gt;</span>Ana Sayfa<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;pages/hakkimda.html&quot;</span>&gt;</span>Hakkımda<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;pages/iletisim.html&quot;</span>&gt;</span>İletişim<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;tema-btn&quot;</span>&gt;</span>Karanlık Mod<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">nav</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">header</span>&gt;</span>
+
+    <span class="hljs-tag">&lt;<span class="hljs-name">main</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">section</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;yazi-listesi&quot;</span>&gt;</span>
+            <span class="hljs-comment">&lt;!-- Yazılar JS ile dinamik doldurulacak --&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Yazılar yükleniyor...<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">section</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">main</span>&gt;</span>
+
+    <span class="hljs-tag">&lt;<span class="hljs-name">footer</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>2026 Kişisel Blog — Nallıhan MYO<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">footer</span>&gt;</span>
+
+    <span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;js/main.js&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">html</span>&gt;</span></code></pre></div><div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript"><span class="hljs-comment">// js/main.js — Başlangıç dosyası</span>
+<span class="hljs-meta">&quot;use strict&quot;</span>;
+
+<span class="hljs-comment">// Sayfa yüklendiğinde çalış</span>
+<span class="hljs-variable language_">document</span>.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;DOMContentLoaded&quot;</span>, <span class="hljs-function">() =&gt;</span> {
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;Blog JS yüklendi!&quot;</span>);
+
+    <span class="hljs-comment">// Tema değiştirme (basit başlangıç)</span>
+    <span class="hljs-keyword">const</span> temaBtn = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&quot;tema-btn&quot;</span>);
+    <span class="hljs-keyword">if</span> (temaBtn) {
+        temaBtn.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;click&quot;</span>, <span class="hljs-function">() =&gt;</span> {
+            <span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-property">classList</span>.<span class="hljs-title function_">toggle</span>(<span class="hljs-string">&quot;karanlik&quot;</span>);
+            <span class="hljs-keyword">const</span> karanlik = <span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-property">classList</span>.<span class="hljs-title function_">contains</span>(<span class="hljs-string">&quot;karanlik&quot;</span>);
+            temaBtn.<span class="hljs-property">textContent</span> = karanlik ? <span class="hljs-string">&quot;Aydınlık Mod&quot;</span> : <span class="hljs-string">&quot;Karanlık Mod&quot;</span>;
+            <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;Tema değişti:&quot;</span>, karanlik ? <span class="hljs-string">&quot;karanlık&quot;</span> : <span class="hljs-string">&quot;aydınlık&quot;</span>);
+        });
+    }
+});</code></pre></div><hr>
+<h3>Özet</h3>
+<p>Bu ilk hafta NMS247 dersinin temellerini attık. JavaScript&#39;in temel yapılarını (değişkenler, veri tipleri, operatörler, koşullar, döngüler) hızlıca tekrar ettik, <code>===</code> vs <code>==</code> farkını ve <code>let</code>/<code>const</code> tercihini pekiştirdik. Console metotlarıyla (log, table, error, group, time) debug yapabilir hale geldik. Blog proje ortamını oluşturduk: klasör yapısı, mock veri dosyası, HTML iskeleti ve başlangıç JS dosyası hazır.</p>
+<p><strong>Bir sonraki hafta:</strong> Fonksiyonlar, scope, arrow functions ve dizi metotlarını öğreneceğiz. Blog verisini işlemek için ihtiyaç duyacağımız fonksiyonel programlama temellerini atacağız.</p>
+<hr>
+<h3>Ek Kaynaklar</h3>
+<ul>
+<li>MDN JavaScript İlk Adımlar: <a href="https://developer.mozilla.org/en-US/docs/Learn/JavaScript/First_steps">https://developer.mozilla.org/en-US/docs/Learn/JavaScript/First_steps</a></li>
+<li>JavaScript.info: <a href="https://javascript.info">https://javascript.info</a></li>
+<li>Chrome DevTools Console: <a href="https://developer.chrome.com/docs/devtools/console/">https://developer.chrome.com/docs/devtools/console/</a></li>
+</ul>
+<hr>
+<h3>Kaynakça</h3>
+<p>MDN. (2025a). let — JavaScript. <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let">https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let</a></p>
+<p>MDN. (2025b). Strict equality (===). <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Strict_equality">https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Strict_equality</a></p>
+<p>MDN. (2025c). Console API. <a href="https://developer.mozilla.org/en-US/docs/Web/API/Console">https://developer.mozilla.org/en-US/docs/Web/API/Console</a></p>
+<p>W3Schools. (t.y.-a). JavaScript Tutorial. <a href="https://www.w3schools.com/js/">https://www.w3schools.com/js/</a></p>
+<hr>
+<h3>Çalışma Soruları</h3>
+<p><strong>S1 (Çoktan Seçmeli):</strong> <code>console.log(typeof [1, 2, 3])</code> ifadesi ne döndürür?</p>
+<div class="choice-list"><div class="choice-item">a) &quot;array&quot;</div><div class="choice-item">b) &quot;object&quot;</div><div class="choice-item">c) &quot;list&quot;</div><div class="choice-item">d) &quot;undefined&quot;</div><div class="choice-item">e) &quot;number&quot;</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> b — JavaScript&#39;te diziler object tipindedir. Dizi olup olmadığını kontrol etmek için <code>Array.isArray()</code> kullanılır.</p></div></div>
+<hr>
+<p><strong>S2 (Doğru/Yanlış):</strong> <code>0 === &quot;&quot;</code> ifadesi <code>true</code> döner.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Yanlış. <code>===</code> (katı eşitlik) tip kontrolü yapar. <code>0</code> number, <code>&quot;&quot;</code> string tipindedir. Tip farklı olduğu için <code>false</code> döner. Ancak <code>0 == &quot;&quot;</code> (gevşek eşitlik) <code>true</code> dönerdi çünkü tip dönüşümü yapar.</p></div></div>
+<hr>
+<p><strong>S3 (Boşluk Doldurma):</strong> Modern JavaScript&#39;te değiştirilebilir değişkenler ______ ile, sabit değerler ______ ile tanımlanır.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> let, const</p></div></div>
+<hr>
+<p><strong>S4 (Çoktan Seçmeli):</strong> <code>console.table()</code> metodu ne işe yarar?</p>
+<div class="choice-list"><div class="choice-item">a) HTML&#39;de tablo elementi oluşturur</div><div class="choice-item">b) Dizi veya nesneyi tablo formatında konsola yazdırır</div><div class="choice-item">c) Veritabanı tablosuna veri ekler</div><div class="choice-item">d) CSS tablo stillerini uygular</div><div class="choice-item">e) Dosyaya tablo formatında yazar</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> b — <code>console.table()</code> dizi veya nesneyi Chrome DevTools konsolunda okunabilir bir tablo formatında gösterir. Debug için çok kullanışlıdır.</p></div></div>
+<hr>
+<p><strong>S5 (Kısa Cevap):</strong> Blog projesinde neden &quot;mock veri&quot; (data/posts.json) kullanıyoruz?</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Backend API henüz hazır olmadığında veya frontend ile backend geliştirme paralel yapıldığında, mock veri frontend geliştirmeyi bağımsız kılar. API hazır olduğunda yalnızca fetch URL&#39;sini değiştirmek yeterlidir. Bu yaklaşım geliştirme sürecini hızlandırır ve frontend-backend ayrımını netleştirir.</p></div></div>
+</article>
+    <div class="week-nav"><span></span><a href="W02.html" class="week-nav-link">W02: Fonksiyonlar, scope, arrow functions, diziler &rarr;</a></div>
+</main>
+
+<script>
+// Theme
+function toggleTheme(){var d=document.documentElement.classList.toggle('dark');document.documentElement.classList.toggle('light',!d);localStorage.setItem('ocw-theme',d?'dark':'light');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)}
+(function(){var d=document.documentElement.classList.contains('dark');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)})();
+
+// Zoom — CSS zoom property, 80%-200%, step 20%
+var _z=parseInt(localStorage.getItem('ocw-zoom')||'100',10);
+function applyZoom(){var m=document.getElementById('content-area');if(!m)return;m.style.zoom=(_z/100);var l=document.getElementById('zoom-level');if(l)l.textContent=_z+'%'}
+function zoomIn(){_z=Math.min(200,_z+20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomOut(){_z=Math.max(80,_z-20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomReset(){_z=100;localStorage.setItem('ocw-zoom','100');applyZoom()}
+applyZoom();
+
+// Copy code
+function copyCode(btn){try{var c=btn.closest('.code-block').querySelector('code');navigator.clipboard.writeText(c.textContent).then(function(){btn.textContent='Kopyalandi';setTimeout(function(){btn.innerHTML='<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala'},1200)})}catch(e){}}
+
+// Sidebar toggle
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebar-overlay').classList.toggle('hidden')}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.add('hidden')}
+
+// Search
+var _si=null;
+function loadSearchIndex(cb){
+    if(_si)return cb(_si);
+    var depth=document.querySelector('meta[name="depth"]');
+    var prefix=(depth&&depth.content==='1')?'../':'';
+    var s=document.createElement('script');
+    s.src=prefix+'search-index.js';
+    s.onload=function(){_si=window.SEARCH_INDEX;cb(_si)};
+    document.head.appendChild(s);
+}
+function doSearch(q){
+    var box=document.getElementById('search-results');
+    if(!q||q.length<2){box.classList.add('hidden');return}
+    loadSearchIndex(function(idx){
+        var terms=q.toLowerCase().split(/\s+/);
+        var hits=idx.filter(function(item){
+            var hay=(item.code+' '+item.week+' '+item.title+' '+item.text).toLowerCase();
+            return terms.every(function(t){return hay.indexOf(t)!==-1});
+        }).slice(0,12);
+        if(!hits.length){box.innerHTML='<div class="search-empty">Sonuç bulunamadı</div>';box.classList.remove('hidden');return}
+        box.innerHTML=hits.map(function(h){
+            return '<a href="'+h.url+'" class="search-hit" onclick="closeSearch()"><span class="search-hit-badge">'+h.code+' W'+h.week+'</span><span class="search-hit-title">'+h.title+'</span><span class="search-hit-text">'+h.text.substring(0,100)+'...</span></a>'
+        }).join('');
+        box.classList.remove('hidden');
+    });
+}
+function closeSearch(){document.getElementById('search-results').classList.add('hidden');document.getElementById('search-input').value=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSearch();if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();document.getElementById('search-input').focus()}});
+</script>
+</body>
+</html>

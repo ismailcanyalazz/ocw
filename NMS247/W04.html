@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="tr" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="depth" content="1">
+<title>NMS247 W04 — Nallıhan MYO OCW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>(function(){var t=localStorage.getItem('ocw-theme');if(t==='dark')document.documentElement.classList.replace('light','dark')})()</script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased">
+
+<header class="header print:hidden">
+    <button type="button" class="hamburger lg:hidden" onclick="toggleSidebar()" aria-label="Menü aç/kapat"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="../index.html" class="header-brand"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Nallıhan MYO <small>OCW</small></span></a>
+
+    <div class="search-wrap">
+        <div class="search-box">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Ders notlarında ara... (Ctrl+K)" autocomplete="off" oninput="doSearch(this.value)">
+        </div>
+        <div id="search-results" class="search-results hidden"></div>
+    </div>
+
+    <div class="header-tools">
+        <button type="button" onclick="toggleTheme()" aria-label="Tema değiştir">
+            <span id="icon-sun" class="hidden"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span><span id="icon-moon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></span>
+        </button>
+        <div class="zoom-group">
+            <button type="button" onclick="zoomOut()" aria-label="Küçült" class="font-mono font-bold">&minus;</button>
+            <span id="zoom-level" class="zoom-label" onclick="zoomReset()" title="Sıfırla">100%</span>
+            <button type="button" onclick="zoomIn()" aria-label="Büyüt" class="font-mono font-bold">+</button>
+        </div>
+        <button type="button" onclick="window.print()" aria-label="Yazdır"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
+    </div>
+</header>
+
+<div id="sidebar-overlay" class="sidebar-overlay hidden" onclick="closeSidebar()"></div>
+<aside class="sidebar print:hidden" id="sidebar" role="navigation" aria-label="Ders navigasyonu">
+    <div class="sidebar-inner">
+        <a href="../index.html" class="sidebar-home"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Tüm Dersler</span></a><div class="sidebar-semester">1. Dönem</div><a href="../NBP119/index.html" class="sidebar-course">NBP119 <span class="sidebar-cname">Web Tasarım Temelleri</span></a><div class="sidebar-semester">2. Dönem</div><a href="../NBP124/index.html" class="sidebar-course">NBP124 <span class="sidebar-cname">Veri Tabanı Yönetim Sistemleri</span></a><a href="../NBP134/index.html" class="sidebar-course">NBP134 <span class="sidebar-cname">Web Arayüz Tasarımı ve Programlama</span></a><div class="sidebar-semester">3. Dönem</div><a href="../NMS239/index.html" class="sidebar-course">NMS239 <span class="sidebar-cname">Veri Tabanı Uygulamaları</span></a><a href="../NMS247/index.html" class="sidebar-course active">NMS247 <span class="sidebar-cname">İstemci Tabanlı Web Programlama</span></a><div class="sidebar-weeks"><a href="W01.html" class="sidebar-week " onclick="closeSidebar()">W01 <span>JS tekrar: veri tipleri, operatörler, koşullar, döngüler</span></a><a href="W02.html" class="sidebar-week " onclick="closeSidebar()">W02 <span>Fonksiyonlar, scope, arrow functions, diziler</span></a><a href="W03.html" class="sidebar-week " onclick="closeSidebar()">W03 <span>DOM manipülasyonu: createElement, classList</span></a><a href="W04.html" class="sidebar-week active" onclick="closeSidebar()">W04 <span>Olay yönetimi: event object, bubbling, delegation</span></a><a href="W05.html" class="sidebar-week " onclick="closeSidebar()">W05 <span>Form doğrulama: regex, gerçek zamanlı kontrol</span></a><a href="W06.html" class="sidebar-week " onclick="closeSidebar()">W06 <span>Fetch API: GET/POST, JSON parse/stringify</span></a><a href="W07.html" class="sidebar-week exam" onclick="closeSidebar()">W07 <span>ARA SINAV</span></a><a href="W08.html" class="sidebar-week " onclick="closeSidebar()">W08 <span>localStorage, sessionStorage, JSON</span></a><a href="W09.html" class="sidebar-week " onclick="closeSidebar()">W09 <span>Dinamik arayüz: tab panel, modal, accordion</span></a><a href="W10.html" class="sidebar-week " onclick="closeSidebar()">W10 <span>API projesi: harici API'den veri çekme, arama</span></a><a href="W11.html" class="sidebar-week " onclick="closeSidebar()">W11 <span>API projesi: sayfalama, detay, favoriler</span></a><a href="W12.html" class="sidebar-week " onclick="closeSidebar()">W12 <span>ES6+: template literals, destructuring, map/filter/reduce</span></a><a href="W13.html" class="sidebar-week " onclick="closeSidebar()">W13 <span>Final projesi: API entegrasyonlu blog kodlama</span></a><a href="W14.html" class="sidebar-week " onclick="closeSidebar()">W14 <span>Final projesi: tamamlama, code review, sunum</span></a></div><a href="../NMS269/index.html" class="sidebar-course">NMS269 <span class="sidebar-cname">Sunucu Tarafı Web Programlama</span></a></div></aside>
+
+<main class="main-content" id="content-area">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Ana Sayfa</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <a href="index.html">NMS247</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <span>W04</span></nav>
+    <article class="article-content"><h1>NMS247 — İstemci Tabanlı Web Programlama</h1>
+<h2>W04: Olay Yönetimi — Event Object, Bubbling, Delegation</h2>
+<h3>Giriş</h3>
+<p>Geçen hafta DOM manipülasyonu ile sayfaya dinamik element eklemeyi öğrendik. Bu hafta kullanıcı etkileşimlerini yönetmeyi öğreniyoruz: olay nesnesi (event object), olay kabarcıklanması (event bubbling) ve olay delegasyonu (event delegation). Bu kavramlar, verimli ve ölçeklenebilir JavaScript kodu yazmanın temelidir.</p>
+<p><strong>Kazanılacak kavramlar:</strong> Event object, event.target, event.currentTarget, event.type, event bubbling, event capturing, stopPropagation(), event delegation, dinamik elementlere olay bağlama.</p>
+<p><strong>Ünitenin ilerleyişi:</strong> Önce event object özelliklerini öğrenecek, ardından bubbling kavramını kavrayacak ve event delegation ile verimli olay yönetimi yapacağız.</p>
+<hr>
+<h3>D1: Event Object Özelliklerini (target, currentTarget, type) Kullanır</h3>
+<h4>Giriş</h4>
+<p>Bir olay tetiklendiğinde tarayıcı otomatik olarak bir event nesnesi oluşturur ve callback fonksiyonuna parametre olarak iletir. Bu nesne olayın kaynağı, türü ve davranışını kontrol etmemizi sağlar.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong>Event object temel özellikleri</strong> (MDN, 2025a):</p>
+<table>
+<thead>
+<tr>
+<th>Özellik</th>
+<th>Açıklama</th>
+<th>Örnek</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>e.target</code></td>
+<td>Olayın tetiklendiği element</td>
+<td>Tıklanan buton</td>
+</tr>
+<tr>
+<td><code>e.currentTarget</code></td>
+<td>Dinleyicinin bağlı olduğu element</td>
+<td>addEventListener&#39;ın bağlı olduğu parent</td>
+</tr>
+<tr>
+<td><code>e.type</code></td>
+<td>Olay türü</td>
+<td>&quot;click&quot;, &quot;submit&quot;, &quot;input&quot;</td>
+</tr>
+<tr>
+<td><code>e.preventDefault()</code></td>
+<td>Varsayılan davranışı engeller</td>
+<td>Form gönderimini durdurma</td>
+</tr>
+<tr>
+<td><code>e.stopPropagation()</code></td>
+<td>Olayın üst elementlere yayılmasını durdurur</td>
+<td>Bubbling&#39;i durdurma</td>
+</tr>
+<tr>
+<td><code>e.key</code></td>
+<td>Basılan tuş (keyboard olayları)</td>
+<td>&quot;Enter&quot;, &quot;Escape&quot;</td>
+</tr>
+</tbody></table>
+<p><strong>target vs currentTarget farkı:</strong></p>
+<ul>
+<li><code>target</code>: Olayın gerçekten tetiklendiği element (en içteki).</li>
+<li><code>currentTarget</code>: <code>addEventListener</code>&#39;ın bağlı olduğu element.</li>
+</ul>
+<h4>Örnek Kod</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript"><span class="hljs-comment">// ═══ Event object kullanımı ═══</span>
+<span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&quot;yazi-listesi&quot;</span>).<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;click&quot;</span>, <span class="hljs-function">(<span class="hljs-params">e</span>) =&gt;</span> {
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;Olay türü:&quot;</span>, e.<span class="hljs-property">type</span>);           <span class="hljs-comment">// &quot;click&quot;</span>
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;Tıklanan element:&quot;</span>, e.<span class="hljs-property">target</span>);   <span class="hljs-comment">// Tıklanan alt element</span>
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;Dinleyici element:&quot;</span>, e.<span class="hljs-property">currentTarget</span>); <span class="hljs-comment">// #yazi-listesi</span>
+
+    <span class="hljs-comment">// Tıklanan elementin bilgileri</span>
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;Tag:&quot;</span>, e.<span class="hljs-property">target</span>.<span class="hljs-property">tagName</span>);
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;Text:&quot;</span>, e.<span class="hljs-property">target</span>.<span class="hljs-property">textContent</span>);
+});
+
+<span class="hljs-comment">// ═══ preventDefault — Form gönderimini engelle ═══</span>
+<span class="hljs-keyword">const</span> form = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&quot;iletisim-form&quot;</span>);
+form.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;submit&quot;</span>, <span class="hljs-function">(<span class="hljs-params">e</span>) =&gt;</span> {
+    e.<span class="hljs-title function_">preventDefault</span>(); <span class="hljs-comment">// Sayfa yenilenmez</span>
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;Form gönderildi (JS ile işlenecek).&quot;</span>);
+
+    <span class="hljs-keyword">const</span> formData = <span class="hljs-keyword">new</span> <span class="hljs-title class_">FormData</span>(form);
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;Ad:&quot;</span>, formData.<span class="hljs-title function_">get</span>(<span class="hljs-string">&quot;ad&quot;</span>));
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;Email:&quot;</span>, formData.<span class="hljs-title function_">get</span>(<span class="hljs-string">&quot;email&quot;</span>));
+});
+
+<span class="hljs-comment">// ═══ Klavye olayları ═══</span>
+<span class="hljs-variable language_">document</span>.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;keydown&quot;</span>, <span class="hljs-function">(<span class="hljs-params">e</span>) =&gt;</span> {
+    <span class="hljs-keyword">if</span> (e.<span class="hljs-property">key</span> === <span class="hljs-string">&quot;Escape&quot;</span>) {
+        <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;ESC tuşuna basıldı — Modal kapatılacak&quot;</span>);
+        <span class="hljs-comment">// modalKapat();</span>
+    }
+});</code></pre></div><hr>
+<h3>D2: Event Bubbling Kavramını Açıklar, stopPropagation() Bilir</h3>
+<h4>Giriş</h4>
+<p>Event bubbling, JavaScript&#39;in olay modelinin temel mekanizmasıdır. Bir element üzerinde tetiklenen olay, otomatik olarak tüm üst elementlere yayılır. Bu davranışı anlamak, hem hataları önlemek hem de verimli olay yönetimi (delegation) yapmak için şarttır.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong>Bubbling (Kabarcıklanma):</strong> Bir olay en içteki elementte başlar ve DOM ağacında yukarı doğru ilerler (W3Schools, t.y.-a):</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-text"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;dis&quot;</span>&gt;</span>          ← 3. Adım: click tetiklenir
+  <span class="hljs-tag">&lt;<span class="hljs-name">ul</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;liste&quot;</span>&gt;</span>       ← 2. Adım: click tetiklenir
+    <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span>Tıkla<span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>      ← 1. Adım: click tetiklenir (başlangıç)
+  <span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></code></pre></div><p><code>&lt;li&gt;</code> tıklandığında olay sırasıyla: <code>li</code> → <code>ul</code> → <code>div</code> → <code>body</code> → <code>html</code> → <code>document</code> yolunu izler.</p>
+<p><strong>stopPropagation():</strong> Olayın üst elementlere yayılmasını durdurur:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript">li.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;click&quot;</span>, <span class="hljs-function">(<span class="hljs-params">e</span>) =&gt;</span> {
+    e.<span class="hljs-title function_">stopPropagation</span>(); <span class="hljs-comment">// Olay burada durur, üste çıkmaz</span>
+});</code></pre></div><p><strong>Capturing (Yakalama):</strong> Bubbling&#39;in tersi — olay yukarıdan aşağıya iner. Kullanımı nadir:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript">element.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;click&quot;</span>, handler, <span class="hljs-literal">true</span>); <span class="hljs-comment">// 3. parametre: capture</span></code></pre></div><h4>Örnek Kod</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript"><span class="hljs-comment">// ═══ Bubbling gözlemleme ═══</span>
+<span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&quot;dis&quot;</span>).<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;click&quot;</span>, <span class="hljs-function">() =&gt;</span> {
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;DIV tıklandı (bubbling ile)&quot;</span>);
+});
+
+<span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&quot;liste&quot;</span>).<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;click&quot;</span>, <span class="hljs-function">() =&gt;</span> {
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;UL tıklandı (bubbling ile)&quot;</span>);
+});
+
+<span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&quot;#liste li&quot;</span>).<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;click&quot;</span>, <span class="hljs-function">(<span class="hljs-params">e</span>) =&gt;</span> {
+    <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;LI tıklandı (başlangıç)&quot;</span>);
+    <span class="hljs-comment">// e.stopPropagation(); // Bunu açarsan üst elementler tetiklenmez</span>
+});
+
+<span class="hljs-comment">// LI tıklandığında konsol çıktısı:</span>
+<span class="hljs-comment">// &quot;LI tıklandı (başlangıç)&quot;</span>
+<span class="hljs-comment">// &quot;UL tıklandı (bubbling ile)&quot;</span>
+<span class="hljs-comment">// &quot;DIV tıklandı (bubbling ile)&quot;</span>
+
+<span class="hljs-comment">// ═══ stopPropagation — Modal dışına tıklama ═══</span>
+<span class="hljs-keyword">const</span> overlay = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&quot;modal-overlay&quot;</span>);
+<span class="hljs-keyword">const</span> modalIcerik = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&quot;modal-icerik&quot;</span>);
+
+overlay.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;click&quot;</span>, <span class="hljs-function">() =&gt;</span> {
+    <span class="hljs-comment">// Overlay&#x27;e tıklayınca modal kapansın</span>
+    overlay.<span class="hljs-property">classList</span>.<span class="hljs-title function_">remove</span>(<span class="hljs-string">&quot;acik&quot;</span>);
+});
+
+modalIcerik.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;click&quot;</span>, <span class="hljs-function">(<span class="hljs-params">e</span>) =&gt;</span> {
+    <span class="hljs-comment">// Modal içeriğine tıklayınca kapanmasın</span>
+    e.<span class="hljs-title function_">stopPropagation</span>();
+});</code></pre></div><hr>
+<h3>D3: Event Delegation ile Verimli Olay Yönetimi Yapar</h3>
+<h4>Giriş</h4>
+<p>Her elemente ayrı ayrı addEventListener eklemek hem bellek tüketir hem de dinamik oluşturulan elementlerde çalışmaz. Event delegation, tek bir dinleyici ile çok sayıda elementi yönetmenin zarif yoludur.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong>Event delegation mantığı</strong> (MDN, 2025b):</p>
+<ol>
+<li>Dinleyiciyi parent elemente ekle (child&#39;lara değil).</li>
+<li>Olay tetiklendiğinde <code>e.target</code> ile hangi child&#39;ın tıklandığını kontrol et.</li>
+<li>İlgili child&#39;a göre işlem yap.</li>
+</ol>
+<p><strong>Neden delegation?</strong></p>
+<ul>
+<li>Bellek tasarrufu: 100 kart yerine 1 dinleyici.</li>
+<li>Dinamik elementler: Sonradan eklenen elementler de otomatik çalışır.</li>
+<li>Performans: Daha az olay dinleyicisi = daha hızlı sayfa.</li>
+</ul>
+<p><strong>closest() metodu:</strong> Tıklanan elementin en yakın eşleşen atasını bulur:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript">e.<span class="hljs-property">target</span>.<span class="hljs-title function_">closest</span>(<span class="hljs-string">&quot;.yazi-karti&quot;</span>) <span class="hljs-comment">// En yakın .yazi-karti&#x27;nı bulur</span></code></pre></div><h4>Örnek Kod</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript"><span class="hljs-comment">// ═══ Blog yazı kartları — Event Delegation ═══</span>
+<span class="hljs-keyword">const</span> yaziListesi = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&quot;yazi-listesi&quot;</span>);
+
+yaziListesi.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;click&quot;</span>, <span class="hljs-function">(<span class="hljs-params">e</span>) =&gt;</span> {
+    <span class="hljs-comment">// &quot;Devamını Oku&quot; linkine tıklandı mı?</span>
+    <span class="hljs-keyword">if</span> (e.<span class="hljs-property">target</span>.<span class="hljs-property">classList</span>.<span class="hljs-title function_">contains</span>(<span class="hljs-string">&quot;devami-oku&quot;</span>)) {
+        e.<span class="hljs-title function_">preventDefault</span>();
+        <span class="hljs-keyword">const</span> yaziId = e.<span class="hljs-property">target</span>.<span class="hljs-title function_">closest</span>(<span class="hljs-string">&quot;.yazi-karti&quot;</span>).<span class="hljs-property">dataset</span>.<span class="hljs-property">id</span>;
+        <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;Yazı detayı açılacak, ID:&quot;</span>, yaziId);
+        <span class="hljs-comment">// yaziDetayGoster(yaziId);</span>
+    }
+
+    <span class="hljs-comment">// Kategori etiketine tıklandı mı?</span>
+    <span class="hljs-keyword">if</span> (e.<span class="hljs-property">target</span>.<span class="hljs-property">classList</span>.<span class="hljs-title function_">contains</span>(<span class="hljs-string">&quot;kategori-etiketi&quot;</span>)) {
+        <span class="hljs-keyword">const</span> kategori = e.<span class="hljs-property">target</span>.<span class="hljs-property">textContent</span>;
+        <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;Kategoriye göre filtrele:&quot;</span>, kategori);
+        <span class="hljs-comment">// kategoriFiltreUygula(kategori);</span>
+    }
+
+    <span class="hljs-comment">// Favori butonuna tıklandı mı?</span>
+    <span class="hljs-keyword">if</span> (e.<span class="hljs-property">target</span>.<span class="hljs-property">classList</span>.<span class="hljs-title function_">contains</span>(<span class="hljs-string">&quot;favori-btn&quot;</span>)) {
+        <span class="hljs-keyword">const</span> kart = e.<span class="hljs-property">target</span>.<span class="hljs-title function_">closest</span>(<span class="hljs-string">&quot;.yazi-karti&quot;</span>);
+        kart.<span class="hljs-property">classList</span>.<span class="hljs-title function_">toggle</span>(<span class="hljs-string">&quot;favorilendi&quot;</span>);
+        e.<span class="hljs-property">target</span>.<span class="hljs-property">textContent</span> = kart.<span class="hljs-property">classList</span>.<span class="hljs-title function_">contains</span>(<span class="hljs-string">&quot;favorilendi&quot;</span>) ? <span class="hljs-string">&quot;★&quot;</span> : <span class="hljs-string">&quot;☆&quot;</span>;
+    }
+});
+
+<span class="hljs-comment">// ═══ Dinamik element ekleme — delegation sayesinde çalışır ═══</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">yeniYaziEkle</span>(<span class="hljs-params">yazi</span>) {
+    <span class="hljs-keyword">const</span> kart = <span class="hljs-title function_">yaziKartiOlustur</span>(yazi);
+    yaziListesi.<span class="hljs-title function_">appendChild</span>(kart);
+    <span class="hljs-comment">// Yeni karta ayrıca addEventListener eklemeye gerek yok!</span>
+    <span class="hljs-comment">// Parent&#x27;taki delegation otomatik yakalar.</span>
+}</code></pre></div><hr>
+<h3>Özet</h3>
+<p>Bu hafta JavaScript olay yönetiminin üç temel kavramını öğrendik. Event object ile olayın kaynağını (target), türünü (type) ve varsayılan davranışını (preventDefault) kontrol etmeyi kavradık. Bubbling mekanizmasını anladık — olayların DOM ağacında yukarı doğru yayıldığını ve stopPropagation() ile durdurulabildiğini gördük. Event delegation ile tek bir parent dinleyicisi üzerinden çok sayıda child elementi yönetmeyi öğrendik — bu yaklaşım hem bellek tasarrufu sağlıyor hem de dinamik oluşturulan elementlerle sorunsuz çalışıyor.</p>
+<p><strong>Bir sonraki hafta:</strong> Form doğrulama — regex kalıpları ve gerçek zamanlı kontrol ile blog iletişim formunu doğrulayacağız.</p>
+<hr>
+<h3>Ek Kaynaklar</h3>
+<ul>
+<li>MDN Event Reference: <a href="https://developer.mozilla.org/en-US/docs/Web/Events">https://developer.mozilla.org/en-US/docs/Web/Events</a></li>
+<li>JavaScript.info Bubbling and Capturing: <a href="https://javascript.info/bubbling-and-capturing">https://javascript.info/bubbling-and-capturing</a></li>
+<li>JavaScript.info Event Delegation: <a href="https://javascript.info/event-delegation">https://javascript.info/event-delegation</a></li>
+</ul>
+<hr>
+<h3>Kaynakça</h3>
+<p>MDN. (2025a). Event — Web APIs. <a href="https://developer.mozilla.org/en-US/docs/Web/API/Event">https://developer.mozilla.org/en-US/docs/Web/API/Event</a></p>
+<p>MDN. (2025b). Event delegation. <a href="https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Building_blocks/Event_bubbling">https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Building_blocks/Event_bubbling</a></p>
+<p>W3Schools. (t.y.-a). JavaScript Events. <a href="https://www.w3schools.com/js/js_events.asp">https://www.w3schools.com/js/js_events.asp</a></p>
+<hr>
+<h3>Çalışma Soruları</h3>
+<p><strong>S1 (Çoktan Seçmeli):</strong> <code>e.target</code> ve <code>e.currentTarget</code> arasındaki fark nedir?</p>
+<div class="choice-list"><div class="choice-item">a) İkisi her zaman aynıdır</div><div class="choice-item">b) target olayın tetiklendiği element, currentTarget dinleyicinin bağlı olduğu element</div><div class="choice-item">c) target üst element, currentTarget alt element</div><div class="choice-item">d) target yalnızca click olaylarında çalışır</div><div class="choice-item">e) currentTarget yalnızca form olaylarında çalışır</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> b — <code>target</code> olayın gerçekten başladığı (en içteki) element, <code>currentTarget</code> ise <code>addEventListener</code>&#39;ın eklendiği elementtir. Delegation kullanıldığında bu ikisi farklı olur.</p></div></div>
+<hr>
+<p><strong>S2 (Doğru/Yanlış):</strong> Event delegation kullanıldığında, sonradan DOM&#39;a eklenen elementlere ayrıca addEventListener eklemek gerekir.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Yanlış. Delegation&#39;da dinleyici parent&#39;a bağlıdır. Bubbling sayesinde parent&#39;a ulaşan tüm olaylar yakalanır — element ne zaman eklenirse eklensin.</p></div></div>
+<hr>
+<p><strong>S3 (Boşluk Doldurma):</strong> Olayın DOM ağacında yukarı doğru yayılmasına ______ denir ve ______ metodu ile durdurulabilir.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> bubbling (kabarcıklanma), stopPropagation()</p></div></div>
+<hr>
+<p><strong>S4 (Kısa Cevap):</strong> Event delegation neden her elemente ayrı addEventListener eklemekten daha verimlidir?</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> (1) Bellek tasarrufu: N element yerine 1 dinleyici kullanılır. (2) Dinamik uyumluluk: Sonradan eklenen elementler de otomatik yakalanır. (3) Performans: Daha az dinleyici = daha hızlı sayfa.</p></div></div>
+</article>
+    <div class="week-nav"><a href="W03.html" class="week-nav-link">&larr; W03: DOM manipülasyonu: createElement, classList</a><a href="W05.html" class="week-nav-link">W05: Form doğrulama: regex, gerçek zamanlı kontrol &rarr;</a></div>
+</main>
+
+<script>
+// Theme
+function toggleTheme(){var d=document.documentElement.classList.toggle('dark');document.documentElement.classList.toggle('light',!d);localStorage.setItem('ocw-theme',d?'dark':'light');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)}
+(function(){var d=document.documentElement.classList.contains('dark');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)})();
+
+// Zoom — CSS zoom property, 80%-200%, step 20%
+var _z=parseInt(localStorage.getItem('ocw-zoom')||'100',10);
+function applyZoom(){var m=document.getElementById('content-area');if(!m)return;m.style.zoom=(_z/100);var l=document.getElementById('zoom-level');if(l)l.textContent=_z+'%'}
+function zoomIn(){_z=Math.min(200,_z+20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomOut(){_z=Math.max(80,_z-20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomReset(){_z=100;localStorage.setItem('ocw-zoom','100');applyZoom()}
+applyZoom();
+
+// Copy code
+function copyCode(btn){try{var c=btn.closest('.code-block').querySelector('code');navigator.clipboard.writeText(c.textContent).then(function(){btn.textContent='Kopyalandi';setTimeout(function(){btn.innerHTML='<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala'},1200)})}catch(e){}}
+
+// Sidebar toggle
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebar-overlay').classList.toggle('hidden')}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.add('hidden')}
+
+// Search
+var _si=null;
+function loadSearchIndex(cb){
+    if(_si)return cb(_si);
+    var depth=document.querySelector('meta[name="depth"]');
+    var prefix=(depth&&depth.content==='1')?'../':'';
+    var s=document.createElement('script');
+    s.src=prefix+'search-index.js';
+    s.onload=function(){_si=window.SEARCH_INDEX;cb(_si)};
+    document.head.appendChild(s);
+}
+function doSearch(q){
+    var box=document.getElementById('search-results');
+    if(!q||q.length<2){box.classList.add('hidden');return}
+    loadSearchIndex(function(idx){
+        var terms=q.toLowerCase().split(/\s+/);
+        var hits=idx.filter(function(item){
+            var hay=(item.code+' '+item.week+' '+item.title+' '+item.text).toLowerCase();
+            return terms.every(function(t){return hay.indexOf(t)!==-1});
+        }).slice(0,12);
+        if(!hits.length){box.innerHTML='<div class="search-empty">Sonuç bulunamadı</div>';box.classList.remove('hidden');return}
+        box.innerHTML=hits.map(function(h){
+            return '<a href="'+h.url+'" class="search-hit" onclick="closeSearch()"><span class="search-hit-badge">'+h.code+' W'+h.week+'</span><span class="search-hit-title">'+h.title+'</span><span class="search-hit-text">'+h.text.substring(0,100)+'...</span></a>'
+        }).join('');
+        box.classList.remove('hidden');
+    });
+}
+function closeSearch(){document.getElementById('search-results').classList.add('hidden');document.getElementById('search-input').value=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSearch();if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();document.getElementById('search-input').focus()}});
+</script>
+</body>
+</html>

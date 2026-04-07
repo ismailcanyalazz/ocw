@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="tr" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="depth" content="1">
+<title>NMS239 W11 — Nallıhan MYO OCW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>(function(){var t=localStorage.getItem('ocw-theme');if(t==='dark')document.documentElement.classList.replace('light','dark')})()</script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased">
+
+<header class="header print:hidden">
+    <button type="button" class="hamburger lg:hidden" onclick="toggleSidebar()" aria-label="Menü aç/kapat"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="../index.html" class="header-brand"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Nallıhan MYO <small>OCW</small></span></a>
+
+    <div class="search-wrap">
+        <div class="search-box">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Ders notlarında ara... (Ctrl+K)" autocomplete="off" oninput="doSearch(this.value)">
+        </div>
+        <div id="search-results" class="search-results hidden"></div>
+    </div>
+
+    <div class="header-tools">
+        <button type="button" onclick="toggleTheme()" aria-label="Tema değiştir">
+            <span id="icon-sun" class="hidden"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span><span id="icon-moon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></span>
+        </button>
+        <div class="zoom-group">
+            <button type="button" onclick="zoomOut()" aria-label="Küçült" class="font-mono font-bold">&minus;</button>
+            <span id="zoom-level" class="zoom-label" onclick="zoomReset()" title="Sıfırla">100%</span>
+            <button type="button" onclick="zoomIn()" aria-label="Büyüt" class="font-mono font-bold">+</button>
+        </div>
+        <button type="button" onclick="window.print()" aria-label="Yazdır"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
+    </div>
+</header>
+
+<div id="sidebar-overlay" class="sidebar-overlay hidden" onclick="closeSidebar()"></div>
+<aside class="sidebar print:hidden" id="sidebar" role="navigation" aria-label="Ders navigasyonu">
+    <div class="sidebar-inner">
+        <a href="../index.html" class="sidebar-home"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Tüm Dersler</span></a><div class="sidebar-semester">1. Dönem</div><a href="../NBP119/index.html" class="sidebar-course">NBP119 <span class="sidebar-cname">Web Tasarım Temelleri</span></a><div class="sidebar-semester">2. Dönem</div><a href="../NBP124/index.html" class="sidebar-course">NBP124 <span class="sidebar-cname">Veri Tabanı Yönetim Sistemleri</span></a><a href="../NBP134/index.html" class="sidebar-course">NBP134 <span class="sidebar-cname">Web Arayüz Tasarımı ve Programlama</span></a><div class="sidebar-semester">3. Dönem</div><a href="../NMS239/index.html" class="sidebar-course active">NMS239 <span class="sidebar-cname">Veri Tabanı Uygulamaları</span></a><div class="sidebar-weeks"><a href="W01.html" class="sidebar-week " onclick="closeSidebar()">W01 <span>Tekrar: temel VT kavramları, CRUD</span></a><a href="W02.html" class="sidebar-week " onclick="closeSidebar()">W02 <span>Normalizasyon: 1NF, 2NF, 3NF</span></a><a href="W03.html" class="sidebar-week " onclick="closeSidebar()">W03 <span>Stored procedure, indeksler</span></a><a href="W04.html" class="sidebar-week " onclick="closeSidebar()">W04 <span>Triggers, cursors</span></a><a href="W05.html" class="sidebar-week " onclick="closeSidebar()">W05 <span>VT güvenliği: GRANT, REVOKE, SQL Injection</span></a><a href="W06.html" class="sidebar-week " onclick="closeSidebar()">W06 <span>Bağlantılı katman: PHP PDO ile DB bağlantısı</span></a><a href="W07.html" class="sidebar-week " onclick="closeSidebar()">W07 <span>Bağlantısız katman, transaction, ACID</span></a><a href="W08.html" class="sidebar-week exam" onclick="closeSidebar()">W08 <span>ARA SINAV</span></a><a href="W09.html" class="sidebar-week " onclick="closeSidebar()">W09 <span>Gelişmiş VT nesneleri: VIEW, CTE</span></a><a href="W10.html" class="sidebar-week " onclick="closeSidebar()">W10 <span>İstemci taraf: Windows Form + DB</span></a><a href="W11.html" class="sidebar-week active" onclick="closeSidebar()">W11 <span>Hata yönetimi, parameterized query</span></a><a href="W12.html" class="sidebar-week " onclick="closeSidebar()">W12 <span>Web'de VT: PHP+MySQL (PDO ile CRUD)</span></a><a href="W13.html" class="sidebar-week " onclick="closeSidebar()">W13 <span>XML, JSON işleme</span></a><a href="W14.html" class="sidebar-week " onclick="closeSidebar()">W14 <span>Proje: blog backend entegrasyonu</span></a></div><a href="../NMS247/index.html" class="sidebar-course">NMS247 <span class="sidebar-cname">İstemci Tabanlı Web Programlama</span></a><a href="../NMS269/index.html" class="sidebar-course">NMS269 <span class="sidebar-cname">Sunucu Tarafı Web Programlama</span></a></div></aside>
+
+<main class="main-content" id="content-area">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Ana Sayfa</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <a href="index.html">NMS239</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <span>W11</span></nav>
+    <article class="article-content"><h1>NMS239 — Veri Tabanı Uygulamaları</h1>
+<h2>W11: Hata Yönetimi, Parameterized Query</h2>
+<h3>Giriş</h3>
+<p>Geçen hafta Windows Form üzerinden veritabanına bağlanarak istemci tarafında CRUD işlemleri gerçekleştirdik. Bu hafta uygulamalarımızı daha güvenli ve dayanıklı hale getiriyoruz: hata yönetimi (try-catch) ile beklenmedik durumları kontrol altına alacak, parameterized query (prepared statement) ile SQL Injection saldırılarını önleyeceğiz. Son olarak blog backend&#39;imizdeki tüm sorguları parameterized hale getireceğiz.</p>
+<p><strong>Kazanılacak kavramlar:</strong> try-catch-finally, Exception sınıfı, PDOException, hata mesajı yönetimi, parameterized query, prepared statement, yer tutucu (placeholder), bindValue, bindParam, SQL Injection önleme.</p>
+<p><strong>Ünitenin ilerleyişi:</strong> Önce try-catch yapısıyla veritabanı hatalarını yakalamayı öğrenecek, ardından prepared statement ile güvenli sorgu yazmayı kavrayacak ve blog backend&#39;ini tamamen parameterized hale getireceğiz.</p>
+<hr>
+<h3>D1: try-catch ile Veritabanı Hatalarını Yakalar ve Anlamlı Mesaj Verir</h3>
+<h4>Giriş</h4>
+<p>Veritabanı işlemleri her zaman başarılı olmayabilir: sunucu kapalı olabilir, tablo silinmiş olabilir, bağlantı zaman aşımına uğrayabilir. Hata yönetimi olmadan bu durumlar uygulamayı çökertir veya kullanıcıya anlaşılmaz PHP hata mesajları gösterir. try-catch yapısı, hataları kontrollü biçimde yakalayıp uygun şekilde işlememizi sağlar.</p>
+<h4>Konu Anlatımı</h4>
+<p>PHP&#39;de hata yönetimi üç bloktan oluşur (PHP Manual, t.y.-a):</p>
+<ol>
+<li><strong>try:</strong> Hata oluşabilecek kod bu bloğa yazılır.</li>
+<li><strong>catch:</strong> Hata oluştuğunda çalışacak kod buraya yazılır. <code>Exception</code> veya <code>PDOException</code> nesnesi parametre olarak alınır.</li>
+<li><strong>finally (isteğe bağlı):</strong> Hata olsun veya olmasın mutlaka çalışacak kod buraya yazılır. Kaynak temizliği (bağlantı kapatma vb.) için kullanılır.</li>
+</ol>
+<p><strong>PDOException sınıfı</strong>, PDO işlemlerinde oluşan hataları temsil eder. Önemli metotları:</p>
+<ul>
+<li><code>getMessage()</code> — Hata mesajını döndürür.</li>
+<li><code>getCode()</code> — Hata kodunu döndürür.</li>
+<li><code>getFile()</code> — Hatanın oluştuğu dosyayı döndürür.</li>
+<li><code>getLine()</code> — Hatanın oluştuğu satır numarasını döndürür.</li>
+</ul>
+<p><strong>Güvenlik kuralı:</strong> Geliştirme ortamında detaylı hata mesajı gösterilir, ancak production (canlı) ortamda kullanıcıya genel bir hata mesajı gösterilir. Detaylı hata bilgisi yalnızca log dosyasına yazılır. Aksi takdirde veritabanı yapısı, tablo adları ve sunucu bilgileri saldırganlara açık hale gelir (W3Schools, t.y.-a).</p>
+<p><strong>Hata loglama:</strong> PHP&#39;nin <code>error_log()</code> fonksiyonu ile hatalar dosyaya kaydedilir:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">php</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-php"><span class="hljs-title function_ invoke__">error_log</span>(<span class="hljs-string">&quot;DB Hatası: &quot;</span> . <span class="hljs-variable">$e</span>-&gt;<span class="hljs-title function_ invoke__">getMessage</span>(), <span class="hljs-number">3</span>, <span class="hljs-string">&quot;logs/error.log&quot;</span>);</code></pre></div><h4>Örnek Kod</h4>
+<p>Blog projesi için hata yönetimi uygulaması:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">php</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-php"><span class="hljs-meta">&lt;?php</span>
+<span class="hljs-comment">// config/db.php — Hata yönetimli bağlantı</span>
+
+<span class="hljs-variable">$dsn</span> = <span class="hljs-string">&quot;mysql:host=localhost;dbname=blog_db;charset=utf8mb4&quot;</span>;
+<span class="hljs-variable">$username</span> = <span class="hljs-string">&#x27;blog_app&#x27;</span>;
+<span class="hljs-variable">$password</span> = <span class="hljs-string">&#x27;AppSifre456!&#x27;</span>;
+
+<span class="hljs-variable">$options</span> = [
+    PDO::<span class="hljs-variable constant_">ATTR_ERRMODE</span>            =&gt; PDO::<span class="hljs-variable constant_">ERRMODE_EXCEPTION</span>,
+    PDO::<span class="hljs-variable constant_">ATTR_DEFAULT_FETCH_MODE</span> =&gt; PDO::<span class="hljs-variable constant_">FETCH_ASSOC</span>,
+    PDO::<span class="hljs-variable constant_">ATTR_EMULATE_PREPARES</span>   =&gt; <span class="hljs-literal">false</span>,
+];
+
+<span class="hljs-keyword">try</span> {
+    <span class="hljs-variable">$pdo</span> = <span class="hljs-keyword">new</span> <span class="hljs-title function_ invoke__">PDO</span>(<span class="hljs-variable">$dsn</span>, <span class="hljs-variable">$username</span>, <span class="hljs-variable">$password</span>, <span class="hljs-variable">$options</span>);
+} <span class="hljs-keyword">catch</span> (PDOException <span class="hljs-variable">$e</span>) {
+    <span class="hljs-comment">// Log dosyasına yaz</span>
+    <span class="hljs-title function_ invoke__">error_log</span>(
+        <span class="hljs-title function_ invoke__">date</span>(<span class="hljs-string">&#x27;Y-m-d H:i:s&#x27;</span>) . <span class="hljs-string">&quot; | Bağlantı hatası: &quot;</span> . <span class="hljs-variable">$e</span>-&gt;<span class="hljs-title function_ invoke__">getMessage</span>() . <span class="hljs-string">&quot;\n&quot;</span>,
+        <span class="hljs-number">3</span>,
+        <span class="hljs-keyword">__DIR__</span> . <span class="hljs-string">&#x27;/../logs/error.log&#x27;</span>
+    );
+
+    <span class="hljs-comment">// Kullanıcıya genel mesaj göster</span>
+    <span class="hljs-keyword">die</span>(<span class="hljs-string">&quot;Şu anda teknik bir sorun yaşanıyor. Lütfen daha sonra tekrar deneyin.&quot;</span>);
+}
+
+<span class="hljs-comment">// ═══ Sorgu sırasında hata yönetimi ═══</span>
+<span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">getPostsByCategory</span>(<span class="hljs-params">PDO <span class="hljs-variable">$pdo</span>, <span class="hljs-keyword">int</span> <span class="hljs-variable">$kategoriId</span></span>): <span class="hljs-title">array</span>
+</span>{
+    <span class="hljs-keyword">try</span> {
+        <span class="hljs-variable">$stmt</span> = <span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">prepare</span>(<span class="hljs-string">&quot;
+            SELECT y.baslik, y.tarih, k.ad AS yazar
+            FROM yazilar y
+            INNER JOIN kullanicilar k ON y.yazar_id = k.id
+            WHERE y.kategori_id = :kat AND y.durum = &#x27;yayinda&#x27;
+            ORDER BY y.tarih DESC
+        &quot;</span>);
+        <span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">execute</span>([<span class="hljs-string">&#x27;:kat&#x27;</span> =&gt; <span class="hljs-variable">$kategoriId</span>]);
+        <span class="hljs-keyword">return</span> <span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">fetchAll</span>();
+
+    } <span class="hljs-keyword">catch</span> (PDOException <span class="hljs-variable">$e</span>) {
+        <span class="hljs-title function_ invoke__">error_log</span>(<span class="hljs-string">&quot;Sorgu hatası [getPostsByCategory]: &quot;</span> . <span class="hljs-variable">$e</span>-&gt;<span class="hljs-title function_ invoke__">getMessage</span>() . <span class="hljs-string">&quot;\n&quot;</span>, <span class="hljs-number">3</span>, <span class="hljs-string">&#x27;logs/error.log&#x27;</span>);
+        <span class="hljs-keyword">return</span> []; <span class="hljs-comment">// Boş dizi döndür, uygulama çökmez</span>
+    }
+}
+
+<span class="hljs-comment">// ═══ finally bloğu örneği ═══</span>
+<span class="hljs-keyword">try</span> {
+    <span class="hljs-variable">$stmt</span> = <span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">prepare</span>(<span class="hljs-string">&quot;INSERT INTO yazilar (baslik, icerik, yazar_id) VALUES (?, ?, ?)&quot;</span>);
+    <span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">execute</span>([<span class="hljs-string">&#x27;Test Yazı&#x27;</span>, <span class="hljs-string">&#x27;İçerik buraya&#x27;</span>, <span class="hljs-number">1</span>]);
+    <span class="hljs-keyword">echo</span> <span class="hljs-string">&quot;Yazı eklendi.&quot;</span>;
+} <span class="hljs-keyword">catch</span> (PDOException <span class="hljs-variable">$e</span>) {
+    <span class="hljs-keyword">echo</span> <span class="hljs-string">&quot;Yazı eklenirken hata oluştu.&quot;</span>;
+    <span class="hljs-title function_ invoke__">error_log</span>(<span class="hljs-string">&quot;INSERT hatası: &quot;</span> . <span class="hljs-variable">$e</span>-&gt;<span class="hljs-title function_ invoke__">getMessage</span>() . <span class="hljs-string">&quot;\n&quot;</span>, <span class="hljs-number">3</span>, <span class="hljs-string">&#x27;logs/error.log&#x27;</span>);
+} <span class="hljs-keyword">finally</span> {
+    <span class="hljs-comment">// Bağlantı veya kaynak temizliği gerekiyorsa burada yapılır</span>
+    <span class="hljs-variable">$stmt</span> = <span class="hljs-literal">null</span>;
+}
+<span class="hljs-meta">?&gt;</span></code></pre></div><hr>
+<h3>D2: Parameterized Query (Prepared Statement) ile SQL Injection Önler</h3>
+<h4>Giriş</h4>
+<p>W05&#39;te SQL Injection saldırısını teorik olarak öğrenmiştik. Bu hafta uygulamalı olarak prepared statement ile tüm sorgularımızı güvenli hale getiriyoruz. Parameterized query, kullanıcıdan gelen veriyi SQL kodundan tamamen ayırarak enjeksiyon saldırılarını yapısal düzeyde imkânsız kılar.</p>
+<h4>Konu Anlatımı</h4>
+<p>Prepared statement iki aşamada çalışır (PHP Manual, t.y.-b):</p>
+<ol>
+<li><strong>Hazırlama (prepare):</strong> SQL sorgusu yer tutucularla veritabanı sunucusuna gönderilir. Sunucu sorguyu ayrıştırır ve çalıştırma planı oluşturur.</li>
+<li><strong>Çalıştırma (execute):</strong> Parametreler ayrı olarak gönderilir. Sunucu bu değerleri veri olarak işler, asla SQL kodu olarak yorumlamaz.</li>
+</ol>
+<p><strong>İki yer tutucu türü:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Tür</th>
+<th>Söz dizimi</th>
+<th>Bağlama</th>
+<th>Kullanım</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Konumsal</td>
+<td><code>?</code></td>
+<td>Sırayla</td>
+<td>Basit sorgular</td>
+</tr>
+<tr>
+<td>İsimli</td>
+<td><code>:isim</code></td>
+<td>İsimle</td>
+<td>Karmaşık sorgular</td>
+</tr>
+</tbody></table>
+<p><strong>bindValue vs bindParam farkı:</strong></p>
+<ul>
+<li><code>bindValue()</code>: Değeri anında bağlar. Sonradan değişken değişse etkilenmez.</li>
+<li><code>bindParam()</code>: Değişkeni referansla bağlar. <code>execute()</code> anında değişkenin o anki değeri kullanılır.</li>
+</ul>
+<p><strong>Tip belirtme:</strong> PDO yer tutucularına tip belirtmek önemlidir. Özellikle <code>LIMIT</code> ve <code>OFFSET</code> gibi tamsayı bekleyen ifadelerde <code>PDO::PARAM_INT</code> kullanılmazsa hata oluşabilir:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">php</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-php"><span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">bindValue</span>(<span class="hljs-string">&#x27;:limit&#x27;</span>, <span class="hljs-number">10</span>, PDO::<span class="hljs-variable constant_">PARAM_INT</span>);</code></pre></div><p><strong>Güvenlik karşılaştırması:</strong></p>
+<div class="code-block"><div class="code-header"><span class="code-lang">php</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-php"><span class="hljs-comment">// ✗ TEHLİKELİ — SQL Injection&#x27;a açık</span>
+<span class="hljs-variable">$id</span> = <span class="hljs-variable">$_GET</span>[<span class="hljs-string">&#x27;id&#x27;</span>];
+<span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">query</span>(<span class="hljs-string">&quot;SELECT * FROM yazilar WHERE id = <span class="hljs-subst">$id</span>&quot;</span>);
+
+<span class="hljs-comment">// ✓ GÜVENLİ — Prepared statement</span>
+<span class="hljs-variable">$stmt</span> = <span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">prepare</span>(<span class="hljs-string">&quot;SELECT * FROM yazilar WHERE id = ?&quot;</span>);
+<span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">execute</span>([<span class="hljs-variable">$_GET</span>[<span class="hljs-string">&#x27;id&#x27;</span>]]);</code></pre></div><p>İlk örnekte kullanıcı <code>id=1 OR 1=1</code> gönderirse tüm yazılar döner. İkinci örnekte <code>1 OR 1=1</code> string değeri olarak işlenir ve eşleşme bulamaz (PHP Manual, t.y.-c).</p>
+<h4>Örnek Kod</h4>
+<p>Farklı senaryolarda prepared statement kullanımı:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">php</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-php"><span class="hljs-meta">&lt;?php</span>
+<span class="hljs-keyword">require_once</span> <span class="hljs-string">&#x27;config/db.php&#x27;</span>;
+
+<span class="hljs-comment">// ═══ 1. Konumsal yer tutucu — Basit SELECT ═══</span>
+<span class="hljs-variable">$stmt</span> = <span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">prepare</span>(<span class="hljs-string">&quot;SELECT * FROM yazilar WHERE id = ?&quot;</span>);
+<span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">execute</span>([<span class="hljs-variable">$_GET</span>[<span class="hljs-string">&#x27;id&#x27;</span>]]);
+<span class="hljs-variable">$yazi</span> = <span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">fetch</span>();
+
+<span class="hljs-comment">// ═══ 2. İsimli yer tutucu — Çoklu koşul ═══</span>
+<span class="hljs-variable">$stmt</span> = <span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">prepare</span>(<span class="hljs-string">&quot;
+    SELECT * FROM yazilar
+    WHERE kategori_id = :kat
+      AND durum = :durum
+      AND tarih &gt;= :tarih
+    ORDER BY tarih DESC
+&quot;</span>);
+<span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">execute</span>([
+    <span class="hljs-string">&#x27;:kat&#x27;</span>   =&gt; <span class="hljs-variable">$_GET</span>[<span class="hljs-string">&#x27;kategori&#x27;</span>],
+    <span class="hljs-string">&#x27;:durum&#x27;</span> =&gt; <span class="hljs-string">&#x27;yayinda&#x27;</span>,
+    <span class="hljs-string">&#x27;:tarih&#x27;</span> =&gt; <span class="hljs-string">&#x27;2025-01-01&#x27;</span>
+]);
+<span class="hljs-variable">$yazilar</span> = <span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">fetchAll</span>();
+
+<span class="hljs-comment">// ═══ 3. bindValue ile tip belirtme — LIMIT ═══</span>
+<span class="hljs-variable">$stmt</span> = <span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">prepare</span>(<span class="hljs-string">&quot;
+    SELECT baslik, tarih FROM yazilar
+    WHERE durum = :durum
+    ORDER BY tarih DESC
+    LIMIT :limit OFFSET :offset
+&quot;</span>);
+<span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">bindValue</span>(<span class="hljs-string">&#x27;:durum&#x27;</span>, <span class="hljs-string">&#x27;yayinda&#x27;</span>, PDO::<span class="hljs-variable constant_">PARAM_STR</span>);
+<span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">bindValue</span>(<span class="hljs-string">&#x27;:limit&#x27;</span>, <span class="hljs-number">10</span>, PDO::<span class="hljs-variable constant_">PARAM_INT</span>);
+<span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">bindValue</span>(<span class="hljs-string">&#x27;:offset&#x27;</span>, <span class="hljs-number">0</span>, PDO::<span class="hljs-variable constant_">PARAM_INT</span>);
+<span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">execute</span>();
+<span class="hljs-variable">$yazilar</span> = <span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">fetchAll</span>();
+
+<span class="hljs-comment">// ═══ 4. INSERT ile prepared statement ═══</span>
+<span class="hljs-variable">$stmt</span> = <span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">prepare</span>(<span class="hljs-string">&quot;
+    INSERT INTO yazilar (baslik, icerik, yazar_id, kategori_id, durum)
+    VALUES (:baslik, :icerik, :yazar, :kat, :durum)
+&quot;</span>);
+<span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">execute</span>([
+    <span class="hljs-string">&#x27;:baslik&#x27;</span> =&gt; <span class="hljs-title function_ invoke__">htmlspecialchars</span>(<span class="hljs-variable">$_POST</span>[<span class="hljs-string">&#x27;baslik&#x27;</span>]),
+    <span class="hljs-string">&#x27;:icerik&#x27;</span> =&gt; <span class="hljs-variable">$_POST</span>[<span class="hljs-string">&#x27;icerik&#x27;</span>],
+    <span class="hljs-string">&#x27;:yazar&#x27;</span>  =&gt; <span class="hljs-variable">$_SESSION</span>[<span class="hljs-string">&#x27;kullanici_id&#x27;</span>],
+    <span class="hljs-string">&#x27;:kat&#x27;</span>    =&gt; (<span class="hljs-keyword">int</span>) <span class="hljs-variable">$_POST</span>[<span class="hljs-string">&#x27;kategori_id&#x27;</span>],
+    <span class="hljs-string">&#x27;:durum&#x27;</span>  =&gt; <span class="hljs-string">&#x27;taslak&#x27;</span>
+]);
+<span class="hljs-variable">$yeniId</span> = <span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">lastInsertId</span>();
+<span class="hljs-keyword">echo</span> <span class="hljs-string">&quot;Yazı eklendi. ID: &quot;</span> . <span class="hljs-variable">$yeniId</span>;
+
+<span class="hljs-comment">// ═══ 5. UPDATE ile prepared statement ═══</span>
+<span class="hljs-variable">$stmt</span> = <span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">prepare</span>(<span class="hljs-string">&quot;
+    UPDATE yazilar
+    SET baslik = :baslik, icerik = :icerik, kategori_id = :kat
+    WHERE id = :id AND yazar_id = :yazar
+&quot;</span>);
+<span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">execute</span>([
+    <span class="hljs-string">&#x27;:baslik&#x27;</span> =&gt; <span class="hljs-variable">$_POST</span>[<span class="hljs-string">&#x27;baslik&#x27;</span>],
+    <span class="hljs-string">&#x27;:icerik&#x27;</span> =&gt; <span class="hljs-variable">$_POST</span>[<span class="hljs-string">&#x27;icerik&#x27;</span>],
+    <span class="hljs-string">&#x27;:kat&#x27;</span>    =&gt; (<span class="hljs-keyword">int</span>) <span class="hljs-variable">$_POST</span>[<span class="hljs-string">&#x27;kategori_id&#x27;</span>],
+    <span class="hljs-string">&#x27;:id&#x27;</span>     =&gt; (<span class="hljs-keyword">int</span>) <span class="hljs-variable">$_POST</span>[<span class="hljs-string">&#x27;yazi_id&#x27;</span>],
+    <span class="hljs-string">&#x27;:yazar&#x27;</span>  =&gt; <span class="hljs-variable">$_SESSION</span>[<span class="hljs-string">&#x27;kullanici_id&#x27;</span>]
+]);
+
+<span class="hljs-comment">// ═══ 6. DELETE ile prepared statement ═══</span>
+<span class="hljs-variable">$stmt</span> = <span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">prepare</span>(<span class="hljs-string">&quot;DELETE FROM yazilar WHERE id = ? AND yazar_id = ?&quot;</span>);
+<span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">execute</span>([(<span class="hljs-keyword">int</span>) <span class="hljs-variable">$_POST</span>[<span class="hljs-string">&#x27;sil_id&#x27;</span>], <span class="hljs-variable">$_SESSION</span>[<span class="hljs-string">&#x27;kullanici_id&#x27;</span>]]);
+
+<span class="hljs-keyword">if</span> (<span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">rowCount</span>() &gt; <span class="hljs-number">0</span>) {
+    <span class="hljs-keyword">echo</span> <span class="hljs-string">&quot;Yazı silindi.&quot;</span>;
+} <span class="hljs-keyword">else</span> {
+    <span class="hljs-keyword">echo</span> <span class="hljs-string">&quot;Silinecek yazı bulunamadı veya yetkiniz yok.&quot;</span>;
+}
+<span class="hljs-meta">?&gt;</span></code></pre></div><hr>
+<h3>D3: Blog Backend&#39;inde Tüm Sorguları Parameterized Hale Getirir</h3>
+<h4>Giriş</h4>
+<p>İlk iki davranışta try-catch ile hata yönetimini ve prepared statement ile güvenli sorgu yazmayı ayrı ayrı öğrendik. Şimdi bunları birleştirerek blog backend&#39;imizin tüm veritabanı işlemlerini hem hata yönetimli hem de parameterized hale getiriyoruz. Bu, profesyonel bir PHP uygulamasının temel güvenlik katmanıdır.</p>
+<h4>Konu Anlatımı</h4>
+<p>Blog backend&#39;inde veritabanıyla iletişim kuran her fonksiyon şu iki kuralı izlemelidir:</p>
+<ol>
+<li><strong>Her sorgu prepared statement olmalı:</strong> Kullanıcı girdisi içermeyen sorgularda bile <code>prepare()</code> kullanmak iyi bir alışkanlıktır.</li>
+<li><strong>Her veritabanı işlemi try-catch içinde olmalı:</strong> Hata oluştuğunda uygulama çökmemeli, kullanıcıya anlamlı mesaj gösterilmeli ve hata loglanmalıdır.</li>
+</ol>
+<p><strong>Fonksiyon tabanlı mimari:</strong> Blog backend&#39;ini fonksiyonlara bölmek hem kod tekrarını azaltır hem de bakımı kolaylaştırır. Her fonksiyon tek bir iş yapar, PDO nesnesini parametre olarak alır ve sonuç döndürür (PHP Manual, t.y.-d).</p>
+<p><strong>Hata yönetimi stratejisi:</strong></p>
+<ul>
+<li>Fonksiyon içinde hata loglanır.</li>
+<li>Fonksiyon <code>false</code> veya boş dizi döndürür.</li>
+<li>Çağıran kod dönüş değerini kontrol eder ve kullanıcıya uygun mesajı gösterir.</li>
+</ul>
+<h4>Örnek Kod</h4>
+<p>Blog backend fonksiyonları — hata yönetimli ve parameterized:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">php</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-php"><span class="hljs-meta">&lt;?php</span>
+<span class="hljs-comment">// functions/posts.php — Blog yazı fonksiyonları</span>
+
+<span class="hljs-keyword">require_once</span> <span class="hljs-keyword">__DIR__</span> . <span class="hljs-string">&#x27;/../config/db.php&#x27;</span>;
+
+<span class="hljs-comment">/**
+ * Son yayında yazıları getirir.
+ */</span>
+<span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">getRecentPosts</span>(<span class="hljs-params">PDO <span class="hljs-variable">$pdo</span>, <span class="hljs-keyword">int</span> <span class="hljs-variable">$limit</span> = <span class="hljs-number">6</span></span>): <span class="hljs-title">array</span>
+</span>{
+    <span class="hljs-keyword">try</span> {
+        <span class="hljs-variable">$stmt</span> = <span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">prepare</span>(<span class="hljs-string">&quot;
+            SELECT y.id, y.baslik, LEFT(y.icerik, 200) AS ozet,
+                   y.tarih, CONCAT(k.ad, &#x27; &#x27;, k.soyad) AS yazar,
+                   kat.kategori_adi
+            FROM yazilar y
+            INNER JOIN kullanicilar k ON y.yazar_id = k.id
+            INNER JOIN kategoriler kat ON y.kategori_id = kat.id
+            WHERE y.durum = &#x27;yayinda&#x27;
+            ORDER BY y.tarih DESC
+            LIMIT :limit
+        &quot;</span>);
+        <span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">bindValue</span>(<span class="hljs-string">&#x27;:limit&#x27;</span>, <span class="hljs-variable">$limit</span>, PDO::<span class="hljs-variable constant_">PARAM_INT</span>);
+        <span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">execute</span>();
+        <span class="hljs-keyword">return</span> <span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">fetchAll</span>();
+    } <span class="hljs-keyword">catch</span> (PDOException <span class="hljs-variable">$e</span>) {
+        <span class="hljs-title function_ invoke__">error_log</span>(<span class="hljs-string">&quot;getRecentPosts hatası: &quot;</span> . <span class="hljs-variable">$e</span>-&gt;<span class="hljs-title function_ invoke__">getMessage</span>() . <span class="hljs-string">&quot;\n&quot;</span>, <span class="hljs-number">3</span>, <span class="hljs-string">&#x27;logs/error.log&#x27;</span>);
+        <span class="hljs-keyword">return</span> [];
+    }
+}
+
+<span class="hljs-comment">/**
+ * Tek bir yazıyı ID ile getirir.
+ */</span>
+<span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">getPostById</span>(<span class="hljs-params">PDO <span class="hljs-variable">$pdo</span>, <span class="hljs-keyword">int</span> <span class="hljs-variable">$id</span></span>): ?<span class="hljs-title">array</span>
+</span>{
+    <span class="hljs-keyword">try</span> {
+        <span class="hljs-variable">$stmt</span> = <span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">prepare</span>(<span class="hljs-string">&quot;
+            SELECT y.*, CONCAT(k.ad, &#x27; &#x27;, k.soyad) AS yazar,
+                   kat.kategori_adi
+            FROM yazilar y
+            INNER JOIN kullanicilar k ON y.yazar_id = k.id
+            INNER JOIN kategoriler kat ON y.kategori_id = kat.id
+            WHERE y.id = :id
+        &quot;</span>);
+        <span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">execute</span>([<span class="hljs-string">&#x27;:id&#x27;</span> =&gt; <span class="hljs-variable">$id</span>]);
+        <span class="hljs-variable">$yazi</span> = <span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">fetch</span>();
+        <span class="hljs-keyword">return</span> <span class="hljs-variable">$yazi</span> ?: <span class="hljs-literal">null</span>;
+    } <span class="hljs-keyword">catch</span> (PDOException <span class="hljs-variable">$e</span>) {
+        <span class="hljs-title function_ invoke__">error_log</span>(<span class="hljs-string">&quot;getPostById hatası: &quot;</span> . <span class="hljs-variable">$e</span>-&gt;<span class="hljs-title function_ invoke__">getMessage</span>() . <span class="hljs-string">&quot;\n&quot;</span>, <span class="hljs-number">3</span>, <span class="hljs-string">&#x27;logs/error.log&#x27;</span>);
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">null</span>;
+    }
+}
+
+<span class="hljs-comment">/**
+ * Yeni yazı ekler.
+ */</span>
+<span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">createPost</span>(<span class="hljs-params">PDO <span class="hljs-variable">$pdo</span>, <span class="hljs-keyword">array</span> <span class="hljs-variable">$data</span></span>): <span class="hljs-title">int</span>|<span class="hljs-title">false</span>
+</span>{
+    <span class="hljs-keyword">try</span> {
+        <span class="hljs-variable">$stmt</span> = <span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">prepare</span>(<span class="hljs-string">&quot;
+            INSERT INTO yazilar (baslik, icerik, yazar_id, kategori_id, durum, tarih)
+            VALUES (:baslik, :icerik, :yazar, :kat, :durum, NOW())
+        &quot;</span>);
+        <span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">execute</span>([
+            <span class="hljs-string">&#x27;:baslik&#x27;</span> =&gt; <span class="hljs-variable">$data</span>[<span class="hljs-string">&#x27;baslik&#x27;</span>],
+            <span class="hljs-string">&#x27;:icerik&#x27;</span> =&gt; <span class="hljs-variable">$data</span>[<span class="hljs-string">&#x27;icerik&#x27;</span>],
+            <span class="hljs-string">&#x27;:yazar&#x27;</span>  =&gt; <span class="hljs-variable">$data</span>[<span class="hljs-string">&#x27;yazar_id&#x27;</span>],
+            <span class="hljs-string">&#x27;:kat&#x27;</span>    =&gt; <span class="hljs-variable">$data</span>[<span class="hljs-string">&#x27;kategori_id&#x27;</span>],
+            <span class="hljs-string">&#x27;:durum&#x27;</span>  =&gt; <span class="hljs-variable">$data</span>[<span class="hljs-string">&#x27;durum&#x27;</span>] ?? <span class="hljs-string">&#x27;taslak&#x27;</span>
+        ]);
+        <span class="hljs-keyword">return</span> (<span class="hljs-keyword">int</span>) <span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">lastInsertId</span>();
+    } <span class="hljs-keyword">catch</span> (PDOException <span class="hljs-variable">$e</span>) {
+        <span class="hljs-title function_ invoke__">error_log</span>(<span class="hljs-string">&quot;createPost hatası: &quot;</span> . <span class="hljs-variable">$e</span>-&gt;<span class="hljs-title function_ invoke__">getMessage</span>() . <span class="hljs-string">&quot;\n&quot;</span>, <span class="hljs-number">3</span>, <span class="hljs-string">&#x27;logs/error.log&#x27;</span>);
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+    }
+}
+
+<span class="hljs-comment">/**
+ * Yazıyı günceller.
+ */</span>
+<span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">updatePost</span>(<span class="hljs-params">PDO <span class="hljs-variable">$pdo</span>, <span class="hljs-keyword">int</span> <span class="hljs-variable">$id</span>, <span class="hljs-keyword">array</span> <span class="hljs-variable">$data</span></span>): <span class="hljs-title">bool</span>
+</span>{
+    <span class="hljs-keyword">try</span> {
+        <span class="hljs-variable">$stmt</span> = <span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">prepare</span>(<span class="hljs-string">&quot;
+            UPDATE yazilar
+            SET baslik = :baslik, icerik = :icerik,
+                kategori_id = :kat, durum = :durum
+            WHERE id = :id
+        &quot;</span>);
+        <span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">execute</span>([
+            <span class="hljs-string">&#x27;:baslik&#x27;</span> =&gt; <span class="hljs-variable">$data</span>[<span class="hljs-string">&#x27;baslik&#x27;</span>],
+            <span class="hljs-string">&#x27;:icerik&#x27;</span> =&gt; <span class="hljs-variable">$data</span>[<span class="hljs-string">&#x27;icerik&#x27;</span>],
+            <span class="hljs-string">&#x27;:kat&#x27;</span>    =&gt; <span class="hljs-variable">$data</span>[<span class="hljs-string">&#x27;kategori_id&#x27;</span>],
+            <span class="hljs-string">&#x27;:durum&#x27;</span>  =&gt; <span class="hljs-variable">$data</span>[<span class="hljs-string">&#x27;durum&#x27;</span>],
+            <span class="hljs-string">&#x27;:id&#x27;</span>     =&gt; <span class="hljs-variable">$id</span>
+        ]);
+        <span class="hljs-keyword">return</span> <span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">rowCount</span>() &gt; <span class="hljs-number">0</span>;
+    } <span class="hljs-keyword">catch</span> (PDOException <span class="hljs-variable">$e</span>) {
+        <span class="hljs-title function_ invoke__">error_log</span>(<span class="hljs-string">&quot;updatePost hatası: &quot;</span> . <span class="hljs-variable">$e</span>-&gt;<span class="hljs-title function_ invoke__">getMessage</span>() . <span class="hljs-string">&quot;\n&quot;</span>, <span class="hljs-number">3</span>, <span class="hljs-string">&#x27;logs/error.log&#x27;</span>);
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+    }
+}
+
+<span class="hljs-comment">/**
+ * Yazıyı siler.
+ */</span>
+<span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">deletePost</span>(<span class="hljs-params">PDO <span class="hljs-variable">$pdo</span>, <span class="hljs-keyword">int</span> <span class="hljs-variable">$id</span></span>): <span class="hljs-title">bool</span>
+</span>{
+    <span class="hljs-keyword">try</span> {
+        <span class="hljs-variable">$stmt</span> = <span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">prepare</span>(<span class="hljs-string">&quot;DELETE FROM yazilar WHERE id = :id&quot;</span>);
+        <span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">execute</span>([<span class="hljs-string">&#x27;:id&#x27;</span> =&gt; <span class="hljs-variable">$id</span>]);
+        <span class="hljs-keyword">return</span> <span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">rowCount</span>() &gt; <span class="hljs-number">0</span>;
+    } <span class="hljs-keyword">catch</span> (PDOException <span class="hljs-variable">$e</span>) {
+        <span class="hljs-title function_ invoke__">error_log</span>(<span class="hljs-string">&quot;deletePost hatası: &quot;</span> . <span class="hljs-variable">$e</span>-&gt;<span class="hljs-title function_ invoke__">getMessage</span>() . <span class="hljs-string">&quot;\n&quot;</span>, <span class="hljs-number">3</span>, <span class="hljs-string">&#x27;logs/error.log&#x27;</span>);
+        <span class="hljs-keyword">return</span> <span class="hljs-literal">false</span>;
+    }
+}
+<span class="hljs-meta">?&gt;</span>
+
+&lt;!-- ═══ Kullanım: admin/posts.php ═══ --&gt;
+<span class="hljs-meta">&lt;?php</span>
+<span class="hljs-keyword">require_once</span> <span class="hljs-string">&#x27;../functions/posts.php&#x27;</span>;
+
+<span class="hljs-comment">// Yazı ekleme</span>
+<span class="hljs-keyword">if</span> (<span class="hljs-variable">$_SERVER</span>[<span class="hljs-string">&#x27;REQUEST_METHOD&#x27;</span>] === <span class="hljs-string">&#x27;POST&#x27;</span> &amp;&amp; <span class="hljs-keyword">isset</span>(<span class="hljs-variable">$_POST</span>[<span class="hljs-string">&#x27;ekle&#x27;</span>])) {
+    <span class="hljs-variable">$sonuc</span> = <span class="hljs-title function_ invoke__">createPost</span>(<span class="hljs-variable">$pdo</span>, [
+        <span class="hljs-string">&#x27;baslik&#x27;</span>      =&gt; <span class="hljs-variable">$_POST</span>[<span class="hljs-string">&#x27;baslik&#x27;</span>],
+        <span class="hljs-string">&#x27;icerik&#x27;</span>      =&gt; <span class="hljs-variable">$_POST</span>[<span class="hljs-string">&#x27;icerik&#x27;</span>],
+        <span class="hljs-string">&#x27;yazar_id&#x27;</span>    =&gt; <span class="hljs-variable">$_SESSION</span>[<span class="hljs-string">&#x27;kullanici_id&#x27;</span>],
+        <span class="hljs-string">&#x27;kategori_id&#x27;</span> =&gt; (<span class="hljs-keyword">int</span>) <span class="hljs-variable">$_POST</span>[<span class="hljs-string">&#x27;kategori_id&#x27;</span>],
+        <span class="hljs-string">&#x27;durum&#x27;</span>       =&gt; <span class="hljs-string">&#x27;yayinda&#x27;</span>
+    ]);
+
+    <span class="hljs-keyword">if</span> (<span class="hljs-variable">$sonuc</span> !== <span class="hljs-literal">false</span>) {
+        <span class="hljs-keyword">echo</span> <span class="hljs-string">&quot;&lt;p class=&#x27;basarili&#x27;&gt;Yazı eklendi! (ID: <span class="hljs-subst">{$sonuc}</span>)&lt;/p&gt;&quot;</span>;
+    } <span class="hljs-keyword">else</span> {
+        <span class="hljs-keyword">echo</span> <span class="hljs-string">&quot;&lt;p class=&#x27;hata&#x27;&gt;Yazı eklenirken bir sorun oluştu.&lt;/p&gt;&quot;</span>;
+    }
+}
+
+<span class="hljs-comment">// Yazı listeleme</span>
+<span class="hljs-variable">$yazilar</span> = <span class="hljs-title function_ invoke__">getRecentPosts</span>(<span class="hljs-variable">$pdo</span>, <span class="hljs-number">10</span>);
+
+<span class="hljs-keyword">if</span> (<span class="hljs-keyword">empty</span>(<span class="hljs-variable">$yazilar</span>)) {
+    <span class="hljs-keyword">echo</span> <span class="hljs-string">&quot;&lt;p&gt;Gösterilecek yazı bulunamadı.&lt;/p&gt;&quot;</span>;
+} <span class="hljs-keyword">else</span> {
+    <span class="hljs-keyword">foreach</span> (<span class="hljs-variable">$yazilar</span> <span class="hljs-keyword">as</span> <span class="hljs-variable">$yazi</span>) {
+        <span class="hljs-keyword">echo</span> <span class="hljs-string">&quot;&lt;p&gt;&quot;</span> . <span class="hljs-title function_ invoke__">htmlspecialchars</span>(<span class="hljs-variable">$yazi</span>[<span class="hljs-string">&#x27;baslik&#x27;</span>]) . <span class="hljs-string">&quot; — &quot;</span> . <span class="hljs-variable">$yazi</span>[<span class="hljs-string">&#x27;tarih&#x27;</span>] . <span class="hljs-string">&quot;&lt;/p&gt;&quot;</span>;
+    }
+}
+<span class="hljs-meta">?&gt;</span></code></pre></div><hr>
+<h3>Özet</h3>
+<p>Bu hafta iki kritik güvenlik ve dayanıklılık konusunu öğrendik. try-catch yapısıyla veritabanı hatalarını kontrollü biçimde yakalayıp loglama ve kullanıcıya anlamlı mesaj gösterme becerisi kazandık. Prepared statement (parameterized query) ile SQL Injection&#39;ı yapısal düzeyde önlemeyi kavradık — yer tutucu türlerini, bindValue/bindParam farkını ve tip belirtmenin önemini öğrendik. Blog backend&#39;imizin tüm veritabanı fonksiyonlarını hem hata yönetimli hem de parameterized hale getirdik.</p>
+<p>Blog projemiz açısından artık güvenli ve dayanıklı bir backend temeli oluşturduk. Her veritabanı işlemi try-catch ile korunuyor, her sorgu prepared statement ile yazılıyor ve hatalar log dosyasına kaydediliyor.</p>
+<p><strong>Bir sonraki hafta:</strong> PHP+MySQL ile tam CRUD işlemlerini web arayüzünde gerçekleştireceğiz. Web sayfasında veri gösterme, form ile ekleme ve güncelleme işlemlerini tamamlayacağız.</p>
+<hr>
+<h3>Ek Kaynaklar</h3>
+<ul>
+<li>PHP PDO Prepared Statements: <a href="https://www.php.net/manual/en/pdo.prepared-statements.php">https://www.php.net/manual/en/pdo.prepared-statements.php</a></li>
+<li>PHP Exceptions: <a href="https://www.php.net/manual/en/language.exceptions.php">https://www.php.net/manual/en/language.exceptions.php</a></li>
+<li>OWASP SQL Injection Prevention: <a href="https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html">https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html</a></li>
+</ul>
+<hr>
+<h3>Kaynakça</h3>
+<p>PHP Manual. (t.y.-a). Exceptions. <a href="https://www.php.net/manual/en/language.exceptions.php">https://www.php.net/manual/en/language.exceptions.php</a></p>
+<p>PHP Manual. (t.y.-b). PDO::prepare. <a href="https://www.php.net/manual/en/pdo.prepare.php">https://www.php.net/manual/en/pdo.prepare.php</a></p>
+<p>PHP Manual. (t.y.-c). Prepared statements and stored procedures. <a href="https://www.php.net/manual/en/pdo.prepared-statements.php">https://www.php.net/manual/en/pdo.prepared-statements.php</a></p>
+<p>PHP Manual. (t.y.-d). User-defined functions. <a href="https://www.php.net/manual/en/functions.user-defined.php">https://www.php.net/manual/en/functions.user-defined.php</a></p>
+<p>W3Schools. (t.y.-a). PHP Exception handling. <a href="https://www.w3schools.com/php/php_exception.asp">https://www.w3schools.com/php/php_exception.asp</a></p>
+<hr>
+<h3>Çalışma Soruları</h3>
+<p><strong>S1 (Çoktan Seçmeli):</strong> Aşağıdaki kodda hata oluşursa ne olur?</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">php</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-php"><span class="hljs-keyword">try</span> {
+    <span class="hljs-variable">$stmt</span> = <span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">prepare</span>(<span class="hljs-string">&quot;SELECT * FROM yazilar WHERE id = ?&quot;</span>);
+    <span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">execute</span>([<span class="hljs-variable">$id</span>]);
+} <span class="hljs-keyword">catch</span> (PDOException <span class="hljs-variable">$e</span>) {
+    <span class="hljs-title function_ invoke__">error_log</span>(<span class="hljs-variable">$e</span>-&gt;<span class="hljs-title function_ invoke__">getMessage</span>());
+    <span class="hljs-keyword">return</span> [];
+}</code></pre></div><div class="choice-list"><div class="choice-item">a) Uygulama çöker ve beyaz ekran görünür</div><div class="choice-item">b) Hata mesajı kullanıcıya gösterilir</div><div class="choice-item">c) Hata log dosyasına yazılır ve boş dizi döner</div><div class="choice-item">d) PHP otomatik olarak sorguyu tekrar dener</div><div class="choice-item">e) Veritabanı bağlantısı kesilir</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> c — catch bloğu hatayı yakalar, <code>error_log()</code> ile loglar ve fonksiyon boş dizi döndürür. Uygulama çökmez.</p></div></div>
+<hr>
+<p><strong>S2 (Doğru/Yanlış):</strong> <code>bindValue()</code> ile bağlanan değer, <code>execute()</code> çağrılmadan önce değişken değiştirilirse yeni değeri kullanır.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Yanlış. <code>bindValue()</code> çağrıldığı andaki değeri bağlar. Sonradan değişken değişse bile eski değer kullanılır. Referansla bağlama için <code>bindParam()</code> kullanılır.</p></div></div>
+<hr>
+<p><strong>S3 (Boşluk Doldurma):</strong> Prepared statement&#39;te LIMIT gibi tamsayı bekleyen ifadeler için <code>bindValue()</code> kullanılırken üçüncü parametre olarak ______ belirtilmelidir.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> PDO::PARAM_INT</p></div></div>
+<hr>
+<p><strong>S4 (Eşleştirme):</strong> Aşağıdaki kavramları doğru açıklamalarıyla eşleştirin.</p>
+<table>
+<thead>
+<tr>
+<th>Kavram</th>
+<th>Açıklama</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1. try</td>
+<td>A. Hata oluştuğunda çalışan blok</td>
+</tr>
+<tr>
+<td>2. catch</td>
+<td>B. Hata olsun/olmasın çalışan blok</td>
+</tr>
+<tr>
+<td>3. finally</td>
+<td>C. Hata oluşabilecek kodun yazıldığı blok</td>
+</tr>
+<tr>
+<td>4. PDOException</td>
+<td>D. PDO işlemlerinde fırlatılan hata sınıfı</td>
+</tr>
+</tbody></table>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> 1-C, 2-A, 3-B, 4-D</p></div></div>
+<hr>
+<p><strong>S5 (Kısa Cevap):</strong> Prepared statement neden SQL Injection&#39;ı yapısal olarak önler?</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Prepared statement sorguyu iki aşamada işler: önce SQL yapısı (sorgu planı) sunucuya gönderilir ve derlenir, ardından parametreler ayrı olarak gönderilir. Sunucu parametreleri her zaman veri olarak işler, asla SQL kodu olarak yorumlamaz. Bu yapısal ayrım sayesinde kullanıcı girdisi sorgu mantığını değiştiremez.</p></div></div>
+</article>
+    <div class="week-nav"><a href="W10.html" class="week-nav-link">&larr; W10: İstemci taraf: Windows Form + DB</a><a href="W12.html" class="week-nav-link">W12: Web'de VT: PHP+MySQL (PDO ile CRUD) &rarr;</a></div>
+</main>
+
+<script>
+// Theme
+function toggleTheme(){var d=document.documentElement.classList.toggle('dark');document.documentElement.classList.toggle('light',!d);localStorage.setItem('ocw-theme',d?'dark':'light');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)}
+(function(){var d=document.documentElement.classList.contains('dark');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)})();
+
+// Zoom — CSS zoom property, 80%-200%, step 20%
+var _z=parseInt(localStorage.getItem('ocw-zoom')||'100',10);
+function applyZoom(){var m=document.getElementById('content-area');if(!m)return;m.style.zoom=(_z/100);var l=document.getElementById('zoom-level');if(l)l.textContent=_z+'%'}
+function zoomIn(){_z=Math.min(200,_z+20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomOut(){_z=Math.max(80,_z-20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomReset(){_z=100;localStorage.setItem('ocw-zoom','100');applyZoom()}
+applyZoom();
+
+// Copy code
+function copyCode(btn){try{var c=btn.closest('.code-block').querySelector('code');navigator.clipboard.writeText(c.textContent).then(function(){btn.textContent='Kopyalandi';setTimeout(function(){btn.innerHTML='<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala'},1200)})}catch(e){}}
+
+// Sidebar toggle
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebar-overlay').classList.toggle('hidden')}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.add('hidden')}
+
+// Search
+var _si=null;
+function loadSearchIndex(cb){
+    if(_si)return cb(_si);
+    var depth=document.querySelector('meta[name="depth"]');
+    var prefix=(depth&&depth.content==='1')?'../':'';
+    var s=document.createElement('script');
+    s.src=prefix+'search-index.js';
+    s.onload=function(){_si=window.SEARCH_INDEX;cb(_si)};
+    document.head.appendChild(s);
+}
+function doSearch(q){
+    var box=document.getElementById('search-results');
+    if(!q||q.length<2){box.classList.add('hidden');return}
+    loadSearchIndex(function(idx){
+        var terms=q.toLowerCase().split(/\s+/);
+        var hits=idx.filter(function(item){
+            var hay=(item.code+' '+item.week+' '+item.title+' '+item.text).toLowerCase();
+            return terms.every(function(t){return hay.indexOf(t)!==-1});
+        }).slice(0,12);
+        if(!hits.length){box.innerHTML='<div class="search-empty">Sonuç bulunamadı</div>';box.classList.remove('hidden');return}
+        box.innerHTML=hits.map(function(h){
+            return '<a href="'+h.url+'" class="search-hit" onclick="closeSearch()"><span class="search-hit-badge">'+h.code+' W'+h.week+'</span><span class="search-hit-title">'+h.title+'</span><span class="search-hit-text">'+h.text.substring(0,100)+'...</span></a>'
+        }).join('');
+        box.classList.remove('hidden');
+    });
+}
+function closeSearch(){document.getElementById('search-results').classList.add('hidden');document.getElementById('search-input').value=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSearch();if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();document.getElementById('search-input').focus()}});
+</script>
+</body>
+</html>

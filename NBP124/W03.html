@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="tr" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="depth" content="1">
+<title>NBP124 W03 — Nallıhan MYO OCW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>(function(){var t=localStorage.getItem('ocw-theme');if(t==='dark')document.documentElement.classList.replace('light','dark')})()</script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased">
+
+<header class="header print:hidden">
+    <button type="button" class="hamburger lg:hidden" onclick="toggleSidebar()" aria-label="Menü aç/kapat"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="../index.html" class="header-brand"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Nallıhan MYO <small>OCW</small></span></a>
+
+    <div class="search-wrap">
+        <div class="search-box">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Ders notlarında ara... (Ctrl+K)" autocomplete="off" oninput="doSearch(this.value)">
+        </div>
+        <div id="search-results" class="search-results hidden"></div>
+    </div>
+
+    <div class="header-tools">
+        <button type="button" onclick="toggleTheme()" aria-label="Tema değiştir">
+            <span id="icon-sun" class="hidden"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span><span id="icon-moon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></span>
+        </button>
+        <div class="zoom-group">
+            <button type="button" onclick="zoomOut()" aria-label="Küçült" class="font-mono font-bold">&minus;</button>
+            <span id="zoom-level" class="zoom-label" onclick="zoomReset()" title="Sıfırla">100%</span>
+            <button type="button" onclick="zoomIn()" aria-label="Büyüt" class="font-mono font-bold">+</button>
+        </div>
+        <button type="button" onclick="window.print()" aria-label="Yazdır"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
+    </div>
+</header>
+
+<div id="sidebar-overlay" class="sidebar-overlay hidden" onclick="closeSidebar()"></div>
+<aside class="sidebar print:hidden" id="sidebar" role="navigation" aria-label="Ders navigasyonu">
+    <div class="sidebar-inner">
+        <a href="../index.html" class="sidebar-home"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Tüm Dersler</span></a><div class="sidebar-semester">1. Dönem</div><a href="../NBP119/index.html" class="sidebar-course">NBP119 <span class="sidebar-cname">Web Tasarım Temelleri</span></a><div class="sidebar-semester">2. Dönem</div><a href="../NBP124/index.html" class="sidebar-course active">NBP124 <span class="sidebar-cname">Veri Tabanı Yönetim Sistemleri</span></a><div class="sidebar-weeks"><a href="W01.html" class="sidebar-week " onclick="closeSidebar()">W01 <span>Veri tabanına giriş, dosya sistemi vs VTYS</span></a><a href="W02.html" class="sidebar-week " onclick="closeSidebar()">W02 <span>Temel kavramlar: tablo, alan, kayıt, anahtar</span></a><a href="W03.html" class="sidebar-week active" onclick="closeSidebar()">W03 <span>Varlık-Bağıntı (ER) diyagramı</span></a><a href="W04.html" class="sidebar-week " onclick="closeSidebar()">W04 <span>CREATE DATABASE, CREATE TABLE, kısıtlamalar</span></a><a href="W05.html" class="sidebar-week " onclick="closeSidebar()">W05 <span>DML: INSERT, UPDATE, DELETE</span></a><a href="W06.html" class="sidebar-week " onclick="closeSidebar()">W06 <span>Temel sorgulama: SELECT, WHERE, ORDER BY</span></a><a href="W07.html" class="sidebar-week " onclick="closeSidebar()">W07 <span>SELECT: LIKE, IN, NOT IN, BETWEEN</span></a><a href="W08.html" class="sidebar-week exam" onclick="closeSidebar()">W08 <span>ARA SINAV</span></a><a href="W09.html" class="sidebar-week " onclick="closeSidebar()">W09 <span>SELECT: DISTINCT, TOP/LIMIT, AS</span></a><a href="W10.html" class="sidebar-week " onclick="closeSidebar()">W10 <span>JOIN I: INNER JOIN</span></a><a href="W11.html" class="sidebar-week " onclick="closeSidebar()">W11 <span>JOIN II: LEFT/RIGHT JOIN</span></a><a href="W12.html" class="sidebar-week " onclick="closeSidebar()">W12 <span>Aggregate: COUNT, SUM, AVG</span></a><a href="W13.html" class="sidebar-week " onclick="closeSidebar()">W13 <span>GROUP BY ve HAVING</span></a><a href="W14.html" class="sidebar-week " onclick="closeSidebar()">W14 <span>Genel tekrar ve kapsamlı uygulama</span></a></div><a href="../NBP134/index.html" class="sidebar-course">NBP134 <span class="sidebar-cname">Web Arayüz Tasarımı ve Programlama</span></a><div class="sidebar-semester">3. Dönem</div><a href="../NMS239/index.html" class="sidebar-course">NMS239 <span class="sidebar-cname">Veri Tabanı Uygulamaları</span></a><a href="../NMS247/index.html" class="sidebar-course">NMS247 <span class="sidebar-cname">İstemci Tabanlı Web Programlama</span></a><a href="../NMS269/index.html" class="sidebar-course">NMS269 <span class="sidebar-cname">Sunucu Tarafı Web Programlama</span></a></div></aside>
+
+<main class="main-content" id="content-area">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Ana Sayfa</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <a href="index.html">NBP124</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <span>W03</span></nav>
+    <article class="article-content"><h1>NBP124 — Veri Tabanı Yönetim Sistemleri</h1>
+<h2>W03: Varlık-Bağıntı (ER) Diyagramı</h2>
+<h3>Giriş</h3>
+<p>Geçen hafta tablolar, anahtarlar ve veri tiplerini öğrendik. Ancak doğrudan SQL yazmaya başlamadan önce veri tabanını görsel olarak modellemek gerekir. Varlık-Bağıntı (Entity-Relationship / ER) diyagramı, veri tabanı tasarımının harita niteliğinde bir aracıdır. Bu hafta ER diyagramının bileşenlerini öğrenecek ve blog projemizin ER modelini çizeceğiz.</p>
+<p><strong>Kazanılacak kavramlar:</strong> Varlık (entity), nitelik (attribute), bağıntı (relationship), 1:1, 1:N, N:M ilişki türleri, kardinalite, ER diyagram notasyonu, zayıf varlık, bileşik nitelik, çok değerli nitelik.</p>
+<p><strong>Ünitenin ilerleyişi:</strong> Önce varlık, nitelik ve bağıntı kavramlarını tanımlayacak, ardından ilişki türlerini öğrenecek ve blog için ER diyagramı çizeceğiz.</p>
+<hr>
+<h3>D1: Varlık, Nitelik ve Bağıntı Kavramlarını Tanımlar</h3>
+<h4>Giriş</h4>
+<p>ER modeli, 1976&#39;da Peter Chen tarafından önerilmiştir ve veri tabanı tasarımının en yaygın kullanılan görsel aracıdır. Gerçek dünyadaki nesneleri ve aralarındaki ilişkileri soyut bir modele dönüştürür.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong>Varlık (Entity):</strong> Hakkında veri saklanan gerçek dünya nesnesidir. Somut (öğrenci, kitap, ürün) veya soyut (sipariş, kurs, etkinlik) olabilir. ER diyagramında dikdörtgen ile gösterilir. Her varlık, veri tabanında bir tabloya karşılık gelir (Elmasri ve Navathe, 2015).</p>
+<p><strong>Nitelik (Attribute):</strong> Varlığın özelliklerini tanımlar. ER diyagramında oval (elips) ile gösterilir ve varlığa çizgiyle bağlanır. Nitelik türleri:</p>
+<ul>
+<li><strong>Basit nitelik:</strong> Tek değerli, bölünemez (ad, yaş).</li>
+<li><strong>Bileşik nitelik:</strong> Alt bileşenlere ayrılabilir (adres → il, ilçe, sokak).</li>
+<li><strong>Çok değerli nitelik:</strong> Birden fazla değer alabilir (telefon numaraları). Çift oval ile gösterilir.</li>
+<li><strong>Türetilmiş nitelik:</strong> Diğer niteliklerden hesaplanır (yaş, doğum tarihinden türetilebilir). Kesikli oval ile gösterilir.</li>
+<li><strong>Anahtar nitelik:</strong> Varlığı benzersiz tanımlayan nitelik (id). Altı çizili gösterilir.</li>
+</ul>
+<p><strong>Bağıntı (Relationship):</strong> İki veya daha fazla varlık arasındaki ilişkiyi tanımlar. ER diyagramında baklava (elmas) şekliyle gösterilir. Her bağıntının bir adı vardır (yazar → &quot;yazar&quot; ilişkisi, kategoriye &quot;ait olma&quot; ilişkisi) (Ramakrishnan ve Gehrke, 2003).</p>
+<h4>Örnek Kod</h4>
+<p>Blog projemizin varlık ve niteliklerini tanımlayalım:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-text">Varlıklar ve nitelikleri:
+
+[Kullanıcı]
+<span class="hljs-bullet">  -</span> id (PK, anahtar nitelik)
+<span class="hljs-bullet">  -</span> ad
+<span class="hljs-bullet">  -</span> soyad
+<span class="hljs-bullet">  -</span> email
+<span class="hljs-bullet">  -</span> şifre
+<span class="hljs-bullet">  -</span> kayıt<span class="hljs-emphasis">_tarihi
+
+[Yazı]
+  - id (PK)
+  - başlık
+  - içerik
+  - tarih
+  - durum
+
+[Kategori]
+  - id (PK)
+  - kategori_</span>adı
+<span class="hljs-bullet">  -</span> açıklama
+
+[Yorum]
+<span class="hljs-bullet">  -</span> id (PK)
+<span class="hljs-bullet">  -</span> yazar<span class="hljs-emphasis">_adı
+  - email
+  - yorum_</span>metni
+<span class="hljs-bullet">  -</span> tarih
+<span class="hljs-bullet">  -</span> onay<span class="hljs-emphasis">_durumu
+
+Bağıntılar:
+  Kullanıcı ──yazar── Yazı
+  Kategori  ──ait──── Yazı
+  Yazı      ──sahip── Yorum</span></code></pre></div><hr>
+<h3>D2: 1:1, 1:N, N:M İlişki Türlerini Örneklerle Açıklar</h3>
+<h4>Giriş</h4>
+<p>Varlıklar arasındaki ilişkilerin kardinalitesi (sayı oranı), veri tabanı yapısını doğrudan etkiler. Bir ilişkinin &quot;bire bir&quot;, &quot;bire çok&quot; veya &quot;çoka çok&quot; olması, tabloların ve foreign key&#39;lerin nasıl tasarlanacağını belirler.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong>1:1 (Bire Bir):</strong> Bir varlığın diğer varlıkla yalnızca tek bir eşleşmesi vardır. Her iki yönde de en fazla bir kayıt. Örnek: Bir kullanıcının bir profil sayfası vardır, bir profil sayfası bir kullanıcıya aittir. Nadir kullanılır; genellikle iki tablo birleştirilebilir (Elmasri ve Navathe, 2015).</p>
+<p><strong>1:N (Bire Çok):</strong> Bir varlığın birden fazla eşleşmesi, diğer tarafın yalnızca bir eşleşmesi vardır. En yaygın ilişki türüdür. Uygulamada &quot;çok&quot; tarafındaki tabloya foreign key eklenir.</p>
+<ul>
+<li>Bir kategori → birden fazla yazı, bir yazı → yalnızca bir kategori.</li>
+<li>Bir kullanıcı → birden fazla yazı, bir yazı → yalnızca bir yazar.</li>
+<li>Bir yazı → birden fazla yorum, bir yorum → yalnızca bir yazı.</li>
+</ul>
+<p><strong>N:M (Çoka Çok):</strong> Her iki tarafın da birden fazla eşleşmesi vardır. Doğrudan iki tabloda ifade edilemez; bir ara tablo (junction table / bridge table) gerektirir.</p>
+<ul>
+<li>Bir yazı → birden fazla etiket, bir etiket → birden fazla yazı.</li>
+<li>Bir öğrenci → birden fazla ders, bir ders → birden fazla öğrenci (Ramakrishnan ve Gehrke, 2003).</li>
+</ul>
+<p>N:M ilişki uygulanırken ara tablo oluşturulur; bu tablo her iki tablonun PK&#39;sini FK olarak taşır:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-text"><span class="hljs-function"><span class="hljs-title">yazilar</span> <span class="hljs-params">(id PK)</span> ←── <span class="hljs-title">yazi_etiketler</span> ──→ <span class="hljs-title">etiketler</span> <span class="hljs-params">(id PK)</span>
+                    <span class="hljs-params">(yazi_id FK, etiket_id FK)</span></span></code></pre></div><h4>Örnek Kod</h4>
+<p>Blog projemizdeki ilişki türleri:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-text">1:N İlişkiler (blog projemizde):
+
+  kategoriler (1) ───────→ (N) yazilar
+  <span class="hljs-string">&quot;Bir kategori birden fazla yazıya sahip olabilir&quot;</span>
+  Uygulama: yazilar tablosuna kategori_id (FK) eklenir
+
+  kullanicilar (1) ──────→ (N) yazilar
+  <span class="hljs-string">&quot;Bir kullanıcı birden fazla yazı yazabilir&quot;</span>
+  Uygulama: yazilar tablosuna yazar_id (FK) eklenir
+
+  yazilar (1) ────────────→ (N) yorumlar
+  <span class="hljs-string">&quot;Bir yazının birden fazla yorumu olabilir&quot;</span>
+  Uygulama: yorumlar tablosuna yazi_id (FK) eklenir
+
+
+N:M İlişki (ileri aşamada eklenecek):
+
+  yazilar (N) ←───────────→ (M) etiketler
+  <span class="hljs-string">&quot;Bir yazı birden fazla etikete, bir etiket birden fazla yazıya sahip olabilir&quot;</span>
+  Uygulama: yazi_etiketler ara tablosu oluşturulur
+
+  etiketler         yazi_etiketler       yazilar
+  |<span class="hljs-string"> id </span>|<span class="hljs-string"> ad    </span>|<span class="hljs-string">    </span>|<span class="hljs-string"> yazi_id </span>|<span class="hljs-string"> etiket_id </span>|<span class="hljs-string">    </span>|<span class="hljs-string"> id </span>|<span class="hljs-string"> baslik    </span>|
+  |<span class="hljs-string">----</span>|<span class="hljs-string">-------</span>|<span class="hljs-string">    </span>|<span class="hljs-string">---------</span>|<span class="hljs-string">-----------</span>|<span class="hljs-string">    </span>|<span class="hljs-string">----</span>|<span class="hljs-string">-----------</span>|
+  |<span class="hljs-string"> 1  </span>|<span class="hljs-string"> html  </span>|<span class="hljs-string">    </span>|<span class="hljs-string"> 1       </span>|<span class="hljs-string"> 1         </span>|<span class="hljs-string">    </span>|<span class="hljs-string"> 1  </span>|<span class="hljs-string"> HTML Nedir</span>|
+  |<span class="hljs-string"> 2  </span>|<span class="hljs-string"> css   </span>|<span class="hljs-string">    </span>|<span class="hljs-string"> 1       </span>|<span class="hljs-string"> 2         </span>|<span class="hljs-string">    </span>|<span class="hljs-string"> 2  </span>|<span class="hljs-string"> CSS Giris </span>|
+  |<span class="hljs-string"> 3  </span>|<span class="hljs-string"> sql   </span>|<span class="hljs-string">    </span>|<span class="hljs-string"> 2       </span>|<span class="hljs-string"> 2         </span>|
+                    |<span class="hljs-string"> 3       </span>|<span class="hljs-string"> 3         </span>|</code></pre></div><hr>
+<h3>D3: Blog İçin ER Diyagramı Çizer, Tablolar Arası İlişkileri Belirler</h3>
+<h4>Giriş</h4>
+<p>Tüm kavramları birleştirerek blog veri tabanımızın ER diyagramını oluşturuyoruz. Bu diyagram, SQL komutlarını yazarken referans noktamız olacaktır.</p>
+<h4>Konu Anlatımı</h4>
+<p>ER diyagramı çizim kuralları:</p>
+<ul>
+<li>Varlıklar dikdörtgen ile gösterilir.</li>
+<li>Nitelikler oval ile gösterilir; anahtar nitelik altı çizilidir.</li>
+<li>Bağıntılar baklava ile gösterilir.</li>
+<li>Kardinalite (1, N, M) bağlantı çizgilerinin üzerine yazılır.</li>
+<li>Tam katılım (her kayıt ilişkiye katılmak zorunda) çift çizgiyle, kısmi katılım tek çizgiyle gösterilir.</li>
+</ul>
+<p>Modern araçlarda (dbdiagram.io, draw.io, MySQL Workbench) daha basitleştirilmiş notasyonlar (Crow&#39;s Foot, UML) da kullanılır. Crow&#39;s Foot notasyonunda &quot;çok&quot; taraf üç çizgiyle (kuşayağı), &quot;bir&quot; taraf tek çizgiyle gösterilir (Elmasri ve Navathe, 2015).</p>
+<h4>Örnek Kod</h4>
+<p>Blog ER diyagramı (metin tabanlı gösterim):</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-text">┌────────────────┐          ┌────────────────┐
+│  kullanicilar  │          │  kategoriler   │
+├────────────────┤          ├────────────────┤
+│ *id        <span class="hljs-type">INT</span> │          │ *id        <span class="hljs-type">INT</span> │
+│  ad    <span class="hljs-type">VARCHAR</span> │          │  kategori_adi  │
+│  soyad <span class="hljs-type">VARCHAR</span> │          │  aciklama      │
+│  email <span class="hljs-type">VARCHAR</span> │          └───────┬────────┘
+│  sifre <span class="hljs-type">VARCHAR</span> │                  │
+│  kayit_tarihi  │                  │ <span class="hljs-number">1</span>
+└───────┬────────┘                  │
+        │                          │
+        │ <span class="hljs-number">1</span>                        │
+        │                          │
+        ▼ N                        ▼ N
+┌────────────────────────────────────────┐
+│               yazilar                  │
+├────────────────────────────────────────┤
+│ *id             <span class="hljs-type">INT</span>                    │
+│  baslik         <span class="hljs-type">VARCHAR</span>(<span class="hljs-number">200</span>)           │
+│  icerik         <span class="hljs-type">TEXT</span>                   │
+│  yazar_id       <span class="hljs-type">INT</span>  (FK→kullanicilar) │
+│  kategori_id    <span class="hljs-type">INT</span>  (FK→kategoriler)  │
+│  tarih          DATETIME               │
+│  durum          ENUM                   │
+└───────────────────┬────────────────────┘
+                    │
+                    │ <span class="hljs-number">1</span>
+                    │
+                    ▼ N
+          ┌─────────────────┐
+          │    yorumlar     │
+          ├─────────────────┤
+          │ *id         <span class="hljs-type">INT</span> │
+          │  yazi_id    <span class="hljs-type">INT</span> │
+          │  yazar_adi      │
+          │  email          │
+          │  yorum     <span class="hljs-type">TEXT</span> │
+          │  tarih          │
+          │  onay_durumu    │
+          └─────────────────┘
+
+Notasyon: * = <span class="hljs-keyword">Primary Key</span>, FK = <span class="hljs-keyword">Foreign Key</span>
+Oklar: <span class="hljs-number">1</span> taraftan N tarafına <span class="hljs-keyword">do</span>ğru</code></pre></div><p>Bu diyagramı çevrimiçi araçlarla (dbdiagram.io) görsel olarak da oluşturabilirsiniz:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-text"><span class="hljs-comment">// dbdiagram.io söz dizimi:</span>
+<span class="hljs-selector-tag">Table</span> kullanicilar {
+  id int <span class="hljs-selector-attr">[pk, increment]</span>
+  ad <span class="hljs-built_in">varchar</span>(<span class="hljs-number">50</span>)
+  soyad <span class="hljs-built_in">varchar</span>(<span class="hljs-number">50</span>)
+  email <span class="hljs-built_in">varchar</span>(<span class="hljs-number">100</span>) <span class="hljs-selector-attr">[unique]</span>
+  sifre <span class="hljs-built_in">varchar</span>(<span class="hljs-number">255</span>)
+  kayit_tarihi datetime
+}
+
+<span class="hljs-selector-tag">Table</span> kategoriler {
+  id int <span class="hljs-selector-attr">[pk, increment]</span>
+  kategori_adi <span class="hljs-built_in">varchar</span>(<span class="hljs-number">50</span>) <span class="hljs-selector-attr">[unique]</span>
+  aciklama <span class="hljs-built_in">varchar</span>(<span class="hljs-number">255</span>)
+}
+
+<span class="hljs-selector-tag">Table</span> yazilar {
+  id int <span class="hljs-selector-attr">[pk, increment]</span>
+  baslik <span class="hljs-built_in">varchar</span>(<span class="hljs-number">200</span>)
+  icerik <span class="hljs-selector-tag">text</span>
+  yazar_id int <span class="hljs-selector-attr">[ref: &gt; kullanicilar.id]</span>
+  kategori_id int <span class="hljs-selector-attr">[ref: &gt; kategoriler.id]</span>
+  tarih datetime
+  durum <span class="hljs-built_in">enum</span>(&#x27;taslak&#x27;,&#x27;yayinda&#x27;,&#x27;arsiv&#x27;)
+}
+
+<span class="hljs-selector-tag">Table</span> yorumlar {
+  id int <span class="hljs-selector-attr">[pk, increment]</span>
+  yazi_id int <span class="hljs-selector-attr">[ref: &gt; yazilar.id]</span>
+  yazar_adi <span class="hljs-built_in">varchar</span>(<span class="hljs-number">50</span>)
+  email <span class="hljs-built_in">varchar</span>(<span class="hljs-number">100</span>)
+  yorum <span class="hljs-selector-tag">text</span>
+  tarih datetime
+  onay_durumu boolean
+}</code></pre></div><hr>
+<h3>Özet</h3>
+<p>Bu hafta veri tabanı tasarımının görsel aracı olan ER diyagramını öğrendik. Varlık, nitelik ve bağıntı kavramlarını tanımladık; nitelik türlerini (basit, bileşik, çok değerli, türetilmiş, anahtar) inceledik. Üç temel ilişki türünü (1:1, 1:N, N:M) örneklerle kavradık ve N:M ilişkinin ara tablo gerektirdiğini öğrendik.</p>
+<p>Blog projemiz açısından dört tabloluk ER diyagramını çizdik. Tablolar arası ilişkileri (kullanıcı→yazılar, kategori→yazılar, yazı→yorumlar) belirledik. Bu model, önümüzdeki haftalarda SQL ile tabloları oluştururken rehberimiz olacak.</p>
+<p><strong>Bir sonraki hafta:</strong> SQL ile veri tabanı ve tablo oluşturmaya (CREATE DATABASE, CREATE TABLE) geçeceğiz. ER diyagramımızı SQL komutlarına dönüştüreceğiz.</p>
+<hr>
+<h3>Ek Kaynaklar</h3>
+<ul>
+<li>dbdiagram.io (çevrimiçi ER tasarım aracı): <a href="https://dbdiagram.io">https://dbdiagram.io</a></li>
+<li>draw.io (genel diyagram aracı): <a href="https://app.diagrams.net">https://app.diagrams.net</a></li>
+<li>ER Diyagram Notasyonları: <a href="https://www.lucidchart.com/pages/er-diagrams">https://www.lucidchart.com/pages/er-diagrams</a></li>
+</ul>
+<hr>
+<h3>Kaynakça</h3>
+<p>Elmasri, R. ve Navathe, S. B. (2015). <em>Fundamentals of database systems</em> (7. baskı). Pearson.</p>
+<p>Ramakrishnan, R. ve Gehrke, J. (2003). <em>Database management systems</em> (3. baskı). McGraw-Hill.</p>
+<hr>
+<h3>Çalışma Soruları</h3>
+<p><strong>S1 (Çoktan Seçmeli):</strong> ER diyagramında varlıklar hangi şekil ile gösterilir?</p>
+<div class="choice-list"><div class="choice-item">a) Oval</div><div class="choice-item">b) Baklava (elmas)</div><div class="choice-item">c) Dikdörtgen</div><div class="choice-item">d) Daire</div><div class="choice-item">e) Üçgen</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> c</p></div></div>
+<hr>
+<p><strong>S2 (Eşleştirme):</strong> Aşağıdaki ilişki türlerini örnekleriyle eşleştirin.</p>
+<table>
+<thead>
+<tr>
+<th>İlişki Türü</th>
+<th>Örnek</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1:1</td>
+<td>?</td>
+</tr>
+<tr>
+<td>1:N</td>
+<td>?</td>
+</tr>
+<tr>
+<td>N:M</td>
+<td>?</td>
+</tr>
+</tbody></table>
+<p>Seçenekler: Bir yazı birden fazla etikete sahip olabilir ve bir etiket birden fazla yazıda olabilir; Bir kullanıcının bir profili vardır; Bir kategoride birden fazla yazı vardır</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> 1:1 → Bir kullanıcının bir profili vardır, 1:N → Bir kategoride birden fazla yazı vardır, N:M → Bir yazı birden fazla etikete sahip olabilir ve bir etiket birden fazla yazıda olabilir</p></div></div>
+<hr>
+<p><strong>S3 (Boşluk Doldurma):</strong> N:M ilişki doğrudan iki tabloda ifade edilemez; her iki tablonun primary key&#39;ini foreign key olarak taşıyan bir ______ tablo oluşturulmalıdır.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> ara (junction / bridge)</p></div></div>
+<hr>
+<p><strong>S4 (Doğru/Yanlış):</strong> ER diyagramında anahtar nitelik (primary key) altı çizili oval ile gösterilir.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Doğru.</p></div></div>
+<hr>
+<p><strong>S5 (Kısa Cevap):</strong> Blog veri tabanındaki <code>yazilar</code> tablosu neden iki ayrı foreign key (yazar_id ve kategori_id) taşır?</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Çünkü yazilar tablosu iki farklı varlıkla ilişkilidir: <code>yazar_id</code> kullanıcılar tablosuna (hangi kullanıcı yazdı), <code>kategori_id</code> kategoriler tablosuna (hangi kategoriye ait) referans verir. Her iki ilişki de 1:N türündedir.</p></div></div>
+</article>
+    <div class="week-nav"><a href="W02.html" class="week-nav-link">&larr; W02: Temel kavramlar: tablo, alan, kayıt, anahtar</a><a href="W04.html" class="week-nav-link">W04: CREATE DATABASE, CREATE TABLE, kısıtlamalar &rarr;</a></div>
+</main>
+
+<script>
+// Theme
+function toggleTheme(){var d=document.documentElement.classList.toggle('dark');document.documentElement.classList.toggle('light',!d);localStorage.setItem('ocw-theme',d?'dark':'light');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)}
+(function(){var d=document.documentElement.classList.contains('dark');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)})();
+
+// Zoom — CSS zoom property, 80%-200%, step 20%
+var _z=parseInt(localStorage.getItem('ocw-zoom')||'100',10);
+function applyZoom(){var m=document.getElementById('content-area');if(!m)return;m.style.zoom=(_z/100);var l=document.getElementById('zoom-level');if(l)l.textContent=_z+'%'}
+function zoomIn(){_z=Math.min(200,_z+20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomOut(){_z=Math.max(80,_z-20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomReset(){_z=100;localStorage.setItem('ocw-zoom','100');applyZoom()}
+applyZoom();
+
+// Copy code
+function copyCode(btn){try{var c=btn.closest('.code-block').querySelector('code');navigator.clipboard.writeText(c.textContent).then(function(){btn.textContent='Kopyalandi';setTimeout(function(){btn.innerHTML='<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala'},1200)})}catch(e){}}
+
+// Sidebar toggle
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebar-overlay').classList.toggle('hidden')}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.add('hidden')}
+
+// Search
+var _si=null;
+function loadSearchIndex(cb){
+    if(_si)return cb(_si);
+    var depth=document.querySelector('meta[name="depth"]');
+    var prefix=(depth&&depth.content==='1')?'../':'';
+    var s=document.createElement('script');
+    s.src=prefix+'search-index.js';
+    s.onload=function(){_si=window.SEARCH_INDEX;cb(_si)};
+    document.head.appendChild(s);
+}
+function doSearch(q){
+    var box=document.getElementById('search-results');
+    if(!q||q.length<2){box.classList.add('hidden');return}
+    loadSearchIndex(function(idx){
+        var terms=q.toLowerCase().split(/\s+/);
+        var hits=idx.filter(function(item){
+            var hay=(item.code+' '+item.week+' '+item.title+' '+item.text).toLowerCase();
+            return terms.every(function(t){return hay.indexOf(t)!==-1});
+        }).slice(0,12);
+        if(!hits.length){box.innerHTML='<div class="search-empty">Sonuç bulunamadı</div>';box.classList.remove('hidden');return}
+        box.innerHTML=hits.map(function(h){
+            return '<a href="'+h.url+'" class="search-hit" onclick="closeSearch()"><span class="search-hit-badge">'+h.code+' W'+h.week+'</span><span class="search-hit-title">'+h.title+'</span><span class="search-hit-text">'+h.text.substring(0,100)+'...</span></a>'
+        }).join('');
+        box.classList.remove('hidden');
+    });
+}
+function closeSearch(){document.getElementById('search-results').classList.add('hidden');document.getElementById('search-input').value=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSearch();if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();document.getElementById('search-input').focus()}});
+</script>
+</body>
+</html>

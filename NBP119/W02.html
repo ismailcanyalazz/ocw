@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="tr" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="depth" content="1">
+<title>NBP119 W02 — Nallıhan MYO OCW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>(function(){var t=localStorage.getItem('ocw-theme');if(t==='dark')document.documentElement.classList.replace('light','dark')})()</script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased">
+
+<header class="header print:hidden">
+    <button type="button" class="hamburger lg:hidden" onclick="toggleSidebar()" aria-label="Menü aç/kapat"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="../index.html" class="header-brand"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Nallıhan MYO <small>OCW</small></span></a>
+
+    <div class="search-wrap">
+        <div class="search-box">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Ders notlarında ara... (Ctrl+K)" autocomplete="off" oninput="doSearch(this.value)">
+        </div>
+        <div id="search-results" class="search-results hidden"></div>
+    </div>
+
+    <div class="header-tools">
+        <button type="button" onclick="toggleTheme()" aria-label="Tema değiştir">
+            <span id="icon-sun" class="hidden"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span><span id="icon-moon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></span>
+        </button>
+        <div class="zoom-group">
+            <button type="button" onclick="zoomOut()" aria-label="Küçült" class="font-mono font-bold">&minus;</button>
+            <span id="zoom-level" class="zoom-label" onclick="zoomReset()" title="Sıfırla">100%</span>
+            <button type="button" onclick="zoomIn()" aria-label="Büyüt" class="font-mono font-bold">+</button>
+        </div>
+        <button type="button" onclick="window.print()" aria-label="Yazdır"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
+    </div>
+</header>
+
+<div id="sidebar-overlay" class="sidebar-overlay hidden" onclick="closeSidebar()"></div>
+<aside class="sidebar print:hidden" id="sidebar" role="navigation" aria-label="Ders navigasyonu">
+    <div class="sidebar-inner">
+        <a href="../index.html" class="sidebar-home"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Tüm Dersler</span></a><div class="sidebar-semester">1. Dönem</div><a href="../NBP119/index.html" class="sidebar-course active">NBP119 <span class="sidebar-cname">Web Tasarım Temelleri</span></a><div class="sidebar-weeks"><a href="W01.html" class="sidebar-week " onclick="closeSidebar()">W01 <span>HTML'ye giriş, VS Code, ilk HTML sayfası</span></a><a href="W02.html" class="sidebar-week active" onclick="closeSidebar()">W02 <span>Elementler, nitelikler, başlıklar, paragraflar</span></a><a href="W03.html" class="sidebar-week " onclick="closeSidebar()">W03 <span>Metin biçimlendirme, semantik etiketler</span></a><a href="W04.html" class="sidebar-week " onclick="closeSidebar()">W04 <span>Bağlantılar, görseller, dosya yolları</span></a><a href="W05.html" class="sidebar-week " onclick="closeSidebar()">W05 <span>Listeler, tablolar</span></a><a href="W06.html" class="sidebar-week " onclick="closeSidebar()">W06 <span>Formlar: input, label, select, textarea</span></a><a href="W07.html" class="sidebar-week " onclick="closeSidebar()">W07 <span>Bloklar, sınıflar, id, semantik sayfa iskeleti</span></a><a href="W08.html" class="sidebar-week exam" onclick="closeSidebar()">W08 <span>ARA SINAV</span></a><a href="W09.html" class="sidebar-week " onclick="closeSidebar()">W09 <span>CSS giriş: söz dizimi, seçiciler, renkler</span></a><a href="W10.html" class="sidebar-week " onclick="closeSidebar()">W10 <span>Kutu modeli: margin, padding, border</span></a><a href="W11.html" class="sidebar-week " onclick="closeSidebar()">W11 <span>Metin/font stilleri, bağlantı stillendirme</span></a><a href="W12.html" class="sidebar-week " onclick="closeSidebar()">W12 <span>iframe, multimedya, erişilebilirlik</span></a><a href="W13.html" class="sidebar-week " onclick="closeSidebar()">W13 <span>Mini proje: blog HTML+CSS yapısı</span></a><a href="W14.html" class="sidebar-week " onclick="closeSidebar()">W14 <span>Mini proje: tamamlama, sunum</span></a></div><div class="sidebar-semester">2. Dönem</div><a href="../NBP124/index.html" class="sidebar-course">NBP124 <span class="sidebar-cname">Veri Tabanı Yönetim Sistemleri</span></a><a href="../NBP134/index.html" class="sidebar-course">NBP134 <span class="sidebar-cname">Web Arayüz Tasarımı ve Programlama</span></a><div class="sidebar-semester">3. Dönem</div><a href="../NMS239/index.html" class="sidebar-course">NMS239 <span class="sidebar-cname">Veri Tabanı Uygulamaları</span></a><a href="../NMS247/index.html" class="sidebar-course">NMS247 <span class="sidebar-cname">İstemci Tabanlı Web Programlama</span></a><a href="../NMS269/index.html" class="sidebar-course">NMS269 <span class="sidebar-cname">Sunucu Tarafı Web Programlama</span></a></div></aside>
+
+<main class="main-content" id="content-area">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Ana Sayfa</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <a href="index.html">NBP119</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <span>W02</span></nav>
+    <article class="article-content"><h1>NBP119 — Web Tasarım Temelleri</h1>
+<h2>W02: Elementler, Nitelikler, Başlıklar, Paragraflar</h2>
+<h3>Giriş</h3>
+<p>Geçen hafta HTML belgesinin iskelet yapısını öğrendik ve ilk sayfamızı oluşturduk. Bu hafta bu iskeletin içini doldurmaya başlıyoruz. HTML elementleri ve nitelikleri, bir web sayfasının yapı taşlarıdır. Başlık hiyerarşisi (h1-h6) belgenin anlamsal yapısını oluşturur; paragraflar ise metin içeriğini organize eder. Bu kavramlar, blog projemizin içerik yapısının temelini atacaktır.</p>
+<p><strong>Kazanılacak kavramlar:</strong> HTML element, nitelik (attribute), açılış-kapanış etiketi, boş etiketler, başlık hiyerarşisi (h1-h6), paragraf (p), satır sonu (br), yatay çizgi (hr).</p>
+<p><strong>Ünitenin ilerleyişi:</strong> Önce element ve nitelik kavramlarını tanımlayacak, ardından başlık hiyerarşisini doğru kullanmayı öğrenecek, sonra paragraf ve satır kontrol etiketlerini uygulayacağız.</p>
+<hr>
+<h3>D1: HTML Element ve Nitelik Kavramlarını Tanımlar</h3>
+<h4>Giriş</h4>
+<p>HTML, etiketlerden (tags) oluşan bir biçimlendirme dilidir. Her etiket bir elemana karşılık gelir ve bu elementler nitelikler (attributes) aracılığıyla ek bilgi taşır. Bu iki kavram, HTML&#39;in temel yapı taşlarıdır.</p>
+<h4>Konu Anlatımı</h4>
+<p>Bir HTML elementi üç bileşenden oluşur (W3Schools, t.y.-a):</p>
+<ol>
+<li><strong>Açılış etiketi:</strong> <code>&lt;etiketAdi&gt;</code> — elementin başladığını belirtir.</li>
+<li><strong>İçerik:</strong> Etiketlerin arasında kalan metin veya diğer elementler.</li>
+<li><strong>Kapanış etiketi:</strong> <code>&lt;/etiketAdi&gt;</code> — elementin bittiğini belirtir.</li>
+</ol>
+<p>Bazı elementlerin içeriği yoktur ve bunlara &quot;boş etiketler&quot; (void elements) denir. Örneğin <code>&lt;br&gt;</code>, <code>&lt;hr&gt;</code>, <code>&lt;img&gt;</code> etiketlerinin kapanış etiketi bulunmaz (MDN, 2025a).</p>
+<p>Nitelikler, elementlere ek bilgi ekler. Her nitelik bir ad-değer çiftinden oluşur ve açılış etiketinin içinde yazılır:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-text"><span class="hljs-tag">&lt;<span class="hljs-name">etiket</span> <span class="hljs-attr">nitelikAdi</span>=<span class="hljs-string">&quot;değer&quot;</span>&gt;</span>İçerik<span class="hljs-tag">&lt;/<span class="hljs-name">etiket</span>&gt;</span></code></pre></div><p>Nitelik değerleri çift tırnak (<code>&quot;</code>) içinde yazılır. Bazı yaygın nitelikler tüm elementlerde kullanılabilir; bunlara &quot;global nitelikler&quot; denir: <code>id</code>, <code>class</code>, <code>style</code>, <code>title</code>, <code>lang</code> gibi (MDN, 2025a).</p>
+<h4>Örnek Kod</h4>
+<p>Blog ana sayfamızdaki bir paragraf elementini nitelikleriyle birlikte yazalım:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">html</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-html"><span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;giris-yazisi&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;vurgulu&quot;</span> <span class="hljs-attr">title</span>=<span class="hljs-string">&quot;Blog giriş metni&quot;</span>&gt;</span>
+    Merhaba! Bu benim kişisel blogum. Burada web geliştirme
+    yolculuğumu paylaşacağım.
+<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></code></pre></div><p>Bu örnekte <code>&lt;p&gt;</code> bir element, <code>id</code>, <code>class</code> ve <code>title</code> ise niteliklerdir.</p>
+<hr>
+<h3>D2: h1-h6 Başlık Hiyerarşisini Doğru Kullanır</h3>
+<h4>Giriş</h4>
+<p>Başlıklar, bir belgenin anlamsal yapısını oluşturur. Tıpkı bir kitabın bölüm ve alt bölüm başlıkları gibi, HTML başlıkları da içeriğin hiyerarşik düzenini tanımlar. Doğru kullanıldığında hem kullanıcılar hem de arama motorları için içerik daha anlaşılır hale gelir.</p>
+<h4>Konu Anlatımı</h4>
+<p>HTML&#39;de altı seviye başlık etiketi bulunur: <code>&lt;h1&gt;</code> en üst seviye, <code>&lt;h6&gt;</code> en alt seviyedir. Bu hiyerarşi bir ağaç yapısı oluşturur (W3Schools, t.y.-b):</p>
+<ul>
+<li><code>&lt;h1&gt;</code>: Sayfanın ana başlığı. Her sayfada yalnızca bir kez kullanılması önerilir.</li>
+<li><code>&lt;h2&gt;</code>: Ana bölüm başlıkları.</li>
+<li><code>&lt;h3&gt;</code>: Alt bölüm başlıkları.</li>
+<li><code>&lt;h4&gt;</code> - <code>&lt;h6&gt;</code>: Daha derin alt bölümler.</li>
+</ul>
+<p>Doğru başlık hiyerarşisi, erişilebilirlik açısından kritiktir. Ekran okuyucular başlık seviyelerini kullanarak sayfada gezinir. Arama motorları (Google, Bing) da h1 ve h2 etiketlerini sayfa içeriğini anlamak için değerlendirir (MDN, 2025b).</p>
+<p>Yaygın hata, başlıkları görsel boyutları için kullanmaktır. Örneğin bir metni büyük göstermek için <code>&lt;h1&gt;</code> kullanmak yanlıştır; bunun yerine CSS ile boyutlandırma yapılmalıdır. Başlıklar anlam (semantik) için kullanılır, görünüm için değil.</p>
+<h4>Örnek Kod</h4>
+<p>Blog ana sayfamızda başlık hiyerarşisini doğru kullanalım:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">html</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-html"><span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>Benim Kişisel Blogum<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+
+    <span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>Son Yazılar<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">h3</span>&gt;</span>HTML Nedir ve Neden Önemlidir?<span class="hljs-tag">&lt;/<span class="hljs-name">h3</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>HTML, web sayfalarının iskeletini oluşturan biçimlendirme dilidir...<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+
+    <span class="hljs-tag">&lt;<span class="hljs-name">h3</span>&gt;</span>İlk Web Sayfamı Nasıl Oluşturdum?<span class="hljs-tag">&lt;/<span class="hljs-name">h3</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>VS Code kurulumundan ilk satır koda kadar tüm süreç...<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+
+    <span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>Hakkımda<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Bilgisayar programcılığı öğrencisiyim...<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span></code></pre></div><p>Dikkat: h1&#39;den sonra doğrudan h3&#39;e atlamak hiyerarşiyi bozar. h1 → h2 → h3 sırası korunmalıdır.</p>
+<hr>
+<h3>D3: p, br, hr Etiketlerini Uygular</h3>
+<h4>Giriş</h4>
+<p>Metin içeriğini organize etmek için paragraflar, satır sonları ve ayırıcı çizgiler kullanırız. Bu üç etiket basit görünse de, okunabilir ve düzenli bir sayfa yapısı oluşturmak için doğru kullanımları büyük önem taşır.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong><code>&lt;p&gt;</code> — Paragraf:</strong> HTML&#39;de metin içeriği paragraflar halinde yazılır. Tarayıcı, her paragrafın üstüne ve altına otomatik boşluk (margin) ekler. Paragraflar blok seviye (block-level) elementlerdir; yani kullanılabilir genişliğin tamamını kaplar ve sonraki element alt satıra geçer (W3Schools, t.y.-c).</p>
+<p>HTML kaynak kodundaki boşluklar ve satır sonları tarayıcı tarafından tek bir boşluğa indirgenir. Bu, &quot;beyaz boşluk daraltma&quot; (whitespace collapsing) olarak adlandırılır:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">html</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-html"><span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Bu    metin       içinde    çok
+boşluk     var ama tarayıcı
+tek boşluk gösterir.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></code></pre></div><p>Tarayıcıda görünüm: &quot;Bu metin içinde çok boşluk var ama tarayıcı tek boşluk gösterir.&quot;</p>
+<p><strong><code>&lt;br&gt;</code> — Satır Sonu:</strong> Paragraf içinde satır kırmak için kullanılır. Boş bir etikettir, kapanış etiketi yoktur. Adres, şiir gibi satır yapısının önemli olduğu durumlarda kullanılır. Paragraflar arası boşluk bırakmak için <code>&lt;br&gt;</code> kullanmak yanlıştır; bunun yerine ayrı <code>&lt;p&gt;</code> etiketleri veya CSS margin kullanılmalıdır (MDN, 2025c).</p>
+<p><strong><code>&lt;hr&gt;</code> — Yatay Çizgi:</strong> Tematik bir ayrım oluşturur. İçerik bölümleri arasında görsel ve anlamsal bir kesme noktası sağlar. Boş bir etikettir.</p>
+<h4>Örnek Kod</h4>
+<p>Blog &quot;Hakkımda&quot; sayfasında bu üç etiketi birlikte kullanalım:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">html</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-html"><span class="hljs-tag">&lt;<span class="hljs-name">h1</span>&gt;</span>Hakkımda<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Merhaba! Ben bir bilgisayar programcılığı öğrencisiyim.
+   Web geliştirme alanında kendimi geliştiriyorum ve bu blogda
+   öğrendiklerimi paylaşıyorum.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>İletişim bilgilerim:<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>
+    Nallıhan Meslek Yüksekokulu<span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>
+    Bilgisayar Programcılığı Bölümü<span class="hljs-tag">&lt;<span class="hljs-name">br</span>&gt;</span>
+    Ankara, Türkiye
+<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">hr</span>&gt;</span>
+
+<span class="hljs-tag">&lt;<span class="hljs-name">h2</span>&gt;</span>İlgi Alanlarım<span class="hljs-tag">&lt;/<span class="hljs-name">h2</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Web tasarım, veritabanı yönetimi ve açık kaynak projeler
+   ilgilendiğim başlıca konulardır.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></code></pre></div><hr>
+<h3>D4: Niteliklerin Söz Dizimini Örneklerle Gösterir</h3>
+<h4>Giriş</h4>
+<p>D1&#39;de niteliklerin ne olduğunu öğrendik. Şimdi farklı nitelik türlerini ve doğru söz dizimi kurallarını pratik örneklerle pekiştireceğiz. Niteliklerin tutarlı ve doğru kullanımı, kodun okunabilirliğini ve bakımını kolaylaştırır.</p>
+<h4>Konu Anlatımı</h4>
+<p>Niteliklerin söz dizimi kuralları şunlardır (W3Schools, t.y.-a):</p>
+<ol>
+<li>Nitelikler her zaman açılış etiketinde yazılır.</li>
+<li>Ad-değer çifti <code>ad=&quot;değer&quot;</code> biçimindedir.</li>
+<li>Değerler çift tırnak içinde yazılır (tek tırnak da geçerlidir ama çift tırnak standart kabul edilir).</li>
+<li>Birden fazla nitelik boşlukla ayrılır.</li>
+<li>Nitelik adları küçük harfle yazılır (HTML büyük-küçük harf duyarsızdır ama küçük harf gelenektir).</li>
+</ol>
+<p>Bazı nitelikler &quot;boolean&quot; niteliktir; yalnızca var olmaları yeterlidir, değer gerekmez. Örneğin <code>&lt;input disabled&gt;</code> ifadesinde <code>disabled</code> niteliği, giriş alanının devre dışı olduğunu belirtir.</p>
+<p>Yaygın global nitelikler:</p>
+<table>
+<thead>
+<tr>
+<th>Nitelik</th>
+<th>İşlevi</th>
+<th>Örnek</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>id</code></td>
+<td>Elemana benzersiz kimlik verir</td>
+<td><code>id=&quot;ana-baslik&quot;</code></td>
+</tr>
+<tr>
+<td><code>class</code></td>
+<td>CSS sınıfı atar (birden fazla olabilir)</td>
+<td><code>class=&quot;kart vurgulu&quot;</code></td>
+</tr>
+<tr>
+<td><code>title</code></td>
+<td>Üzerine gelindiğinde ipucu gösterir</td>
+<td><code>title=&quot;Detay bilgi&quot;</code></td>
+</tr>
+<tr>
+<td><code>style</code></td>
+<td>Satır içi CSS uygular</td>
+<td><code>style=&quot;color: red;&quot;</code></td>
+</tr>
+<tr>
+<td><code>lang</code></td>
+<td>İçeriğin dilini belirtir</td>
+<td><code>lang=&quot;tr&quot;</code></td>
+</tr>
+</tbody></table>
+<h4>Örnek Kod</h4>
+<p>Blog projemizde farklı nitelik kullanımlarını görelim:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">html</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-html"><span class="hljs-comment">&lt;!-- id niteliği: benzersiz, CSS ve JavaScript&#x27;ten erişim için --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">h1</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;blog-basligi&quot;</span>&gt;</span>Benim Kişisel Blogum<span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- class niteliği: birden fazla sınıf atanabilir --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;giris-metni vurgulu&quot;</span>&gt;</span>Web geliştirme yolculuğuma hoş geldiniz.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- title niteliği: fare ile üzerine gelindiğinde bilgi gösterir --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">title</span>=<span class="hljs-string">&quot;Bu metin 15 Eylül 2025 tarihinde yazılmıştır.&quot;</span>&gt;</span>
+    İlk blog yazımı yayınladım!
+<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- lang niteliği: farklı dildeki içerikler için --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Bu blogun İngilizce adı: <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">lang</span>=<span class="hljs-string">&quot;en&quot;</span>&gt;</span>My Personal Blog<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- Birden fazla nitelik bir arada --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;ozet&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;kisa-metin&quot;</span> <span class="hljs-attr">title</span>=<span class="hljs-string">&quot;Blog özeti&quot;</span>&gt;</span>
+    HTML ve CSS öğreniyorum.
+<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></code></pre></div><hr>
+<h3>Özet</h3>
+<p>Bu hafta HTML&#39;in temel yapı taşlarını derinlemesine inceledik. Element ve nitelik kavramlarını öğrendik, başlık hiyerarşisinin (h1-h6) anlamsal yapıdaki önemini kavradık. Paragraf (<code>&lt;p&gt;</code>), satır sonu (<code>&lt;br&gt;</code>) ve yatay çizgi (<code>&lt;hr&gt;</code>) etiketlerini doğru bağlamda kullanmayı uyguladık. Son olarak niteliklerin söz dizimi kurallarını ve global nitelikleri (id, class, title, lang) örneklerle pekiştirdik.</p>
+<p>Blog projemiz açısından bu hafta ana sayfamıza başlık hiyerarşisi ve paragraf yapısı ekledik. <code>id</code> ve <code>class</code> nitelikleri ileriki haftalarda CSS ile stillendirme yaparken kritik rol oynayacak.</p>
+<p><strong>Bir sonraki hafta:</strong> Metin biçimlendirme etiketleri (strong, em, mark, blockquote) ve semantik etiketler (header, nav, main, footer) konularına geçeceğiz. Blog sayfamıza anlamsal yapı kazandıracağız.</p>
+<hr>
+<h3>Ek Kaynaklar</h3>
+<ul>
+<li>HTML Element Referansı: <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element">https://developer.mozilla.org/en-US/docs/Web/HTML/Element</a></li>
+<li>HTML Nitelik Referansı: <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes">https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes</a></li>
+<li>HTML Doğrulama: <a href="https://validator.w3.org">https://validator.w3.org</a></li>
+</ul>
+<hr>
+<h3>Kaynakça</h3>
+<p>Mozilla Developer Network [MDN]. (2025a). HTML elements reference. <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element">https://developer.mozilla.org/en-US/docs/Web/HTML/Element</a></p>
+<p>Mozilla Developer Network [MDN]. (2025b). Using HTML sections and outlines. <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/Heading_Elements">https://developer.mozilla.org/en-US/docs/Web/HTML/Element/Heading_Elements</a></p>
+<p>Mozilla Developer Network [MDN]. (2025c). <code>&lt;br&gt;</code>: The line break element. <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/br">https://developer.mozilla.org/en-US/docs/Web/HTML/Element/br</a></p>
+<p>W3Schools. (t.y.-a). HTML attributes. <a href="https://www.w3schools.com/html/html_attributes.asp">https://www.w3schools.com/html/html_attributes.asp</a></p>
+<p>W3Schools. (t.y.-b). HTML headings. <a href="https://www.w3schools.com/html/html_headings.asp">https://www.w3schools.com/html/html_headings.asp</a></p>
+<p>W3Schools. (t.y.-c). HTML paragraphs. <a href="https://www.w3schools.com/html/html_paragraphs.asp">https://www.w3schools.com/html/html_paragraphs.asp</a></p>
+<hr>
+<h3>Çalışma Soruları</h3>
+<p><strong>S1 (Çoktan Seçmeli):</strong> Aşağıdaki HTML kodunda kaç adet nitelik (attribute) bulunmaktadır?</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">html</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-html"><span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;giris&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;metin buyuk&quot;</span> <span class="hljs-attr">title</span>=<span class="hljs-string">&quot;Giriş paragrafı&quot;</span>&gt;</span>Merhaba<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></code></pre></div><div class="choice-list"><div class="choice-item">a) 1</div><div class="choice-item">b) 2</div><div class="choice-item">c) 3</div><div class="choice-item">d) 4</div><div class="choice-item">e) 5</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> c — <code>id</code>, <code>class</code> ve <code>title</code> olmak üzere 3 nitelik vardır. <code>class</code> niteliğinin değerinde iki sınıf adı olsa da nitelik sayısı birdir.</p></div></div>
+<hr>
+<p><strong>S2 (Doğru/Yanlış):</strong> Bir HTML sayfasında birden fazla <code>&lt;h1&gt;</code> etiketi kullanmak teknik olarak mümkündür ancak SEO ve erişilebilirlik açısından öneril**<em>mez</em>**.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Doğru.</p></div></div>
+<hr>
+<p><strong>S3 (Boşluk Doldurma):</strong> HTML&#39;de kapanış etiketi olmayan, içerik taşımayan etiketlere ______ etiketler (void elements) denir. <code>&lt;br&gt;</code> ve <code>&lt;hr&gt;</code> bunlara örnektir.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> boş</p></div></div>
+<hr>
+<p><strong>S4 (Kısa Cevap):</strong> Aşağıdaki kodun tarayıcıda nasıl görüneceğini yazınız:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">html</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-html"><span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Satır bir     Satır
+iki        Satır üç<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span></code></pre></div><div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> &quot;Satır bir Satır iki Satır üç&quot; — Tarayıcı birden fazla boşluğu ve satır sonlarını tek boşluğa indirger (whitespace collapsing).</p></div></div>
+<hr>
+<p><strong>S5 (Çoktan Seçmeli):</strong> Aşağıdaki başlık sıralamasında hiyerarşi hatası olan seçenek hangisidir?</p>
+<div class="choice-list"><div class="choice-item">a) h1 → h2 → h3 → h3 → h2</div><div class="choice-item">b) h1 → h2 → h3 → h4</div><div class="choice-item">c) h1 → h3 → h4</div><div class="choice-item">d) h1 → h2 → h2 → h3</div><div class="choice-item">e) h1 → h2 → h3 → h2</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> c — h1&#39;den sonra h2 atlanarak doğrudan h3&#39;e geçilmiştir.</p></div></div>
+</article>
+    <div class="week-nav"><a href="W01.html" class="week-nav-link">&larr; W01: HTML'ye giriş, VS Code, ilk HTML sayfası</a><a href="W03.html" class="week-nav-link">W03: Metin biçimlendirme, semantik etiketler &rarr;</a></div>
+</main>
+
+<script>
+// Theme
+function toggleTheme(){var d=document.documentElement.classList.toggle('dark');document.documentElement.classList.toggle('light',!d);localStorage.setItem('ocw-theme',d?'dark':'light');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)}
+(function(){var d=document.documentElement.classList.contains('dark');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)})();
+
+// Zoom — CSS zoom property, 80%-200%, step 20%
+var _z=parseInt(localStorage.getItem('ocw-zoom')||'100',10);
+function applyZoom(){var m=document.getElementById('content-area');if(!m)return;m.style.zoom=(_z/100);var l=document.getElementById('zoom-level');if(l)l.textContent=_z+'%'}
+function zoomIn(){_z=Math.min(200,_z+20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomOut(){_z=Math.max(80,_z-20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomReset(){_z=100;localStorage.setItem('ocw-zoom','100');applyZoom()}
+applyZoom();
+
+// Copy code
+function copyCode(btn){try{var c=btn.closest('.code-block').querySelector('code');navigator.clipboard.writeText(c.textContent).then(function(){btn.textContent='Kopyalandi';setTimeout(function(){btn.innerHTML='<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala'},1200)})}catch(e){}}
+
+// Sidebar toggle
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebar-overlay').classList.toggle('hidden')}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.add('hidden')}
+
+// Search
+var _si=null;
+function loadSearchIndex(cb){
+    if(_si)return cb(_si);
+    var depth=document.querySelector('meta[name="depth"]');
+    var prefix=(depth&&depth.content==='1')?'../':'';
+    var s=document.createElement('script');
+    s.src=prefix+'search-index.js';
+    s.onload=function(){_si=window.SEARCH_INDEX;cb(_si)};
+    document.head.appendChild(s);
+}
+function doSearch(q){
+    var box=document.getElementById('search-results');
+    if(!q||q.length<2){box.classList.add('hidden');return}
+    loadSearchIndex(function(idx){
+        var terms=q.toLowerCase().split(/\s+/);
+        var hits=idx.filter(function(item){
+            var hay=(item.code+' '+item.week+' '+item.title+' '+item.text).toLowerCase();
+            return terms.every(function(t){return hay.indexOf(t)!==-1});
+        }).slice(0,12);
+        if(!hits.length){box.innerHTML='<div class="search-empty">Sonuç bulunamadı</div>';box.classList.remove('hidden');return}
+        box.innerHTML=hits.map(function(h){
+            return '<a href="'+h.url+'" class="search-hit" onclick="closeSearch()"><span class="search-hit-badge">'+h.code+' W'+h.week+'</span><span class="search-hit-title">'+h.title+'</span><span class="search-hit-text">'+h.text.substring(0,100)+'...</span></a>'
+        }).join('');
+        box.classList.remove('hidden');
+    });
+}
+function closeSearch(){document.getElementById('search-results').classList.add('hidden');document.getElementById('search-input').value=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSearch();if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();document.getElementById('search-input').focus()}});
+</script>
+</body>
+</html>

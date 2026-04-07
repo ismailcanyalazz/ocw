@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="tr" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="depth" content="1">
+<title>NBP119 W14 — Nallıhan MYO OCW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>(function(){var t=localStorage.getItem('ocw-theme');if(t==='dark')document.documentElement.classList.replace('light','dark')})()</script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased">
+
+<header class="header print:hidden">
+    <button type="button" class="hamburger lg:hidden" onclick="toggleSidebar()" aria-label="Menü aç/kapat"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="../index.html" class="header-brand"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Nallıhan MYO <small>OCW</small></span></a>
+
+    <div class="search-wrap">
+        <div class="search-box">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Ders notlarında ara... (Ctrl+K)" autocomplete="off" oninput="doSearch(this.value)">
+        </div>
+        <div id="search-results" class="search-results hidden"></div>
+    </div>
+
+    <div class="header-tools">
+        <button type="button" onclick="toggleTheme()" aria-label="Tema değiştir">
+            <span id="icon-sun" class="hidden"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span><span id="icon-moon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></span>
+        </button>
+        <div class="zoom-group">
+            <button type="button" onclick="zoomOut()" aria-label="Küçült" class="font-mono font-bold">&minus;</button>
+            <span id="zoom-level" class="zoom-label" onclick="zoomReset()" title="Sıfırla">100%</span>
+            <button type="button" onclick="zoomIn()" aria-label="Büyüt" class="font-mono font-bold">+</button>
+        </div>
+        <button type="button" onclick="window.print()" aria-label="Yazdır"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
+    </div>
+</header>
+
+<div id="sidebar-overlay" class="sidebar-overlay hidden" onclick="closeSidebar()"></div>
+<aside class="sidebar print:hidden" id="sidebar" role="navigation" aria-label="Ders navigasyonu">
+    <div class="sidebar-inner">
+        <a href="../index.html" class="sidebar-home"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Tüm Dersler</span></a><div class="sidebar-semester">1. Dönem</div><a href="../NBP119/index.html" class="sidebar-course active">NBP119 <span class="sidebar-cname">Web Tasarım Temelleri</span></a><div class="sidebar-weeks"><a href="W01.html" class="sidebar-week " onclick="closeSidebar()">W01 <span>HTML'ye giriş, VS Code, ilk HTML sayfası</span></a><a href="W02.html" class="sidebar-week " onclick="closeSidebar()">W02 <span>Elementler, nitelikler, başlıklar, paragraflar</span></a><a href="W03.html" class="sidebar-week " onclick="closeSidebar()">W03 <span>Metin biçimlendirme, semantik etiketler</span></a><a href="W04.html" class="sidebar-week " onclick="closeSidebar()">W04 <span>Bağlantılar, görseller, dosya yolları</span></a><a href="W05.html" class="sidebar-week " onclick="closeSidebar()">W05 <span>Listeler, tablolar</span></a><a href="W06.html" class="sidebar-week " onclick="closeSidebar()">W06 <span>Formlar: input, label, select, textarea</span></a><a href="W07.html" class="sidebar-week " onclick="closeSidebar()">W07 <span>Bloklar, sınıflar, id, semantik sayfa iskeleti</span></a><a href="W08.html" class="sidebar-week exam" onclick="closeSidebar()">W08 <span>ARA SINAV</span></a><a href="W09.html" class="sidebar-week " onclick="closeSidebar()">W09 <span>CSS giriş: söz dizimi, seçiciler, renkler</span></a><a href="W10.html" class="sidebar-week " onclick="closeSidebar()">W10 <span>Kutu modeli: margin, padding, border</span></a><a href="W11.html" class="sidebar-week " onclick="closeSidebar()">W11 <span>Metin/font stilleri, bağlantı stillendirme</span></a><a href="W12.html" class="sidebar-week " onclick="closeSidebar()">W12 <span>iframe, multimedya, erişilebilirlik</span></a><a href="W13.html" class="sidebar-week " onclick="closeSidebar()">W13 <span>Mini proje: blog HTML+CSS yapısı</span></a><a href="W14.html" class="sidebar-week active" onclick="closeSidebar()">W14 <span>Mini proje: tamamlama, sunum</span></a></div><div class="sidebar-semester">2. Dönem</div><a href="../NBP124/index.html" class="sidebar-course">NBP124 <span class="sidebar-cname">Veri Tabanı Yönetim Sistemleri</span></a><a href="../NBP134/index.html" class="sidebar-course">NBP134 <span class="sidebar-cname">Web Arayüz Tasarımı ve Programlama</span></a><div class="sidebar-semester">3. Dönem</div><a href="../NMS239/index.html" class="sidebar-course">NMS239 <span class="sidebar-cname">Veri Tabanı Uygulamaları</span></a><a href="../NMS247/index.html" class="sidebar-course">NMS247 <span class="sidebar-cname">İstemci Tabanlı Web Programlama</span></a><a href="../NMS269/index.html" class="sidebar-course">NMS269 <span class="sidebar-cname">Sunucu Tarafı Web Programlama</span></a></div></aside>
+
+<main class="main-content" id="content-area">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Ana Sayfa</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <a href="index.html">NBP119</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <span>W14</span></nav>
+    <article class="article-content"><h1>NBP119 — Web Tasarım Temelleri</h1>
+<h2>W14: Mini Proje — Tamamlama, Sunum</h2>
+<h3>Giriş</h3>
+<p>Dönemin son haftasında blog projemizin son düzeltmelerini yapıyor, tutarlılık ve kalite kontrolü gerçekleştiriyor ve sınıf önünde sunumumuzu hazırlıyoruz. Bu hafta teknik beceriler kadar iletişim ve sunum becerilerini de geliştirmeye odaklanıyoruz.</p>
+<p><strong>Kazanılacak kavramlar:</strong> Tutarlılık kontrolü, DevTools ile hata ayıklama, responsive önizleme, HTML doğrulama (W3C Validator), commit mesajı yazma kuralları, sunum hazırlığı.</p>
+<p><strong>Ünitenin ilerleyişi:</strong> Önce sayfa tutarlılığını kontrol edecek, ardından DevTools ile test yapacak, GitHub&#39;a final push yapacak ve sunum gerçekleştireceğiz.</p>
+<hr>
+<h3>D1: Sayfa Arası Görsel ve Yapısal Tutarlılığı Kontrol Eder</h3>
+<h4>Giriş</h4>
+<p>Bir web sitesinin profesyonel görünmesi için tüm sayfaların aynı tasarım diline uyması gerekir. Bu adımda sayfalar arası tutarlılığı sistematik olarak kontrol ediyoruz.</p>
+<h4>Konu Anlatımı</h4>
+<p>Tutarlılık kontrol listesi:</p>
+<ul>
+<li><strong>Navigasyon:</strong> Tüm sayfalarda aynı menü öğeleri var mı? Aktif sayfa doğru vurgulanıyor mu?</li>
+<li><strong>Header/Footer:</strong> Tüm sayfalarda aynı yapıda mı? Logo, başlık, telif bilgisi aynı mı?</li>
+<li><strong>CSS:</strong> Tüm sayfalarda aynı CSS dosyası bağlı mı? Dosya yolları doğru mu?</li>
+<li><strong>Tipografi:</strong> Başlık boyutları, font ailesi, satır yüksekliği tüm sayfalarda tutarlı mı?</li>
+<li><strong>Renkler:</strong> Renk paleti tüm sayfalarda aynı mı? Bağlantı renkleri tutarlı mı?</li>
+<li><strong>Boşluklar:</strong> Padding ve margin değerleri sayfalarda tutarlı mı?</li>
+<li><strong>Görseller:</strong> Tüm görseller yükleniyor mu? Alt metinler var mı? (W3Schools, t.y.-a)</li>
+</ul>
+<p>W3C HTML Validator (<code>https://validator.w3.org</code>) ile tüm sayfaların HTML yapısını doğrulamak da önemlidir. Yaygın hatalar: kapanmamış etiketler, iç içe geçme hataları, eksik nitelikler.</p>
+<h4>Örnek Kod</h4>
+<p>Tutarlılık kontrol tablosu:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">markdown</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-markdown">| Kontrol              | index.html | hakkimda.html | iletisim.html |
+|----------------------|:---:|:---:|:---:|
+| CSS bağlantısı       | [x] | [x] | [x] |
+| Google Fonts         | [x] | [x] | [x] |
+| Header aynı          | [x] | [x] | [x] |
+| Footer aynı          | [x] | [x] | [x] |
+| Navigasyon çalışıyor | [x] | [x] | [x] |
+| Görseller yükleniyor | [x] | [x] | [x] |
+| Alt metinler var     | [x] | [x] | [x] |
+| W3C Validator geçti  | [x] | [x] | [x] |</code></pre></div><hr>
+<h3>D2: DevTools ile HTML/CSS Hata Ayıklama ve Responsive Önizleme Yapar</h3>
+<h4>Giriş</h4>
+<p>Chrome DevTools, web geliştiricinin en güçlü aracıdır. HTML yapısını inceleme, CSS stillerini canlı düzenleme ve farklı ekran boyutlarında test etme imkanı sunar.</p>
+<h4>Konu Anlatımı</h4>
+<p>DevTools ile yapılabilecek temel işlemler (MDN, 2025a):</p>
+<p><strong>Elements paneli:</strong> HTML ağacını ve uygulanan CSS kurallarını gösterir. Herhangi bir elemana sağ tık &gt; &quot;İncele&quot; ile erişilir. CSS değerleri canlı olarak değiştirilebilir (geçicidir, sayfayı yenilediğinizde kaybolur).</p>
+<p><strong>Responsive tasarım modu:</strong> DevTools&#39;ta Ctrl+Shift+M (veya cihaz simgesi) ile açılır. Farklı ekran boyutlarını simüle eder: mobil (375px), tablet (768px), masaüstü (1024px+). Blog&#39;umuz henüz responsive değil (NBP134&#39;te yapılacak), ancak mevcut görünümü kontrol etmek faydalıdır.</p>
+<p><strong>Console paneli:</strong> Hata mesajlarını gösterir. Kırık görsel bağlantıları (404 hataları), CSS hataları burada görünür.</p>
+<p><strong>Network paneli:</strong> Sayfa yüklenirken hangi dosyaların indirildiğini gösterir. CSS ve görsellerin doğru yüklenip yüklenmediğini kontrol etmek için kullanılır.</p>
+<h4>Örnek Kod</h4>
+<p>DevTools Console&#39;da sık görülen hata mesajları ve çözümleri:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-text"><span class="hljs-comment">// Hata: Görsel bulunamadı</span>
+<span class="hljs-built_in">GET</span> http:<span class="hljs-comment">//localhost:5500/img/kapak.jpg 404 (Not Found)</span>
+<span class="hljs-comment">// Çözüm: Dosya yolunu kontrol edin, dosya adı büyük/küçük harf duyarlıdır.</span>
+
+<span class="hljs-comment">// Hata: CSS dosyası yüklenemedi</span>
+<span class="hljs-built_in">GET</span> http:<span class="hljs-comment">//localhost:5500/css/style.css 404 (Not Found)</span>
+<span class="hljs-comment">// Çözüm: &lt;link&gt; etiketindeki href yolunu kontrol edin.</span>
+
+<span class="hljs-comment">// Hata: Font yüklenemedi</span>
+<span class="hljs-built_in">GET</span> https:<span class="hljs-comment">//fonts.googleapis.com/... net::ERR_CONNECTION_REFUSED</span>
+<span class="hljs-comment">// Çözüm: İnternet bağlantısını kontrol edin veya fontu lokal olarak ekleyin.</span></code></pre></div><hr>
+<h3>D3: Projeyi GitHub&#39;a Push Eder, Commit Mesajlarını Anlamlı Yazar</h3>
+<h4>Giriş</h4>
+<p>Son düzeltmelerden sonra projemizi GitHub&#39;a final olarak gönderiyoruz. İyi commit mesajları yazmak, projenin geçmişini anlaşılır kılar ve ekip çalışmasında kritik öneme sahiptir.</p>
+<h4>Konu Anlatımı</h4>
+<p>İyi commit mesajı kuralları (Git, t.y.):</p>
+<ul>
+<li>Kısa ve açıklayıcı olmalıdır (50 karaktere kadar).</li>
+<li>Emir kipinde yazılır: &quot;eklendi&quot; yerine &quot;ekle&quot;, &quot;düzeltildi&quot; yerine &quot;düzelt&quot;.</li>
+<li>Ne yapıldığını belirtir, nasıl yapıldığını değil.</li>
+<li>Her mantıksal değişiklik ayrı bir commit olmalıdır.</li>
+</ul>
+<p>İyi commit mesajı örnekleri:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-text"><span class="hljs-symbol">blog:</span> iletisim formu ekle
+<span class="hljs-symbol">css:</span> kart hover efekti duzelt
+<span class="hljs-symbol">html:</span> hakkimda sayfasina beceri tablosu ekle
+<span class="hljs-symbol">git:</span> gitignore dosyasi olustur</code></pre></div><p>Kötü commit mesajı örnekleri:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-text"><span class="hljs-function"><span class="hljs-title">duzeltme</span>       <span class="hljs-params">(ne düzeltildi?)</span>
+<span class="hljs-title">guncelleme</span>     <span class="hljs-params">(neyi güncelledin?)</span>
+<span class="hljs-title">asdasd</span>         <span class="hljs-params">(anlamsız)</span>
+<span class="hljs-title">tum</span> <span class="hljs-title">dosyalar</span>   <span class="hljs-params">(ne değişti?)</span></span></code></pre></div><h4>Örnek Kod</h4>
+<p>Final push komutları:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">bash</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Değişiklikleri kontrol et</span>
+git status
+
+<span class="hljs-comment"># Tüm dosyaları sahneye ekle</span>
+git add .
+
+<span class="hljs-comment"># Final commit</span>
+git commit -m <span class="hljs-string">&quot;proje: NBP119 final - blog HTML+CSS tamamlandi&quot;</span>
+
+<span class="hljs-comment"># GitHub&#x27;a gönder</span>
+git push origin main
+
+<span class="hljs-comment"># GitHub Pages&#x27;te kontrol et</span>
+<span class="hljs-comment"># https://KULLANICIADI.github.io/kisisel-blog/</span></code></pre></div><hr>
+<h3>D4: Sınıf Önünde Projesini Sunar ve Geri Bildirim Alır</h3>
+<h4>Giriş</h4>
+<p>Sunum yapmak, teknik becerilerin yanı sıra iletişim becerisini de geliştiren önemli bir deneyimdir. Projenizi başkalarına anlatmak, ne öğrendiğinizi pekiştirmenin en etkili yollarından biridir.</p>
+<h4>Konu Anlatımı</h4>
+<p>Sunum yapısı önerisi (3-5 dakika):</p>
+<ol>
+<li><strong>Giriş (30 sn):</strong> Adınız, blog&#39;unuzun amacı ve teması.</li>
+<li><strong>Demo (2 dk):</strong> Blog&#39;u canlı olarak gösterin. Ana sayfa, Hakkımda, İletişim sayfalarını gezdirin. Navigasyon, görseller ve formun çalıştığını gösterin.</li>
+<li><strong>Teknik detaylar (1 dk):</strong> Kullandığınız HTML etiketleri, CSS özellikleri ve klasör yapısı. Karşılaştığınız zorluklar ve çözümleri.</li>
+<li><strong>Gelecek planları (30 sn):</strong> İkinci ve üçüncü dönemde blog&#39;a ne eklenecek? (Responsive tasarım, JavaScript, veritabanı, backend.)</li>
+<li><strong>Sorular:</strong> Dinleyicilerin sorularını yanıtlayın.</li>
+</ol>
+<h4>Örnek Kod</h4>
+<p>Sunum kontrol listesi:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">markdown</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-markdown">Sunum Öncesi:
+[ ] Blog GitHub Pages&#x27;te canlı çalışıyor
+[ ] İnternet bağlantısı test edildi
+[ ] Tarayıcı tam ekran modunda
+[ ] DevTools kapalı
+[ ] Sunum notu hazır
+
+Gösterilecekler:
+[ ] Ana sayfa: başlıklar, kartlar, navigasyon
+[ ] Hakkımda: beceri tablosu, listeler, profil görseli
+[ ] İletişim: form, label eşleştirmesi, select alanı
+[ ] CSS: renk paleti, tipografi, kutu modeli, hover efektleri
+[ ] GitHub: repo sayfası, commit geçmişi</code></pre></div><hr>
+<h3>Özet</h3>
+<p>Bu haftayla birlikte NBP119 Web Tasarım Temelleri dersini tamamladık. Dönem boyunca HTML&#39;in temelinden başlayarak semantik yapı, bağlantılar, görseller, listeler, tablolar, formlar ve CSS stillendirmeye kadar geniş bir yelpazede bilgi edindik. Tüm bu bilgileri kişisel blog projemizde uyguladık, GitHub ile versiyon kontrolü yaptık ve projeyi internette yayına aldık.</p>
+<p>Blog projemiz şu anda statik bir HTML+CSS sitesidir. İkinci dönemde NBP124 ile veritabanı tasarımını, NBP134 ile responsive tasarımı ve JavaScript etkileşimini öğreneceğiz. Üçüncü dönemde ise blog&#39;umuza PHP backend ve tam CRUD işlevselliği ekleyeceğiz.</p>
+<p>Bu ders, web geliştirme yolculuğunuzun ilk ve en önemli adımıydı. Öğrenmeye devam edin!</p>
+<hr>
+<h3>Ek Kaynaklar</h3>
+<ul>
+<li>W3C HTML Validator: <a href="https://validator.w3.org">https://validator.w3.org</a></li>
+<li>CSS Validator: <a href="https://jigsaw.w3.org/css-validator/">https://jigsaw.w3.org/css-validator/</a></li>
+<li>Web Erişilebilirlik Değerlendirme Aracı (WAVE): <a href="https://wave.webaim.org">https://wave.webaim.org</a></li>
+</ul>
+<hr>
+<h3>Kaynakça</h3>
+<p>Git. (t.y.). Git documentation. <a href="https://git-scm.com/doc">https://git-scm.com/doc</a></p>
+<p>Mozilla Developer Network [MDN]. (2025a). What are browser developer tools? <a href="https://developer.mozilla.org/en-US/docs/Learn/Common_questions/Tools_and_setup/What_are_browser_developer_tools">https://developer.mozilla.org/en-US/docs/Learn/Common_questions/Tools_and_setup/What_are_browser_developer_tools</a></p>
+<p>W3Schools. (t.y.-a). HTML tutorial. <a href="https://www.w3schools.com/html/">https://www.w3schools.com/html/</a></p>
+<hr>
+<h3>Çalışma Soruları</h3>
+<p><strong>S1 (Çoktan Seçmeli):</strong> <code>git push origin main</code> komutunun işlevi nedir?</p>
+<div class="choice-list"><div class="choice-item">a) Yerel depodaki değişiklikleri sahneye ekler</div><div class="choice-item">b) Yeni bir branch oluşturur</div><div class="choice-item">c) Yerel commit&#39;leri uzak depoya (GitHub) gönderir</div><div class="choice-item">d) GitHub&#39;dan yerel depoya değişiklik çeker</div><div class="choice-item">e) Yerel depoyu siler</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> c</p></div></div>
+<hr>
+<p><strong>S2 (Doğru/Yanlış):</strong> W3C HTML Validator, bir web sayfasının görsel olarak güzel olup olmadığını test eder.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Yanlış. W3C Validator yalnızca HTML kodunun standartlara uygunluğunu (yapısal doğruluk) kontrol eder, görsel tasarımı değerlendirmez.</p></div></div>
+<hr>
+<p><strong>S3 (Boşluk Doldurma):</strong> DevTools&#39;ta responsive tasarım modunu açmak için ______ kısayolu kullanılır.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Ctrl+Shift+M</p></div></div>
+<hr>
+<p><strong>S4 (Kısa Cevap):</strong> &quot;guncelleme&quot; commit mesajı neden kötü bir örnektir ve nasıl düzeltilebilir?</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> &quot;guncelleme&quot; mesajı neyin güncellendiğini belirtmez, açıklayıcı değildir. Daha iyi bir örnek: &quot;css: header arkaplan rengini degistir&quot; veya &quot;html: iletisim formuna telefon alani ekle&quot; gibi ne yapıldığını açıkça belirten mesajlar yazılmalıdır.</p></div></div>
+<hr>
+<p><strong>S5 (Çoktan Seçmeli):</strong> Blog projemiz şu anda hangi teknolojileri kullanmaktadır?</p>
+<div class="choice-list"><div class="choice-item">a) HTML, CSS, JavaScript, PHP</div><div class="choice-item">b) HTML, CSS</div><div class="choice-item">c) HTML, CSS, JavaScript</div><div class="choice-item">d) HTML, CSS, PHP, MySQL</div><div class="choice-item">e) Yalnızca HTML</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> b — Bu dönemde yalnızca HTML5 ve CSS3 kullandık. JavaScript (NBP134), PHP ve MySQL (NMS269, NBP243) ileriki dönemlerde eklenecektir.</p></div></div>
+</article>
+    <div class="week-nav"><a href="W13.html" class="week-nav-link">&larr; W13: Mini proje: blog HTML+CSS yapısı</a></div>
+</main>
+
+<script>
+// Theme
+function toggleTheme(){var d=document.documentElement.classList.toggle('dark');document.documentElement.classList.toggle('light',!d);localStorage.setItem('ocw-theme',d?'dark':'light');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)}
+(function(){var d=document.documentElement.classList.contains('dark');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)})();
+
+// Zoom — CSS zoom property, 80%-200%, step 20%
+var _z=parseInt(localStorage.getItem('ocw-zoom')||'100',10);
+function applyZoom(){var m=document.getElementById('content-area');if(!m)return;m.style.zoom=(_z/100);var l=document.getElementById('zoom-level');if(l)l.textContent=_z+'%'}
+function zoomIn(){_z=Math.min(200,_z+20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomOut(){_z=Math.max(80,_z-20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomReset(){_z=100;localStorage.setItem('ocw-zoom','100');applyZoom()}
+applyZoom();
+
+// Copy code
+function copyCode(btn){try{var c=btn.closest('.code-block').querySelector('code');navigator.clipboard.writeText(c.textContent).then(function(){btn.textContent='Kopyalandi';setTimeout(function(){btn.innerHTML='<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala'},1200)})}catch(e){}}
+
+// Sidebar toggle
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebar-overlay').classList.toggle('hidden')}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.add('hidden')}
+
+// Search
+var _si=null;
+function loadSearchIndex(cb){
+    if(_si)return cb(_si);
+    var depth=document.querySelector('meta[name="depth"]');
+    var prefix=(depth&&depth.content==='1')?'../':'';
+    var s=document.createElement('script');
+    s.src=prefix+'search-index.js';
+    s.onload=function(){_si=window.SEARCH_INDEX;cb(_si)};
+    document.head.appendChild(s);
+}
+function doSearch(q){
+    var box=document.getElementById('search-results');
+    if(!q||q.length<2){box.classList.add('hidden');return}
+    loadSearchIndex(function(idx){
+        var terms=q.toLowerCase().split(/\s+/);
+        var hits=idx.filter(function(item){
+            var hay=(item.code+' '+item.week+' '+item.title+' '+item.text).toLowerCase();
+            return terms.every(function(t){return hay.indexOf(t)!==-1});
+        }).slice(0,12);
+        if(!hits.length){box.innerHTML='<div class="search-empty">Sonuç bulunamadı</div>';box.classList.remove('hidden');return}
+        box.innerHTML=hits.map(function(h){
+            return '<a href="'+h.url+'" class="search-hit" onclick="closeSearch()"><span class="search-hit-badge">'+h.code+' W'+h.week+'</span><span class="search-hit-title">'+h.title+'</span><span class="search-hit-text">'+h.text.substring(0,100)+'...</span></a>'
+        }).join('');
+        box.classList.remove('hidden');
+    });
+}
+function closeSearch(){document.getElementById('search-results').classList.add('hidden');document.getElementById('search-input').value=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSearch();if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();document.getElementById('search-input').focus()}});
+</script>
+</body>
+</html>

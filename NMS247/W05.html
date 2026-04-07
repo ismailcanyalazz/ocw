@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="tr" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="depth" content="1">
+<title>NMS247 W05 — Nallıhan MYO OCW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>(function(){var t=localStorage.getItem('ocw-theme');if(t==='dark')document.documentElement.classList.replace('light','dark')})()</script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased">
+
+<header class="header print:hidden">
+    <button type="button" class="hamburger lg:hidden" onclick="toggleSidebar()" aria-label="Menü aç/kapat"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="../index.html" class="header-brand"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Nallıhan MYO <small>OCW</small></span></a>
+
+    <div class="search-wrap">
+        <div class="search-box">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Ders notlarında ara... (Ctrl+K)" autocomplete="off" oninput="doSearch(this.value)">
+        </div>
+        <div id="search-results" class="search-results hidden"></div>
+    </div>
+
+    <div class="header-tools">
+        <button type="button" onclick="toggleTheme()" aria-label="Tema değiştir">
+            <span id="icon-sun" class="hidden"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span><span id="icon-moon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></span>
+        </button>
+        <div class="zoom-group">
+            <button type="button" onclick="zoomOut()" aria-label="Küçült" class="font-mono font-bold">&minus;</button>
+            <span id="zoom-level" class="zoom-label" onclick="zoomReset()" title="Sıfırla">100%</span>
+            <button type="button" onclick="zoomIn()" aria-label="Büyüt" class="font-mono font-bold">+</button>
+        </div>
+        <button type="button" onclick="window.print()" aria-label="Yazdır"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
+    </div>
+</header>
+
+<div id="sidebar-overlay" class="sidebar-overlay hidden" onclick="closeSidebar()"></div>
+<aside class="sidebar print:hidden" id="sidebar" role="navigation" aria-label="Ders navigasyonu">
+    <div class="sidebar-inner">
+        <a href="../index.html" class="sidebar-home"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Tüm Dersler</span></a><div class="sidebar-semester">1. Dönem</div><a href="../NBP119/index.html" class="sidebar-course">NBP119 <span class="sidebar-cname">Web Tasarım Temelleri</span></a><div class="sidebar-semester">2. Dönem</div><a href="../NBP124/index.html" class="sidebar-course">NBP124 <span class="sidebar-cname">Veri Tabanı Yönetim Sistemleri</span></a><a href="../NBP134/index.html" class="sidebar-course">NBP134 <span class="sidebar-cname">Web Arayüz Tasarımı ve Programlama</span></a><div class="sidebar-semester">3. Dönem</div><a href="../NMS239/index.html" class="sidebar-course">NMS239 <span class="sidebar-cname">Veri Tabanı Uygulamaları</span></a><a href="../NMS247/index.html" class="sidebar-course active">NMS247 <span class="sidebar-cname">İstemci Tabanlı Web Programlama</span></a><div class="sidebar-weeks"><a href="W01.html" class="sidebar-week " onclick="closeSidebar()">W01 <span>JS tekrar: veri tipleri, operatörler, koşullar, döngüler</span></a><a href="W02.html" class="sidebar-week " onclick="closeSidebar()">W02 <span>Fonksiyonlar, scope, arrow functions, diziler</span></a><a href="W03.html" class="sidebar-week " onclick="closeSidebar()">W03 <span>DOM manipülasyonu: createElement, classList</span></a><a href="W04.html" class="sidebar-week " onclick="closeSidebar()">W04 <span>Olay yönetimi: event object, bubbling, delegation</span></a><a href="W05.html" class="sidebar-week active" onclick="closeSidebar()">W05 <span>Form doğrulama: regex, gerçek zamanlı kontrol</span></a><a href="W06.html" class="sidebar-week " onclick="closeSidebar()">W06 <span>Fetch API: GET/POST, JSON parse/stringify</span></a><a href="W07.html" class="sidebar-week exam" onclick="closeSidebar()">W07 <span>ARA SINAV</span></a><a href="W08.html" class="sidebar-week " onclick="closeSidebar()">W08 <span>localStorage, sessionStorage, JSON</span></a><a href="W09.html" class="sidebar-week " onclick="closeSidebar()">W09 <span>Dinamik arayüz: tab panel, modal, accordion</span></a><a href="W10.html" class="sidebar-week " onclick="closeSidebar()">W10 <span>API projesi: harici API'den veri çekme, arama</span></a><a href="W11.html" class="sidebar-week " onclick="closeSidebar()">W11 <span>API projesi: sayfalama, detay, favoriler</span></a><a href="W12.html" class="sidebar-week " onclick="closeSidebar()">W12 <span>ES6+: template literals, destructuring, map/filter/reduce</span></a><a href="W13.html" class="sidebar-week " onclick="closeSidebar()">W13 <span>Final projesi: API entegrasyonlu blog kodlama</span></a><a href="W14.html" class="sidebar-week " onclick="closeSidebar()">W14 <span>Final projesi: tamamlama, code review, sunum</span></a></div><a href="../NMS269/index.html" class="sidebar-course">NMS269 <span class="sidebar-cname">Sunucu Tarafı Web Programlama</span></a></div></aside>
+
+<main class="main-content" id="content-area">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Ana Sayfa</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <a href="index.html">NMS247</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <span>W05</span></nav>
+    <article class="article-content"><h1>NMS247 — İstemci Tabanlı Web Programlama</h1>
+<h2>W05: Form Doğrulama — Regex, Gerçek Zamanlı Kontrol</h2>
+<h3>Giriş</h3>
+<p>Geçen hafta olay yönetimi, bubbling ve delegation kavramlarını öğrendik. Bu hafta formlarla çalışıyoruz: regex (düzenli ifadeler) ile kalıp eşleştirme, <code>input</code> olayı ile gerçek zamanlı doğrulama ve kullanıcıya görsel geri bildirim verme. Blog iletişim ve yorum formunu JavaScript ile doğrulayacağız.</p>
+<p><strong>Kazanılacak kavramlar:</strong> RegExp, test(), match(), email regex, telefon regex, input event, real-time validation, border rengi ile geri bildirim, hata mesajı gösterme, form submit engelleme.</p>
+<p><strong>Ünitenin ilerleyişi:</strong> Önce regex kalıplarını yazacak, ardından gerçek zamanlı doğrulama uygulayacak, görsel geri bildirim ekleyecek ve blog formunu doğrulayacağız.</p>
+<hr>
+<h3>D1: Temel Regex Kalıplarını Yazar (Email, Telefon, Boş Alan Kontrolü)</h3>
+<h4>Giriş</h4>
+<p>Regex (Regular Expression — Düzenli İfade), metin içinde belirli kalıpları aramak için kullanılan güçlü bir araçtır. Form doğrulamada email formatı, telefon numarası ve izin verilen karakterleri kontrol etmek için regex kullanılır.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong>JavaScript&#39;te regex oluşturma</strong> (MDN, 2025a):</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript"><span class="hljs-keyword">const</span> regex1 = <span class="hljs-regexp">/kalıp/</span>;              <span class="hljs-comment">// Literal</span>
+<span class="hljs-keyword">const</span> regex2 = <span class="hljs-keyword">new</span> <span class="hljs-title class_">RegExp</span>(<span class="hljs-string">&quot;kalıp&quot;</span>);   <span class="hljs-comment">// Constructor</span></code></pre></div><p><strong>test() metodu:</strong> Eşleşme varsa <code>true</code>, yoksa <code>false</code> döner:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript">/^[a-z]+$/.<span class="hljs-title function_">test</span>(<span class="hljs-string">&quot;merhaba&quot;</span>); <span class="hljs-comment">// true</span></code></pre></div><p><strong>Yaygın kalıplar:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Kalıp</th>
+<th>Açıklama</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>.</code></td>
+<td>Herhangi bir karakter</td>
+</tr>
+<tr>
+<td><code>\d</code></td>
+<td>Rakam (0-9)</td>
+</tr>
+<tr>
+<td><code>\w</code></td>
+<td>Harf, rakam veya _</td>
+</tr>
+<tr>
+<td><code>\s</code></td>
+<td>Boşluk karakteri</td>
+</tr>
+<tr>
+<td><code>+</code></td>
+<td>1 veya daha fazla</td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td>0 veya daha fazla</td>
+</tr>
+<tr>
+<td><code>?</code></td>
+<td>0 veya 1</td>
+</tr>
+<tr>
+<td><code>{n,m}</code></td>
+<td>n ile m arası tekrar</td>
+</tr>
+<tr>
+<td><code>^</code></td>
+<td>Başlangıç</td>
+</tr>
+<tr>
+<td><code>$</code></td>
+<td>Bitiş</td>
+</tr>
+<tr>
+<td><code>[a-z]</code></td>
+<td>Karakter aralığı</td>
+</tr>
+</tbody></table>
+<p><strong>Sık kullanılan doğrulama regex&#39;leri:</strong></p>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript"><span class="hljs-keyword">const</span> emailRegex = <span class="hljs-regexp">/^[^\s@]+@[^\s@]+\.[^\s@]+$/</span>;
+<span class="hljs-keyword">const</span> telefonRegex = <span class="hljs-regexp">/^(\+90|0)?[5][0-9]{9}$/</span>;
+<span class="hljs-keyword">const</span> bosOlmayan = <span class="hljs-regexp">/\S+/</span>; <span class="hljs-comment">// En az bir boşluk olmayan karakter</span></code></pre></div><h4>Örnek Kod</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript"><span class="hljs-comment">// ═══ Doğrulama fonksiyonları ═══</span>
+<span class="hljs-keyword">const</span> dogrulama = {
+    <span class="hljs-title function_">bosDegilMi</span>(<span class="hljs-params">deger</span>) {
+        <span class="hljs-keyword">return</span> deger.<span class="hljs-title function_">trim</span>().<span class="hljs-property">length</span> &gt; <span class="hljs-number">0</span>;
+    },
+    <span class="hljs-title function_">emailGecerliMi</span>(<span class="hljs-params">email</span>) {
+        <span class="hljs-keyword">return</span> <span class="hljs-regexp">/^[^\s@]+@[^\s@]+\.[^\s@]+$/</span>.<span class="hljs-title function_">test</span>(email);
+    },
+    <span class="hljs-title function_">telefonGecerliMi</span>(<span class="hljs-params">telefon</span>) {
+        <span class="hljs-keyword">return</span> <span class="hljs-regexp">/^(\+90|0)?[5][0-9]{9}$/</span>.<span class="hljs-title function_">test</span>(telefon.<span class="hljs-title function_">replace</span>(<span class="hljs-regexp">/\s/g</span>, <span class="hljs-string">&quot;&quot;</span>));
+    },
+    <span class="hljs-title function_">minUzunluk</span>(<span class="hljs-params">deger, min</span>) {
+        <span class="hljs-keyword">return</span> deger.<span class="hljs-title function_">trim</span>().<span class="hljs-property">length</span> &gt;= min;
+    },
+    <span class="hljs-title function_">maxUzunluk</span>(<span class="hljs-params">deger, max</span>) {
+        <span class="hljs-keyword">return</span> deger.<span class="hljs-title function_">trim</span>().<span class="hljs-property">length</span> &lt;= max;
+    },
+    <span class="hljs-title function_">sadecHarf</span>(<span class="hljs-params">deger</span>) {
+        <span class="hljs-keyword">return</span> <span class="hljs-regexp">/^[a-zA-ZçÇğĞıİöÖşŞüÜ\s]+$/</span>.<span class="hljs-title function_">test</span>(deger);
+    }
+};
+
+<span class="hljs-comment">// Kullanım</span>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(dogrulama.<span class="hljs-title function_">emailGecerliMi</span>(<span class="hljs-string">&quot;ahmet@blog.com&quot;</span>));    <span class="hljs-comment">// true</span>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(dogrulama.<span class="hljs-title function_">emailGecerliMi</span>(<span class="hljs-string">&quot;ahmet@&quot;</span>));             <span class="hljs-comment">// false</span>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(dogrulama.<span class="hljs-title function_">telefonGecerliMi</span>(<span class="hljs-string">&quot;05321234567&quot;</span>));       <span class="hljs-comment">// true</span>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(dogrulama.<span class="hljs-title function_">telefonGecerliMi</span>(<span class="hljs-string">&quot;+905321234567&quot;</span>));     <span class="hljs-comment">// true</span>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(dogrulama.<span class="hljs-title function_">sadecHarf</span>(<span class="hljs-string">&quot;Ahmet Yılmaz&quot;</span>));            <span class="hljs-comment">// true</span>
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(dogrulama.<span class="hljs-title function_">minUzunluk</span>(<span class="hljs-string">&quot;ab&quot;</span>, <span class="hljs-number">3</span>));                  <span class="hljs-comment">// false</span></code></pre></div><hr>
+<h3>D2: input Event ile Gerçek Zamanlı Doğrulama Yapar</h3>
+<h4>Giriş</h4>
+<p>Klasik form doğrulama submit anında çalışır. Modern UX yaklaşımında kullanıcı yazdıkça anlık geri bildirim verilir — doğru yazılan alan yeşil çerçeve, yanlış yazılan alan kırmızı çerçeve ve hata mesajı gösterir.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong>input olayı:</strong> Her tuş vuruşunda tetiklenir — <code>change</code> (odak kaybedildiğinde) ve <code>blur</code> (alan terk edildiğinde) olaylarından farklı olarak anlık çalışır (W3Schools, t.y.-a).</p>
+<p><strong>Doğrulama stratejisi:</strong></p>
+<ol>
+<li><code>input</code> olayında anlık kontrol yap.</li>
+<li>Alan geçerliyse <code>.gecerli</code> sınıfı ekle, hata mesajını gizle.</li>
+<li>Alan geçersizse <code>.gecersiz</code> sınıfı ekle, hata mesajını göster.</li>
+<li><code>submit</code> olayında tüm alanları son kez kontrol et.</li>
+</ol>
+<h4>Örnek Kod</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript"><span class="hljs-comment">// ═══ Gerçek zamanlı doğrulama ═══</span>
+
+<span class="hljs-comment">/**
+ * Bir form alanını doğrular ve görsel geri bildirim verir.
+ */</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">alanDogrula</span>(<span class="hljs-params">input, dogrulamaFn, hataMesaji</span>) {
+    <span class="hljs-keyword">const</span> hataSpan = input.<span class="hljs-property">nextElementSibling</span>; <span class="hljs-comment">// &lt;span class=&quot;hata&quot;&gt; bekleniyor</span>
+    <span class="hljs-keyword">const</span> gecerli = <span class="hljs-title function_">dogrulamaFn</span>(input.<span class="hljs-property">value</span>);
+
+    input.<span class="hljs-property">classList</span>.<span class="hljs-title function_">toggle</span>(<span class="hljs-string">&quot;gecerli&quot;</span>, gecerli);
+    input.<span class="hljs-property">classList</span>.<span class="hljs-title function_">toggle</span>(<span class="hljs-string">&quot;gecersiz&quot;</span>, !gecerli &amp;&amp; input.<span class="hljs-property">value</span>.<span class="hljs-property">length</span> &gt; <span class="hljs-number">0</span>);
+
+    <span class="hljs-keyword">if</span> (hataSpan &amp;&amp; hataSpan.<span class="hljs-property">classList</span>.<span class="hljs-title function_">contains</span>(<span class="hljs-string">&quot;hata&quot;</span>)) {
+        hataSpan.<span class="hljs-property">textContent</span> = (!gecerli &amp;&amp; input.<span class="hljs-property">value</span>.<span class="hljs-property">length</span> &gt; <span class="hljs-number">0</span>) ? hataMesaji : <span class="hljs-string">&quot;&quot;</span>;
+    }
+
+    <span class="hljs-keyword">return</span> gecerli;
+}
+
+<span class="hljs-comment">// Her alana input dinleyicisi ekle</span>
+<span class="hljs-keyword">const</span> adInput = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&quot;ad&quot;</span>);
+adInput.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;input&quot;</span>, <span class="hljs-function">() =&gt;</span> {
+    <span class="hljs-title function_">alanDogrula</span>(adInput, <span class="hljs-function"><span class="hljs-params">v</span> =&gt;</span> dogrulama.<span class="hljs-title function_">minUzunluk</span>(v, <span class="hljs-number">2</span>), <span class="hljs-string">&quot;Ad en az 2 karakter olmalıdır.&quot;</span>);
+});
+
+<span class="hljs-keyword">const</span> emailInput = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&quot;email&quot;</span>);
+emailInput.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;input&quot;</span>, <span class="hljs-function">() =&gt;</span> {
+    <span class="hljs-title function_">alanDogrula</span>(emailInput, dogrulama.<span class="hljs-property">emailGecerliMi</span>, <span class="hljs-string">&quot;Geçerli bir email adresi girin.&quot;</span>);
+});
+
+<span class="hljs-keyword">const</span> mesajInput = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&quot;mesaj&quot;</span>);
+mesajInput.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;input&quot;</span>, <span class="hljs-function">() =&gt;</span> {
+    <span class="hljs-title function_">alanDogrula</span>(mesajInput, <span class="hljs-function"><span class="hljs-params">v</span> =&gt;</span> dogrulama.<span class="hljs-title function_">minUzunluk</span>(v, <span class="hljs-number">10</span>), <span class="hljs-string">&quot;Mesaj en az 10 karakter olmalıdır.&quot;</span>);
+});</code></pre></div><hr>
+<h3>D3: Hatalı Alanlara Görsel Geri Bildirim (Sınır Rengi, Mesaj) Verir</h3>
+<h4>Giriş</h4>
+<p>Kullanıcı deneyiminde geri bildirim kritiktir. Hangi alanın hatalı olduğu görsel olarak net biçimde belirtilmelidir — kırmızı çerçeve, hata mesajı ve gönderim engelleme.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong>CSS sınıfları ile geri bildirim:</strong></p>
+<div class="code-block"><div class="code-header"><span class="code-lang">css</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-css"><span class="hljs-selector-class">.gecerli</span> { <span class="hljs-attribute">border</span>: <span class="hljs-number">2px</span> solid <span class="hljs-number">#28a745</span>; }
+<span class="hljs-selector-class">.gecersiz</span> { <span class="hljs-attribute">border</span>: <span class="hljs-number">2px</span> solid <span class="hljs-number">#dc3545</span>; }
+<span class="hljs-selector-class">.hata</span> { <span class="hljs-attribute">color</span>: <span class="hljs-number">#dc3545</span>; <span class="hljs-attribute">font-size</span>: <span class="hljs-number">0.85rem</span>; }</code></pre></div><p><strong>Erişilebilirlik:</strong> Renk tek başına yeterli değildir — hata mesajı metin olarak da gösterilmelidir (renk körü kullanıcılar için). <code>aria-invalid</code> ve <code>aria-describedby</code> nitelikleri eklenebilir.</p>
+<h4>Örnek Kod</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">html</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-html"><span class="hljs-comment">&lt;!-- Form HTML yapısı --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">form</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;iletisim-form&quot;</span> <span class="hljs-attr">novalidate</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;form-alan&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">label</span> <span class="hljs-attr">for</span>=<span class="hljs-string">&quot;ad&quot;</span>&gt;</span>Adınız:<span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;text&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;ad&quot;</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;ad&quot;</span> <span class="hljs-attr">required</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;hata&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;form-alan&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">label</span> <span class="hljs-attr">for</span>=<span class="hljs-string">&quot;email&quot;</span>&gt;</span>Email:<span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;email&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;email&quot;</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;email&quot;</span> <span class="hljs-attr">required</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;hata&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;form-alan&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">label</span> <span class="hljs-attr">for</span>=<span class="hljs-string">&quot;mesaj&quot;</span>&gt;</span>Mesajınız:<span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">textarea</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;mesaj&quot;</span> <span class="hljs-attr">name</span>=<span class="hljs-string">&quot;mesaj&quot;</span> <span class="hljs-attr">rows</span>=<span class="hljs-string">&quot;5&quot;</span> <span class="hljs-attr">required</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">textarea</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;hata&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;submit&quot;</span>&gt;</span>Gönder<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;form-sonuc&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">form</span>&gt;</span></code></pre></div><div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript"><span class="hljs-comment">// ═══ Form submit — tüm alanları doğrula ═══</span>
+<span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&quot;iletisim-form&quot;</span>).<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;submit&quot;</span>, <span class="hljs-function">(<span class="hljs-params">e</span>) =&gt;</span> {
+    e.<span class="hljs-title function_">preventDefault</span>();
+
+    <span class="hljs-keyword">const</span> sonuclar = [
+        <span class="hljs-title function_">alanDogrula</span>(adInput, <span class="hljs-function"><span class="hljs-params">v</span> =&gt;</span> dogrulama.<span class="hljs-title function_">minUzunluk</span>(v, <span class="hljs-number">2</span>), <span class="hljs-string">&quot;Ad en az 2 karakter olmalıdır.&quot;</span>),
+        <span class="hljs-title function_">alanDogrula</span>(emailInput, dogrulama.<span class="hljs-property">emailGecerliMi</span>, <span class="hljs-string">&quot;Geçerli bir email adresi girin.&quot;</span>),
+        <span class="hljs-title function_">alanDogrula</span>(mesajInput, <span class="hljs-function"><span class="hljs-params">v</span> =&gt;</span> dogrulama.<span class="hljs-title function_">minUzunluk</span>(v, <span class="hljs-number">10</span>), <span class="hljs-string">&quot;Mesaj en az 10 karakter olmalıdır.&quot;</span>)
+    ];
+
+    <span class="hljs-keyword">const</span> sonucP = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&quot;form-sonuc&quot;</span>);
+
+    <span class="hljs-keyword">if</span> (sonuclar.<span class="hljs-title function_">every</span>(<span class="hljs-function"><span class="hljs-params">s</span> =&gt;</span> s)) {
+        sonucP.<span class="hljs-property">textContent</span> = <span class="hljs-string">&quot;Form başarıyla gönderildi!&quot;</span>;
+        sonucP.<span class="hljs-property">style</span>.<span class="hljs-property">color</span> = <span class="hljs-string">&quot;#28a745&quot;</span>;
+        <span class="hljs-comment">// API&#x27;ye gönderme kodu burada olacak (fetch ile)</span>
+    } <span class="hljs-keyword">else</span> {
+        sonucP.<span class="hljs-property">textContent</span> = <span class="hljs-string">&quot;Lütfen hatalı alanları düzeltin.&quot;</span>;
+        sonucP.<span class="hljs-property">style</span>.<span class="hljs-property">color</span> = <span class="hljs-string">&quot;#dc3545&quot;</span>;
+        <span class="hljs-comment">// İlk hatalı alana odaklan</span>
+        <span class="hljs-keyword">const</span> ilkHata = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&quot;.gecersiz&quot;</span>);
+        <span class="hljs-keyword">if</span> (ilkHata) ilkHata.<span class="hljs-title function_">focus</span>();
+    }
+});</code></pre></div><hr>
+<h3>D4: Blog İletişim ve Yorum Formunu Doğrular</h3>
+<h4>Giriş</h4>
+<p>Önceki davranışlarda öğrendiğimiz tüm teknikleri birleştirerek blog&#39;un iletişim formunu ve yorum formunu tam doğrulama sistemiyle donatıyoruz.</p>
+<h4>Konu Anlatımı</h4>
+<p>Blog&#39;da iki form vardır: iletişim formu (ad, email, mesaj) ve yorum formu (yazar adı, yorum metni). Her ikisi de aynı doğrulama fonksiyonlarını kullanır ancak farklı kurallar uygular.</p>
+<h4>Örnek Kod</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript"><span class="hljs-comment">// js/form.js — Blog form doğrulama modülü</span>
+<span class="hljs-meta">&quot;use strict&quot;</span>;
+
+<span class="hljs-keyword">const</span> <span class="hljs-title class_">FormDogrulama</span> = {
+    <span class="hljs-attr">kurallar</span>: {
+        <span class="hljs-attr">ad</span>:     { <span class="hljs-attr">fn</span>: <span class="hljs-function"><span class="hljs-params">v</span> =&gt;</span> <span class="hljs-regexp">/^.{2,50}$/</span>.<span class="hljs-title function_">test</span>(v.<span class="hljs-title function_">trim</span>()), <span class="hljs-attr">mesaj</span>: <span class="hljs-string">&quot;Ad 2-50 karakter olmalıdır.&quot;</span> },
+        <span class="hljs-attr">email</span>:  { <span class="hljs-attr">fn</span>: <span class="hljs-function"><span class="hljs-params">v</span> =&gt;</span> <span class="hljs-regexp">/^[^\s@]+@[^\s@]+\.[^\s@]+$/</span>.<span class="hljs-title function_">test</span>(v), <span class="hljs-attr">mesaj</span>: <span class="hljs-string">&quot;Geçerli email girin.&quot;</span> },
+        <span class="hljs-attr">mesaj</span>:  { <span class="hljs-attr">fn</span>: <span class="hljs-function"><span class="hljs-params">v</span> =&gt;</span> v.<span class="hljs-title function_">trim</span>().<span class="hljs-property">length</span> &gt;= <span class="hljs-number">10</span>, <span class="hljs-attr">mesaj</span>: <span class="hljs-string">&quot;Mesaj en az 10 karakter olmalıdır.&quot;</span> },
+        <span class="hljs-attr">yorum</span>:  { <span class="hljs-attr">fn</span>: <span class="hljs-function"><span class="hljs-params">v</span> =&gt;</span> v.<span class="hljs-title function_">trim</span>().<span class="hljs-property">length</span> &gt;= <span class="hljs-number">3</span>, <span class="hljs-attr">mesaj</span>: <span class="hljs-string">&quot;Yorum en az 3 karakter olmalıdır.&quot;</span> }
+    },
+
+    <span class="hljs-title function_">alanKontrol</span>(<span class="hljs-params">input</span>) {
+        <span class="hljs-keyword">const</span> kural = <span class="hljs-variable language_">this</span>.<span class="hljs-property">kurallar</span>[input.<span class="hljs-property">name</span>];
+        <span class="hljs-keyword">if</span> (!kural) <span class="hljs-keyword">return</span> <span class="hljs-literal">true</span>;
+
+        <span class="hljs-keyword">const</span> gecerli = kural.<span class="hljs-title function_">fn</span>(input.<span class="hljs-property">value</span>);
+        <span class="hljs-keyword">const</span> hataSpan = input.<span class="hljs-property">parentElement</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&quot;.hata&quot;</span>);
+
+        input.<span class="hljs-property">classList</span>.<span class="hljs-title function_">toggle</span>(<span class="hljs-string">&quot;gecerli&quot;</span>, gecerli);
+        input.<span class="hljs-property">classList</span>.<span class="hljs-title function_">toggle</span>(<span class="hljs-string">&quot;gecersiz&quot;</span>, !gecerli &amp;&amp; input.<span class="hljs-property">value</span>.<span class="hljs-property">length</span> &gt; <span class="hljs-number">0</span>);
+        <span class="hljs-keyword">if</span> (hataSpan) hataSpan.<span class="hljs-property">textContent</span> = (!gecerli &amp;&amp; input.<span class="hljs-property">value</span>.<span class="hljs-property">length</span> &gt; <span class="hljs-number">0</span>) ? kural.<span class="hljs-property">mesaj</span> : <span class="hljs-string">&quot;&quot;</span>;
+
+        <span class="hljs-keyword">return</span> gecerli;
+    },
+
+    <span class="hljs-title function_">formBagla</span>(<span class="hljs-params">formId</span>) {
+        <span class="hljs-keyword">const</span> form = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(formId);
+        <span class="hljs-keyword">if</span> (!form) <span class="hljs-keyword">return</span>;
+
+        <span class="hljs-comment">// Gerçek zamanlı doğrulama</span>
+        form.<span class="hljs-title function_">querySelectorAll</span>(<span class="hljs-string">&quot;input, textarea&quot;</span>).<span class="hljs-title function_">forEach</span>(<span class="hljs-function"><span class="hljs-params">input</span> =&gt;</span> {
+            input.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;input&quot;</span>, <span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">alanKontrol</span>(input));
+        });
+
+        <span class="hljs-comment">// Submit doğrulama</span>
+        form.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;submit&quot;</span>, <span class="hljs-function">(<span class="hljs-params">e</span>) =&gt;</span> {
+            e.<span class="hljs-title function_">preventDefault</span>();
+            <span class="hljs-keyword">const</span> alanlar = form.<span class="hljs-title function_">querySelectorAll</span>(<span class="hljs-string">&quot;input, textarea&quot;</span>);
+            <span class="hljs-keyword">const</span> sonuclar = [...alanlar].<span class="hljs-title function_">map</span>(<span class="hljs-function"><span class="hljs-params">a</span> =&gt;</span> <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">alanKontrol</span>(a));
+
+            <span class="hljs-keyword">if</span> (sonuclar.<span class="hljs-title function_">every</span>(<span class="hljs-function"><span class="hljs-params">s</span> =&gt;</span> s)) {
+                <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(<span class="hljs-string">&quot;Form geçerli — gönderiliyor.&quot;</span>);
+                <span class="hljs-comment">// fetch() ile API&#x27;ye gönder</span>
+            } <span class="hljs-keyword">else</span> {
+                form.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&quot;.gecersiz&quot;</span>)?.<span class="hljs-title function_">focus</span>();
+            }
+        });
+    }
+};
+
+<span class="hljs-comment">// Sayfa yüklendiğinde</span>
+<span class="hljs-variable language_">document</span>.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;DOMContentLoaded&quot;</span>, <span class="hljs-function">() =&gt;</span> {
+    <span class="hljs-title class_">FormDogrulama</span>.<span class="hljs-title function_">formBagla</span>(<span class="hljs-string">&quot;iletisim-form&quot;</span>);
+    <span class="hljs-title class_">FormDogrulama</span>.<span class="hljs-title function_">formBagla</span>(<span class="hljs-string">&quot;yorum-form&quot;</span>);
+});</code></pre></div><hr>
+<h3>Özet</h3>
+<p>Bu hafta form doğrulamanın üç katmanını öğrendik. Regex ile email, telefon ve metin formatı kontrolü yapmayı, <code>input</code> olayı ile gerçek zamanlı doğrulama uygulamayı ve CSS sınıfları ile görsel geri bildirim vermeyi kavradık. Blog iletişim ve yorum formlarını modüler bir doğrulama sistemiyle donattık.</p>
+<p><strong>Bir sonraki hafta:</strong> Fetch API — GET/POST istekleri, JSON parse/stringify ile blog yazılarını API&#39;den çekmeyi ve sayfada göstermeyi öğreneceğiz.</p>
+<hr>
+<h3>Ek Kaynaklar</h3>
+<ul>
+<li>MDN Regular Expressions: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions">https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions</a></li>
+<li>Regex101 (test aracı): <a href="https://regex101.com">https://regex101.com</a></li>
+<li>MDN Client-side Form Validation: <a href="https://developer.mozilla.org/en-US/docs/Learn/Forms/Form_validation">https://developer.mozilla.org/en-US/docs/Learn/Forms/Form_validation</a></li>
+</ul>
+<hr>
+<h3>Kaynakça</h3>
+<p>MDN. (2025a). Regular Expressions — JavaScript. <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions">https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Regular_expressions</a></p>
+<p>W3Schools. (t.y.-a). HTML Input Events. <a href="https://www.w3schools.com/jsref/event_oninput.asp">https://www.w3schools.com/jsref/event_oninput.asp</a></p>
+<hr>
+<h3>Çalışma Soruları</h3>
+<p><strong>S1 (Çoktan Seçmeli):</strong> <code>/^[^\s@]+@[^\s@]+\.[^\s@]+$/</code> regex&#39;i neyi doğrular?</p>
+<div class="choice-list"><div class="choice-item">a) Telefon numarası</div><div class="choice-item">b) URL adresi</div><div class="choice-item">c) Email adresi</div><div class="choice-item">d) IP adresi</div><div class="choice-item">e) Tarih formatı</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> c — Bu regex basit bir email formatı kontrolüdür: <code>@</code> öncesi ve sonrası boşluk/@ olmayan karakterler, ardından <code>.</code> ve uzantı.</p></div></div>
+<hr>
+<p><strong>S2 (Doğru/Yanlış):</strong> <code>input</code> olayı yalnızca <code>&lt;input&gt;</code> elementlerinde çalışır, <code>&lt;textarea&gt;</code> elementlerinde <strong><em>çalışmaz</em></strong>.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Yanlış. <code>input</code> olayı hem <code>&lt;input&gt;</code> hem de <code>&lt;textarea&gt;</code> elementlerinde çalışır.</p></div></div>
+<hr>
+<p><strong>S3 (Boşluk Doldurma):</strong> Regex&#39;te <code>\d</code> ifadesi ______ karakterleri, <code>+</code> ifadesi ise ______ tekrarını temsil eder.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> rakam (0-9), 1 veya daha fazla</p></div></div>
+</article>
+    <div class="week-nav"><a href="W04.html" class="week-nav-link">&larr; W04: Olay yönetimi: event object, bubbling, delegation</a><a href="W06.html" class="week-nav-link">W06: Fetch API: GET/POST, JSON parse/stringify &rarr;</a></div>
+</main>
+
+<script>
+// Theme
+function toggleTheme(){var d=document.documentElement.classList.toggle('dark');document.documentElement.classList.toggle('light',!d);localStorage.setItem('ocw-theme',d?'dark':'light');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)}
+(function(){var d=document.documentElement.classList.contains('dark');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)})();
+
+// Zoom — CSS zoom property, 80%-200%, step 20%
+var _z=parseInt(localStorage.getItem('ocw-zoom')||'100',10);
+function applyZoom(){var m=document.getElementById('content-area');if(!m)return;m.style.zoom=(_z/100);var l=document.getElementById('zoom-level');if(l)l.textContent=_z+'%'}
+function zoomIn(){_z=Math.min(200,_z+20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomOut(){_z=Math.max(80,_z-20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomReset(){_z=100;localStorage.setItem('ocw-zoom','100');applyZoom()}
+applyZoom();
+
+// Copy code
+function copyCode(btn){try{var c=btn.closest('.code-block').querySelector('code');navigator.clipboard.writeText(c.textContent).then(function(){btn.textContent='Kopyalandi';setTimeout(function(){btn.innerHTML='<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala'},1200)})}catch(e){}}
+
+// Sidebar toggle
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebar-overlay').classList.toggle('hidden')}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.add('hidden')}
+
+// Search
+var _si=null;
+function loadSearchIndex(cb){
+    if(_si)return cb(_si);
+    var depth=document.querySelector('meta[name="depth"]');
+    var prefix=(depth&&depth.content==='1')?'../':'';
+    var s=document.createElement('script');
+    s.src=prefix+'search-index.js';
+    s.onload=function(){_si=window.SEARCH_INDEX;cb(_si)};
+    document.head.appendChild(s);
+}
+function doSearch(q){
+    var box=document.getElementById('search-results');
+    if(!q||q.length<2){box.classList.add('hidden');return}
+    loadSearchIndex(function(idx){
+        var terms=q.toLowerCase().split(/\s+/);
+        var hits=idx.filter(function(item){
+            var hay=(item.code+' '+item.week+' '+item.title+' '+item.text).toLowerCase();
+            return terms.every(function(t){return hay.indexOf(t)!==-1});
+        }).slice(0,12);
+        if(!hits.length){box.innerHTML='<div class="search-empty">Sonuç bulunamadı</div>';box.classList.remove('hidden');return}
+        box.innerHTML=hits.map(function(h){
+            return '<a href="'+h.url+'" class="search-hit" onclick="closeSearch()"><span class="search-hit-badge">'+h.code+' W'+h.week+'</span><span class="search-hit-title">'+h.title+'</span><span class="search-hit-text">'+h.text.substring(0,100)+'...</span></a>'
+        }).join('');
+        box.classList.remove('hidden');
+    });
+}
+function closeSearch(){document.getElementById('search-results').classList.add('hidden');document.getElementById('search-input').value=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSearch();if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();document.getElementById('search-input').focus()}});
+</script>
+</body>
+</html>

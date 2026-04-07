@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="tr" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="depth" content="1">
+<title>NBP124 W10 — Nallıhan MYO OCW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>(function(){var t=localStorage.getItem('ocw-theme');if(t==='dark')document.documentElement.classList.replace('light','dark')})()</script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased">
+
+<header class="header print:hidden">
+    <button type="button" class="hamburger lg:hidden" onclick="toggleSidebar()" aria-label="Menü aç/kapat"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="../index.html" class="header-brand"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Nallıhan MYO <small>OCW</small></span></a>
+
+    <div class="search-wrap">
+        <div class="search-box">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Ders notlarında ara... (Ctrl+K)" autocomplete="off" oninput="doSearch(this.value)">
+        </div>
+        <div id="search-results" class="search-results hidden"></div>
+    </div>
+
+    <div class="header-tools">
+        <button type="button" onclick="toggleTheme()" aria-label="Tema değiştir">
+            <span id="icon-sun" class="hidden"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span><span id="icon-moon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></span>
+        </button>
+        <div class="zoom-group">
+            <button type="button" onclick="zoomOut()" aria-label="Küçült" class="font-mono font-bold">&minus;</button>
+            <span id="zoom-level" class="zoom-label" onclick="zoomReset()" title="Sıfırla">100%</span>
+            <button type="button" onclick="zoomIn()" aria-label="Büyüt" class="font-mono font-bold">+</button>
+        </div>
+        <button type="button" onclick="window.print()" aria-label="Yazdır"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
+    </div>
+</header>
+
+<div id="sidebar-overlay" class="sidebar-overlay hidden" onclick="closeSidebar()"></div>
+<aside class="sidebar print:hidden" id="sidebar" role="navigation" aria-label="Ders navigasyonu">
+    <div class="sidebar-inner">
+        <a href="../index.html" class="sidebar-home"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Tüm Dersler</span></a><div class="sidebar-semester">1. Dönem</div><a href="../NBP119/index.html" class="sidebar-course">NBP119 <span class="sidebar-cname">Web Tasarım Temelleri</span></a><div class="sidebar-semester">2. Dönem</div><a href="../NBP124/index.html" class="sidebar-course active">NBP124 <span class="sidebar-cname">Veri Tabanı Yönetim Sistemleri</span></a><div class="sidebar-weeks"><a href="W01.html" class="sidebar-week " onclick="closeSidebar()">W01 <span>Veri tabanına giriş, dosya sistemi vs VTYS</span></a><a href="W02.html" class="sidebar-week " onclick="closeSidebar()">W02 <span>Temel kavramlar: tablo, alan, kayıt, anahtar</span></a><a href="W03.html" class="sidebar-week " onclick="closeSidebar()">W03 <span>Varlık-Bağıntı (ER) diyagramı</span></a><a href="W04.html" class="sidebar-week " onclick="closeSidebar()">W04 <span>CREATE DATABASE, CREATE TABLE, kısıtlamalar</span></a><a href="W05.html" class="sidebar-week " onclick="closeSidebar()">W05 <span>DML: INSERT, UPDATE, DELETE</span></a><a href="W06.html" class="sidebar-week " onclick="closeSidebar()">W06 <span>Temel sorgulama: SELECT, WHERE, ORDER BY</span></a><a href="W07.html" class="sidebar-week " onclick="closeSidebar()">W07 <span>SELECT: LIKE, IN, NOT IN, BETWEEN</span></a><a href="W08.html" class="sidebar-week exam" onclick="closeSidebar()">W08 <span>ARA SINAV</span></a><a href="W09.html" class="sidebar-week " onclick="closeSidebar()">W09 <span>SELECT: DISTINCT, TOP/LIMIT, AS</span></a><a href="W10.html" class="sidebar-week active" onclick="closeSidebar()">W10 <span>JOIN I: INNER JOIN</span></a><a href="W11.html" class="sidebar-week " onclick="closeSidebar()">W11 <span>JOIN II: LEFT/RIGHT JOIN</span></a><a href="W12.html" class="sidebar-week " onclick="closeSidebar()">W12 <span>Aggregate: COUNT, SUM, AVG</span></a><a href="W13.html" class="sidebar-week " onclick="closeSidebar()">W13 <span>GROUP BY ve HAVING</span></a><a href="W14.html" class="sidebar-week " onclick="closeSidebar()">W14 <span>Genel tekrar ve kapsamlı uygulama</span></a></div><a href="../NBP134/index.html" class="sidebar-course">NBP134 <span class="sidebar-cname">Web Arayüz Tasarımı ve Programlama</span></a><div class="sidebar-semester">3. Dönem</div><a href="../NMS239/index.html" class="sidebar-course">NMS239 <span class="sidebar-cname">Veri Tabanı Uygulamaları</span></a><a href="../NMS247/index.html" class="sidebar-course">NMS247 <span class="sidebar-cname">İstemci Tabanlı Web Programlama</span></a><a href="../NMS269/index.html" class="sidebar-course">NMS269 <span class="sidebar-cname">Sunucu Tarafı Web Programlama</span></a></div></aside>
+
+<main class="main-content" id="content-area">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Ana Sayfa</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <a href="index.html">NBP124</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <span>W10</span></nav>
+    <article class="article-content"><h1>NBP124 — Veri Tabanı Yönetim Sistemleri</h1>
+<h2>W10: JOIN İşlemleri I — INNER JOIN</h2>
+<h3>Giriş</h3>
+<p>Şimdiye kadar sorgularımız tek bir tablo üzerinde çalışıyordu. Ancak ilişkisel veri tabanının gücü, tablolar arasındaki bağlantılarda yatar. Blog&#39;da bir yazının başlığını kategori adıyla birlikte görmek istediğimizde iki tabloyu birleştirmemiz gerekir. JOIN işlemleri tam olarak bunu yapar. Bu hafta en temel ve en yaygın JOIN türü olan INNER JOIN&#39;i öğreneceğiz.</p>
+<p><strong>Kazanılacak kavramlar:</strong> JOIN, INNER JOIN, ON koşulu, tablo alias, çoklu tablo birleştirme, kartezyen çarpım, WHERE ile ON farkı.</p>
+<p><strong>Ünitenin ilerleyişi:</strong> Önce JOIN kavramını ve INNER JOIN söz dizimini öğrenecek, ardından iki tabloyu birleştirmeyi uygulayacak, ON koşulunun işlevini kavrayacak ve blog yazıları + kategori adı sorgusunu yazacağız.</p>
+<hr>
+<h3>D1: INNER JOIN Kavramını ve Söz Dizimini Açıklar</h3>
+<h4>Giriş</h4>
+<p>İlişkisel veri tabanında veriler normalize edildiğinde farklı tablolara dağılır. Kategori adı <code>kategoriler</code> tablosunda, yazı bilgisi <code>yazilar</code> tablosunda durur. Bu iki bilgiyi tek bir sonuç kümesinde görmek için tabloları birleştirmemiz gerekir.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong>JOIN</strong> işlemi, iki veya daha fazla tabloyu ortak bir sütun üzerinden birleştirir. INNER JOIN, her iki tabloda da eşleşen kayıtları döndürür; eşleşmeyen kayıtlar sonuçta yer almaz (Elmasri ve Navathe, 2015).</p>
+<p>INNER JOIN söz dizimi:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> sutunlar
+<span class="hljs-keyword">FROM</span> tablo1
+<span class="hljs-keyword">INNER</span> <span class="hljs-keyword">JOIN</span> tablo2 <span class="hljs-keyword">ON</span> tablo1.ortak_sutun <span class="hljs-operator">=</span> tablo2.ortak_sutun;</code></pre></div><p><code>ON</code> ifadesi, birleştirme koşulunu belirtir. Genellikle birinci tablonun foreign key&#39;i ile ikinci tablonun primary key&#39;i eşleştirilir.</p>
+<p>JOIN olmadan iki tablodan veri çekmek kartezyen çarpım (Cartesian product) oluşturur: her satır diğer tablonun her satırıyla eşleşir. 8 yazı ve 5 kategori varsa sonuç 40 satır olur — bu genellikle anlamsızdır. ON koşulu bu çarpımı anlamlı eşleşmelere daraltır (Ramakrishnan ve Gehrke, 2003).</p>
+<p>INNER JOIN yerine sadece JOIN yazmak da aynı sonucu verir; INNER varsayılan JOIN türüdür. Ancak açıklık için INNER JOIN yazmak önerilir (W3Schools, t.y.-a).</p>
+<h4>Örnek Kod</h4>
+<p>Blog&#39;da yazıları kategori adlarıyla birlikte listeleyelim:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-comment">-- Temel INNER JOIN: yazılar + kategori adı</span>
+<span class="hljs-keyword">SELECT</span>
+    yazilar.baslik,
+    yazilar.tarih,
+    kategoriler.kategori_adi
+<span class="hljs-keyword">FROM</span> yazilar
+<span class="hljs-keyword">INNER</span> <span class="hljs-keyword">JOIN</span> kategoriler <span class="hljs-keyword">ON</span> yazilar.kategori_id <span class="hljs-operator">=</span> kategoriler.id
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> yazilar.tarih <span class="hljs-keyword">DESC</span>;</code></pre></div><hr>
+<h3>D2: İki Tabloyu Ortak Alan Üzerinden Birleştirerek Sorgulama Yapar</h3>
+<h4>Giriş</h4>
+<p>INNER JOIN&#39;i farklı senaryolarda uygulayarak pratiğimizi güçlendiriyoruz. Blog veri tabanımızda birden fazla tablo çifti birleştirilebilir: yazılar-kategoriler, yazılar-kullanıcılar, yorumlar-yazılar.</p>
+<h4>Konu Anlatımı</h4>
+<p>Tablo alias kullanmak JOIN sorgularını önemli ölçüde kısaltır ve okunabilir kılar:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-comment">-- Uzun hali</span>
+<span class="hljs-keyword">SELECT</span> yazilar.baslik, kategoriler.kategori_adi
+<span class="hljs-keyword">FROM</span> yazilar
+<span class="hljs-keyword">INNER</span> <span class="hljs-keyword">JOIN</span> kategoriler <span class="hljs-keyword">ON</span> yazilar.kategori_id <span class="hljs-operator">=</span> kategoriler.id;
+
+<span class="hljs-comment">-- Alias ile</span>
+<span class="hljs-keyword">SELECT</span> y.baslik, k.kategori_adi
+<span class="hljs-keyword">FROM</span> yazilar y
+<span class="hljs-keyword">INNER</span> <span class="hljs-keyword">JOIN</span> kategoriler k <span class="hljs-keyword">ON</span> y.kategori_id <span class="hljs-operator">=</span> k.id;</code></pre></div><p>İki tablo birleştirilirken aynı isimde sütun varsa (örneğin her iki tabloda da <code>id</code> sütunu), tablo adı veya alias ile nitelendirmek zorunludur: <code>y.id</code>, <code>k.id</code> (W3Schools, t.y.-a).</p>
+<p>JOIN sonucuna WHERE koşulu da eklenebilir:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> y.baslik, k.kategori_adi
+<span class="hljs-keyword">FROM</span> yazilar y
+<span class="hljs-keyword">INNER</span> <span class="hljs-keyword">JOIN</span> kategoriler k <span class="hljs-keyword">ON</span> y.kategori_id <span class="hljs-operator">=</span> k.id
+<span class="hljs-keyword">WHERE</span> y.durum <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;yayinda&#x27;</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> y.tarih <span class="hljs-keyword">DESC</span>;</code></pre></div><p>Çalışma sırası: FROM → JOIN/ON → WHERE → SELECT → ORDER BY → LIMIT.</p>
+<h4>Örnek Kod</h4>
+<p>Blog&#39;da farklı tablo çiftlerini birleştirelim:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-comment">-- Yazılar + yazar bilgisi</span>
+<span class="hljs-keyword">SELECT</span>
+    y.baslik <span class="hljs-keyword">AS</span> &quot;Yazi&quot;,
+    u.ad <span class="hljs-keyword">AS</span> &quot;Yazar Adi&quot;,
+    u.soyad <span class="hljs-keyword">AS</span> &quot;Yazar Soyadi&quot;,
+    y.tarih <span class="hljs-keyword">AS</span> &quot;Tarih&quot;
+<span class="hljs-keyword">FROM</span> yazilar y
+<span class="hljs-keyword">INNER</span> <span class="hljs-keyword">JOIN</span> kullanicilar u <span class="hljs-keyword">ON</span> y.yazar_id <span class="hljs-operator">=</span> u.id
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> y.tarih <span class="hljs-keyword">DESC</span>;
+
+<span class="hljs-comment">-- Yorumlar + yazı başlığı</span>
+<span class="hljs-keyword">SELECT</span>
+    yr.yazar_adi <span class="hljs-keyword">AS</span> &quot;Yorumcu&quot;,
+    yr.yorum <span class="hljs-keyword">AS</span> &quot;Yorum&quot;,
+    y.baslik <span class="hljs-keyword">AS</span> &quot;Yazi Basligi&quot;
+<span class="hljs-keyword">FROM</span> yorumlar yr
+<span class="hljs-keyword">INNER</span> <span class="hljs-keyword">JOIN</span> yazilar y <span class="hljs-keyword">ON</span> yr.yazi_id <span class="hljs-operator">=</span> y.id
+<span class="hljs-keyword">WHERE</span> yr.onay_durumu <span class="hljs-operator">=</span> <span class="hljs-literal">TRUE</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> yr.tarih <span class="hljs-keyword">DESC</span>;
+
+<span class="hljs-comment">-- Yayındaki yazılar + kategori adı (son 5)</span>
+<span class="hljs-keyword">SELECT</span>
+    y.baslik,
+    k.kategori_adi,
+    y.tarih
+<span class="hljs-keyword">FROM</span> yazilar y
+<span class="hljs-keyword">INNER</span> <span class="hljs-keyword">JOIN</span> kategoriler k <span class="hljs-keyword">ON</span> y.kategori_id <span class="hljs-operator">=</span> k.id
+<span class="hljs-keyword">WHERE</span> y.durum <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;yayinda&#x27;</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> y.tarih <span class="hljs-keyword">DESC</span>
+LIMIT <span class="hljs-number">5</span>;</code></pre></div><hr>
+<h3>D3: ON Koşulunun İşlevini ve WHERE&#39;den Farkını Belirtir</h3>
+<h4>Giriş</h4>
+<p>ON ve WHERE ikisi de koşul belirtir, ancak farklı amaçlara hizmet eder. Bu farkı anlamak, özellikle LEFT/RIGHT JOIN (gelecek hafta) ile çalışırken kritik hale gelir.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong>ON koşulu:</strong> Tabloların nasıl birleştirileceğini belirler. Birleştirme mantığıdır. &quot;Bu iki tablo hangi sütun üzerinden eşleşecek?&quot; sorusunu yanıtlar.</p>
+<p><strong>WHERE koşulu:</strong> Birleştirme yapıldıktan sonra sonuç kümesini filtreler. &quot;Birleştirilmiş veriden hangilerini istiyorum?&quot; sorusunu yanıtlar.</p>
+<p>INNER JOIN&#39;de ON ve WHERE&#39;in sonucu genellikle aynıdır. Ancak LEFT/RIGHT JOIN&#39;de fark ortaya çıkar: ON koşuluna konulan filtre birleştirme sırasında uygulanır (eşleşmeyen satırlar NULL ile döner), WHERE&#39;e konulan filtre birleştirme sonrasında uygulanır (NULL satırları eler) (Elmasri ve Navathe, 2015).</p>
+<p>Best practice:</p>
+<ul>
+<li>Tablo birleştirme koşullarını ON&#39;a yazın.</li>
+<li>Filtreleme koşullarını WHERE&#39;e yazın.</li>
+<li>İkisini karıştırmayın.</li>
+</ul>
+<h4>Örnek Kod</h4>
+<p>ON ve WHERE&#39;in doğru kullanımı:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-comment">-- DOĞRU: ON birleştirme, WHERE filtreleme</span>
+<span class="hljs-keyword">SELECT</span> y.baslik, k.kategori_adi
+<span class="hljs-keyword">FROM</span> yazilar y
+<span class="hljs-keyword">INNER</span> <span class="hljs-keyword">JOIN</span> kategoriler k <span class="hljs-keyword">ON</span> y.kategori_id <span class="hljs-operator">=</span> k.id    <span class="hljs-comment">-- birleştirme</span>
+<span class="hljs-keyword">WHERE</span> y.durum <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;yayinda&#x27;</span>                            <span class="hljs-comment">-- filtreleme</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> y.tarih <span class="hljs-keyword">DESC</span>;
+
+<span class="hljs-comment">-- TEKNİK OLARAK ÇALIŞIR AMA ÖNERİLMEZ:</span>
+<span class="hljs-comment">-- Filtreyi ON&#x27;a koymak (INNER JOIN&#x27;de sonuç aynı, ama kötü pratik)</span>
+<span class="hljs-keyword">SELECT</span> y.baslik, k.kategori_adi
+<span class="hljs-keyword">FROM</span> yazilar y
+<span class="hljs-keyword">INNER</span> <span class="hljs-keyword">JOIN</span> kategoriler k <span class="hljs-keyword">ON</span> y.kategori_id <span class="hljs-operator">=</span> k.id <span class="hljs-keyword">AND</span> y.durum <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;yayinda&#x27;</span>;
+
+<span class="hljs-comment">-- Üç tablo birleştirme: yazılar + kategoriler + kullanıcılar</span>
+<span class="hljs-keyword">SELECT</span>
+    y.baslik,
+    k.kategori_adi,
+    CONCAT(u.ad, <span class="hljs-string">&#x27; &#x27;</span>, u.soyad) <span class="hljs-keyword">AS</span> yazar
+<span class="hljs-keyword">FROM</span> yazilar y
+<span class="hljs-keyword">INNER</span> <span class="hljs-keyword">JOIN</span> kategoriler k <span class="hljs-keyword">ON</span> y.kategori_id <span class="hljs-operator">=</span> k.id
+<span class="hljs-keyword">INNER</span> <span class="hljs-keyword">JOIN</span> kullanicilar u <span class="hljs-keyword">ON</span> y.yazar_id <span class="hljs-operator">=</span> u.id
+<span class="hljs-keyword">WHERE</span> y.durum <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;yayinda&#x27;</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> y.tarih <span class="hljs-keyword">DESC</span>;</code></pre></div><hr>
+<h3>D4: Blog Yazıları + Kategori Adı JOIN Sorgusu Yazar</h3>
+<h4>Giriş</h4>
+<p>Haftanın tüm kavramlarını birleştirerek blog&#39;un gerçek kullanım senaryoları için INNER JOIN sorguları yazıyoruz. Bu sorgular, PHP backend&#39;inde doğrudan kullanılacak kalıplardır.</p>
+<h4>Konu Anlatımı</h4>
+<p>Blog uygulamasında JOIN gerektiren tipik sayfalar:</p>
+<ul>
+<li><strong>Ana sayfa:</strong> Yazı başlığı + kategori adı + yazar adı.</li>
+<li><strong>Yazı detay sayfası:</strong> Yazı içeriği + yazar bilgisi + yorumlar.</li>
+<li><strong>Kategori sayfası:</strong> Belirli bir kategorideki yazılar.</li>
+<li><strong>Admin paneli:</strong> Tüm yazılar + kategori + durum.</li>
+</ul>
+<p>INNER JOIN, eşleşen kayıtları gerektirir. Bir yazının kategori_id&#39;si geçerli bir kategoriyi işaret etmiyorsa (FK bütünlüğü bozuksa), o yazı INNER JOIN sonucunda görünmez. Bu, foreign key kısıtlamalarının neden önemli olduğunun pratik bir göstergesidir (Ramakrishnan ve Gehrke, 2003).</p>
+<h4>Örnek Kod</h4>
+<p>Blog uygulama sorguları:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-comment">-- ═══ ANA SAYFA ═══</span>
+<span class="hljs-comment">-- Son 5 yayında yazı: başlık + kategori + yazar + tarih</span>
+<span class="hljs-keyword">SELECT</span>
+    y.baslik <span class="hljs-keyword">AS</span> &quot;Baslik&quot;,
+    k.kategori_adi <span class="hljs-keyword">AS</span> &quot;Kategori&quot;,
+    CONCAT(u.ad, <span class="hljs-string">&#x27; &#x27;</span>, u.soyad) <span class="hljs-keyword">AS</span> &quot;Yazar&quot;,
+    DATE_FORMAT(y.tarih, <span class="hljs-string">&#x27;%d.%m.%Y&#x27;</span>) <span class="hljs-keyword">AS</span> &quot;Tarih&quot;
+<span class="hljs-keyword">FROM</span> yazilar y
+<span class="hljs-keyword">INNER</span> <span class="hljs-keyword">JOIN</span> kategoriler k <span class="hljs-keyword">ON</span> y.kategori_id <span class="hljs-operator">=</span> k.id
+<span class="hljs-keyword">INNER</span> <span class="hljs-keyword">JOIN</span> kullanicilar u <span class="hljs-keyword">ON</span> y.yazar_id <span class="hljs-operator">=</span> u.id
+<span class="hljs-keyword">WHERE</span> y.durum <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;yayinda&#x27;</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> y.tarih <span class="hljs-keyword">DESC</span>
+LIMIT <span class="hljs-number">5</span>;
+
+
+<span class="hljs-comment">-- ═══ YAZI DETAY ═══</span>
+<span class="hljs-comment">-- Belirli bir yazının detayı + yazar + kategori</span>
+<span class="hljs-keyword">SELECT</span>
+    y.baslik,
+    y.icerik,
+    k.kategori_adi,
+    CONCAT(u.ad, <span class="hljs-string">&#x27; &#x27;</span>, u.soyad) <span class="hljs-keyword">AS</span> yazar,
+    DATE_FORMAT(y.tarih, <span class="hljs-string">&#x27;%d.%m.%Y %H:%i&#x27;</span>) <span class="hljs-keyword">AS</span> tarih
+<span class="hljs-keyword">FROM</span> yazilar y
+<span class="hljs-keyword">INNER</span> <span class="hljs-keyword">JOIN</span> kategoriler k <span class="hljs-keyword">ON</span> y.kategori_id <span class="hljs-operator">=</span> k.id
+<span class="hljs-keyword">INNER</span> <span class="hljs-keyword">JOIN</span> kullanicilar u <span class="hljs-keyword">ON</span> y.yazar_id <span class="hljs-operator">=</span> u.id
+<span class="hljs-keyword">WHERE</span> y.id <span class="hljs-operator">=</span> <span class="hljs-number">1</span>;
+
+
+<span class="hljs-comment">-- ═══ YAZI DETAY — YORUMLAR ═══</span>
+<span class="hljs-comment">-- Belirli bir yazının onaylı yorumları</span>
+<span class="hljs-keyword">SELECT</span>
+    yr.yazar_adi,
+    yr.yorum,
+    DATE_FORMAT(yr.tarih, <span class="hljs-string">&#x27;%d.%m.%Y&#x27;</span>) <span class="hljs-keyword">AS</span> tarih
+<span class="hljs-keyword">FROM</span> yorumlar yr
+<span class="hljs-keyword">WHERE</span> yr.yazi_id <span class="hljs-operator">=</span> <span class="hljs-number">1</span> <span class="hljs-keyword">AND</span> yr.onay_durumu <span class="hljs-operator">=</span> <span class="hljs-literal">TRUE</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> yr.tarih <span class="hljs-keyword">ASC</span>;
+
+
+<span class="hljs-comment">-- ═══ KATEGORİ SAYFASI ═══</span>
+<span class="hljs-comment">-- &quot;Web Tasarım&quot; kategorisindeki yayında yazılar</span>
+<span class="hljs-keyword">SELECT</span>
+    y.baslik,
+    DATE_FORMAT(y.tarih, <span class="hljs-string">&#x27;%d.%m.%Y&#x27;</span>) <span class="hljs-keyword">AS</span> tarih
+<span class="hljs-keyword">FROM</span> yazilar y
+<span class="hljs-keyword">INNER</span> <span class="hljs-keyword">JOIN</span> kategoriler k <span class="hljs-keyword">ON</span> y.kategori_id <span class="hljs-operator">=</span> k.id
+<span class="hljs-keyword">WHERE</span> k.kategori_adi <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;Web Tasarim&#x27;</span> <span class="hljs-keyword">AND</span> y.durum <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;yayinda&#x27;</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> y.tarih <span class="hljs-keyword">DESC</span>;
+
+
+<span class="hljs-comment">-- ═══ ADMIN PANELİ ═══</span>
+<span class="hljs-comment">-- Tüm yazılar: başlık + kategori + durum</span>
+<span class="hljs-keyword">SELECT</span>
+    y.id,
+    y.baslik,
+    k.kategori_adi,
+    y.durum,
+    DATE_FORMAT(y.tarih, <span class="hljs-string">&#x27;%d.%m.%Y&#x27;</span>) <span class="hljs-keyword">AS</span> tarih
+<span class="hljs-keyword">FROM</span> yazilar y
+<span class="hljs-keyword">INNER</span> <span class="hljs-keyword">JOIN</span> kategoriler k <span class="hljs-keyword">ON</span> y.kategori_id <span class="hljs-operator">=</span> k.id
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> y.tarih <span class="hljs-keyword">DESC</span>;</code></pre></div><hr>
+<h3>Özet</h3>
+<p>Bu hafta SQL&#39;in en güçlü özelliklerinden biri olan JOIN işlemlerini öğrendik. INNER JOIN ile iki tabloyu ortak sütun üzerinden birleştirmeyi, tablo alias kullanarak sorguları kısaltmayı, ON ve WHERE arasındaki farkı kavradık. Üç tabloyu aynı sorguda birleştirmeyi (yazılar + kategoriler + kullanıcılar) uyguladık.</p>
+<p>Blog projemiz açısından artık yazı başlığını kategori adıyla birlikte, yazar bilgisiyle birlikte ve yorum sayısıyla birlikte sorgulayabiliyoruz. Bu sorgular blog&#39;un ana sayfa, detay, kategori ve admin paneli sayfalarında kullanılacak temel kalıplardır.</p>
+<p><strong>Bir sonraki hafta:</strong> LEFT JOIN ve RIGHT JOIN konularına geçeceğiz. &quot;Hiç yazısı olmayan kategorileri de göster&quot; gibi senaryolarda INNER JOIN yetersiz kalır; LEFT JOIN bu ihtiyacı karşılar.</p>
+<hr>
+<h3>Ek Kaynaklar</h3>
+<ul>
+<li>SQL JOIN: <a href="https://www.w3schools.com/sql/sql_join.asp">https://www.w3schools.com/sql/sql_join.asp</a></li>
+<li>SQL INNER JOIN: <a href="https://www.w3schools.com/sql/sql_join_inner.asp">https://www.w3schools.com/sql/sql_join_inner.asp</a></li>
+<li>JOIN Görselleştirme: <a href="https://joins.spathon.com">https://joins.spathon.com</a></li>
+</ul>
+<hr>
+<h3>Kaynakça</h3>
+<p>Elmasri, R. ve Navathe, S. B. (2015). <em>Fundamentals of database systems</em> (7. baskı). Pearson.</p>
+<p>Ramakrishnan, R. ve Gehrke, J. (2003). <em>Database management systems</em> (3. baskı). McGraw-Hill.</p>
+<p>W3Schools. (t.y.-a). SQL INNER JOIN. <a href="https://www.w3schools.com/sql/sql_join_inner.asp">https://www.w3schools.com/sql/sql_join_inner.asp</a></p>
+<hr>
+<h3>Çalışma Soruları</h3>
+<p><strong>S1 (Çoktan Seçmeli):</strong> INNER JOIN sonucunda hangi kayıtlar döner?</p>
+<div class="choice-list"><div class="choice-item">a) Yalnızca birinci tablodaki tüm kayıtlar</div><div class="choice-item">b) Yalnızca ikinci tablodaki tüm kayıtlar</div><div class="choice-item">c) Her iki tabloda da eşleşen kayıtlar</div><div class="choice-item">d) Eşleşmeyen kayıtlar dahil tüm kayıtlar</div><div class="choice-item">e) Yalnızca NULL olmayan kayıtlar</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> c</p></div></div>
+<hr>
+<p><strong>S2 (Boşluk Doldurma):</strong> <code>FROM yazilar y INNER JOIN kategoriler k ON ______ = ______</code> ifadesindeki boşluklara blog tabloları için uygun sütunları yazınız.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> y.kategori_id = k.id</p></div></div>
+<hr>
+<p><strong>S3 (Doğru/Yanlış):</strong> INNER JOIN ile JOIN aynı sonucu verir; INNER anahtar kelimesi isteğe bağlıdır.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Doğru.</p></div></div>
+<hr>
+<p><strong>S4 (Kısa Cevap):</strong> ON ve WHERE arasındaki temel fark nedir?</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> ON, tabloların nasıl birleştirileceğini (hangi sütunlar üzerinden eşleşeceğini) belirler. WHERE ise birleştirme yapıldıktan sonra sonuç kümesini filtreler. Best practice: birleştirme koşulları ON&#39;a, filtreleme koşulları WHERE&#39;e yazılır.</p></div></div>
+<hr>
+<p><strong>S5 (Çoktan Seçmeli):</strong> Aşağıdaki sorguda <code>CONCAT(u.ad, &#39; &#39;, u.soyad)</code> ifadesinin amacı nedir?</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> y.baslik, CONCAT(u.ad, <span class="hljs-string">&#x27; &#x27;</span>, u.soyad) <span class="hljs-keyword">AS</span> yazar <span class="hljs-keyword">FROM</span> yazilar y
+<span class="hljs-keyword">INNER</span> <span class="hljs-keyword">JOIN</span> kullanicilar u <span class="hljs-keyword">ON</span> y.yazar_id <span class="hljs-operator">=</span> u.id;</code></pre></div><div class="choice-list"><div class="choice-item">a) Ad ve soyadı ayrı sütunlarda gösterir</div><div class="choice-item">b) Ad ve soyadı boşlukla birleştirerek tek sütun olarak gösterir</div><div class="choice-item">c) Yalnızca adı gösterir</div><div class="choice-item">d) Ad ve soyadı çarpar</div><div class="choice-item">e) Hata verir</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> b</p></div></div>
+</article>
+    <div class="week-nav"><a href="W09.html" class="week-nav-link">&larr; W09: SELECT: DISTINCT, TOP/LIMIT, AS</a><a href="W11.html" class="week-nav-link">W11: JOIN II: LEFT/RIGHT JOIN &rarr;</a></div>
+</main>
+
+<script>
+// Theme
+function toggleTheme(){var d=document.documentElement.classList.toggle('dark');document.documentElement.classList.toggle('light',!d);localStorage.setItem('ocw-theme',d?'dark':'light');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)}
+(function(){var d=document.documentElement.classList.contains('dark');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)})();
+
+// Zoom — CSS zoom property, 80%-200%, step 20%
+var _z=parseInt(localStorage.getItem('ocw-zoom')||'100',10);
+function applyZoom(){var m=document.getElementById('content-area');if(!m)return;m.style.zoom=(_z/100);var l=document.getElementById('zoom-level');if(l)l.textContent=_z+'%'}
+function zoomIn(){_z=Math.min(200,_z+20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomOut(){_z=Math.max(80,_z-20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomReset(){_z=100;localStorage.setItem('ocw-zoom','100');applyZoom()}
+applyZoom();
+
+// Copy code
+function copyCode(btn){try{var c=btn.closest('.code-block').querySelector('code');navigator.clipboard.writeText(c.textContent).then(function(){btn.textContent='Kopyalandi';setTimeout(function(){btn.innerHTML='<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala'},1200)})}catch(e){}}
+
+// Sidebar toggle
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebar-overlay').classList.toggle('hidden')}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.add('hidden')}
+
+// Search
+var _si=null;
+function loadSearchIndex(cb){
+    if(_si)return cb(_si);
+    var depth=document.querySelector('meta[name="depth"]');
+    var prefix=(depth&&depth.content==='1')?'../':'';
+    var s=document.createElement('script');
+    s.src=prefix+'search-index.js';
+    s.onload=function(){_si=window.SEARCH_INDEX;cb(_si)};
+    document.head.appendChild(s);
+}
+function doSearch(q){
+    var box=document.getElementById('search-results');
+    if(!q||q.length<2){box.classList.add('hidden');return}
+    loadSearchIndex(function(idx){
+        var terms=q.toLowerCase().split(/\s+/);
+        var hits=idx.filter(function(item){
+            var hay=(item.code+' '+item.week+' '+item.title+' '+item.text).toLowerCase();
+            return terms.every(function(t){return hay.indexOf(t)!==-1});
+        }).slice(0,12);
+        if(!hits.length){box.innerHTML='<div class="search-empty">Sonuç bulunamadı</div>';box.classList.remove('hidden');return}
+        box.innerHTML=hits.map(function(h){
+            return '<a href="'+h.url+'" class="search-hit" onclick="closeSearch()"><span class="search-hit-badge">'+h.code+' W'+h.week+'</span><span class="search-hit-title">'+h.title+'</span><span class="search-hit-text">'+h.text.substring(0,100)+'...</span></a>'
+        }).join('');
+        box.classList.remove('hidden');
+    });
+}
+function closeSearch(){document.getElementById('search-results').classList.add('hidden');document.getElementById('search-input').value=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSearch();if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();document.getElementById('search-input').focus()}});
+</script>
+</body>
+</html>

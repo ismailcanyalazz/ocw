@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="tr" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="depth" content="1">
+<title>NBP124 W06 — Nallıhan MYO OCW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>(function(){var t=localStorage.getItem('ocw-theme');if(t==='dark')document.documentElement.classList.replace('light','dark')})()</script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased">
+
+<header class="header print:hidden">
+    <button type="button" class="hamburger lg:hidden" onclick="toggleSidebar()" aria-label="Menü aç/kapat"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="../index.html" class="header-brand"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Nallıhan MYO <small>OCW</small></span></a>
+
+    <div class="search-wrap">
+        <div class="search-box">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Ders notlarında ara... (Ctrl+K)" autocomplete="off" oninput="doSearch(this.value)">
+        </div>
+        <div id="search-results" class="search-results hidden"></div>
+    </div>
+
+    <div class="header-tools">
+        <button type="button" onclick="toggleTheme()" aria-label="Tema değiştir">
+            <span id="icon-sun" class="hidden"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span><span id="icon-moon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></span>
+        </button>
+        <div class="zoom-group">
+            <button type="button" onclick="zoomOut()" aria-label="Küçült" class="font-mono font-bold">&minus;</button>
+            <span id="zoom-level" class="zoom-label" onclick="zoomReset()" title="Sıfırla">100%</span>
+            <button type="button" onclick="zoomIn()" aria-label="Büyüt" class="font-mono font-bold">+</button>
+        </div>
+        <button type="button" onclick="window.print()" aria-label="Yazdır"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
+    </div>
+</header>
+
+<div id="sidebar-overlay" class="sidebar-overlay hidden" onclick="closeSidebar()"></div>
+<aside class="sidebar print:hidden" id="sidebar" role="navigation" aria-label="Ders navigasyonu">
+    <div class="sidebar-inner">
+        <a href="../index.html" class="sidebar-home"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Tüm Dersler</span></a><div class="sidebar-semester">1. Dönem</div><a href="../NBP119/index.html" class="sidebar-course">NBP119 <span class="sidebar-cname">Web Tasarım Temelleri</span></a><div class="sidebar-semester">2. Dönem</div><a href="../NBP124/index.html" class="sidebar-course active">NBP124 <span class="sidebar-cname">Veri Tabanı Yönetim Sistemleri</span></a><div class="sidebar-weeks"><a href="W01.html" class="sidebar-week " onclick="closeSidebar()">W01 <span>Veri tabanına giriş, dosya sistemi vs VTYS</span></a><a href="W02.html" class="sidebar-week " onclick="closeSidebar()">W02 <span>Temel kavramlar: tablo, alan, kayıt, anahtar</span></a><a href="W03.html" class="sidebar-week " onclick="closeSidebar()">W03 <span>Varlık-Bağıntı (ER) diyagramı</span></a><a href="W04.html" class="sidebar-week " onclick="closeSidebar()">W04 <span>CREATE DATABASE, CREATE TABLE, kısıtlamalar</span></a><a href="W05.html" class="sidebar-week " onclick="closeSidebar()">W05 <span>DML: INSERT, UPDATE, DELETE</span></a><a href="W06.html" class="sidebar-week active" onclick="closeSidebar()">W06 <span>Temel sorgulama: SELECT, WHERE, ORDER BY</span></a><a href="W07.html" class="sidebar-week " onclick="closeSidebar()">W07 <span>SELECT: LIKE, IN, NOT IN, BETWEEN</span></a><a href="W08.html" class="sidebar-week exam" onclick="closeSidebar()">W08 <span>ARA SINAV</span></a><a href="W09.html" class="sidebar-week " onclick="closeSidebar()">W09 <span>SELECT: DISTINCT, TOP/LIMIT, AS</span></a><a href="W10.html" class="sidebar-week " onclick="closeSidebar()">W10 <span>JOIN I: INNER JOIN</span></a><a href="W11.html" class="sidebar-week " onclick="closeSidebar()">W11 <span>JOIN II: LEFT/RIGHT JOIN</span></a><a href="W12.html" class="sidebar-week " onclick="closeSidebar()">W12 <span>Aggregate: COUNT, SUM, AVG</span></a><a href="W13.html" class="sidebar-week " onclick="closeSidebar()">W13 <span>GROUP BY ve HAVING</span></a><a href="W14.html" class="sidebar-week " onclick="closeSidebar()">W14 <span>Genel tekrar ve kapsamlı uygulama</span></a></div><a href="../NBP134/index.html" class="sidebar-course">NBP134 <span class="sidebar-cname">Web Arayüz Tasarımı ve Programlama</span></a><div class="sidebar-semester">3. Dönem</div><a href="../NMS239/index.html" class="sidebar-course">NMS239 <span class="sidebar-cname">Veri Tabanı Uygulamaları</span></a><a href="../NMS247/index.html" class="sidebar-course">NMS247 <span class="sidebar-cname">İstemci Tabanlı Web Programlama</span></a><a href="../NMS269/index.html" class="sidebar-course">NMS269 <span class="sidebar-cname">Sunucu Tarafı Web Programlama</span></a></div></aside>
+
+<main class="main-content" id="content-area">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Ana Sayfa</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <a href="index.html">NBP124</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <span>W06</span></nav>
+    <article class="article-content"><h1>NBP124 — Veri Tabanı Yönetim Sistemleri</h1>
+<h2>W06: Temel Sorgulama — SELECT, WHERE, ORDER BY</h2>
+<h3>Giriş</h3>
+<p>Veri tabanının asıl gücü sorgulama yeteneğindedir. Binlerce kayıt arasından istediğiniz veriyi anında çekebilmek, filtreleyebilmek ve sıralayabilmek — SQL&#39;in SELECT komutuyla bunların tamamı mümkündür. Bu hafta SQL&#39;in en çok kullanılan komutu olan SELECT&#39;i, koşullu filtreleme (WHERE) ve sıralama (ORDER BY) ile birlikte öğreneceğiz.</p>
+<p><strong>Kazanılacak kavramlar:</strong> SELECT, FROM, WHERE, karşılaştırma operatörleri (=, &lt;&gt;, &lt;, &gt;, &lt;=, &gt;=), mantıksal operatörler (AND, OR, NOT), ORDER BY, ASC, DESC, SELECT DISTINCT, * (yıldız) seçici.</p>
+<p><strong>Ünitenin ilerleyişi:</strong> Önce SELECT ile veri çekmeyi, ardından WHERE ile filtrelemeyi, ORDER BY ile sıralamayı öğrenecek ve blog yazılarını tarihe göre sorgulayacağız.</p>
+<hr>
+<h3>D1: SELECT ile Belirli Sütunları veya Tüm Veriyi Çeker</h3>
+<h4>Giriş</h4>
+<p>SELECT komutu, veri tabanından veri okumak için kullanılır. DQL (Data Query Language) grubuna aittir ve SQL&#39;in en temel, en sık kullanılan komutudur.</p>
+<h4>Konu Anlatımı</h4>
+<p>SELECT komutunun temel söz dizimi (W3Schools, t.y.-a):</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> sutun1, sutun2, ...
+<span class="hljs-keyword">FROM</span> tablo_adi;</code></pre></div><p><strong>Tüm sütunları seçme:</strong> <code>SELECT *</code> ile tablodaki tüm sütunlar getirilir. Hızlı inceleme için kullanışlıdır ancak büyük tablolarda performans sorunu yaratabilir.</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">FROM</span> yazilar;</code></pre></div><p><strong>Belirli sütunları seçme:</strong> Yalnızca ihtiyaç duyulan sütunlar belirtilir. Daha az veri taşınır, daha hızlıdır.</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> baslik, tarih, durum <span class="hljs-keyword">FROM</span> yazilar;</code></pre></div><p><strong>Takma ad (alias):</strong> AS anahtar kelimesiyle sütunlara veya tablolara geçici isim verilir. Sonuç kümesinde okunabilirliği artırır (Ramakrishnan ve Gehrke, 2003).</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> baslik <span class="hljs-keyword">AS</span> &quot;Yazi Basligi&quot;, tarih <span class="hljs-keyword">AS</span> &quot;Yayin Tarihi&quot;
+<span class="hljs-keyword">FROM</span> yazilar;</code></pre></div><p><strong>DISTINCT:</strong> Tekrarlayan değerleri eleyerek benzersiz sonuçlar getirir:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> <span class="hljs-keyword">DISTINCT</span> kategori_id <span class="hljs-keyword">FROM</span> yazilar;</code></pre></div><h4>Örnek Kod</h4>
+<p>Blog veri tabanından farklı SELECT sorguları:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-comment">-- Tüm yazıları tüm sütunlarıyla getir</span>
+<span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">FROM</span> yazilar;
+
+<span class="hljs-comment">-- Sadece başlık ve tarih</span>
+<span class="hljs-keyword">SELECT</span> baslik, tarih <span class="hljs-keyword">FROM</span> yazilar;
+
+<span class="hljs-comment">-- Takma adlarla</span>
+<span class="hljs-keyword">SELECT</span> baslik <span class="hljs-keyword">AS</span> &quot;Baslik&quot;,
+       tarih <span class="hljs-keyword">AS</span> &quot;Yayin Tarihi&quot;,
+       durum <span class="hljs-keyword">AS</span> &quot;Durum&quot;
+<span class="hljs-keyword">FROM</span> yazilar;
+
+<span class="hljs-comment">-- Kaç farklı kategoride yazı var?</span>
+<span class="hljs-keyword">SELECT</span> <span class="hljs-keyword">DISTINCT</span> kategori_id <span class="hljs-keyword">FROM</span> yazilar;
+
+<span class="hljs-comment">-- Kategorileri listele</span>
+<span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">FROM</span> kategoriler;
+
+<span class="hljs-comment">-- Kullanıcı bilgileri (şifre hariç)</span>
+<span class="hljs-keyword">SELECT</span> id, ad, soyad, email, kayit_tarihi
+<span class="hljs-keyword">FROM</span> kullanicilar;</code></pre></div><hr>
+<h3>D2: WHERE ile Karşılaştırma ve Mantıksal Operatörlerle Koşullu Sorgulama Yapar</h3>
+<h4>Giriş</h4>
+<p>SELECT tek başına tüm kayıtları getirir. WHERE koşulu, yalnızca belirli kriterlere uyan kayıtları filtrelemek için kullanılır. Büyük tablolarda istenen veriye ulaşmak WHERE olmadan mümkün değildir.</p>
+<h4>Konu Anlatımı</h4>
+<p>WHERE ifadesi SELECT, UPDATE ve DELETE komutlarıyla birlikte kullanılabilir. Koşul, her satır için değerlendirilir; yalnızca koşulu sağlayan satırlar sonuç kümesine dahil edilir (W3Schools, t.y.-b).</p>
+<p><strong>Karşılaştırma operatörleri:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Operatör</th>
+<th>Anlamı</th>
+<th>Örnek</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>=</code></td>
+<td>Eşittir</td>
+<td><code>durum = &#39;yayinda&#39;</code></td>
+</tr>
+<tr>
+<td><code>&lt;&gt;</code> veya <code>!=</code></td>
+<td>Eşit değildir</td>
+<td><code>durum &lt;&gt; &#39;taslak&#39;</code></td>
+</tr>
+<tr>
+<td><code>&lt;</code></td>
+<td>Küçüktür</td>
+<td><code>id &lt; 5</code></td>
+</tr>
+<tr>
+<td><code>&gt;</code></td>
+<td>Büyüktür</td>
+<td><code>tarih &gt; &#39;2025-10-01&#39;</code></td>
+</tr>
+<tr>
+<td><code>&lt;=</code></td>
+<td>Küçük eşittir</td>
+<td><code>kategori_id &lt;= 3</code></td>
+</tr>
+<tr>
+<td><code>&gt;=</code></td>
+<td>Büyük eşittir</td>
+<td><code>id &gt;= 2</code></td>
+</tr>
+</tbody></table>
+<p><strong>Mantıksal operatörler:</strong></p>
+<ul>
+<li><code>AND</code>: Her iki koşul da doğruysa. <code>WHERE durum = &#39;yayinda&#39; AND kategori_id = 1</code></li>
+<li><code>OR</code>: Koşullardan en az biri doğruysa. <code>WHERE kategori_id = 1 OR kategori_id = 2</code></li>
+<li><code>NOT</code>: Koşulun tersini alır. <code>WHERE NOT durum = &#39;arsiv&#39;</code></li>
+</ul>
+<p>Birden fazla koşul birleştirilirken parantez kullanmak önceliği netleştirir (Elmasri ve Navathe, 2015):</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-keyword">WHERE</span> (kategori_id <span class="hljs-operator">=</span> <span class="hljs-number">1</span> <span class="hljs-keyword">OR</span> kategori_id <span class="hljs-operator">=</span> <span class="hljs-number">2</span>) <span class="hljs-keyword">AND</span> durum <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;yayinda&#x27;</span></code></pre></div><p><code>IS NULL</code> ve <code>IS NOT NULL</code>: NULL değerleri kontrol eder. <code>= NULL</code> çalışmaz, <code>IS NULL</code> kullanılmalıdır.</p>
+<h4>Örnek Kod</h4>
+<p>Blog verilerinde WHERE ile filtreleme:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-comment">-- Yayında olan yazılar</span>
+<span class="hljs-keyword">SELECT</span> baslik, tarih <span class="hljs-keyword">FROM</span> yazilar
+<span class="hljs-keyword">WHERE</span> durum <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;yayinda&#x27;</span>;
+
+<span class="hljs-comment">-- Web Tasarım kategorisindeki yazılar (kategori_id = 1)</span>
+<span class="hljs-keyword">SELECT</span> baslik, tarih <span class="hljs-keyword">FROM</span> yazilar
+<span class="hljs-keyword">WHERE</span> kategori_id <span class="hljs-operator">=</span> <span class="hljs-number">1</span>;
+
+<span class="hljs-comment">-- Ekim ayından sonraki yayında yazılar</span>
+<span class="hljs-keyword">SELECT</span> baslik, tarih, durum <span class="hljs-keyword">FROM</span> yazilar
+<span class="hljs-keyword">WHERE</span> tarih <span class="hljs-operator">&gt;</span> <span class="hljs-string">&#x27;2025-10-01&#x27;</span> <span class="hljs-keyword">AND</span> durum <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;yayinda&#x27;</span>;
+
+<span class="hljs-comment">-- Web Tasarım VEYA Veritabanı kategorisindeki yazılar</span>
+<span class="hljs-keyword">SELECT</span> baslik, kategori_id <span class="hljs-keyword">FROM</span> yazilar
+<span class="hljs-keyword">WHERE</span> kategori_id <span class="hljs-operator">=</span> <span class="hljs-number">1</span> <span class="hljs-keyword">OR</span> kategori_id <span class="hljs-operator">=</span> <span class="hljs-number">2</span>;
+
+<span class="hljs-comment">-- Taslak olmayan yazılar</span>
+<span class="hljs-keyword">SELECT</span> baslik, durum <span class="hljs-keyword">FROM</span> yazilar
+<span class="hljs-keyword">WHERE</span> <span class="hljs-keyword">NOT</span> durum <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;taslak&#x27;</span>;
+<span class="hljs-comment">-- veya: WHERE durum &lt;&gt; &#x27;taslak&#x27;</span>
+
+<span class="hljs-comment">-- Onaylanmış yorumlar</span>
+<span class="hljs-keyword">SELECT</span> yazar_adi, yorum <span class="hljs-keyword">FROM</span> yorumlar
+<span class="hljs-keyword">WHERE</span> onay_durumu <span class="hljs-operator">=</span> <span class="hljs-literal">TRUE</span>;
+
+<span class="hljs-comment">-- 1 numaralı yazının onaylı yorumları</span>
+<span class="hljs-keyword">SELECT</span> yazar_adi, yorum <span class="hljs-keyword">FROM</span> yorumlar
+<span class="hljs-keyword">WHERE</span> yazi_id <span class="hljs-operator">=</span> <span class="hljs-number">1</span> <span class="hljs-keyword">AND</span> onay_durumu <span class="hljs-operator">=</span> <span class="hljs-literal">TRUE</span>;</code></pre></div><hr>
+<h3>D3: ORDER BY ile ASC/DESC Sıralama Uygular</h3>
+<h4>Giriş</h4>
+<p>Sorgu sonuçları varsayılan olarak ekleme sırasına göre gelir. Ancak çoğu durumda verileri belirli bir sıraya göre görüntülemek isteriz: en yeni yazılar en üstte, en çok yorum alan en önde, alfabetik sıralama gibi. ORDER BY bu ihtiyacı karşılar.</p>
+<h4>Konu Anlatımı</h4>
+<p>ORDER BY ifadesi SELECT sorgusunun sonuna eklenir (W3Schools, t.y.-c):</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> sutunlar <span class="hljs-keyword">FROM</span> tablo
+<span class="hljs-keyword">WHERE</span> kosul
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> sutun [<span class="hljs-keyword">ASC</span><span class="hljs-operator">|</span><span class="hljs-keyword">DESC</span>];</code></pre></div><ul>
+<li><code>ASC</code> (ascending): Küçükten büyüğe (varsayılan). A→Z, 1→9, eski→yeni.</li>
+<li><code>DESC</code> (descending): Büyükten küçüğe. Z→A, 9→1, yeni→eski.</li>
+</ul>
+<p>Birden fazla sütuna göre sıralama: ilk sütun eşit olduğunda ikinci sütuna bakılır:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> kategori_id <span class="hljs-keyword">ASC</span>, tarih <span class="hljs-keyword">DESC</span></code></pre></div><p>NULL değerler sıralamada genellikle en sona veya en başa yerleştirilir (VTYS&#39;ye göre değişir).</p>
+<p>ORDER BY, sayısal değerler, metin ve tarih sütunlarında çalışır. Metin sıralama, collation ayarına bağlıdır; <code>utf8mb4_turkish_ci</code> ile Türkçe harfler doğru sıralanır (Ramakrishnan ve Gehrke, 2003).</p>
+<h4>Örnek Kod</h4>
+<p>Blog yazılarını farklı sıralama kriterleriyle sorgulayalım:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-comment">-- En yeni yazılar en üstte (blog ana sayfası için)</span>
+<span class="hljs-keyword">SELECT</span> baslik, tarih, durum
+<span class="hljs-keyword">FROM</span> yazilar
+<span class="hljs-keyword">WHERE</span> durum <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;yayinda&#x27;</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> tarih <span class="hljs-keyword">DESC</span>;
+
+<span class="hljs-comment">-- Kategoriye göre, aynı kategoride tarihe göre</span>
+<span class="hljs-keyword">SELECT</span> baslik, kategori_id, tarih
+<span class="hljs-keyword">FROM</span> yazilar
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> kategori_id <span class="hljs-keyword">ASC</span>, tarih <span class="hljs-keyword">DESC</span>;
+
+<span class="hljs-comment">-- Alfabetik sıralama</span>
+<span class="hljs-keyword">SELECT</span> baslik
+<span class="hljs-keyword">FROM</span> yazilar
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> baslik <span class="hljs-keyword">ASC</span>;
+
+<span class="hljs-comment">-- Yorumları en yeniden eskiye</span>
+<span class="hljs-keyword">SELECT</span> yazar_adi, yorum, tarih
+<span class="hljs-keyword">FROM</span> yorumlar
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> tarih <span class="hljs-keyword">DESC</span>;
+
+<span class="hljs-comment">-- Kategorileri alfabetik sırala</span>
+<span class="hljs-keyword">SELECT</span> kategori_adi
+<span class="hljs-keyword">FROM</span> kategoriler
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> kategori_adi <span class="hljs-keyword">ASC</span>;</code></pre></div><hr>
+<h3>D4: Blog Yazılarını Tarihe Göre Sıralayan Sorgu Yazar</h3>
+<h4>Giriş</h4>
+<p>Blog projemizin ana sayfasında &quot;Son Yazılar&quot; bölümü, en yeni yazıları en üstte göstermelidir. Bu davranışta gerçek bir blog senaryosunda kullanılacak sorguları yazıyoruz.</p>
+<h4>Konu Anlatımı</h4>
+<p>Blog ana sayfası için tipik sorgular:</p>
+<ol>
+<li>Son N yazıyı getir (LIMIT kullanımı gelecek hafta detaylı işlenecek).</li>
+<li>Yalnızca yayında olan yazıları göster.</li>
+<li>Tarihe göre tersten sırala (en yeni en üstte).</li>
+<li>İhtiyaç duyulan sütunları seç (tüm sütunlar gerekmez).</li>
+</ol>
+<p>Bu sorguları birleştirmek, blog uygulamasının backend&#39;inde kullanılacak temel veri çekme mantığını oluşturur. İleriki dönemlerde (NBP243, NMS269) bu sorguları PHP kodu içine yerleştireceğiz (Elmasri ve Navathe, 2015).</p>
+<h4>Örnek Kod</h4>
+<p>Blog senaryoları için SQL sorguları:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-comment">-- Blog ana sayfası: yayındaki yazılar, en yeni en üstte</span>
+<span class="hljs-keyword">SELECT</span> baslik, tarih, durum
+<span class="hljs-keyword">FROM</span> yazilar
+<span class="hljs-keyword">WHERE</span> durum <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;yayinda&#x27;</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> tarih <span class="hljs-keyword">DESC</span>;
+
+<span class="hljs-comment">-- Belirli bir kategorinin yazıları (ör: Web Tasarım, id=1)</span>
+<span class="hljs-keyword">SELECT</span> baslik, tarih
+<span class="hljs-keyword">FROM</span> yazilar
+<span class="hljs-keyword">WHERE</span> kategori_id <span class="hljs-operator">=</span> <span class="hljs-number">1</span> <span class="hljs-keyword">AND</span> durum <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;yayinda&#x27;</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> tarih <span class="hljs-keyword">DESC</span>;
+
+<span class="hljs-comment">-- Belirli bir yazının yorumları (ör: id=1), onaylı olanlar</span>
+<span class="hljs-keyword">SELECT</span> yazar_adi, yorum, tarih
+<span class="hljs-keyword">FROM</span> yorumlar
+<span class="hljs-keyword">WHERE</span> yazi_id <span class="hljs-operator">=</span> <span class="hljs-number">1</span> <span class="hljs-keyword">AND</span> onay_durumu <span class="hljs-operator">=</span> <span class="hljs-literal">TRUE</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> tarih <span class="hljs-keyword">ASC</span>;
+
+<span class="hljs-comment">-- Taslak yazılar (admin paneli için)</span>
+<span class="hljs-keyword">SELECT</span> baslik, tarih, durum
+<span class="hljs-keyword">FROM</span> yazilar
+<span class="hljs-keyword">WHERE</span> durum <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;taslak&#x27;</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> tarih <span class="hljs-keyword">DESC</span>;
+
+<span class="hljs-comment">-- Onay bekleyen yorumlar (admin paneli için)</span>
+<span class="hljs-keyword">SELECT</span> y.yazar_adi, y.yorum, y.tarih, y.yazi_id
+<span class="hljs-keyword">FROM</span> yorumlar y
+<span class="hljs-keyword">WHERE</span> y.onay_durumu <span class="hljs-operator">=</span> <span class="hljs-literal">FALSE</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> y.tarih <span class="hljs-keyword">ASC</span>;
+
+<span class="hljs-comment">-- Bu ayın yazıları</span>
+<span class="hljs-keyword">SELECT</span> baslik, tarih
+<span class="hljs-keyword">FROM</span> yazilar
+<span class="hljs-keyword">WHERE</span> tarih <span class="hljs-operator">&gt;=</span> <span class="hljs-string">&#x27;2025-10-01&#x27;</span> <span class="hljs-keyword">AND</span> tarih <span class="hljs-operator">&lt;</span> <span class="hljs-string">&#x27;2025-11-01&#x27;</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> tarih <span class="hljs-keyword">DESC</span>;</code></pre></div><hr>
+<h3>Özet</h3>
+<p>Bu hafta SQL&#39;in en temel ve en güçlü komutu olan SELECT&#39;i öğrendik. Belirli sütunları veya tüm veriyi çekmeyi, takma ad (alias) kullanmayı ve DISTINCT ile benzersiz sonuçlar elde etmeyi uyguladık. WHERE ile karşılaştırma (=, &lt;&gt;, &lt;, &gt;, &lt;=, &gt;=) ve mantıksal operatörlerle (AND, OR, NOT) koşullu filtreleme yaptık. ORDER BY ile ASC/DESC sıralama uyguladık.</p>
+<p>Blog projemiz açısından ana sayfa, kategori sayfası ve admin paneli için temel sorguları yazdık. &quot;En yeni yazılar en üstte&quot; sıralaması, &quot;yalnızca yayında olanlar&quot; filtresi ve &quot;onay bekleyen yorumlar&quot; sorgusu gerçek blog senaryolarını yansıtıyor.</p>
+<p><strong>Bir sonraki hafta:</strong> SELECT&#39;in detay komutlarına geçeceğiz: LIKE ile desen eşleştirme, IN/NOT IN ile çoklu değer filtreleme ve BETWEEN ile aralık sorgusu.</p>
+<hr>
+<h3>Ek Kaynaklar</h3>
+<ul>
+<li>SQL SELECT: <a href="https://www.w3schools.com/sql/sql_select.asp">https://www.w3schools.com/sql/sql_select.asp</a></li>
+<li>SQL WHERE: <a href="https://www.w3schools.com/sql/sql_where.asp">https://www.w3schools.com/sql/sql_where.asp</a></li>
+<li>SQL ORDER BY: <a href="https://www.w3schools.com/sql/sql_orderby.asp">https://www.w3schools.com/sql/sql_orderby.asp</a></li>
+<li>Çevrimiçi SQL Denemesi: <a href="https://www.w3schools.com/sql/trysql.asp">https://www.w3schools.com/sql/trysql.asp</a></li>
+</ul>
+<hr>
+<h3>Kaynakça</h3>
+<p>Elmasri, R. ve Navathe, S. B. (2015). <em>Fundamentals of database systems</em> (7. baskı). Pearson.</p>
+<p>Ramakrishnan, R. ve Gehrke, J. (2003). <em>Database management systems</em> (3. baskı). McGraw-Hill.</p>
+<p>W3Schools. (t.y.-a). SQL SELECT. <a href="https://www.w3schools.com/sql/sql_select.asp">https://www.w3schools.com/sql/sql_select.asp</a></p>
+<p>W3Schools. (t.y.-b). SQL WHERE. <a href="https://www.w3schools.com/sql/sql_where.asp">https://www.w3schools.com/sql/sql_where.asp</a></p>
+<p>W3Schools. (t.y.-c). SQL ORDER BY. <a href="https://www.w3schools.com/sql/sql_orderby.asp">https://www.w3schools.com/sql/sql_orderby.asp</a></p>
+<hr>
+<h3>Çalışma Soruları</h3>
+<p><strong>S1 (Çoktan Seçmeli):</strong> Aşağıdaki sorgunun sonucunda hangi yazılar listelenir?</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> baslik <span class="hljs-keyword">FROM</span> yazilar
+<span class="hljs-keyword">WHERE</span> kategori_id <span class="hljs-operator">=</span> <span class="hljs-number">1</span> <span class="hljs-keyword">AND</span> durum <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;yayinda&#x27;</span>
+<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> tarih <span class="hljs-keyword">DESC</span>;</code></pre></div><div class="choice-list"><div class="choice-item">a) Tüm yazılar tarihe göre</div><div class="choice-item">b) Yalnızca 1 numaralı kategorideki yayında yazılar, en yeniden eskiye</div><div class="choice-item">c) Tüm kategorilerdeki yayında yazılar</div><div class="choice-item">d) 1 numaralı kategorideki tüm yazılar</div><div class="choice-item">e) Yalnızca taslak yazılar</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> b</p></div></div>
+<hr>
+<p><strong>S2 (Boşluk Doldurma):</strong> SQL&#39;de NULL değerleri kontrol etmek için <code>= NULL</code> yerine <code>______ ______</code> kullanılır.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> IS NULL</p></div></div>
+<hr>
+<p><strong>S3 (Doğru/Yanlış):</strong> <code>ORDER BY tarih</code> ifadesinde sıralama yönü belirtilmezse varsayılan olarak DESC (büyükten küçüğe) uygulanır.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Yanlış. Varsayılan sıralama ASC (küçükten büyüğe) yani eskiden yeniye doğrudur.</p></div></div>
+<hr>
+<p><strong>S4 (Çoktan Seçmeli):</strong> Aşağıdaki WHERE koşulunda parantez kullanılmazsa sonuç nasıl değişir?</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-comment">-- Parantezli: (A OR B) AND C</span>
+<span class="hljs-keyword">WHERE</span> (kategori_id <span class="hljs-operator">=</span> <span class="hljs-number">1</span> <span class="hljs-keyword">OR</span> kategori_id <span class="hljs-operator">=</span> <span class="hljs-number">2</span>) <span class="hljs-keyword">AND</span> durum <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;yayinda&#x27;</span>
+
+<span class="hljs-comment">-- Parantezsiz: A OR (B AND C)</span>
+<span class="hljs-keyword">WHERE</span> kategori_id <span class="hljs-operator">=</span> <span class="hljs-number">1</span> <span class="hljs-keyword">OR</span> kategori_id <span class="hljs-operator">=</span> <span class="hljs-number">2</span> <span class="hljs-keyword">AND</span> durum <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;yayinda&#x27;</span></code></pre></div><div class="choice-list"><div class="choice-item">a) Hiçbir fark olmaz</div><div class="choice-item">b) Parantezsiz versiyonda AND önce değerlendirilir; kategori 1&#39;deki TÜM yazılar ve kategori 2&#39;deki yalnızca yayında olanlar gelir</div><div class="choice-item">c) Parantezsiz versiyon hata verir</div><div class="choice-item">d) Her iki versiyon da yalnızca kategori 1&#39;i getirir</div><div class="choice-item">e) Parantezsiz versiyon tüm tabloyu getirir</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> b — SQL&#39;de AND, OR&#39;dan önce değerlendirilir. Parantez kullanmak önceliği netleştirir.</p></div></div>
+<hr>
+<p><strong>S5 (Kısa Cevap):</strong> <code>SELECT DISTINCT kategori_id FROM yazilar;</code> sorgusunun amacı nedir?</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> yazilar tablosundaki tekrarlayan kategori_id değerlerini eleyerek, hangi farklı kategorilerde yazı bulunduğunu (benzersiz kategori ID&#39;lerini) listelemektir.</p></div></div>
+</article>
+    <div class="week-nav"><a href="W05.html" class="week-nav-link">&larr; W05: DML: INSERT, UPDATE, DELETE</a><a href="W07.html" class="week-nav-link">W07: SELECT: LIKE, IN, NOT IN, BETWEEN &rarr;</a></div>
+</main>
+
+<script>
+// Theme
+function toggleTheme(){var d=document.documentElement.classList.toggle('dark');document.documentElement.classList.toggle('light',!d);localStorage.setItem('ocw-theme',d?'dark':'light');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)}
+(function(){var d=document.documentElement.classList.contains('dark');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)})();
+
+// Zoom — CSS zoom property, 80%-200%, step 20%
+var _z=parseInt(localStorage.getItem('ocw-zoom')||'100',10);
+function applyZoom(){var m=document.getElementById('content-area');if(!m)return;m.style.zoom=(_z/100);var l=document.getElementById('zoom-level');if(l)l.textContent=_z+'%'}
+function zoomIn(){_z=Math.min(200,_z+20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomOut(){_z=Math.max(80,_z-20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomReset(){_z=100;localStorage.setItem('ocw-zoom','100');applyZoom()}
+applyZoom();
+
+// Copy code
+function copyCode(btn){try{var c=btn.closest('.code-block').querySelector('code');navigator.clipboard.writeText(c.textContent).then(function(){btn.textContent='Kopyalandi';setTimeout(function(){btn.innerHTML='<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala'},1200)})}catch(e){}}
+
+// Sidebar toggle
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebar-overlay').classList.toggle('hidden')}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.add('hidden')}
+
+// Search
+var _si=null;
+function loadSearchIndex(cb){
+    if(_si)return cb(_si);
+    var depth=document.querySelector('meta[name="depth"]');
+    var prefix=(depth&&depth.content==='1')?'../':'';
+    var s=document.createElement('script');
+    s.src=prefix+'search-index.js';
+    s.onload=function(){_si=window.SEARCH_INDEX;cb(_si)};
+    document.head.appendChild(s);
+}
+function doSearch(q){
+    var box=document.getElementById('search-results');
+    if(!q||q.length<2){box.classList.add('hidden');return}
+    loadSearchIndex(function(idx){
+        var terms=q.toLowerCase().split(/\s+/);
+        var hits=idx.filter(function(item){
+            var hay=(item.code+' '+item.week+' '+item.title+' '+item.text).toLowerCase();
+            return terms.every(function(t){return hay.indexOf(t)!==-1});
+        }).slice(0,12);
+        if(!hits.length){box.innerHTML='<div class="search-empty">Sonuç bulunamadı</div>';box.classList.remove('hidden');return}
+        box.innerHTML=hits.map(function(h){
+            return '<a href="'+h.url+'" class="search-hit" onclick="closeSearch()"><span class="search-hit-badge">'+h.code+' W'+h.week+'</span><span class="search-hit-title">'+h.title+'</span><span class="search-hit-text">'+h.text.substring(0,100)+'...</span></a>'
+        }).join('');
+        box.classList.remove('hidden');
+    });
+}
+function closeSearch(){document.getElementById('search-results').classList.add('hidden');document.getElementById('search-input').value=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSearch();if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();document.getElementById('search-input').focus()}});
+</script>
+</body>
+</html>

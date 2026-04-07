@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="tr" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="depth" content="1">
+<title>NBP119 W12 — Nallıhan MYO OCW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>(function(){var t=localStorage.getItem('ocw-theme');if(t==='dark')document.documentElement.classList.replace('light','dark')})()</script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased">
+
+<header class="header print:hidden">
+    <button type="button" class="hamburger lg:hidden" onclick="toggleSidebar()" aria-label="Menü aç/kapat"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="../index.html" class="header-brand"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Nallıhan MYO <small>OCW</small></span></a>
+
+    <div class="search-wrap">
+        <div class="search-box">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Ders notlarında ara... (Ctrl+K)" autocomplete="off" oninput="doSearch(this.value)">
+        </div>
+        <div id="search-results" class="search-results hidden"></div>
+    </div>
+
+    <div class="header-tools">
+        <button type="button" onclick="toggleTheme()" aria-label="Tema değiştir">
+            <span id="icon-sun" class="hidden"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span><span id="icon-moon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></span>
+        </button>
+        <div class="zoom-group">
+            <button type="button" onclick="zoomOut()" aria-label="Küçült" class="font-mono font-bold">&minus;</button>
+            <span id="zoom-level" class="zoom-label" onclick="zoomReset()" title="Sıfırla">100%</span>
+            <button type="button" onclick="zoomIn()" aria-label="Büyüt" class="font-mono font-bold">+</button>
+        </div>
+        <button type="button" onclick="window.print()" aria-label="Yazdır"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
+    </div>
+</header>
+
+<div id="sidebar-overlay" class="sidebar-overlay hidden" onclick="closeSidebar()"></div>
+<aside class="sidebar print:hidden" id="sidebar" role="navigation" aria-label="Ders navigasyonu">
+    <div class="sidebar-inner">
+        <a href="../index.html" class="sidebar-home"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Tüm Dersler</span></a><div class="sidebar-semester">1. Dönem</div><a href="../NBP119/index.html" class="sidebar-course active">NBP119 <span class="sidebar-cname">Web Tasarım Temelleri</span></a><div class="sidebar-weeks"><a href="W01.html" class="sidebar-week " onclick="closeSidebar()">W01 <span>HTML'ye giriş, VS Code, ilk HTML sayfası</span></a><a href="W02.html" class="sidebar-week " onclick="closeSidebar()">W02 <span>Elementler, nitelikler, başlıklar, paragraflar</span></a><a href="W03.html" class="sidebar-week " onclick="closeSidebar()">W03 <span>Metin biçimlendirme, semantik etiketler</span></a><a href="W04.html" class="sidebar-week " onclick="closeSidebar()">W04 <span>Bağlantılar, görseller, dosya yolları</span></a><a href="W05.html" class="sidebar-week " onclick="closeSidebar()">W05 <span>Listeler, tablolar</span></a><a href="W06.html" class="sidebar-week " onclick="closeSidebar()">W06 <span>Formlar: input, label, select, textarea</span></a><a href="W07.html" class="sidebar-week " onclick="closeSidebar()">W07 <span>Bloklar, sınıflar, id, semantik sayfa iskeleti</span></a><a href="W08.html" class="sidebar-week exam" onclick="closeSidebar()">W08 <span>ARA SINAV</span></a><a href="W09.html" class="sidebar-week " onclick="closeSidebar()">W09 <span>CSS giriş: söz dizimi, seçiciler, renkler</span></a><a href="W10.html" class="sidebar-week " onclick="closeSidebar()">W10 <span>Kutu modeli: margin, padding, border</span></a><a href="W11.html" class="sidebar-week " onclick="closeSidebar()">W11 <span>Metin/font stilleri, bağlantı stillendirme</span></a><a href="W12.html" class="sidebar-week active" onclick="closeSidebar()">W12 <span>iframe, multimedya, erişilebilirlik</span></a><a href="W13.html" class="sidebar-week " onclick="closeSidebar()">W13 <span>Mini proje: blog HTML+CSS yapısı</span></a><a href="W14.html" class="sidebar-week " onclick="closeSidebar()">W14 <span>Mini proje: tamamlama, sunum</span></a></div><div class="sidebar-semester">2. Dönem</div><a href="../NBP124/index.html" class="sidebar-course">NBP124 <span class="sidebar-cname">Veri Tabanı Yönetim Sistemleri</span></a><a href="../NBP134/index.html" class="sidebar-course">NBP134 <span class="sidebar-cname">Web Arayüz Tasarımı ve Programlama</span></a><div class="sidebar-semester">3. Dönem</div><a href="../NMS239/index.html" class="sidebar-course">NMS239 <span class="sidebar-cname">Veri Tabanı Uygulamaları</span></a><a href="../NMS247/index.html" class="sidebar-course">NMS247 <span class="sidebar-cname">İstemci Tabanlı Web Programlama</span></a><a href="../NMS269/index.html" class="sidebar-course">NMS269 <span class="sidebar-cname">Sunucu Tarafı Web Programlama</span></a></div></aside>
+
+<main class="main-content" id="content-area">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Ana Sayfa</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <a href="index.html">NBP119</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <span>W12</span></nav>
+    <article class="article-content"><h1>NBP119 — Web Tasarım Temelleri</h1>
+<h2>W12: iframe, Multimedya (audio, video), Erişilebilirlik</h2>
+<h3>Giriş</h3>
+<p>Web sayfaları yalnızca metin ve görsellerden ibaret değildir. Video, ses ve harita gibi zengin içerikler kullanıcı deneyimini güçlendirir. HTML5, multimedya öğelerini harici eklenti gerektirmeden doğrudan destekler. Bu hafta iframe ile dış içerik yerleştirmeyi, audio ve video etiketlerini kullanmayı ve erişilebilirlik temellerini öğreniyoruz.</p>
+<p><strong>Kazanılacak kavramlar:</strong> iframe, sandbox, allow nitelikleri, audio, video, controls, source, ARIA rolleri, alt metin, klavye navigasyonu, WCAG.</p>
+<p><strong>Ünitenin ilerleyişi:</strong> Önce iframe ile dış içerik gömmeyi, ardından ses ve video eklemeyi, son olarak erişilebilirlik kavramlarını uygulayacağız.</p>
+<hr>
+<h3>D1: iframe ile Dış İçerik Gömer, Güvenlik Niteliklerini Bilir</h3>
+<h4>Giriş</h4>
+<p><code>&lt;iframe&gt;</code> (inline frame) etiketi, bir web sayfasının içine başka bir web sayfasını veya içeriği gömer. YouTube videoları, Google Haritalar ve sosyal medya gönderileri gibi dış kaynaklı içerikler genellikle iframe ile eklenir.</p>
+<h4>Konu Anlatımı</h4>
+<p>iframe&#39;in temel nitelikleri (MDN, 2025a):</p>
+<ul>
+<li><code>src</code>: Gömülecek sayfanın URL&#39;si.</li>
+<li><code>width</code> / <code>height</code>: iframe boyutları.</li>
+<li><code>title</code>: Erişilebilirlik için açıklama (ekran okuyucular tarafından okunur).</li>
+<li><code>sandbox</code>: Güvenlik kısıtlamaları uygular. Değer verilmezse tüm kısıtlamalar aktif olur. İzin verilebilecek özellikler: <code>allow-scripts</code>, <code>allow-same-origin</code>, <code>allow-forms</code>.</li>
+<li><code>allow</code>: İzin politikaları. Örneğin <code>allow=&quot;autoplay; fullscreen&quot;</code>.</li>
+<li><code>loading=&quot;lazy&quot;</code>: Sayfa yüklenirken iframe&#39;i görünür olana kadar erteleyerek performansı artırır.</li>
+</ul>
+<p>Güvenlik uyarıları: iframe içindeki sayfa, ana sayfadan bağımsız bir bağlamda çalışır. Ancak <code>sandbox</code> niteliği olmadan güvenlik riskleri oluşabilir (W3Schools, t.y.-a).</p>
+<h4>Örnek Kod</h4>
+<p>Blog&#39;a YouTube videosu ve Google Haritalar ekleyelim:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">html</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-html"><span class="hljs-comment">&lt;!-- YouTube videosu --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">h3</span>&gt;</span>Web Geliştirme Tanıtım Videosu<span class="hljs-tag">&lt;/<span class="hljs-name">h3</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">iframe</span> <span class="hljs-attr">width</span>=<span class="hljs-string">&quot;560&quot;</span> <span class="hljs-attr">height</span>=<span class="hljs-string">&quot;315&quot;</span>
+        <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;https://www.youtube.com/embed/VIDEO_ID&quot;</span>
+        <span class="hljs-attr">title</span>=<span class="hljs-string">&quot;Web geliştirme tanıtım videosu&quot;</span>
+        <span class="hljs-attr">allow</span>=<span class="hljs-string">&quot;accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope&quot;</span>
+        <span class="hljs-attr">allowfullscreen</span>
+        <span class="hljs-attr">loading</span>=<span class="hljs-string">&quot;lazy&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">iframe</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- Google Haritalar --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">h3</span>&gt;</span>Okul Konumum<span class="hljs-tag">&lt;/<span class="hljs-name">h3</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">iframe</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;https://www.google.com/maps/embed?pb=HARITA_KODU&quot;</span>
+        <span class="hljs-attr">width</span>=<span class="hljs-string">&quot;400&quot;</span> <span class="hljs-attr">height</span>=<span class="hljs-string">&quot;300&quot;</span>
+        <span class="hljs-attr">title</span>=<span class="hljs-string">&quot;Nallıhan MYO harita konumu&quot;</span>
+        <span class="hljs-attr">style</span>=<span class="hljs-string">&quot;border: 1px solid #ddd; border-radius: 8px;&quot;</span>
+        <span class="hljs-attr">loading</span>=<span class="hljs-string">&quot;lazy&quot;</span>
+        <span class="hljs-attr">sandbox</span>=<span class="hljs-string">&quot;allow-scripts allow-same-origin&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">iframe</span>&gt;</span></code></pre></div><hr>
+<h3>D2: audio ve video Etiketlerini controls, autoplay, loop Nitelikleriyle Kullanır</h3>
+<h4>Giriş</h4>
+<p>HTML5 öncesinde ses ve video oynatmak için Flash gibi eklentiler gerekiyordu. HTML5 ile gelen <code>&lt;audio&gt;</code> ve <code>&lt;video&gt;</code> etiketleri, multimedya içeriği doğrudan tarayıcıda oynatmayı mümkün kılar.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong><code>&lt;video&gt;</code> etiketi</strong> (MDN, 2025b):</p>
+<ul>
+<li><code>src</code> veya <code>&lt;source&gt;</code> ile medya dosyası belirtilir.</li>
+<li><code>controls</code>: Oynatma kontrolleri (play, pause, ses, ilerleme çubuğu) gösterir.</li>
+<li><code>autoplay</code>: Sayfa yüklendiğinde otomatik oynatır (sesli autoplay çoğu tarayıcıda engellenir).</li>
+<li><code>loop</code>: Oynatma bitince tekrar başlar.</li>
+<li><code>muted</code>: Sessiz başlar (autoplay ile birlikte kullanılır).</li>
+<li><code>poster</code>: Video yüklenmeden önce gösterilecek kapak görseli.</li>
+</ul>
+<p><code>&lt;source&gt;</code> etiketi ile birden fazla format sunulabilir; tarayıcı desteklediği ilk formatı oynatır. Yaygın formatlar: MP4 (en yaygın), WebM, Ogg.</p>
+<p><strong><code>&lt;audio&gt;</code> etiketi:</strong> Video ile aynı nitelikleri taşır (controls, autoplay, loop, muted). Görsel alanı yoktur, yalnızca kontrol çubuğu görünür (W3Schools, t.y.-b).</p>
+<h4>Örnek Kod</h4>
+<p>Blog&#39;a tanıtım videosu ve arkaplan müziği ekleyelim:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">html</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-html"><span class="hljs-comment">&lt;!-- Video: poster görselli, kontrollü --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">h3</span>&gt;</span>Blog Tanıtımım<span class="hljs-tag">&lt;/<span class="hljs-name">h3</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">video</span> <span class="hljs-attr">controls</span> <span class="hljs-attr">poster</span>=<span class="hljs-string">&quot;img/video-kapak.jpg&quot;</span> <span class="hljs-attr">width</span>=<span class="hljs-string">&quot;640&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">source</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;media/blog-tanitim.mp4&quot;</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;video/mp4&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">source</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;media/blog-tanitim.webm&quot;</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;video/webm&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Tarayıcınız video etiketini desteklemiyor.
+       <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;media/blog-tanitim.mp4&quot;</span>&gt;</span>Videoyu indirin<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">video</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- Ses: podcast tarzı içerik --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">h3</span>&gt;</span>Haftalık Kodlama Günlüğüm (Sesli)<span class="hljs-tag">&lt;/<span class="hljs-name">h3</span>&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">audio</span> <span class="hljs-attr">controls</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">source</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;media/hafta1-gunluk.mp3&quot;</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;audio/mpeg&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">source</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;media/hafta1-gunluk.ogg&quot;</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;audio/ogg&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">p</span>&gt;</span>Tarayıcınız ses etiketini desteklemiyor.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">audio</span>&gt;</span></code></pre></div><hr>
+<h3>D3: Temel Erişilebilirlik (alt Metni, ARIA Rolleri, Klavye Navigasyonu) Kavramlarını Uygular</h3>
+<h4>Giriş</h4>
+<p>Web erişilebilirliği, web içeriğinin engelli bireyler dahil herkes tarafından kullanılabilmesini ifade eder. W3C&#39;nin WCAG (Web Content Accessibility Guidelines) standartları, erişilebilir web tasarımının kurallarını tanımlar. Erişilebilirlik yalnızca etik bir sorumluluk değil, birçok ülkede yasal zorunluluktur.</p>
+<h4>Konu Anlatımı</h4>
+<p>Temel erişilebilirlik uygulamaları (W3C, 2023):</p>
+<p><strong>Alt metin:</strong> Tüm bilgi taşıyan görsellerde <code>alt</code> niteliği bulunmalıdır. Dekoratif görsellerde <code>alt=&quot;&quot;</code> kullanılır. Alt metin, görselin ne gösterdiğini açıklamalı, &quot;resim&quot; veya &quot;görsel&quot; kelimesiyle başlamamalıdır.</p>
+<p><strong>Semantik HTML:</strong> header, nav, main, footer gibi etiketler ekran okuyuculara sayfa yapısını bildirir. Bu etiketler otomatik ARIA &quot;landmark&quot; rolleri taşır.</p>
+<p><strong>ARIA (Accessible Rich Internet Applications):</strong> HTML&#39;in yetersiz kaldığı durumlarda erişilebilirlik bilgisi ekler. Temel nitelikler:</p>
+<ul>
+<li><code>role</code>: Elemanın rolünü belirtir (button, navigation, alert).</li>
+<li><code>aria-label</code>: Görsel bir etiketi olmayan elemanlara açıklama ekler.</li>
+<li><code>aria-hidden=&quot;true&quot;</code>: Dekoratif elementleri ekran okuyucudan gizler.</li>
+</ul>
+<p>Kural: Semantik HTML yeterliyse ARIA kullanmayın. &quot;İlk kural: ARIA kullanmayın&quot; — yalnızca HTML yetersiz kaldığında ARIA devreye girer (W3C, 2023).</p>
+<p><strong>Klavye navigasyonu:</strong> Tüm etkileşimli öğeler (bağlantılar, butonlar, form alanları) Tab tuşuyla erişilebilir olmalıdır. <code>a:focus</code> ve <code>button:focus</code> stillerinde <code>outline</code> kaldırılmamalıdır.</p>
+<p><strong>Renk kontrastı:</strong> Metin ile arka plan arasında yeterli kontrast oranı olmalıdır. WCAG AA standardı: normal metin 4.5:1, büyük metin 3:1 (MDN, 2025c).</p>
+<h4>Örnek Kod</h4>
+<p>Blog projemize erişilebilirlik iyileştirmeleri ekleyelim:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">html</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-html"><span class="hljs-comment">&lt;!-- Doğru alt metin kullanımı --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;img/profil.jpg&quot;</span>
+     <span class="hljs-attr">alt</span>=<span class="hljs-string">&quot;Blog sahibinin gülümseyen profil fotoğrafı&quot;</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- Dekoratif görsel: boş alt --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;img/dekoratif-cizgi.png&quot;</span> <span class="hljs-attr">alt</span>=<span class="hljs-string">&quot;&quot;</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- ARIA: görsel etiketi olmayan arama butonu --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">&quot;Yazılarda ara&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;img/arama-ikon.svg&quot;</span> <span class="hljs-attr">alt</span>=<span class="hljs-string">&quot;&quot;</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- Skip navigation: ekran okuyucu kullanıcıları için --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">body</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#ana-icerik&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;skip-link&quot;</span>&gt;</span>Ana içeriğe atla<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">header</span>&gt;</span>...<span class="hljs-tag">&lt;/<span class="hljs-name">header</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">main</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;ana-icerik&quot;</span>&gt;</span>...<span class="hljs-tag">&lt;/<span class="hljs-name">main</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">body</span>&gt;</span></code></pre></div><div class="code-block"><div class="code-header"><span class="code-lang">css</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-css"><span class="hljs-comment">/* Skip link: normalde gizli, focus&#x27;ta görünür */</span>
+<span class="hljs-selector-class">.skip-link</span> {
+    <span class="hljs-attribute">position</span>: absolute;
+    <span class="hljs-attribute">top</span>: -<span class="hljs-number">100px</span>;
+    <span class="hljs-attribute">left</span>: <span class="hljs-number">0</span>;
+    <span class="hljs-attribute">background</span>: <span class="hljs-number">#1E2761</span>;
+    <span class="hljs-attribute">color</span>: white;
+    <span class="hljs-attribute">padding</span>: <span class="hljs-number">8px</span> <span class="hljs-number">16px</span>;
+    <span class="hljs-attribute">z-index</span>: <span class="hljs-number">1000</span>;
+}
+
+<span class="hljs-selector-class">.skip-link</span><span class="hljs-selector-pseudo">:focus</span> {
+    <span class="hljs-attribute">top</span>: <span class="hljs-number">0</span>;
+}
+
+<span class="hljs-comment">/* Focus outline kaldırmayın! Erişilebilirlik için gerekli. */</span>
+<span class="hljs-selector-tag">a</span><span class="hljs-selector-pseudo">:focus</span>,
+<span class="hljs-selector-tag">button</span><span class="hljs-selector-pseudo">:focus</span>,
+<span class="hljs-selector-tag">input</span><span class="hljs-selector-pseudo">:focus</span> {
+    <span class="hljs-attribute">outline</span>: <span class="hljs-number">2px</span> solid <span class="hljs-number">#2563eb</span>;
+    <span class="hljs-attribute">outline-offset</span>: <span class="hljs-number">2px</span>;
+}</code></pre></div><hr>
+<h3>Özet</h3>
+<p>Bu hafta HTML5&#39;in multimedya yeteneklerini öğrendik. iframe ile dış içerik (video, harita) gömmeyi, sandbox ve güvenlik niteliklerini kavradık. audio ve video etiketlerini controls, autoplay, poster gibi niteliklerle kullandık. Temel erişilebilirlik kavramlarını (alt metin, ARIA, klavye navigasyonu, renk kontrastı) uyguladık.</p>
+<p>Blog projemize video ve harita gibi zengin içerikler ekleyebilir hale geldik. Erişilebilirlik iyileştirmeleri (skip link, focus stilleri, alt metin kontrolü) ile blog&#39;umuz daha kapsayıcı bir web sitesi oldu.</p>
+<p><strong>Bir sonraki hafta:</strong> Mini proje haftası! Blog&#39;umuzun HTML ve CSS yapısını birleştirerek tamamlayacak, GitHub&#39;da repo oluşturacak ve ilk commit&#39;imizi yapacağız.</p>
+<hr>
+<h3>Ek Kaynaklar</h3>
+<ul>
+<li>WCAG Hızlı Referans: <a href="https://www.w3.org/WAI/WCAG21/quickref/">https://www.w3.org/WAI/WCAG21/quickref/</a></li>
+<li>Renk Kontrastı Kontrol Aracı: <a href="https://webaim.org/resources/contrastchecker/">https://webaim.org/resources/contrastchecker/</a></li>
+<li>HTML5 Video Formatları: <a href="https://developer.mozilla.org/en-US/docs/Web/Media/Formats">https://developer.mozilla.org/en-US/docs/Web/Media/Formats</a></li>
+</ul>
+<hr>
+<h3>Kaynakça</h3>
+<p>Mozilla Developer Network [MDN]. (2025a). <code>&lt;iframe&gt;</code>: The inline frame element. <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe">https://developer.mozilla.org/en-US/docs/Web/HTML/Element/iframe</a></p>
+<p>Mozilla Developer Network [MDN]. (2025b). <code>&lt;video&gt;</code>: The video embed element. <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video">https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video</a></p>
+<p>Mozilla Developer Network [MDN]. (2025c). Color contrast. <a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/Understanding_WCAG/Perceivable/Color_contrast">https://developer.mozilla.org/en-US/docs/Web/Accessibility/Understanding_WCAG/Perceivable/Color_contrast</a></p>
+<p>W3C. (2023). WAI-ARIA overview. <a href="https://www.w3.org/WAI/standards-guidelines/aria/">https://www.w3.org/WAI/standards-guidelines/aria/</a></p>
+<p>W3Schools. (t.y.-a). HTML iframe. <a href="https://www.w3schools.com/html/html_iframe.asp">https://www.w3schools.com/html/html_iframe.asp</a></p>
+<p>W3Schools. (t.y.-b). HTML video. <a href="https://www.w3schools.com/html/html5_video.asp">https://www.w3schools.com/html/html5_video.asp</a></p>
+<hr>
+<h3>Çalışma Soruları</h3>
+<p><strong>S1 (Çoktan Seçmeli):</strong> iframe etiketinde <code>sandbox</code> niteliğinin amacı nedir?</p>
+<div class="choice-list"><div class="choice-item">a) iframe boyutunu sınırlar</div><div class="choice-item">b) iframe&#39;e güvenlik kısıtlamaları uygular</div><div class="choice-item">c) iframe&#39;i gizler</div><div class="choice-item">d) iframe içindeki yazı tipini değiştirir</div><div class="choice-item">e) iframe yükleme süresini hızlandırır</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> b</p></div></div>
+<hr>
+<p><strong>S2 (Boşluk Doldurma):</strong> HTML5 <code>&lt;video&gt;</code> etiketinde oynatma kontrollerini göstermek için ______ niteliği eklenir.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> controls</p></div></div>
+<hr>
+<p><strong>S3 (Doğru/Yanlış):</strong> Dekoratif görsellerde <code>alt</code> niteliği tamamen kaldırılmalıdır.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Yanlış. Dekoratif görsellerde <code>alt</code> niteliği boş bırakılır (<code>alt=&quot;&quot;</code>), tamamen kaldırılmaz. Kaldırıldığında ekran okuyucu dosya adını okuyabilir.</p></div></div>
+<hr>
+<p><strong>S4 (Çoktan Seçmeli):</strong> WCAG AA standardına göre normal metin ile arkaplan arasındaki minimum kontrast oranı nedir?</p>
+<div class="choice-list"><div class="choice-item">a) 2:1</div><div class="choice-item">b) 3:1</div><div class="choice-item">c) 4.5:1</div><div class="choice-item">d) 7:1</div><div class="choice-item">e) 10:1</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> c</p></div></div>
+<hr>
+<p><strong>S5 (Kısa Cevap):</strong> <code>&lt;video&gt;</code> etiketinde birden fazla <code>&lt;source&gt;</code> elemanı kullanmanın amacı nedir?</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Farklı tarayıcılar farklı video formatlarını destekler. Birden fazla source ile (MP4, WebM, Ogg) tarayıcının desteklediği ilk formatı otomatik seçmesi sağlanır.</p></div></div>
+</article>
+    <div class="week-nav"><a href="W11.html" class="week-nav-link">&larr; W11: Metin/font stilleri, bağlantı stillendirme</a><a href="W13.html" class="week-nav-link">W13: Mini proje: blog HTML+CSS yapısı &rarr;</a></div>
+</main>
+
+<script>
+// Theme
+function toggleTheme(){var d=document.documentElement.classList.toggle('dark');document.documentElement.classList.toggle('light',!d);localStorage.setItem('ocw-theme',d?'dark':'light');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)}
+(function(){var d=document.documentElement.classList.contains('dark');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)})();
+
+// Zoom — CSS zoom property, 80%-200%, step 20%
+var _z=parseInt(localStorage.getItem('ocw-zoom')||'100',10);
+function applyZoom(){var m=document.getElementById('content-area');if(!m)return;m.style.zoom=(_z/100);var l=document.getElementById('zoom-level');if(l)l.textContent=_z+'%'}
+function zoomIn(){_z=Math.min(200,_z+20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomOut(){_z=Math.max(80,_z-20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomReset(){_z=100;localStorage.setItem('ocw-zoom','100');applyZoom()}
+applyZoom();
+
+// Copy code
+function copyCode(btn){try{var c=btn.closest('.code-block').querySelector('code');navigator.clipboard.writeText(c.textContent).then(function(){btn.textContent='Kopyalandi';setTimeout(function(){btn.innerHTML='<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala'},1200)})}catch(e){}}
+
+// Sidebar toggle
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebar-overlay').classList.toggle('hidden')}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.add('hidden')}
+
+// Search
+var _si=null;
+function loadSearchIndex(cb){
+    if(_si)return cb(_si);
+    var depth=document.querySelector('meta[name="depth"]');
+    var prefix=(depth&&depth.content==='1')?'../':'';
+    var s=document.createElement('script');
+    s.src=prefix+'search-index.js';
+    s.onload=function(){_si=window.SEARCH_INDEX;cb(_si)};
+    document.head.appendChild(s);
+}
+function doSearch(q){
+    var box=document.getElementById('search-results');
+    if(!q||q.length<2){box.classList.add('hidden');return}
+    loadSearchIndex(function(idx){
+        var terms=q.toLowerCase().split(/\s+/);
+        var hits=idx.filter(function(item){
+            var hay=(item.code+' '+item.week+' '+item.title+' '+item.text).toLowerCase();
+            return terms.every(function(t){return hay.indexOf(t)!==-1});
+        }).slice(0,12);
+        if(!hits.length){box.innerHTML='<div class="search-empty">Sonuç bulunamadı</div>';box.classList.remove('hidden');return}
+        box.innerHTML=hits.map(function(h){
+            return '<a href="'+h.url+'" class="search-hit" onclick="closeSearch()"><span class="search-hit-badge">'+h.code+' W'+h.week+'</span><span class="search-hit-title">'+h.title+'</span><span class="search-hit-text">'+h.text.substring(0,100)+'...</span></a>'
+        }).join('');
+        box.classList.remove('hidden');
+    });
+}
+function closeSearch(){document.getElementById('search-results').classList.add('hidden');document.getElementById('search-input').value=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSearch();if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();document.getElementById('search-input').focus()}});
+</script>
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="tr" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="depth" content="1">
+<title>NMS239 W05 — Nallıhan MYO OCW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>(function(){var t=localStorage.getItem('ocw-theme');if(t==='dark')document.documentElement.classList.replace('light','dark')})()</script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased">
+
+<header class="header print:hidden">
+    <button type="button" class="hamburger lg:hidden" onclick="toggleSidebar()" aria-label="Menü aç/kapat"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="../index.html" class="header-brand"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Nallıhan MYO <small>OCW</small></span></a>
+
+    <div class="search-wrap">
+        <div class="search-box">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Ders notlarında ara... (Ctrl+K)" autocomplete="off" oninput="doSearch(this.value)">
+        </div>
+        <div id="search-results" class="search-results hidden"></div>
+    </div>
+
+    <div class="header-tools">
+        <button type="button" onclick="toggleTheme()" aria-label="Tema değiştir">
+            <span id="icon-sun" class="hidden"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span><span id="icon-moon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></span>
+        </button>
+        <div class="zoom-group">
+            <button type="button" onclick="zoomOut()" aria-label="Küçült" class="font-mono font-bold">&minus;</button>
+            <span id="zoom-level" class="zoom-label" onclick="zoomReset()" title="Sıfırla">100%</span>
+            <button type="button" onclick="zoomIn()" aria-label="Büyüt" class="font-mono font-bold">+</button>
+        </div>
+        <button type="button" onclick="window.print()" aria-label="Yazdır"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
+    </div>
+</header>
+
+<div id="sidebar-overlay" class="sidebar-overlay hidden" onclick="closeSidebar()"></div>
+<aside class="sidebar print:hidden" id="sidebar" role="navigation" aria-label="Ders navigasyonu">
+    <div class="sidebar-inner">
+        <a href="../index.html" class="sidebar-home"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Tüm Dersler</span></a><div class="sidebar-semester">1. Dönem</div><a href="../NBP119/index.html" class="sidebar-course">NBP119 <span class="sidebar-cname">Web Tasarım Temelleri</span></a><div class="sidebar-semester">2. Dönem</div><a href="../NBP124/index.html" class="sidebar-course">NBP124 <span class="sidebar-cname">Veri Tabanı Yönetim Sistemleri</span></a><a href="../NBP134/index.html" class="sidebar-course">NBP134 <span class="sidebar-cname">Web Arayüz Tasarımı ve Programlama</span></a><div class="sidebar-semester">3. Dönem</div><a href="../NMS239/index.html" class="sidebar-course active">NMS239 <span class="sidebar-cname">Veri Tabanı Uygulamaları</span></a><div class="sidebar-weeks"><a href="W01.html" class="sidebar-week " onclick="closeSidebar()">W01 <span>Tekrar: temel VT kavramları, CRUD</span></a><a href="W02.html" class="sidebar-week " onclick="closeSidebar()">W02 <span>Normalizasyon: 1NF, 2NF, 3NF</span></a><a href="W03.html" class="sidebar-week " onclick="closeSidebar()">W03 <span>Stored procedure, indeksler</span></a><a href="W04.html" class="sidebar-week " onclick="closeSidebar()">W04 <span>Triggers, cursors</span></a><a href="W05.html" class="sidebar-week active" onclick="closeSidebar()">W05 <span>VT güvenliği: GRANT, REVOKE, SQL Injection</span></a><a href="W06.html" class="sidebar-week " onclick="closeSidebar()">W06 <span>Bağlantılı katman: PHP PDO ile DB bağlantısı</span></a><a href="W07.html" class="sidebar-week " onclick="closeSidebar()">W07 <span>Bağlantısız katman, transaction, ACID</span></a><a href="W08.html" class="sidebar-week exam" onclick="closeSidebar()">W08 <span>ARA SINAV</span></a><a href="W09.html" class="sidebar-week " onclick="closeSidebar()">W09 <span>Gelişmiş VT nesneleri: VIEW, CTE</span></a><a href="W10.html" class="sidebar-week " onclick="closeSidebar()">W10 <span>İstemci taraf: Windows Form + DB</span></a><a href="W11.html" class="sidebar-week " onclick="closeSidebar()">W11 <span>Hata yönetimi, parameterized query</span></a><a href="W12.html" class="sidebar-week " onclick="closeSidebar()">W12 <span>Web'de VT: PHP+MySQL (PDO ile CRUD)</span></a><a href="W13.html" class="sidebar-week " onclick="closeSidebar()">W13 <span>XML, JSON işleme</span></a><a href="W14.html" class="sidebar-week " onclick="closeSidebar()">W14 <span>Proje: blog backend entegrasyonu</span></a></div><a href="../NMS247/index.html" class="sidebar-course">NMS247 <span class="sidebar-cname">İstemci Tabanlı Web Programlama</span></a><a href="../NMS269/index.html" class="sidebar-course">NMS269 <span class="sidebar-cname">Sunucu Tarafı Web Programlama</span></a></div></aside>
+
+<main class="main-content" id="content-area">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Ana Sayfa</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <a href="index.html">NMS239</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <span>W05</span></nav>
+    <article class="article-content"><h1>NMS239 — Veri Tabanı Uygulamaları</h1>
+<h2>W05: VT Güvenliği — GRANT, REVOKE, SQL Injection</h2>
+<h3>Giriş</h3>
+<p>Geçen hafta trigger ve cursor ile veri tabanına otomasyon ve satır seviyesinde işlem gücü kattık. Bu hafta kritik bir konuya geçiyoruz: veri tabanı güvenliği. Bir veri tabanı ne kadar iyi tasarlanırsa tasarlansın, güvenliği sağlanmadığında tüm veriler risk altındadır. Kullanıcı yetkilendirmesi (GRANT/REVOKE), rol tabanlı erişim kontrolü ve SQL Injection saldırısının önlenmesi bu haftanın konularıdır.</p>
+<p><strong>Kazanılacak kavramlar:</strong> GRANT, REVOKE, CREATE USER, privilege (yetki), rol tabanlı erişim kontrolü (RBAC), SQL Injection, parameterized query, prepared statement, en az yetki prensibi (principle of least privilege).</p>
+<p><strong>Ünitenin ilerleyişi:</strong> Önce GRANT/REVOKE ile kullanıcı yetkilendirmesini öğrenecek, ardından rol tabanlı erişim kontrolünü kavrayacak ve son olarak SQL Injection saldırısını ve önlem yöntemlerini inceleyeceğiz.</p>
+<hr>
+<h3>D1: GRANT ve REVOKE Komutlarıyla Kullanıcı Yetkilendirmesi Yapar</h3>
+<h4>Giriş</h4>
+<p>Gerçek dünyada bir veri tabanına birden fazla kullanıcı erişir: yönetici (admin), geliştirici, uygulama hesabı, raporlama kullanıcısı. Her birinin farklı yetkilere ihtiyacı vardır. Bir raporlama kullanıcısının veri silme yetkisi olmamalıdır. MySQL&#39;de bu yetkilendirme GRANT ve REVOKE komutlarıyla yapılır.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong>Kullanıcı oluşturma:</strong> <code>CREATE USER</code> komutu yeni bir veri tabanı kullanıcısı oluşturur (W3Schools, t.y.-a):</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">USER</span> <span class="hljs-string">&#x27;kullanici_adi&#x27;</span>@<span class="hljs-string">&#x27;host&#x27;</span> IDENTIFIED <span class="hljs-keyword">BY</span> <span class="hljs-string">&#x27;sifre&#x27;</span>;</code></pre></div><p><code>@&#39;host&#39;</code> kısmı kullanıcının nereden bağlanabileceğini belirler:</p>
+<ul>
+<li><code>@&#39;localhost&#39;</code> — yalnızca yerel bağlantı.</li>
+<li><code>@&#39;%&#39;</code> — herhangi bir IP&#39;den bağlantı.</li>
+<li><code>@&#39;192.168.1.%&#39;</code> — belirli bir ağdan bağlantı.</li>
+</ul>
+<p><strong>GRANT:</strong> Kullanıcıya yetki verir:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-keyword">GRANT</span> yetki_listesi <span class="hljs-keyword">ON</span> veritabani.tablo <span class="hljs-keyword">TO</span> <span class="hljs-string">&#x27;kullanici&#x27;</span>@<span class="hljs-string">&#x27;host&#x27;</span>;</code></pre></div><p>Yaygın yetkiler: SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, DROP, INDEX, EXECUTE (stored procedure çağırma), ALL PRIVILEGES (tüm yetkiler).</p>
+<p><strong>REVOKE:</strong> Verilen yetkiyi geri alır:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-keyword">REVOKE</span> yetki_listesi <span class="hljs-keyword">ON</span> veritabani.tablo <span class="hljs-keyword">FROM</span> <span class="hljs-string">&#x27;kullanici&#x27;</span>@<span class="hljs-string">&#x27;host&#x27;</span>;</code></pre></div><p><strong>FLUSH PRIVILEGES:</strong> Yetki değişikliklerini hemen etkinleştirir.</p>
+<p><strong>En az yetki prensibi (Principle of Least Privilege):</strong> Her kullanıcıya yalnızca işini yapmak için gereken minimum yetki verilmelidir. Bu, güvenlik ihlali durumunda hasarı sınırlar (Elmasri ve Navathe, 2015).</p>
+<h4>Örnek Kod</h4>
+<p>Blog veri tabanı için kullanıcı yetkilendirmesi:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-comment">-- ═══ Kullanıcılar oluştur ═══</span>
+
+<span class="hljs-comment">-- Admin: tam yetki</span>
+<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">USER</span> IF <span class="hljs-keyword">NOT</span> <span class="hljs-keyword">EXISTS</span> <span class="hljs-string">&#x27;blog_admin&#x27;</span>@<span class="hljs-string">&#x27;localhost&#x27;</span>
+IDENTIFIED <span class="hljs-keyword">BY</span> <span class="hljs-string">&#x27;GucluSifre123!&#x27;</span>;
+
+<span class="hljs-comment">-- Uygulama hesabı: CRUD işlemleri + SP çalıştırma</span>
+<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">USER</span> IF <span class="hljs-keyword">NOT</span> <span class="hljs-keyword">EXISTS</span> <span class="hljs-string">&#x27;blog_app&#x27;</span>@<span class="hljs-string">&#x27;localhost&#x27;</span>
+IDENTIFIED <span class="hljs-keyword">BY</span> <span class="hljs-string">&#x27;AppSifre456!&#x27;</span>;
+
+<span class="hljs-comment">-- Raporlama: yalnızca okuma</span>
+<span class="hljs-keyword">CREATE</span> <span class="hljs-keyword">USER</span> IF <span class="hljs-keyword">NOT</span> <span class="hljs-keyword">EXISTS</span> <span class="hljs-string">&#x27;blog_rapor&#x27;</span>@<span class="hljs-string">&#x27;localhost&#x27;</span>
+IDENTIFIED <span class="hljs-keyword">BY</span> <span class="hljs-string">&#x27;RaporSifre789!&#x27;</span>;
+
+<span class="hljs-comment">-- ═══ Yetki ata ═══</span>
+
+<span class="hljs-comment">-- Admin: tam yetki (dikkatli kullanılmalı)</span>
+<span class="hljs-keyword">GRANT</span> <span class="hljs-keyword">ALL</span> PRIVILEGES <span class="hljs-keyword">ON</span> blog_db.<span class="hljs-operator">*</span> <span class="hljs-keyword">TO</span> <span class="hljs-string">&#x27;blog_admin&#x27;</span>@<span class="hljs-string">&#x27;localhost&#x27;</span>;
+
+<span class="hljs-comment">-- Uygulama: CRUD + stored procedure</span>
+<span class="hljs-keyword">GRANT</span> <span class="hljs-keyword">SELECT</span>, <span class="hljs-keyword">INSERT</span>, <span class="hljs-keyword">UPDATE</span>, <span class="hljs-keyword">DELETE</span> <span class="hljs-keyword">ON</span> blog_db.<span class="hljs-operator">*</span> <span class="hljs-keyword">TO</span> <span class="hljs-string">&#x27;blog_app&#x27;</span>@<span class="hljs-string">&#x27;localhost&#x27;</span>;
+<span class="hljs-keyword">GRANT</span> <span class="hljs-keyword">EXECUTE</span> <span class="hljs-keyword">ON</span> blog_db.<span class="hljs-operator">*</span> <span class="hljs-keyword">TO</span> <span class="hljs-string">&#x27;blog_app&#x27;</span>@<span class="hljs-string">&#x27;localhost&#x27;</span>;
+
+<span class="hljs-comment">-- Raporlama: yalnızca SELECT</span>
+<span class="hljs-keyword">GRANT</span> <span class="hljs-keyword">SELECT</span> <span class="hljs-keyword">ON</span> blog_db.<span class="hljs-operator">*</span> <span class="hljs-keyword">TO</span> <span class="hljs-string">&#x27;blog_rapor&#x27;</span>@<span class="hljs-string">&#x27;localhost&#x27;</span>;
+
+<span class="hljs-comment">-- Yetkileri uygula</span>
+FLUSH PRIVILEGES;
+
+<span class="hljs-comment">-- ═══ Yetkileri kontrol et ═══</span>
+<span class="hljs-keyword">SHOW</span> GRANTS <span class="hljs-keyword">FOR</span> <span class="hljs-string">&#x27;blog_app&#x27;</span>@<span class="hljs-string">&#x27;localhost&#x27;</span>;
+<span class="hljs-keyword">SHOW</span> GRANTS <span class="hljs-keyword">FOR</span> <span class="hljs-string">&#x27;blog_rapor&#x27;</span>@<span class="hljs-string">&#x27;localhost&#x27;</span>;
+
+<span class="hljs-comment">-- ═══ Yetki geri alma ═══</span>
+<span class="hljs-comment">-- Raporlama kullanıcısından yorumlar tablosu erişimini kaldır</span>
+<span class="hljs-keyword">REVOKE</span> <span class="hljs-keyword">SELECT</span> <span class="hljs-keyword">ON</span> blog_db.yorumlar <span class="hljs-keyword">FROM</span> <span class="hljs-string">&#x27;blog_rapor&#x27;</span>@<span class="hljs-string">&#x27;localhost&#x27;</span>;
+
+<span class="hljs-comment">-- ═══ Kullanıcı silme ═══</span>
+<span class="hljs-comment">-- DROP USER &#x27;blog_rapor&#x27;@&#x27;localhost&#x27;;</span></code></pre></div><hr>
+<h3>D2: Rol Tabanlı Erişim Kontrolü (Role-Based Access Control) Kavramını Açıklar</h3>
+<h4>Giriş</h4>
+<p>Bireysel kullanıcılara tek tek yetki atamak küçük sistemlerde işe yarasa da, kullanıcı sayısı arttığında yönetilemez hale gelir. Rol tabanlı erişim kontrolü (RBAC), yetkileri rollere atar ve kullanıcıları bu rollere dahil eder. MySQL 8.0+ sürümlerinde rol desteği mevcuttur.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong>RBAC mantığı:</strong> Kullanıcı ← Rol ← Yetkiler. Bir &quot;editor&quot; rolü tanımlanır ve bu role SELECT, INSERT, UPDATE yetkileri verilir. Yeni bir editör eklendiğinde tek yapılması gereken onu &quot;editor&quot; rolüne atamaktır (Ramakrishnan ve Gehrke, 2003).</p>
+<p><strong>MySQL 8.0+ Rol komutları:</strong></p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-keyword">CREATE</span> ROLE <span class="hljs-string">&#x27;rol_adi&#x27;</span>;
+<span class="hljs-keyword">GRANT</span> yetkiler <span class="hljs-keyword">ON</span> db.tablo <span class="hljs-keyword">TO</span> <span class="hljs-string">&#x27;rol_adi&#x27;</span>;
+<span class="hljs-keyword">GRANT</span> <span class="hljs-string">&#x27;rol_adi&#x27;</span> <span class="hljs-keyword">TO</span> <span class="hljs-string">&#x27;kullanici&#x27;</span>@<span class="hljs-string">&#x27;host&#x27;</span>;
+<span class="hljs-keyword">SET</span> <span class="hljs-keyword">DEFAULT</span> ROLE <span class="hljs-string">&#x27;rol_adi&#x27;</span> <span class="hljs-keyword">TO</span> <span class="hljs-string">&#x27;kullanici&#x27;</span>@<span class="hljs-string">&#x27;host&#x27;</span>;</code></pre></div><p>Blog projemiz için üç rol tanımlayabiliriz:</p>
+<table>
+<thead>
+<tr>
+<th>Rol</th>
+<th>Yetkiler</th>
+<th>Açıklama</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>blog_okuyucu</td>
+<td>SELECT (yazilar, kategoriler)</td>
+<td>Yalnızca yayındaki içeriği okur</td>
+</tr>
+<tr>
+<td>blog_editor</td>
+<td>SELECT, INSERT, UPDATE (yazilar, yorumlar)</td>
+<td>İçerik yönetimi yapar</td>
+</tr>
+<tr>
+<td>blog_yonetici</td>
+<td>ALL PRIVILEGES</td>
+<td>Tam yetki</td>
+</tr>
+</tbody></table>
+<p>RBAC&#39;ın avantajları: merkezi yetki yönetimi, kolay denetim, hızlı kullanıcı ekleme/çıkarma, güvenlik politikası tutarlılığı.</p>
+<h4>Örnek Kod</h4>
+<p>Blog için RBAC uygulaması (MySQL 8.0+):</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-comment">-- ═══ Roller oluştur ═══</span>
+<span class="hljs-keyword">CREATE</span> ROLE IF <span class="hljs-keyword">NOT</span> <span class="hljs-keyword">EXISTS</span> <span class="hljs-string">&#x27;blog_okuyucu&#x27;</span>, <span class="hljs-string">&#x27;blog_editor&#x27;</span>, <span class="hljs-string">&#x27;blog_yonetici&#x27;</span>;
+
+<span class="hljs-comment">-- ═══ Rollere yetki ata ═══</span>
+
+<span class="hljs-comment">-- Okuyucu: yalnızca yayındaki içeriği görsün</span>
+<span class="hljs-keyword">GRANT</span> <span class="hljs-keyword">SELECT</span> <span class="hljs-keyword">ON</span> blog_db.yazilar <span class="hljs-keyword">TO</span> <span class="hljs-string">&#x27;blog_okuyucu&#x27;</span>;
+<span class="hljs-keyword">GRANT</span> <span class="hljs-keyword">SELECT</span> <span class="hljs-keyword">ON</span> blog_db.kategoriler <span class="hljs-keyword">TO</span> <span class="hljs-string">&#x27;blog_okuyucu&#x27;</span>;
+
+<span class="hljs-comment">-- Editör: okuyucu yetkisi + içerik yönetimi</span>
+<span class="hljs-keyword">GRANT</span> <span class="hljs-string">&#x27;blog_okuyucu&#x27;</span> <span class="hljs-keyword">TO</span> <span class="hljs-string">&#x27;blog_editor&#x27;</span>;
+<span class="hljs-keyword">GRANT</span> <span class="hljs-keyword">SELECT</span>, <span class="hljs-keyword">INSERT</span>, <span class="hljs-keyword">UPDATE</span> <span class="hljs-keyword">ON</span> blog_db.yazilar <span class="hljs-keyword">TO</span> <span class="hljs-string">&#x27;blog_editor&#x27;</span>;
+<span class="hljs-keyword">GRANT</span> <span class="hljs-keyword">SELECT</span>, <span class="hljs-keyword">INSERT</span>, <span class="hljs-keyword">UPDATE</span>, <span class="hljs-keyword">DELETE</span> <span class="hljs-keyword">ON</span> blog_db.yorumlar <span class="hljs-keyword">TO</span> <span class="hljs-string">&#x27;blog_editor&#x27;</span>;
+<span class="hljs-keyword">GRANT</span> <span class="hljs-keyword">EXECUTE</span> <span class="hljs-keyword">ON</span> blog_db.<span class="hljs-operator">*</span> <span class="hljs-keyword">TO</span> <span class="hljs-string">&#x27;blog_editor&#x27;</span>;
+
+<span class="hljs-comment">-- Yönetici: tam yetki</span>
+<span class="hljs-keyword">GRANT</span> <span class="hljs-keyword">ALL</span> PRIVILEGES <span class="hljs-keyword">ON</span> blog_db.<span class="hljs-operator">*</span> <span class="hljs-keyword">TO</span> <span class="hljs-string">&#x27;blog_yonetici&#x27;</span>;
+
+<span class="hljs-comment">-- ═══ Kullanıcılara rol ata ═══</span>
+<span class="hljs-keyword">GRANT</span> <span class="hljs-string">&#x27;blog_editor&#x27;</span> <span class="hljs-keyword">TO</span> <span class="hljs-string">&#x27;blog_app&#x27;</span>@<span class="hljs-string">&#x27;localhost&#x27;</span>;
+<span class="hljs-keyword">SET</span> <span class="hljs-keyword">DEFAULT</span> ROLE <span class="hljs-string">&#x27;blog_editor&#x27;</span> <span class="hljs-keyword">TO</span> <span class="hljs-string">&#x27;blog_app&#x27;</span>@<span class="hljs-string">&#x27;localhost&#x27;</span>;
+
+<span class="hljs-keyword">GRANT</span> <span class="hljs-string">&#x27;blog_okuyucu&#x27;</span> <span class="hljs-keyword">TO</span> <span class="hljs-string">&#x27;blog_rapor&#x27;</span>@<span class="hljs-string">&#x27;localhost&#x27;</span>;
+<span class="hljs-keyword">SET</span> <span class="hljs-keyword">DEFAULT</span> ROLE <span class="hljs-string">&#x27;blog_okuyucu&#x27;</span> <span class="hljs-keyword">TO</span> <span class="hljs-string">&#x27;blog_rapor&#x27;</span>@<span class="hljs-string">&#x27;localhost&#x27;</span>;
+
+<span class="hljs-comment">-- ═══ Kontrol ═══</span>
+<span class="hljs-keyword">SHOW</span> GRANTS <span class="hljs-keyword">FOR</span> <span class="hljs-string">&#x27;blog_editor&#x27;</span>;
+<span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">FROM</span> information_schema.role_table_grants <span class="hljs-keyword">WHERE</span> grantee <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;blog_editor&#x27;</span>;</code></pre></div><hr>
+<h3>D3: SQL Injection Saldırısını Örnek Üzerinde Gösterir ve Önlem Yöntemlerini Sıralar</h3>
+<h4>Giriş</h4>
+<p>SQL Injection, web uygulamalarına yönelik en yaygın ve en tehlikeli saldırı türlerinden biridir. OWASP Top 10 listesinde yıllardır üst sıralarda yer alır. Kullanıcıdan alınan verinin doğrudan SQL sorgusuna eklenmesi, saldırganın veri tabanınızı tamamen ele geçirmesine yol açabilir.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong>SQL Injection nedir?</strong> Kullanıcı girdisinin SQL sorgusu içine filtrelenmeden yerleştirilmesiyle, saldırganın sorgunun yapısını değiştirmesidir (W3Schools, t.y.-b).</p>
+<p><strong>Saldırı mekanizması:</strong> PHP&#39;de güvensiz bir giriş formu düşünelim:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">php</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-php"><span class="hljs-comment">// TEHLIKELI KOD — ASLA KULLANMAYIN</span>
+<span class="hljs-variable">$kullanici</span> = <span class="hljs-variable">$_POST</span>[<span class="hljs-string">&#x27;kullanici&#x27;</span>];
+<span class="hljs-variable">$sifre</span> = <span class="hljs-variable">$_POST</span>[<span class="hljs-string">&#x27;sifre&#x27;</span>];
+<span class="hljs-variable">$sql</span> = <span class="hljs-string">&quot;SELECT * FROM kullanicilar WHERE email=&#x27;<span class="hljs-subst">$kullanici</span>&#x27; AND sifre=&#x27;<span class="hljs-subst">$sifre</span>&#x27;&quot;</span>;</code></pre></div><p>Saldırgan email alanına <code>&#39; OR &#39;1&#39;=&#39;1</code> yazarsa:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">FROM</span> kullanicilar <span class="hljs-keyword">WHERE</span> email<span class="hljs-operator">=</span><span class="hljs-string">&#x27;&#x27;</span> <span class="hljs-keyword">OR</span> <span class="hljs-string">&#x27;1&#x27;</span><span class="hljs-operator">=</span><span class="hljs-string">&#x27;1&#x27;</span> <span class="hljs-keyword">AND</span> sifre<span class="hljs-operator">=</span><span class="hljs-string">&#x27;&#x27;</span></code></pre></div><p><code>&#39;1&#39;=&#39;1&#39;</code> her zaman doğru olduğundan, sorgu tüm kullanıcıları döndürür ve saldırgan giriş yapar.</p>
+<p>Daha tehlikeli saldırılar:</p>
+<ul>
+<li><code>&#39;; DROP TABLE kullanicilar; --</code> → tabloyu siler</li>
+<li><code>&#39; UNION SELECT email, sifre FROM kullanicilar --</code> → tüm şifreleri çeker</li>
+</ul>
+<p><strong>Önlem yöntemleri (önem sırasına göre):</strong></p>
+<ol>
+<li><strong>Prepared Statement (Parameterized Query):</strong> En etkili yöntem. Sorgu yapısı ve veri ayrı gönderilir; veri, sorgu yapısını değiştiremez.</li>
+<li><strong>Girdi doğrulama:</strong> Beklenen veri tipini ve formatını kontrol et (sayı mı, email mi).</li>
+<li><strong>Kaçış karakterleri:</strong> <code>mysql_real_escape_string()</code> gibi fonksiyonlar (ancak prepared statement tercih edilmeli).</li>
+<li><strong>En az yetki prensibi:</strong> Uygulama hesabına DROP, ALTER gibi yetkiler verme.</li>
+<li><strong>ORM kullanımı:</strong> Object-Relational Mapping araçları sorguları otomatik parametrize eder.</li>
+</ol>
+<h4>Örnek Kod</h4>
+<p>SQL Injection saldırısı ve güvenli alternatif:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-comment">-- ═══ SALDIRI ÖRNEĞİ (kavramsal gösterim) ═══</span>
+
+<span class="hljs-comment">-- Normal giriş sorgusu:</span>
+<span class="hljs-comment">-- SELECT * FROM kullanicilar WHERE email=&#x27;ahmet@blog.com&#x27; AND sifre=&#x27;sifre123&#x27;</span>
+
+<span class="hljs-comment">-- Saldırgan email alanına şunu yazar: &#x27; OR &#x27;1&#x27;=&#x27;1&#x27; --</span>
+<span class="hljs-comment">-- Oluşan sorgu:</span>
+<span class="hljs-comment">-- SELECT * FROM kullanicilar WHERE email=&#x27;&#x27; OR &#x27;1&#x27;=&#x27;1&#x27; --&#x27; AND sifre=&#x27;&#x27;</span>
+<span class="hljs-comment">-- (-- sonrası yorum olur, sifre kontrolü atlanır)</span>
+
+<span class="hljs-comment">-- Saldırgan email alanına şunu yazar: &#x27;; DROP TABLE yazilar; --</span>
+<span class="hljs-comment">-- Oluşan sorgu:</span>
+<span class="hljs-comment">-- SELECT * FROM kullanicilar WHERE email=&#x27;&#x27;; DROP TABLE yazilar; --&#x27; AND ...</span>
+<span class="hljs-comment">-- (yazilar tablosu SİLİNİR!)</span></code></pre></div><div class="code-block"><div class="code-header"><span class="code-lang">php</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-php"><span class="hljs-meta">&lt;?php</span>
+<span class="hljs-comment">// ═══ GÜVENSIZ KOD — ASLA KULLANMAYIN ═══</span>
+<span class="hljs-comment">// $sql = &quot;SELECT * FROM kullanicilar WHERE email=&#x27;$email&#x27;&quot;;</span>
+<span class="hljs-comment">// $result = $conn-&gt;query($sql);</span>
+
+<span class="hljs-comment">// ═══ GÜVENLİ KOD — PREPARED STATEMENT (PDO) ═══</span>
+<span class="hljs-variable">$dsn</span> = <span class="hljs-string">&quot;mysql:host=localhost;dbname=blog_db;charset=utf8mb4&quot;</span>;
+<span class="hljs-variable">$pdo</span> = <span class="hljs-keyword">new</span> <span class="hljs-title function_ invoke__">PDO</span>(<span class="hljs-variable">$dsn</span>, <span class="hljs-string">&#x27;blog_app&#x27;</span>, <span class="hljs-string">&#x27;AppSifre456!&#x27;</span>);
+<span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">setAttribute</span>(PDO::<span class="hljs-variable constant_">ATTR_ERRMODE</span>, PDO::<span class="hljs-variable constant_">ERRMODE_EXCEPTION</span>);
+
+<span class="hljs-comment">// Parameterized query: ? yer tutucusu</span>
+<span class="hljs-variable">$stmt</span> = <span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">prepare</span>(<span class="hljs-string">&quot;SELECT * FROM kullanicilar WHERE email = ? AND sifre = ?&quot;</span>);
+<span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">execute</span>([<span class="hljs-variable">$email</span>, <span class="hljs-variable">$sifre</span>]);
+<span class="hljs-variable">$kullanici</span> = <span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">fetch</span>();
+
+<span class="hljs-comment">// Named parameter: :isim yer tutucusu</span>
+<span class="hljs-variable">$stmt</span> = <span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">prepare</span>(<span class="hljs-string">&quot;SELECT * FROM yazilar WHERE kategori_id = :kat AND durum = :dur&quot;</span>);
+<span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">execute</span>([<span class="hljs-string">&#x27;:kat&#x27;</span> =&gt; <span class="hljs-variable">$kategoriId</span>, <span class="hljs-string">&#x27;:dur&#x27;</span> =&gt; <span class="hljs-string">&#x27;yayinda&#x27;</span>]);
+<span class="hljs-variable">$yazilar</span> = <span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">fetchAll</span>();
+
+<span class="hljs-comment">// Saldırgan ne yazarsa yazsın, veri olarak işlenir, SQL komutu olarak çalışmaz</span>
+<span class="hljs-comment">// Email alanına &quot;&#x27; OR &#x27;1&#x27;=&#x27;1&quot; yazılsa bile:</span>
+<span class="hljs-comment">// WHERE email = &quot;&#x27; OR &#x27;1&#x27;=&#x27;1&#x27;&quot; → metin olarak aranır, saldırı başarısız</span>
+<span class="hljs-meta">?&gt;</span></code></pre></div><hr>
+<h3>Özet</h3>
+<p>Bu hafta veri tabanı güvenliğinin üç temel boyutunu öğrendik. GRANT ve REVOKE komutlarıyla kullanıcı yetkilendirmesi yaptık ve en az yetki prensibini uyguladık. Rol tabanlı erişim kontrolü (RBAC) ile yetki yönetimini ölçeklenebilir hale getirdik. SQL Injection saldırısının mekanizmasını örnek üzerinde gösterdik ve en etkili önlem olan prepared statement (parameterized query) kullanımını kavradık.</p>
+<p>Blog projemiz açısından üç farklı kullanıcı hesabı (admin, app, rapor) ve üç rol (okuyucu, editör, yönetici) tanımladık. SQL Injection farkındalığı, ileriki haftalarda PHP-MySQL entegrasyonunda prepared statement kullanmamızın temelini oluşturuyor.</p>
+<p><strong>Bir sonraki hafta:</strong> PHP PDO ile veri tabanı bağlantısı kuracağız. Blog yazılarını PHP ile çekip listeleyeceğiz.</p>
+<hr>
+<h3>Ek Kaynaklar</h3>
+<ul>
+<li>MySQL GRANT Referansı: <a href="https://dev.mysql.com/doc/refman/8.0/en/grant.html">https://dev.mysql.com/doc/refman/8.0/en/grant.html</a></li>
+<li>OWASP SQL Injection: <a href="https://owasp.org/www-community/attacks/SQL_Injection">https://owasp.org/www-community/attacks/SQL_Injection</a></li>
+<li>PHP PDO Prepared Statements: <a href="https://www.php.net/manual/en/pdo.prepared-statements.php">https://www.php.net/manual/en/pdo.prepared-statements.php</a></li>
+</ul>
+<hr>
+<h3>Kaynakça</h3>
+<p>Elmasri, R. ve Navathe, S. B. (2015). <em>Fundamentals of database systems</em> (7. baskı). Pearson.</p>
+<p>Ramakrishnan, R. ve Gehrke, J. (2003). <em>Database management systems</em> (3. baskı). McGraw-Hill.</p>
+<p>W3Schools. (t.y.-a). MySQL GRANT. <a href="https://www.w3schools.com/mysql/mysql_grant.asp">https://www.w3schools.com/mysql/mysql_grant.asp</a></p>
+<p>W3Schools. (t.y.-b). SQL injection. <a href="https://www.w3schools.com/sql/sql_injection.asp">https://www.w3schools.com/sql/sql_injection.asp</a></p>
+<hr>
+<h3>Çalışma Soruları</h3>
+<p><strong>S1 (Çoktan Seçmeli):</strong> Bir kullanıcıya yalnızca blog_db veri tabanındaki yazilar tablosunu okuma yetkisi vermek için hangi komut kullanılır?</p>
+<div class="choice-list"><div class="choice-item">a) <code>GRANT ALL ON blog_db.yazilar TO &#39;kullanici&#39;@&#39;localhost&#39;;</code></div><div class="choice-item">b) <code>GRANT SELECT ON blog_db.yazilar TO &#39;kullanici&#39;@&#39;localhost&#39;;</code></div><div class="choice-item">c) <code>GRANT READ ON blog_db.yazilar TO &#39;kullanici&#39;@&#39;localhost&#39;;</code></div><div class="choice-item">d) <code>REVOKE DELETE ON blog_db.yazilar FROM &#39;kullanici&#39;@&#39;localhost&#39;;</code></div><div class="choice-item">e) <code>GRANT SELECT ON blog_db.* TO &#39;kullanici&#39;@&#39;localhost&#39;;</code></div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> b — <code>GRANT SELECT ON blog_db.yazilar</code> yalnızca belirtilen tabloda okuma yetkisi verir. Seçenek e ise tüm tablolarda okuma yetkisi verir.</p></div></div>
+<hr>
+<p><strong>S2 (Doğru/Yanlış):</strong> SQL Injection saldırısı, kullanıcı girdisinin doğrudan SQL sorgusuna eklenmesinden kaynaklanır ve prepared statement ile önlenebilir.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Doğru. Prepared statement, sorgu yapısını ve veriyi ayrı göndererek kullanıcı girdisinin SQL komutu olarak çalışmasını engeller.</p></div></div>
+<hr>
+<p><strong>S3 (Boşluk Doldurma):</strong> Her kullanıcıya yalnızca işini yapmak için gereken minimum yetkinin verilmesi prensibine ______ ______ ______ denir.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> En az yetki prensibi (Principle of Least Privilege)</p></div></div>
+<hr>
+<p><strong>S4 (Kısa Cevap):</strong> Aşağıdaki PHP kodunda güvenlik açığı nedir ve nasıl düzeltilir?</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">php</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-php"><span class="hljs-variable">$id</span> = <span class="hljs-variable">$_GET</span>[<span class="hljs-string">&#x27;id&#x27;</span>];
+<span class="hljs-variable">$sql</span> = <span class="hljs-string">&quot;SELECT * FROM yazilar WHERE id = <span class="hljs-subst">$id</span>&quot;</span>;</code></pre></div><div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Kullanıcıdan alınan <code>$id</code> değeri doğrudan SQL sorgusuna ekleniyor; bu SQL Injection&#39;a açıktır. Saldırgan <code>id=1; DROP TABLE yazilar</code> gibi bir değer gönderebilir. Düzeltme: Prepared statement kullanılmalıdır: <code>$stmt = $pdo-&gt;prepare(&quot;SELECT * FROM yazilar WHERE id = ?&quot;); $stmt-&gt;execute([$id]);</code></p></div></div>
+<hr>
+<p><strong>S5 (Çoktan Seçmeli):</strong> Rol tabanlı erişim kontrolü (RBAC) yerine bireysel yetkilendirme yapmanın dezavantajı nedir?</p>
+<div class="choice-list"><div class="choice-item">a) Daha güvenlidir ancak yavaştır</div><div class="choice-item">b) Kullanıcı sayısı arttıkça yönetim zorlaşır</div><div class="choice-item">c) MySQL&#39;de desteklenmez</div><div class="choice-item">d) Yalnızca SELECT yetkisi verilebilir</div><div class="choice-item">e) Trigger&#39;lar çalışmaz</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> b — Bireysel yetkilendirmede her kullanıcı için ayrı ayrı yetki atamak ve güncellemek gerekir. Kullanıcı sayısı arttıkça bu yönetim karmaşıklaşır ve hatalara açık hale gelir. RBAC ile yetkiler rollere atanır ve kullanıcı yönetimi basitleşir.</p></div></div>
+</article>
+    <div class="week-nav"><a href="W04.html" class="week-nav-link">&larr; W04: Triggers, cursors</a><a href="W06.html" class="week-nav-link">W06: Bağlantılı katman: PHP PDO ile DB bağlantısı &rarr;</a></div>
+</main>
+
+<script>
+// Theme
+function toggleTheme(){var d=document.documentElement.classList.toggle('dark');document.documentElement.classList.toggle('light',!d);localStorage.setItem('ocw-theme',d?'dark':'light');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)}
+(function(){var d=document.documentElement.classList.contains('dark');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)})();
+
+// Zoom — CSS zoom property, 80%-200%, step 20%
+var _z=parseInt(localStorage.getItem('ocw-zoom')||'100',10);
+function applyZoom(){var m=document.getElementById('content-area');if(!m)return;m.style.zoom=(_z/100);var l=document.getElementById('zoom-level');if(l)l.textContent=_z+'%'}
+function zoomIn(){_z=Math.min(200,_z+20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomOut(){_z=Math.max(80,_z-20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomReset(){_z=100;localStorage.setItem('ocw-zoom','100');applyZoom()}
+applyZoom();
+
+// Copy code
+function copyCode(btn){try{var c=btn.closest('.code-block').querySelector('code');navigator.clipboard.writeText(c.textContent).then(function(){btn.textContent='Kopyalandi';setTimeout(function(){btn.innerHTML='<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala'},1200)})}catch(e){}}
+
+// Sidebar toggle
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebar-overlay').classList.toggle('hidden')}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.add('hidden')}
+
+// Search
+var _si=null;
+function loadSearchIndex(cb){
+    if(_si)return cb(_si);
+    var depth=document.querySelector('meta[name="depth"]');
+    var prefix=(depth&&depth.content==='1')?'../':'';
+    var s=document.createElement('script');
+    s.src=prefix+'search-index.js';
+    s.onload=function(){_si=window.SEARCH_INDEX;cb(_si)};
+    document.head.appendChild(s);
+}
+function doSearch(q){
+    var box=document.getElementById('search-results');
+    if(!q||q.length<2){box.classList.add('hidden');return}
+    loadSearchIndex(function(idx){
+        var terms=q.toLowerCase().split(/\s+/);
+        var hits=idx.filter(function(item){
+            var hay=(item.code+' '+item.week+' '+item.title+' '+item.text).toLowerCase();
+            return terms.every(function(t){return hay.indexOf(t)!==-1});
+        }).slice(0,12);
+        if(!hits.length){box.innerHTML='<div class="search-empty">Sonuç bulunamadı</div>';box.classList.remove('hidden');return}
+        box.innerHTML=hits.map(function(h){
+            return '<a href="'+h.url+'" class="search-hit" onclick="closeSearch()"><span class="search-hit-badge">'+h.code+' W'+h.week+'</span><span class="search-hit-title">'+h.title+'</span><span class="search-hit-text">'+h.text.substring(0,100)+'...</span></a>'
+        }).join('');
+        box.classList.remove('hidden');
+    });
+}
+function closeSearch(){document.getElementById('search-results').classList.add('hidden');document.getElementById('search-input').value=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSearch();if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();document.getElementById('search-input').focus()}});
+</script>
+</body>
+</html>

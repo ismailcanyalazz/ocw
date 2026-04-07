@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="tr" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="depth" content="1">
+<title>NMS239 W02 — Nallıhan MYO OCW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>(function(){var t=localStorage.getItem('ocw-theme');if(t==='dark')document.documentElement.classList.replace('light','dark')})()</script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased">
+
+<header class="header print:hidden">
+    <button type="button" class="hamburger lg:hidden" onclick="toggleSidebar()" aria-label="Menü aç/kapat"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="../index.html" class="header-brand"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Nallıhan MYO <small>OCW</small></span></a>
+
+    <div class="search-wrap">
+        <div class="search-box">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Ders notlarında ara... (Ctrl+K)" autocomplete="off" oninput="doSearch(this.value)">
+        </div>
+        <div id="search-results" class="search-results hidden"></div>
+    </div>
+
+    <div class="header-tools">
+        <button type="button" onclick="toggleTheme()" aria-label="Tema değiştir">
+            <span id="icon-sun" class="hidden"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span><span id="icon-moon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></span>
+        </button>
+        <div class="zoom-group">
+            <button type="button" onclick="zoomOut()" aria-label="Küçült" class="font-mono font-bold">&minus;</button>
+            <span id="zoom-level" class="zoom-label" onclick="zoomReset()" title="Sıfırla">100%</span>
+            <button type="button" onclick="zoomIn()" aria-label="Büyüt" class="font-mono font-bold">+</button>
+        </div>
+        <button type="button" onclick="window.print()" aria-label="Yazdır"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
+    </div>
+</header>
+
+<div id="sidebar-overlay" class="sidebar-overlay hidden" onclick="closeSidebar()"></div>
+<aside class="sidebar print:hidden" id="sidebar" role="navigation" aria-label="Ders navigasyonu">
+    <div class="sidebar-inner">
+        <a href="../index.html" class="sidebar-home"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Tüm Dersler</span></a><div class="sidebar-semester">1. Dönem</div><a href="../NBP119/index.html" class="sidebar-course">NBP119 <span class="sidebar-cname">Web Tasarım Temelleri</span></a><div class="sidebar-semester">2. Dönem</div><a href="../NBP124/index.html" class="sidebar-course">NBP124 <span class="sidebar-cname">Veri Tabanı Yönetim Sistemleri</span></a><a href="../NBP134/index.html" class="sidebar-course">NBP134 <span class="sidebar-cname">Web Arayüz Tasarımı ve Programlama</span></a><div class="sidebar-semester">3. Dönem</div><a href="../NMS239/index.html" class="sidebar-course active">NMS239 <span class="sidebar-cname">Veri Tabanı Uygulamaları</span></a><div class="sidebar-weeks"><a href="W01.html" class="sidebar-week " onclick="closeSidebar()">W01 <span>Tekrar: temel VT kavramları, CRUD</span></a><a href="W02.html" class="sidebar-week active" onclick="closeSidebar()">W02 <span>Normalizasyon: 1NF, 2NF, 3NF</span></a><a href="W03.html" class="sidebar-week " onclick="closeSidebar()">W03 <span>Stored procedure, indeksler</span></a><a href="W04.html" class="sidebar-week " onclick="closeSidebar()">W04 <span>Triggers, cursors</span></a><a href="W05.html" class="sidebar-week " onclick="closeSidebar()">W05 <span>VT güvenliği: GRANT, REVOKE, SQL Injection</span></a><a href="W06.html" class="sidebar-week " onclick="closeSidebar()">W06 <span>Bağlantılı katman: PHP PDO ile DB bağlantısı</span></a><a href="W07.html" class="sidebar-week " onclick="closeSidebar()">W07 <span>Bağlantısız katman, transaction, ACID</span></a><a href="W08.html" class="sidebar-week exam" onclick="closeSidebar()">W08 <span>ARA SINAV</span></a><a href="W09.html" class="sidebar-week " onclick="closeSidebar()">W09 <span>Gelişmiş VT nesneleri: VIEW, CTE</span></a><a href="W10.html" class="sidebar-week " onclick="closeSidebar()">W10 <span>İstemci taraf: Windows Form + DB</span></a><a href="W11.html" class="sidebar-week " onclick="closeSidebar()">W11 <span>Hata yönetimi, parameterized query</span></a><a href="W12.html" class="sidebar-week " onclick="closeSidebar()">W12 <span>Web'de VT: PHP+MySQL (PDO ile CRUD)</span></a><a href="W13.html" class="sidebar-week " onclick="closeSidebar()">W13 <span>XML, JSON işleme</span></a><a href="W14.html" class="sidebar-week " onclick="closeSidebar()">W14 <span>Proje: blog backend entegrasyonu</span></a></div><a href="../NMS247/index.html" class="sidebar-course">NMS247 <span class="sidebar-cname">İstemci Tabanlı Web Programlama</span></a><a href="../NMS269/index.html" class="sidebar-course">NMS269 <span class="sidebar-cname">Sunucu Tarafı Web Programlama</span></a></div></aside>
+
+<main class="main-content" id="content-area">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Ana Sayfa</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <a href="index.html">NMS239</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <span>W02</span></nav>
+    <article class="article-content"><h1>NMS239 — Veri Tabanı Uygulamaları</h1>
+<h2>W02: Normalizasyon — 1NF, 2NF, 3NF</h2>
+<h3>Giriş</h3>
+<p>Geçen hafta ilişkisel veri tabanı temellerini ve CRUD komutlarını tekrar ettik. Bu hafta veri tabanı tasarımının en önemli konularından birine geçiyoruz: normalizasyon. Kötü tasarlanmış bir tablo, veri tekrarı (redundancy), güncelleme anomalisi ve silme anomalisi gibi ciddi sorunlara yol açar. Normalizasyon kuralları bu sorunları sistematik olarak çözer. Blog veri tabanımızı normalizasyon gözüyle denetleyeceğiz.</p>
+<p><strong>Kazanılacak kavramlar:</strong> Normalizasyon, fonksiyonel bağımlılık (functional dependency), 1NF (Birinci Normal Form), 2NF (İkinci Normal Form), 3NF (Üçüncü Normal Form), veri tekrarı (redundancy), anomali (insertion, update, deletion anomaly), ayrıştırma (decomposition).</p>
+<p><strong>Ünitenin ilerleyişi:</strong> Önce normalizasyon kurallarını ve çözdükleri sorunları açıklayacak, ardından normalize edilmemiş bir tabloyu adım adım düzenleyecek ve blog DB&#39;mizi normalizasyon kurallarına göre denetleyeceğiz.</p>
+<hr>
+<h3>D1: 1NF, 2NF, 3NF Kurallarını Açıklar, Her Birinin Çözdüğü Sorunu Belirtir</h3>
+<h4>Giriş</h4>
+<p>Normalizasyon, veri tekrarını azaltmak ve veri bütünlüğünü sağlamak için tabloları sistematik olarak yeniden düzenleme sürecidir. Edgar F. Codd tarafından 1970&#39;lerde tanımlanmıştır. Her normal form bir öncekinin kurallarını içerir ve ek bir kural ekler.</p>
+<h4>Konu Anlatımı</h4>
+<p>Normalizasyonun temelinde fonksiyonel bağımlılık (functional dependency) kavramı yatar. Bir sütunun değeri başka bir sütunun değerini belirliyorsa, aralarında fonksiyonel bağımlılık vardır. Örneğin <code>ogrenci_no → ogrenci_adi</code>: öğrenci numarası bilindiğinde adı belirlenir (Elmasri ve Navathe, 2015).</p>
+<p><strong>1NF (Birinci Normal Form) — Atomik değerler:</strong></p>
+<ul>
+<li>Her hücre yalnızca tek bir değer içermelidir (atomik).</li>
+<li>Tekrar eden sütun grupları olmamalıdır.</li>
+<li>Çözdüğü sorun: Bir hücrede birden fazla değer saklanması (örneğin etiketler sütununda &quot;HTML, CSS, JS&quot; gibi virgülle ayrılmış değerler).</li>
+</ul>
+<p><strong>2NF (İkinci Normal Form) — Tam fonksiyonel bağımlılık:</strong></p>
+<ul>
+<li>1NF&#39;yi sağlamalıdır.</li>
+<li>PK birden fazla sütundan oluşuyorsa (composite key), PK olmayan her sütun PK&#39;nin tamamına bağımlı olmalıdır, bir parçasına değil.</li>
+<li>Çözdüğü sorun: Kısmi bağımlılık (partial dependency). Bir sütun, bileşik anahtarın yalnızca bir parçasına bağımlıysa veri tekrarı oluşur.</li>
+</ul>
+<p><strong>3NF (Üçüncü Normal Form) — Geçişken bağımlılık yok:</strong></p>
+<ul>
+<li>2NF&#39;yi sağlamalıdır.</li>
+<li>PK olmayan hiçbir sütun, başka bir PK olmayan sütuna bağımlı olmamalıdır.</li>
+<li>Çözdüğü sorun: Geçişken bağımlılık (transitive dependency). Örneğin <code>yazar_id → yazar_email</code>: yazar emaili yazı tablosunda değil, kullanıcılar tablosunda saklanmalıdır (Ramakrishnan ve Gehrke, 2003).</li>
+</ul>
+<p><strong>Anomaliler (normalizasyonsuz yapının sorunları):</strong></p>
+<table>
+<thead>
+<tr>
+<th>Anomali</th>
+<th>Açıklama</th>
+<th>Örnek</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ekleme (Insertion)</td>
+<td>Veri eklemek için gereksiz bilgi girmek zorunlu</td>
+<td>Yeni kategori eklemek için sahte yazı oluşturmak</td>
+</tr>
+<tr>
+<td>Güncelleme (Update)</td>
+<td>Bir bilgiyi birden fazla yerde güncellemek gerekir</td>
+<td>Yazar adı değişince tüm yazılarda güncellenmeli</td>
+</tr>
+<tr>
+<td>Silme (Deletion)</td>
+<td>Bir kaydı silince ilgisiz bilgi de kaybolur</td>
+<td>Son yazıyı silince kategori bilgisi de kaybolur</td>
+</tr>
+</tbody></table>
+<h4>Örnek Kod</h4>
+<p>Normalizasyon seviyelerini gösteren karşılaştırma:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-comment">-- ═══ NORMALIZE EDİLMEMİŞ (0NF) ═══</span>
+<span class="hljs-comment">-- Tek tablo, her şey bir arada:</span>
+<span class="hljs-comment">-- | yazi_id | baslik      | yazar_adi | yazar_email     | kategori | etiketler       |</span>
+<span class="hljs-comment">-- |---------|-------------|-----------|-----------------|----------|-----------------|</span>
+<span class="hljs-comment">-- | 1       | HTML Nedir? | Ahmet     | ahmet@blog.com  | HTML     | html, semantic  |</span>
+<span class="hljs-comment">-- | 2       | CSS Grid    | Ahmet     | ahmet@blog.com  | CSS      | css, grid, flex |</span>
+
+<span class="hljs-comment">-- Sorunlar:</span>
+<span class="hljs-comment">-- 1NF ihlali: &#x27;etiketler&#x27; sütunu birden fazla değer içeriyor</span>
+<span class="hljs-comment">-- 3NF ihlali: yazar_email, yazar_adi&#x27;na bağımlı (geçişken bağımlılık)</span>
+<span class="hljs-comment">-- Anomali: Ahmet&#x27;in emaili değişirse her satırda güncellenmeli</span>
+
+<span class="hljs-comment">-- ═══ 1NF UYGULANMIŞ ═══</span>
+<span class="hljs-comment">-- Atomik değerler: etiketler ayrı tabloya taşındı</span>
+<span class="hljs-comment">-- yazilar tablosu: her hücre tek değer</span>
+<span class="hljs-comment">-- etiketler tablosu: (yazi_id, etiket) çiftleri</span>
+
+<span class="hljs-comment">-- ═══ 3NF UYGULANMIŞ (Blog DB&#x27;miz zaten bu seviyede) ═══</span>
+<span class="hljs-comment">-- kategoriler (id, kategori_adi, aciklama)</span>
+<span class="hljs-comment">-- kullanicilar (id, ad, soyad, email, sifre, kayit_tarihi)</span>
+<span class="hljs-comment">-- yazilar (id, baslik, icerik, yazar_id FK, kategori_id FK, tarih, durum)</span>
+<span class="hljs-comment">-- yorumlar (id, yazi_id FK, yazar_adi, email, yorum, tarih, onay_durumu)</span></code></pre></div><hr>
+<h3>D2: Normalize Edilmemiş Bir Tabloyu Adım Adım Normalize Eder</h3>
+<h4>Giriş</h4>
+<p>Normalizasyon kurallarını en iyi şekilde öğrenmenin yolu, bozuk bir tabloyu adım adım düzeltmektir. Şimdi normalize edilmemiş bir tabloyu alıp 1NF → 2NF → 3NF adımlarıyla düzenleyeceğiz.</p>
+<h4>Konu Anlatımı</h4>
+<p>Adım adım normalizasyon süreci şu şekilde işler:</p>
+<p><strong>Adım 1 — 0NF&#39;den 1NF&#39;ye:</strong> Çoklu değer içeren sütunları tespit et ve atomik hale getir. İki yöntem vardır: (a) tekrar eden değerleri ayrı satırlara yaz, (b) ayrı bir tablo oluştur. İkinci yöntem daha temizdir.</p>
+<p><strong>Adım 2 — 1NF&#39;den 2NF&#39;ye:</strong> Bileşik anahtar varsa, kısmi bağımlılıkları tespit et. Yalnızca anahtarın bir parçasına bağımlı olan sütunları ayrı tabloya taşı.</p>
+<p><strong>Adım 3 — 2NF&#39;den 3NF&#39;ye:</strong> Geçişken bağımlılıkları tespit et. PK olmayan bir sütun başka bir PK olmayan sütuna bağımlıysa, o sütunu ayrı tabloya taşı (Elmasri ve Navathe, 2015).</p>
+<p>Her adımda tablo ayrıştırılır (decomposition) ve ilişkiler FK ile korunur. Normalizasyon bilgi kaybına yol açmaz; sadece veriyi daha iyi organize eder.</p>
+<h4>Örnek Kod</h4>
+<p>Bir okul kütüphane sistemi örneğinde adım adım normalizasyon:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql"><span class="hljs-comment">-- ═══ 0NF: Normalize edilmemiş tablo ═══</span>
+<span class="hljs-comment">-- odunc_kaydi</span>
+<span class="hljs-comment">-- | ogrenci_no | ogrenci_adi | bolum   | kitap_adi           | yazar         | odunc_tarihi |</span>
+<span class="hljs-comment">-- |------------|-------------|---------|---------------------|---------------|--------------|</span>
+<span class="hljs-comment">-- | 101        | Ali Demir   | BilPro  | SQL Temelleri       | R. Gehrke     | 2026-01-10   |</span>
+<span class="hljs-comment">-- | 101        | Ali Demir   | BilPro  | Web Tasarım         | J. Duckett    | 2026-01-15   |</span>
+<span class="hljs-comment">-- | 102        | Elif Kara   | Muhasebe| SQL Temelleri       | R. Gehrke     | 2026-01-12   |</span>
+
+<span class="hljs-comment">-- Sorunlar:</span>
+<span class="hljs-comment">-- Ali&#x27;nin adı ve bölümü 2 kez tekrarlanıyor (redundancy)</span>
+<span class="hljs-comment">-- Kitap bilgisi tekrarlanıyor (SQL Temelleri 2 kez)</span>
+
+<span class="hljs-comment">-- ═══ Adım 1: 1NF → Zaten 1NF&#x27;de (atomik değerler, tekrar eden grup yok) ═══</span>
+
+<span class="hljs-comment">-- ═══ Adım 2: 2NF → Kısmi bağımlılıkları kaldır ═══</span>
+<span class="hljs-comment">-- Bileşik anahtar: (ogrenci_no, kitap_adi, odunc_tarihi)</span>
+<span class="hljs-comment">-- ogrenci_adi ve bolum yalnızca ogrenci_no&#x27;ya bağımlı → kısmi bağımlılık</span>
+<span class="hljs-comment">-- yazar yalnızca kitap_adi&#x27;na bağımlı → kısmi bağımlılık</span>
+
+<span class="hljs-comment">-- Ayrıştırma:</span>
+<span class="hljs-keyword">CREATE TABLE</span> ogrenciler (
+    ogrenci_no <span class="hljs-type">INT</span> <span class="hljs-keyword">PRIMARY KEY</span>,
+    ogrenci_adi <span class="hljs-type">VARCHAR</span>(<span class="hljs-number">100</span>) <span class="hljs-keyword">NOT NULL</span>,
+    bolum <span class="hljs-type">VARCHAR</span>(<span class="hljs-number">50</span>) <span class="hljs-keyword">NOT NULL</span>
+);
+
+<span class="hljs-keyword">CREATE TABLE</span> kitaplar (
+    kitap_id <span class="hljs-type">INT</span> AUTO_INCREMENT <span class="hljs-keyword">PRIMARY KEY</span>,
+    kitap_adi <span class="hljs-type">VARCHAR</span>(<span class="hljs-number">200</span>) <span class="hljs-keyword">NOT NULL</span>,
+    yazar <span class="hljs-type">VARCHAR</span>(<span class="hljs-number">100</span>) <span class="hljs-keyword">NOT NULL</span>
+);
+
+<span class="hljs-keyword">CREATE TABLE</span> odunc_kayitlari (
+    id <span class="hljs-type">INT</span> AUTO_INCREMENT <span class="hljs-keyword">PRIMARY KEY</span>,
+    ogrenci_no <span class="hljs-type">INT</span> <span class="hljs-keyword">NOT NULL</span>,
+    kitap_id <span class="hljs-type">INT</span> <span class="hljs-keyword">NOT NULL</span>,
+    odunc_tarihi <span class="hljs-type">DATE</span> <span class="hljs-keyword">NOT NULL</span>,
+    <span class="hljs-keyword">FOREIGN KEY</span> (ogrenci_no) <span class="hljs-keyword">REFERENCES</span> ogrenciler(ogrenci_no),
+    <span class="hljs-keyword">FOREIGN KEY</span> (kitap_id) <span class="hljs-keyword">REFERENCES</span> kitaplar(kitap_id)
+);
+
+<span class="hljs-comment">-- ═══ Adım 3: 3NF → Geçişken bağımlılık kontrolü ═══</span>
+<span class="hljs-comment">-- ogrenciler: ogrenci_no → ogrenci_adi, bolum (doğrudan bağımlılık, OK)</span>
+<span class="hljs-comment">-- kitaplar: kitap_id → kitap_adi, yazar (doğrudan bağımlılık, OK)</span>
+<span class="hljs-comment">-- odunc_kayitlari: id → ogrenci_no, kitap_id, odunc_tarihi (OK)</span>
+<span class="hljs-comment">-- Geçişken bağımlılık yok → 3NF sağlandı ✓</span></code></pre></div><hr>
+<h3>D3: Blog DB&#39;sini Normalizasyon Kurallarına Göre Denetler ve Düzeltir</h3>
+<h4>Giriş</h4>
+<p>Teorik bilgiyi blog projemize uygulayalım. Blog veri tabanımızın mevcut yapısını normalizasyon kurallarıyla denetleyeceğiz. İyi haber şu ki NBP124 dersinde oluşturduğumuz yapı büyük ölçüde normalize edilmiş durumda. Ancak ince kontroller yapmamız ve ileride oluşabilecek sorunları önlememiz gerekiyor.</p>
+<h4>Konu Anlatımı</h4>
+<p>Blog DB normalizasyon denetimi:</p>
+<p><strong>1NF kontrolü:</strong> Her hücre atomik mi? Blog DB&#39;mizde potansiyel 1NF ihlali: eğer yazılara birden fazla etiket (tag) atamak istesek ve bunu <code>yazilar</code> tablosunda bir <code>etiketler VARCHAR(500)</code> sütunuyla yapsak, 1NF ihlali olur. Doğru çözüm: ayrı bir <code>etiketler</code> tablosu ve bir ara tablo (many-to-many ilişki).</p>
+<p><strong>2NF kontrolü:</strong> Blog DB&#39;mizdeki tüm tablolarda PK tek sütundan oluşuyor (<code>id INT AUTO_INCREMENT</code>). Bileşik anahtar olmadığı için kısmi bağımlılık riski yoktur.</p>
+<p><strong>3NF kontrolü:</strong> <code>yorumlar</code> tablosundaki <code>yazar_adi</code> ve <code>email</code> sütunları dikkat gerektirir. Eğer aynı kişi birden fazla yorum yapıyorsa, bu bilgiler tekrarlanır. Ancak blog yorumları genellikle anonim (kayıtsız kullanıcı) olduğundan, bu yapı kabul edilebilir. Eğer yorum yapanlar da kayıtlı kullanıcı olsaydı, <code>yazar_id FK</code> kullanılması gerekirdi (W3Schools, t.y.-a).</p>
+<h4>Örnek Kod</h4>
+<p>Blog DB normalizasyon denetimi ve etiket sistemi eklenmesi:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">sql</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-sql">USE blog_db;
+
+<span class="hljs-comment">-- ═══ 1NF Denetimi ═══</span>
+<span class="hljs-comment">-- Mevcut tablolar atomik → 1NF ✓</span>
+<span class="hljs-comment">-- Ancak etiket (tag) sistemi eklenecekse doğru yol:</span>
+
+<span class="hljs-comment">-- Etiketler tablosu</span>
+<span class="hljs-keyword">CREATE TABLE</span> IF <span class="hljs-keyword">NOT</span> <span class="hljs-keyword">EXISTS</span> etiketler (
+    id <span class="hljs-type">INT</span> AUTO_INCREMENT <span class="hljs-keyword">PRIMARY KEY</span>,
+    etiket_adi <span class="hljs-type">VARCHAR</span>(<span class="hljs-number">50</span>) <span class="hljs-keyword">NOT NULL</span> <span class="hljs-keyword">UNIQUE</span>
+);
+
+<span class="hljs-comment">-- Yazı-Etiket ara tablosu (Many-to-Many ilişki)</span>
+<span class="hljs-keyword">CREATE TABLE</span> IF <span class="hljs-keyword">NOT</span> <span class="hljs-keyword">EXISTS</span> yazi_etiketleri (
+    yazi_id <span class="hljs-type">INT</span> <span class="hljs-keyword">NOT NULL</span>,
+    etiket_id <span class="hljs-type">INT</span> <span class="hljs-keyword">NOT NULL</span>,
+    <span class="hljs-keyword">PRIMARY KEY</span> (yazi_id, etiket_id),
+    <span class="hljs-keyword">FOREIGN KEY</span> (yazi_id) <span class="hljs-keyword">REFERENCES</span> yazilar(id)
+        <span class="hljs-keyword">ON</span> <span class="hljs-keyword">DELETE</span> CASCADE,
+    <span class="hljs-keyword">FOREIGN KEY</span> (etiket_id) <span class="hljs-keyword">REFERENCES</span> etiketler(id)
+        <span class="hljs-keyword">ON</span> <span class="hljs-keyword">DELETE</span> CASCADE
+);
+
+<span class="hljs-comment">-- Etiket verisi ekle</span>
+<span class="hljs-keyword">INSERT INTO</span> etiketler (etiket_adi) <span class="hljs-keyword">VALUES</span>
+    (<span class="hljs-string">&#x27;html&#x27;</span>), (<span class="hljs-string">&#x27;css&#x27;</span>), (<span class="hljs-string">&#x27;javascript&#x27;</span>), (<span class="hljs-string">&#x27;responsive&#x27;</span>), (<span class="hljs-string">&#x27;grid&#x27;</span>);
+
+<span class="hljs-comment">-- Yazılara etiket ata</span>
+<span class="hljs-keyword">INSERT INTO</span> yazi_etiketleri (yazi_id, etiket_id) <span class="hljs-keyword">VALUES</span>
+    (<span class="hljs-number">1</span>, <span class="hljs-number">1</span>), (<span class="hljs-number">1</span>, <span class="hljs-number">4</span>),     <span class="hljs-comment">-- &quot;HTML Nedir?&quot; → html, responsive</span>
+    (<span class="hljs-number">2</span>, <span class="hljs-number">2</span>), (<span class="hljs-number">2</span>, <span class="hljs-number">5</span>);     <span class="hljs-comment">-- &quot;CSS Grid&quot; → css, grid</span>
+
+<span class="hljs-comment">-- ═══ 2NF Denetimi ═══</span>
+<span class="hljs-comment">-- Tüm PK&#x27;lar tek sütun (AUTO_INCREMENT) → kısmi bağımlılık yok → 2NF ✓</span>
+
+<span class="hljs-comment">-- ═══ 3NF Denetimi ═══</span>
+<span class="hljs-comment">-- kategoriler: id → kategori_adi, aciklama (doğrudan) ✓</span>
+<span class="hljs-comment">-- kullanicilar: id → ad, soyad, email, sifre, kayit_tarihi (doğrudan) ✓</span>
+<span class="hljs-comment">-- yazilar: id → baslik, icerik, yazar_id, kategori_id, tarih, durum (doğrudan) ✓</span>
+<span class="hljs-comment">-- yorumlar: id → yazi_id, yazar_adi, email, yorum, tarih, onay_durumu (doğrudan) ✓</span>
+<span class="hljs-comment">-- Geçişken bağımlılık yok → 3NF ✓</span>
+
+<span class="hljs-comment">-- ═══ Etiket sistemi sorgulama ═══</span>
+<span class="hljs-comment">-- Bir yazının etiketlerini listele</span>
+<span class="hljs-keyword">SELECT</span> y.baslik, e.etiket_adi
+<span class="hljs-keyword">FROM</span> yazilar y
+<span class="hljs-keyword">INNER</span> <span class="hljs-keyword">JOIN</span> yazi_etiketleri ye <span class="hljs-keyword">ON</span> y.id <span class="hljs-operator">=</span> ye.yazi_id
+<span class="hljs-keyword">INNER</span> <span class="hljs-keyword">JOIN</span> etiketler e <span class="hljs-keyword">ON</span> ye.etiket_id <span class="hljs-operator">=</span> e.id
+<span class="hljs-keyword">WHERE</span> y.id <span class="hljs-operator">=</span> <span class="hljs-number">1</span>;
+
+<span class="hljs-comment">-- Bir etikete sahip tüm yazıları listele</span>
+<span class="hljs-keyword">SELECT</span> y.baslik, y.tarih
+<span class="hljs-keyword">FROM</span> yazilar y
+<span class="hljs-keyword">INNER</span> <span class="hljs-keyword">JOIN</span> yazi_etiketleri ye <span class="hljs-keyword">ON</span> y.id <span class="hljs-operator">=</span> ye.yazi_id
+<span class="hljs-keyword">INNER</span> <span class="hljs-keyword">JOIN</span> etiketler e <span class="hljs-keyword">ON</span> ye.etiket_id <span class="hljs-operator">=</span> e.id
+<span class="hljs-keyword">WHERE</span> e.etiket_adi <span class="hljs-operator">=</span> <span class="hljs-string">&#x27;css&#x27;</span>;</code></pre></div><hr>
+<h3>Özet</h3>
+<p>Bu hafta normalizasyon kavramını ve üç temel normal formu (1NF, 2NF, 3NF) derinlemesine öğrendik. Her normal formun çözdüğü sorunu (atomik değer ihlali, kısmi bağımlılık, geçişken bağımlılık) anladık. Normalize edilmemiş bir tabloyu adım adım ayrıştırarak düzenledik. Blog veri tabanımızı normalizasyon kurallarıyla denetledik ve etiket (tag) sistemi için Many-to-Many ilişki yapısını ekledik.</p>
+<p>Blog projemiz açısından veri tabanımız artık 3NF seviyesinde ve etiket sistemiyle genişletildi. İki yeni tablo eklendi: <code>etiketler</code> ve <code>yazi_etiketleri</code>. Bu yapı, yazılara birden fazla etiket atanmasını sağlarken normalizasyon kurallarını da koruyor.</p>
+<p><strong>Bir sonraki hafta:</strong> Stored procedure ve indeksler konusuna geçeceğiz. Blog için <code>getPostsByCategory</code> stored procedure&#39;ü yazacak ve indekslerin sorgu performansına etkisini inceleyeceğiz.</p>
+<hr>
+<h3>Ek Kaynaklar</h3>
+<ul>
+<li>Normalizasyon Adım Adım: <a href="https://www.w3schools.in/dbms/database-normalization">https://www.w3schools.in/dbms/database-normalization</a></li>
+<li>MySQL CREATE TABLE Referansı: <a href="https://dev.mysql.com/doc/refman/8.0/en/create-table.html">https://dev.mysql.com/doc/refman/8.0/en/create-table.html</a></li>
+<li>Veritabanı Tasarım İlkeleri: <a href="https://dev.mysql.com/doc/refman/8.0/en/database-design.html">https://dev.mysql.com/doc/refman/8.0/en/database-design.html</a></li>
+</ul>
+<hr>
+<h3>Kaynakça</h3>
+<p>Elmasri, R. ve Navathe, S. B. (2015). <em>Fundamentals of database systems</em> (7. baskı). Pearson.</p>
+<p>Ramakrishnan, R. ve Gehrke, J. (2003). <em>Database management systems</em> (3. baskı). McGraw-Hill.</p>
+<p>W3Schools. (t.y.-a). SQL normalization. <a href="https://www.w3schools.in/dbms/database-normalization">https://www.w3schools.in/dbms/database-normalization</a></p>
+<hr>
+<h3>Çalışma Soruları</h3>
+<p><strong>S1 (Çoktan Seçmeli):</strong> Bir tablodaki hücre &quot;HTML, CSS, JS&quot; şeklinde virgülle ayrılmış birden fazla değer içeriyorsa, hangi normal form ihlal edilmiştir?</p>
+<div class="choice-list"><div class="choice-item">a) 2NF</div><div class="choice-item">b) 3NF</div><div class="choice-item">c) BCNF</div><div class="choice-item">d) 1NF</div><div class="choice-item">e) 4NF</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> d — 1NF, her hücrenin atomik (tek) bir değer içermesini gerektirir. Virgülle ayrılmış birden fazla değer bu kuralı ihlal eder.</p></div></div>
+<hr>
+<p><strong>S2 (Eşleştirme):</strong> Aşağıdaki anomali türlerini açıklamalarıyla eşleştirin.</p>
+<table>
+<thead>
+<tr>
+<th>Anomali</th>
+<th>Açıklama</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Ekleme (Insertion)</td>
+<td>?</td>
+</tr>
+<tr>
+<td>Güncelleme (Update)</td>
+<td>?</td>
+</tr>
+<tr>
+<td>Silme (Deletion)</td>
+<td>?</td>
+</tr>
+</tbody></table>
+<p>Seçenekler: Bir bilgiyi birden fazla yerde güncellemek gerekir, Veri eklemek için gereksiz bilgi girmek zorunlu, Bir kaydı silince ilgisiz bilgi de kaybolur</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Ekleme → Veri eklemek için gereksiz bilgi girmek zorunlu, Güncelleme → Bir bilgiyi birden fazla yerde güncellemek gerekir, Silme → Bir kaydı silince ilgisiz bilgi de kaybolur</p></div></div>
+<hr>
+<p><strong>S3 (Doğru/Yanlış):</strong> 3NF&#39;yi sağlayan bir tablo otomatik olarak 1NF ve 2NF&#39;yi de sağlar.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Doğru. Normal formlar kümülatiftir; her seviye bir öncekinin kurallarını içerir. 3NF = 1NF + 2NF + geçişken bağımlılık yok.</p></div></div>
+<hr>
+<p><strong>S4 (Kısa Cevap):</strong> Blog veri tabanında yazılara birden fazla etiket atamak için neden <code>yazilar</code> tablosuna bir <code>etiketler VARCHAR(500)</code> sütunu eklemek yerine ayrı bir <code>etiketler</code> tablosu ve <code>yazi_etiketleri</code> ara tablosu oluşturulmuştur?</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Tek sütunda virgülle ayrılmış etiketler saklamak 1NF&#39;yi ihlal eder; ayrıca bu sütunda arama, filtreleme ve güncelleme yapmak çok zordur. Ayrı tablolar ile Many-to-Many ilişki kurarak her etiket atomik olarak saklanır, SQL ile kolayca sorgulanır ve normalizasyon kuralları korunur.</p></div></div>
+<hr>
+<p><strong>S5 (Çoktan Seçmeli):</strong> Geçişken bağımlılık (transitive dependency) ne demektir?</p>
+<div class="choice-list"><div class="choice-item">a) PK olmayan bir sütunun, başka bir PK olmayan sütuna bağımlı olması</div><div class="choice-item">b) PK&#39;nın birden fazla sütundan oluşması</div><div class="choice-item">c) Bir hücrenin birden fazla değer içermesi</div><div class="choice-item">d) FK referansının kırılması</div><div class="choice-item">e) İki tablonun aynı PK&#39;yı paylaşması</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> a — Geçişken bağımlılık, PK olmayan bir sütunun doğrudan PK&#39;ya değil, başka bir PK olmayan sütuna bağımlı olmasıdır. Örneğin A → B → C ilişkisinde C, A&#39;ya doğrudan değil B üzerinden bağımlıdır.</p></div></div>
+</article>
+    <div class="week-nav"><a href="W01.html" class="week-nav-link">&larr; W01: Tekrar: temel VT kavramları, CRUD</a><a href="W03.html" class="week-nav-link">W03: Stored procedure, indeksler &rarr;</a></div>
+</main>
+
+<script>
+// Theme
+function toggleTheme(){var d=document.documentElement.classList.toggle('dark');document.documentElement.classList.toggle('light',!d);localStorage.setItem('ocw-theme',d?'dark':'light');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)}
+(function(){var d=document.documentElement.classList.contains('dark');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)})();
+
+// Zoom — CSS zoom property, 80%-200%, step 20%
+var _z=parseInt(localStorage.getItem('ocw-zoom')||'100',10);
+function applyZoom(){var m=document.getElementById('content-area');if(!m)return;m.style.zoom=(_z/100);var l=document.getElementById('zoom-level');if(l)l.textContent=_z+'%'}
+function zoomIn(){_z=Math.min(200,_z+20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomOut(){_z=Math.max(80,_z-20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomReset(){_z=100;localStorage.setItem('ocw-zoom','100');applyZoom()}
+applyZoom();
+
+// Copy code
+function copyCode(btn){try{var c=btn.closest('.code-block').querySelector('code');navigator.clipboard.writeText(c.textContent).then(function(){btn.textContent='Kopyalandi';setTimeout(function(){btn.innerHTML='<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala'},1200)})}catch(e){}}
+
+// Sidebar toggle
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebar-overlay').classList.toggle('hidden')}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.add('hidden')}
+
+// Search
+var _si=null;
+function loadSearchIndex(cb){
+    if(_si)return cb(_si);
+    var depth=document.querySelector('meta[name="depth"]');
+    var prefix=(depth&&depth.content==='1')?'../':'';
+    var s=document.createElement('script');
+    s.src=prefix+'search-index.js';
+    s.onload=function(){_si=window.SEARCH_INDEX;cb(_si)};
+    document.head.appendChild(s);
+}
+function doSearch(q){
+    var box=document.getElementById('search-results');
+    if(!q||q.length<2){box.classList.add('hidden');return}
+    loadSearchIndex(function(idx){
+        var terms=q.toLowerCase().split(/\s+/);
+        var hits=idx.filter(function(item){
+            var hay=(item.code+' '+item.week+' '+item.title+' '+item.text).toLowerCase();
+            return terms.every(function(t){return hay.indexOf(t)!==-1});
+        }).slice(0,12);
+        if(!hits.length){box.innerHTML='<div class="search-empty">Sonuç bulunamadı</div>';box.classList.remove('hidden');return}
+        box.innerHTML=hits.map(function(h){
+            return '<a href="'+h.url+'" class="search-hit" onclick="closeSearch()"><span class="search-hit-badge">'+h.code+' W'+h.week+'</span><span class="search-hit-title">'+h.title+'</span><span class="search-hit-text">'+h.text.substring(0,100)+'...</span></a>'
+        }).join('');
+        box.classList.remove('hidden');
+    });
+}
+function closeSearch(){document.getElementById('search-results').classList.add('hidden');document.getElementById('search-input').value=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSearch();if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();document.getElementById('search-input').focus()}});
+</script>
+</body>
+</html>

@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="tr" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="depth" content="1">
+<title>NMS239 W13 — Nallıhan MYO OCW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>(function(){var t=localStorage.getItem('ocw-theme');if(t==='dark')document.documentElement.classList.replace('light','dark')})()</script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased">
+
+<header class="header print:hidden">
+    <button type="button" class="hamburger lg:hidden" onclick="toggleSidebar()" aria-label="Menü aç/kapat"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="../index.html" class="header-brand"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Nallıhan MYO <small>OCW</small></span></a>
+
+    <div class="search-wrap">
+        <div class="search-box">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Ders notlarında ara... (Ctrl+K)" autocomplete="off" oninput="doSearch(this.value)">
+        </div>
+        <div id="search-results" class="search-results hidden"></div>
+    </div>
+
+    <div class="header-tools">
+        <button type="button" onclick="toggleTheme()" aria-label="Tema değiştir">
+            <span id="icon-sun" class="hidden"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span><span id="icon-moon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></span>
+        </button>
+        <div class="zoom-group">
+            <button type="button" onclick="zoomOut()" aria-label="Küçült" class="font-mono font-bold">&minus;</button>
+            <span id="zoom-level" class="zoom-label" onclick="zoomReset()" title="Sıfırla">100%</span>
+            <button type="button" onclick="zoomIn()" aria-label="Büyüt" class="font-mono font-bold">+</button>
+        </div>
+        <button type="button" onclick="window.print()" aria-label="Yazdır"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
+    </div>
+</header>
+
+<div id="sidebar-overlay" class="sidebar-overlay hidden" onclick="closeSidebar()"></div>
+<aside class="sidebar print:hidden" id="sidebar" role="navigation" aria-label="Ders navigasyonu">
+    <div class="sidebar-inner">
+        <a href="../index.html" class="sidebar-home"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Tüm Dersler</span></a><div class="sidebar-semester">1. Dönem</div><a href="../NBP119/index.html" class="sidebar-course">NBP119 <span class="sidebar-cname">Web Tasarım Temelleri</span></a><div class="sidebar-semester">2. Dönem</div><a href="../NBP124/index.html" class="sidebar-course">NBP124 <span class="sidebar-cname">Veri Tabanı Yönetim Sistemleri</span></a><a href="../NBP134/index.html" class="sidebar-course">NBP134 <span class="sidebar-cname">Web Arayüz Tasarımı ve Programlama</span></a><div class="sidebar-semester">3. Dönem</div><a href="../NMS239/index.html" class="sidebar-course active">NMS239 <span class="sidebar-cname">Veri Tabanı Uygulamaları</span></a><div class="sidebar-weeks"><a href="W01.html" class="sidebar-week " onclick="closeSidebar()">W01 <span>Tekrar: temel VT kavramları, CRUD</span></a><a href="W02.html" class="sidebar-week " onclick="closeSidebar()">W02 <span>Normalizasyon: 1NF, 2NF, 3NF</span></a><a href="W03.html" class="sidebar-week " onclick="closeSidebar()">W03 <span>Stored procedure, indeksler</span></a><a href="W04.html" class="sidebar-week " onclick="closeSidebar()">W04 <span>Triggers, cursors</span></a><a href="W05.html" class="sidebar-week " onclick="closeSidebar()">W05 <span>VT güvenliği: GRANT, REVOKE, SQL Injection</span></a><a href="W06.html" class="sidebar-week " onclick="closeSidebar()">W06 <span>Bağlantılı katman: PHP PDO ile DB bağlantısı</span></a><a href="W07.html" class="sidebar-week " onclick="closeSidebar()">W07 <span>Bağlantısız katman, transaction, ACID</span></a><a href="W08.html" class="sidebar-week exam" onclick="closeSidebar()">W08 <span>ARA SINAV</span></a><a href="W09.html" class="sidebar-week " onclick="closeSidebar()">W09 <span>Gelişmiş VT nesneleri: VIEW, CTE</span></a><a href="W10.html" class="sidebar-week " onclick="closeSidebar()">W10 <span>İstemci taraf: Windows Form + DB</span></a><a href="W11.html" class="sidebar-week " onclick="closeSidebar()">W11 <span>Hata yönetimi, parameterized query</span></a><a href="W12.html" class="sidebar-week " onclick="closeSidebar()">W12 <span>Web'de VT: PHP+MySQL (PDO ile CRUD)</span></a><a href="W13.html" class="sidebar-week active" onclick="closeSidebar()">W13 <span>XML, JSON işleme</span></a><a href="W14.html" class="sidebar-week " onclick="closeSidebar()">W14 <span>Proje: blog backend entegrasyonu</span></a></div><a href="../NMS247/index.html" class="sidebar-course">NMS247 <span class="sidebar-cname">İstemci Tabanlı Web Programlama</span></a><a href="../NMS269/index.html" class="sidebar-course">NMS269 <span class="sidebar-cname">Sunucu Tarafı Web Programlama</span></a></div></aside>
+
+<main class="main-content" id="content-area">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Ana Sayfa</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <a href="index.html">NMS239</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <span>W13</span></nav>
+    <article class="article-content"><h1>NMS239 — Veri Tabanı Uygulamaları</h1>
+<h2>W13: XML Veri Kaynakları, JSON İşleme</h2>
+<h3>Giriş</h3>
+<p>Geçen hafta PHP+MySQL ile web üzerinde tam CRUD işlemleri gerçekleştirdik. Bu hafta veri alışverişinin evrensel dillerini öğreniyoruz: XML ve JSON. Modern web uygulamaları veritabanından çektiği veriyi doğrudan HTML olarak göndermek yerine genellikle JSON formatında sunar ve istemci tarafı (JavaScript) bu veriyi işler. Bu yaklaşım &quot;API&quot; (Application Programming Interface) mimarisinin temelidir. Blog projemiz için bir JSON response yapısı tasarlayacağız.</p>
+<p><strong>Kazanılacak kavramlar:</strong> XML (Extensible Markup Language), JSON (JavaScript Object Notation), veri alışverişi, serileştirme (serialization), json_encode, json_decode, Content-Type header, API response, HTTP status code.</p>
+<p><strong>Ünitenin ilerleyişi:</strong> Önce XML ve JSON formatlarını karşılaştıracak, ardından PHP ile JSON encode/decode işlemi yapacak ve blog API&#39;si için JSON response yapısını tasarlayacağız.</p>
+<hr>
+<h3>D1: XML ve JSON Formatlarını Karşılaştırır, Avantaj/Dezavantajlarını Sıralar</h3>
+<h4>Giriş</h4>
+<p>Uygulamalar arası veri alışverişi için standart bir format gerekir. Tarihsel olarak XML bu rolü üstlenmiştir, ancak web API&#39;lerinde JSON neredeyse evrensel standart haline gelmiştir. Her iki formatı tanımak ve aralarındaki farkları bilmek önemlidir.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong>XML (Extensible Markup Language)</strong> yapılandırılmış veri saklamak için etiket tabanlı bir biçimlendirme dilidir (W3Schools, t.y.-a). HTML&#39;e benzer söz dizimine sahiptir ancak etiket adları serbesttir:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">xml</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-xml"><span class="hljs-meta">&lt;?xml version=<span class="hljs-string">&quot;1.0&quot;</span> encoding=<span class="hljs-string">&quot;UTF-8&quot;</span>?&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">yazilar</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">yazi</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;1&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">baslik</span>&gt;</span>PHP&#x27;ye Giriş<span class="hljs-tag">&lt;/<span class="hljs-name">baslik</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">yazar</span>&gt;</span>Ahmet<span class="hljs-tag">&lt;/<span class="hljs-name">yazar</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">tarih</span>&gt;</span>2025-03-15<span class="hljs-tag">&lt;/<span class="hljs-name">tarih</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">yazi</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">yazi</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;2&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">baslik</span>&gt;</span>MySQL Temelleri<span class="hljs-tag">&lt;/<span class="hljs-name">baslik</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">yazar</span>&gt;</span>Zeynep<span class="hljs-tag">&lt;/<span class="hljs-name">yazar</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">tarih</span>&gt;</span>2025-03-16<span class="hljs-tag">&lt;/<span class="hljs-name">tarih</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">yazi</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">yazilar</span>&gt;</span></code></pre></div><p><strong>JSON (JavaScript Object Notation)</strong> hafif, okunabilir bir veri alışveriş formatıdır (MDN, 2025a). JavaScript nesne söz dizimine dayanır:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">json</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;yazilar&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+        <span class="hljs-punctuation">{</span>
+            <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-attr">&quot;baslik&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;PHP&#x27;ye Giriş&quot;</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-attr">&quot;yazar&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Ahmet&quot;</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-attr">&quot;tarih&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2025-03-15&quot;</span>
+        <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-punctuation">{</span>
+            <span class="hljs-attr">&quot;id&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">2</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-attr">&quot;baslik&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;MySQL Temelleri&quot;</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-attr">&quot;yazar&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Zeynep&quot;</span><span class="hljs-punctuation">,</span>
+            <span class="hljs-attr">&quot;tarih&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;2025-03-16&quot;</span>
+        <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span></code></pre></div><p><strong>Karşılaştırma:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Özellik</th>
+<th>XML</th>
+<th>JSON</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Söz dizimi</td>
+<td>Etiket tabanlı (verbose)</td>
+<td>Anahtar-değer çifti (compact)</td>
+</tr>
+<tr>
+<td>Boyut</td>
+<td>Daha büyük (kapanış etiketleri)</td>
+<td>Daha küçük</td>
+</tr>
+<tr>
+<td>Okunabilirlik</td>
+<td>Orta</td>
+<td>Yüksek</td>
+</tr>
+<tr>
+<td>Veri tipleri</td>
+<td>Tümü string (ayrıştırma gerekir)</td>
+<td>String, number, boolean, null, array, object</td>
+</tr>
+<tr>
+<td>Şema desteği</td>
+<td>XSD ile güçlü şema</td>
+<td>JSON Schema (daha basit)</td>
+</tr>
+<tr>
+<td>Yaygın kullanım</td>
+<td>SOAP, kurumsal sistemler, RSS</td>
+<td>REST API, web uygulamaları, mobil</td>
+</tr>
+<tr>
+<td>JavaScript desteği</td>
+<td>Ayrıştırma gerekir (DOMParser)</td>
+<td>Doğal destek (JSON.parse)</td>
+</tr>
+</tbody></table>
+<p><strong>Neden JSON tercih ediliyor?</strong> Web API&#39;lerinde JSON&#39;ın öne çıkmasının üç ana nedeni vardır: daha küçük dosya boyutu (daha hızlı iletim), JavaScript ile doğal uyumluluk ve veri tiplerini koruması. Modern REST API&#39;lerin büyük çoğunluğu JSON kullanır (MDN, 2025b).</p>
+<h4>Örnek Kod</h4>
+<p>Aynı blog verisinin XML ve JSON temsili:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">php</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-php"><span class="hljs-meta">&lt;?php</span>
+<span class="hljs-comment">// Veritabanından gelen blog verisi (dizi olarak)</span>
+<span class="hljs-variable">$yazilar</span> = [
+    [<span class="hljs-string">&#x27;id&#x27;</span> =&gt; <span class="hljs-number">1</span>, <span class="hljs-string">&#x27;baslik&#x27;</span> =&gt; <span class="hljs-string">&#x27;PHP\&#x27;ye Giriş&#x27;</span>, <span class="hljs-string">&#x27;yazar&#x27;</span> =&gt; <span class="hljs-string">&#x27;Ahmet&#x27;</span>, <span class="hljs-string">&#x27;tarih&#x27;</span> =&gt; <span class="hljs-string">&#x27;2025-03-15&#x27;</span>],
+    [<span class="hljs-string">&#x27;id&#x27;</span> =&gt; <span class="hljs-number">2</span>, <span class="hljs-string">&#x27;baslik&#x27;</span> =&gt; <span class="hljs-string">&#x27;MySQL Temelleri&#x27;</span>, <span class="hljs-string">&#x27;yazar&#x27;</span> =&gt; <span class="hljs-string">&#x27;Zeynep&#x27;</span>, <span class="hljs-string">&#x27;tarih&#x27;</span> =&gt; <span class="hljs-string">&#x27;2025-03-16&#x27;</span>],
+];
+
+<span class="hljs-comment">// ═══ JSON çıktısı ═══</span>
+<span class="hljs-title function_ invoke__">header</span>(<span class="hljs-string">&#x27;Content-Type: application/json; charset=utf-8&#x27;</span>);
+<span class="hljs-keyword">echo</span> <span class="hljs-title function_ invoke__">json_encode</span>([<span class="hljs-string">&#x27;yazilar&#x27;</span> =&gt; <span class="hljs-variable">$yazilar</span>], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
+
+<span class="hljs-comment">// Çıktı:</span>
+<span class="hljs-comment">// {</span>
+<span class="hljs-comment">//     &quot;yazilar&quot;: [</span>
+<span class="hljs-comment">//         { &quot;id&quot;: 1, &quot;baslik&quot;: &quot;PHP&#x27;ye Giriş&quot;, ... },</span>
+<span class="hljs-comment">//         { &quot;id&quot;: 2, &quot;baslik&quot;: &quot;MySQL Temelleri&quot;, ... }</span>
+<span class="hljs-comment">//     ]</span>
+<span class="hljs-comment">// }</span>
+
+<span class="hljs-comment">// ═══ XML çıktısı (karşılaştırma için) ═══</span>
+<span class="hljs-comment">// header(&#x27;Content-Type: application/xml; charset=utf-8&#x27;);</span>
+<span class="hljs-comment">// $xml = new SimpleXMLElement(&#x27;&lt;yazilar/&gt;&#x27;);</span>
+<span class="hljs-comment">// foreach ($yazilar as $yazi) {</span>
+<span class="hljs-comment">//     $node = $xml-&gt;addChild(&#x27;yazi&#x27;);</span>
+<span class="hljs-comment">//     $node-&gt;addAttribute(&#x27;id&#x27;, $yazi[&#x27;id&#x27;]);</span>
+<span class="hljs-comment">//     $node-&gt;addChild(&#x27;baslik&#x27;, htmlspecialchars($yazi[&#x27;baslik&#x27;]));</span>
+<span class="hljs-comment">//     $node-&gt;addChild(&#x27;yazar&#x27;, $yazi[&#x27;yazar&#x27;]);</span>
+<span class="hljs-comment">//     $node-&gt;addChild(&#x27;tarih&#x27;, $yazi[&#x27;tarih&#x27;]);</span>
+<span class="hljs-comment">// }</span>
+<span class="hljs-comment">// echo $xml-&gt;asXML();</span>
+<span class="hljs-meta">?&gt;</span></code></pre></div><hr>
+<h3>D2: PHP ile JSON encode/decode İşlemi Yapar</h3>
+<h4>Giriş</h4>
+<p>PHP&#39;de JSON ile çalışmak için iki temel fonksiyon kullanılır: <code>json_encode()</code> PHP verisini JSON string&#39;e dönüştürür, <code>json_decode()</code> JSON string&#39;i PHP verisine çevirir. Bu fonksiyonlar API geliştirme, dosyadan veri okuma ve harici servislerle iletişim için vazgeçilmezdir.</p>
+<h4>Konu Anlatımı</h4>
+<p><strong>json_encode()</strong> — PHP&#39;den JSON&#39;a (PHP Manual, t.y.-a):</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">php</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-php"><span class="hljs-variable">$veri</span> = [<span class="hljs-string">&#x27;ad&#x27;</span> =&gt; <span class="hljs-string">&#x27;Ahmet&#x27;</span>, <span class="hljs-string">&#x27;yas&#x27;</span> =&gt; <span class="hljs-number">20</span>, <span class="hljs-string">&#x27;ogrenci&#x27;</span> =&gt; <span class="hljs-literal">true</span>];
+<span class="hljs-variable">$json</span> = <span class="hljs-title function_ invoke__">json_encode</span>(<span class="hljs-variable">$veri</span>);
+<span class="hljs-comment">// {&quot;ad&quot;:&quot;Ahmet&quot;,&quot;yas&quot;:20,&quot;ogrenci&quot;:true}</span></code></pre></div><p>Önemli bayraklar (flags):</p>
+<ul>
+<li><code>JSON_UNESCAPED_UNICODE</code> — Türkçe karakterleri olduğu gibi bırakır (ş, ç, ğ vb.).</li>
+<li><code>JSON_PRETTY_PRINT</code> — Okunabilir biçimde çıktı verir (geliştirme için).</li>
+<li><code>JSON_UNESCAPED_SLASHES</code> — <code>/</code> karakterlerini escape etmez.</li>
+</ul>
+<p><strong>json_decode()</strong> — JSON&#39;dan PHP&#39;ye (PHP Manual, t.y.-b):</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">php</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-php"><span class="hljs-variable">$json</span> = <span class="hljs-string">&#x27;{&quot;ad&quot;: &quot;Ahmet&quot;, &quot;yas&quot;: 20}&#x27;</span>;
+
+<span class="hljs-comment">// Nesne olarak (varsayılan)</span>
+<span class="hljs-variable">$nesne</span> = <span class="hljs-title function_ invoke__">json_decode</span>(<span class="hljs-variable">$json</span>);
+<span class="hljs-keyword">echo</span> <span class="hljs-variable">$nesne</span>-&gt;ad; <span class="hljs-comment">// Ahmet</span>
+
+<span class="hljs-comment">// Dizi olarak (ikinci parametre true)</span>
+<span class="hljs-variable">$dizi</span> = <span class="hljs-title function_ invoke__">json_decode</span>(<span class="hljs-variable">$json</span>, <span class="hljs-literal">true</span>);
+<span class="hljs-keyword">echo</span> <span class="hljs-variable">$dizi</span>[<span class="hljs-string">&#x27;ad&#x27;</span>]; <span class="hljs-comment">// Ahmet</span></code></pre></div><p><strong>Hata kontrolü:</strong> JSON işlemlerinde hata oluşabilir (geçersiz JSON, kodlama hatası). <code>json_last_error()</code> ve <code>json_last_error_msg()</code> ile kontrol edilir:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">php</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-php"><span class="hljs-variable">$sonuc</span> = <span class="hljs-title function_ invoke__">json_decode</span>(<span class="hljs-variable">$json</span>, <span class="hljs-literal">true</span>);
+<span class="hljs-keyword">if</span> (<span class="hljs-title function_ invoke__">json_last_error</span>() !== JSON_ERROR_NONE) {
+    <span class="hljs-keyword">echo</span> <span class="hljs-string">&quot;JSON hatası: &quot;</span> . <span class="hljs-title function_ invoke__">json_last_error_msg</span>();
+}</code></pre></div><p><strong>Veri tipi eşlemesi:</strong></p>
+<table>
+<thead>
+<tr>
+<th>PHP Tipi</th>
+<th>JSON Tipi</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>string</td>
+<td>string</td>
+</tr>
+<tr>
+<td>int, float</td>
+<td>number</td>
+</tr>
+<tr>
+<td>bool</td>
+<td>true / false</td>
+</tr>
+<tr>
+<td>null</td>
+<td>null</td>
+</tr>
+<tr>
+<td>array (sıralı)</td>
+<td>array</td>
+</tr>
+<tr>
+<td>array (ilişkisel) / object</td>
+<td>object</td>
+</tr>
+</tbody></table>
+<h4>Örnek Kod</h4>
+<p>JSON encode/decode örnekleri:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">php</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-php"><span class="hljs-meta">&lt;?php</span>
+<span class="hljs-comment">// ═══ 1. Basit encode ═══</span>
+<span class="hljs-variable">$ogrenci</span> = [
+    <span class="hljs-string">&#x27;ad&#x27;</span>       =&gt; <span class="hljs-string">&#x27;Zeynep Çelik&#x27;</span>,
+    <span class="hljs-string">&#x27;numara&#x27;</span>   =&gt; <span class="hljs-number">2024001</span>,
+    <span class="hljs-string">&#x27;bolum&#x27;</span>    =&gt; <span class="hljs-string">&#x27;Bilgisayar Programcılığı&#x27;</span>,
+    <span class="hljs-string">&#x27;aktif&#x27;</span>    =&gt; <span class="hljs-literal">true</span>,
+    <span class="hljs-string">&#x27;dersler&#x27;</span>  =&gt; [<span class="hljs-string">&#x27;PHP&#x27;</span>, <span class="hljs-string">&#x27;MySQL&#x27;</span>, <span class="hljs-string">&#x27;JavaScript&#x27;</span>]
+];
+
+<span class="hljs-variable">$json</span> = <span class="hljs-title function_ invoke__">json_encode</span>(<span class="hljs-variable">$ogrenci</span>, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
+<span class="hljs-keyword">echo</span> <span class="hljs-variable">$json</span>;
+<span class="hljs-comment">// {</span>
+<span class="hljs-comment">//     &quot;ad&quot;: &quot;Zeynep Çelik&quot;,</span>
+<span class="hljs-comment">//     &quot;numara&quot;: 2024001,</span>
+<span class="hljs-comment">//     &quot;bolum&quot;: &quot;Bilgisayar Programcılığı&quot;,</span>
+<span class="hljs-comment">//     &quot;aktif&quot;: true,</span>
+<span class="hljs-comment">//     &quot;dersler&quot;: [&quot;PHP&quot;, &quot;MySQL&quot;, &quot;JavaScript&quot;]</span>
+<span class="hljs-comment">// }</span>
+
+<span class="hljs-comment">// ═══ 2. Decode — dizi olarak ═══</span>
+<span class="hljs-variable">$jsonString</span> = <span class="hljs-string">&#x27;{&quot;baslik&quot;: &quot;PHP Temelleri&quot;, &quot;yazar_id&quot;: 3, &quot;etiketler&quot;: [&quot;php&quot;, &quot;web&quot;]}&#x27;</span>;
+<span class="hljs-variable">$veri</span> = <span class="hljs-title function_ invoke__">json_decode</span>(<span class="hljs-variable">$jsonString</span>, <span class="hljs-literal">true</span>);
+
+<span class="hljs-keyword">echo</span> <span class="hljs-variable">$veri</span>[<span class="hljs-string">&#x27;baslik&#x27;</span>];          <span class="hljs-comment">// PHP Temelleri</span>
+<span class="hljs-keyword">echo</span> <span class="hljs-variable">$veri</span>[<span class="hljs-string">&#x27;etiketler&#x27;</span>][<span class="hljs-number">0</span>];    <span class="hljs-comment">// php</span>
+
+<span class="hljs-comment">// ═══ 3. Dosyadan JSON okuma ═══</span>
+<span class="hljs-comment">// data/yazilar.json dosyasından okuma</span>
+<span class="hljs-variable">$dosyaIcerik</span> = <span class="hljs-title function_ invoke__">file_get_contents</span>(<span class="hljs-string">&#x27;data/yazilar.json&#x27;</span>);
+<span class="hljs-variable">$yazilar</span> = <span class="hljs-title function_ invoke__">json_decode</span>(<span class="hljs-variable">$dosyaIcerik</span>, <span class="hljs-literal">true</span>);
+
+<span class="hljs-keyword">if</span> (<span class="hljs-variable">$yazilar</span> === <span class="hljs-literal">null</span> &amp;&amp; <span class="hljs-title function_ invoke__">json_last_error</span>() !== JSON_ERROR_NONE) {
+    <span class="hljs-keyword">die</span>(<span class="hljs-string">&quot;JSON dosyası okunamadı: &quot;</span> . <span class="hljs-title function_ invoke__">json_last_error_msg</span>());
+}
+
+<span class="hljs-keyword">foreach</span> (<span class="hljs-variable">$yazilar</span> <span class="hljs-keyword">as</span> <span class="hljs-variable">$yazi</span>) {
+    <span class="hljs-keyword">echo</span> <span class="hljs-variable">$yazi</span>[<span class="hljs-string">&#x27;baslik&#x27;</span>] . <span class="hljs-string">&quot;\n&quot;</span>;
+}
+
+<span class="hljs-comment">// ═══ 4. Dosyaya JSON yazma ═══</span>
+<span class="hljs-variable">$yeniYazi</span> = [
+    <span class="hljs-string">&#x27;id&#x27;</span>     =&gt; <span class="hljs-number">3</span>,
+    <span class="hljs-string">&#x27;baslik&#x27;</span> =&gt; <span class="hljs-string">&#x27;JSON ile Çalışmak&#x27;</span>,
+    <span class="hljs-string">&#x27;tarih&#x27;</span>  =&gt; <span class="hljs-title function_ invoke__">date</span>(<span class="hljs-string">&#x27;Y-m-d&#x27;</span>)
+];
+
+<span class="hljs-variable">$yazilar</span>[] = <span class="hljs-variable">$yeniYazi</span>;
+<span class="hljs-variable">$jsonCikti</span> = <span class="hljs-title function_ invoke__">json_encode</span>(<span class="hljs-variable">$yazilar</span>, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
+<span class="hljs-title function_ invoke__">file_put_contents</span>(<span class="hljs-string">&#x27;data/yazilar.json&#x27;</span>, <span class="hljs-variable">$jsonCikti</span>);
+
+<span class="hljs-comment">// ═══ 5. Hata kontrolü ═══</span>
+<span class="hljs-variable">$bozukJson</span> = <span class="hljs-string">&quot;{&#x27;hata&#x27;: bu gecersiz json}&quot;</span>;
+<span class="hljs-variable">$sonuc</span> = <span class="hljs-title function_ invoke__">json_decode</span>(<span class="hljs-variable">$bozukJson</span>, <span class="hljs-literal">true</span>);
+
+<span class="hljs-keyword">if</span> (<span class="hljs-title function_ invoke__">json_last_error</span>() !== JSON_ERROR_NONE) {
+    <span class="hljs-keyword">echo</span> <span class="hljs-string">&quot;JSON Parse Hatası: &quot;</span> . <span class="hljs-title function_ invoke__">json_last_error_msg</span>();
+    <span class="hljs-comment">// Çıktı: JSON Parse Hatası: Syntax error</span>
+}
+<span class="hljs-meta">?&gt;</span></code></pre></div><hr>
+<h3>D3: Blog API&#39;si için JSON Response Yapısını Tasarlar</h3>
+<h4>Giriş</h4>
+<p>Modern web uygulamalarında backend genellikle bir API olarak çalışır: istemci (tarayıcı, mobil uygulama) bir HTTP isteği gönderir, sunucu JSON formatında yanıt döndürür. Bu hafta blog projemiz için basit bir JSON API yapısı tasarlayacağız. Bu yapı, NMS247 (İstemci Tabanlı Web Programlama) dersinde JavaScript ile tüketilecek.</p>
+<h4>Konu Anlatımı</h4>
+<p>Bir API response tasarımında dikkat edilmesi gerekenler:</p>
+<ol>
+<li><strong>Tutarlı yapı:</strong> Her endpoint aynı genel yapıyı kullanır (başarılı ve hatalı durumlar dahil).</li>
+<li><strong>HTTP Status Code:</strong> Doğru durum kodu döndürülür (200 OK, 201 Created, 404 Not Found, 500 Server Error).</li>
+<li><strong>Content-Type header:</strong> <code>Content-Type: application/json</code> ayarlanır.</li>
+<li><strong>Meta bilgi:</strong> Toplam kayıt sayısı, sayfa numarası gibi bilgiler eklenir.</li>
+</ol>
+<p><strong>Standart response yapısı:</strong></p>
+<div class="code-block"><div class="code-header"><span class="code-lang">json</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;success&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">true</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> ... <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;meta&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;toplam&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">42</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;sayfa&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">1</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;limit&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">10</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;message&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;İşlem başarılı.&quot;</span>
+<span class="hljs-punctuation">}</span></code></pre></div><p><strong>Hata response yapısı:</strong></p>
+<div class="code-block"><div class="code-header"><span class="code-lang">json</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;success&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;data&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">null</span></span><span class="hljs-punctuation">,</span>
+    <span class="hljs-attr">&quot;error&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">&quot;code&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">404</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-attr">&quot;message&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Kayıt bulunamadı.&quot;</span>
+    <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div><p><strong>API endpoint tasarımı (RESTful yaklaşım):</strong></p>
+<ul>
+<li><code>GET api/yazilar.php</code> — Tüm yazıları listele</li>
+<li><code>GET api/yazilar.php?id=5</code> — Tek yazı getir</li>
+<li><code>POST api/yazilar.php</code> — Yeni yazı ekle</li>
+<li><code>GET api/kategoriler.php</code> — Kategorileri listele</li>
+</ul>
+<p>Bu aşamada karmaşık bir REST framework kullanmıyoruz; sade PHP dosyaları ile API endpoint&#39;leri oluşturuyoruz. Amacımız JSON response mantığını kavramaktır (W3Schools, t.y.-b).</p>
+<h4>Örnek Kod</h4>
+<p>Blog API endpoint&#39;leri:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">php</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-php"><span class="hljs-meta">&lt;?php</span>
+<span class="hljs-comment">// api/yazilar.php — Blog Yazıları API</span>
+
+<span class="hljs-keyword">require_once</span> <span class="hljs-keyword">__DIR__</span> . <span class="hljs-string">&#x27;/../config/db.php&#x27;</span>;
+
+<span class="hljs-comment">// JSON response header</span>
+<span class="hljs-title function_ invoke__">header</span>(<span class="hljs-string">&#x27;Content-Type: application/json; charset=utf-8&#x27;</span>);
+<span class="hljs-comment">// CORS header (farklı domain&#x27;den erişim için)</span>
+<span class="hljs-title function_ invoke__">header</span>(<span class="hljs-string">&#x27;Access-Control-Allow-Origin: *&#x27;</span>);
+
+<span class="hljs-comment">/**
+ * JSON response gönderir.
+ */</span>
+<span class="hljs-function"><span class="hljs-keyword">function</span> <span class="hljs-title">jsonResponse</span>(<span class="hljs-params"><span class="hljs-keyword">bool</span> <span class="hljs-variable">$success</span>, <span class="hljs-variable">$data</span>, <span class="hljs-keyword">string</span> <span class="hljs-variable">$message</span> = <span class="hljs-string">&#x27;&#x27;</span>, <span class="hljs-keyword">int</span> <span class="hljs-variable">$statusCode</span> = <span class="hljs-number">200</span></span>): <span class="hljs-title">void</span>
+</span>{
+    <span class="hljs-title function_ invoke__">http_response_code</span>(<span class="hljs-variable">$statusCode</span>);
+    <span class="hljs-keyword">echo</span> <span class="hljs-title function_ invoke__">json_encode</span>([
+        <span class="hljs-string">&#x27;success&#x27;</span> =&gt; <span class="hljs-variable">$success</span>,
+        <span class="hljs-string">&#x27;data&#x27;</span>    =&gt; <span class="hljs-variable">$data</span>,
+        <span class="hljs-string">&#x27;message&#x27;</span> =&gt; <span class="hljs-variable">$message</span>
+    ], JSON_UNESCAPED_UNICODE);
+    <span class="hljs-keyword">exit</span>;
+}
+
+<span class="hljs-comment">// ═══ TEK YAZI GETİR ═══</span>
+<span class="hljs-keyword">if</span> (<span class="hljs-keyword">isset</span>(<span class="hljs-variable">$_GET</span>[<span class="hljs-string">&#x27;id&#x27;</span>])) {
+    <span class="hljs-variable">$id</span> = (<span class="hljs-keyword">int</span>) <span class="hljs-variable">$_GET</span>[<span class="hljs-string">&#x27;id&#x27;</span>];
+
+    <span class="hljs-keyword">try</span> {
+        <span class="hljs-variable">$stmt</span> = <span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">prepare</span>(<span class="hljs-string">&quot;
+            SELECT y.id, y.baslik, y.icerik, y.tarih,
+                   CONCAT(k.ad, &#x27; &#x27;, k.soyad) AS yazar,
+                   kat.kategori_adi
+            FROM yazilar y
+            INNER JOIN kullanicilar k ON y.yazar_id = k.id
+            INNER JOIN kategoriler kat ON y.kategori_id = kat.id
+            WHERE y.id = :id AND y.durum = &#x27;yayinda&#x27;
+        &quot;</span>);
+        <span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">execute</span>([<span class="hljs-string">&#x27;:id&#x27;</span> =&gt; <span class="hljs-variable">$id</span>]);
+        <span class="hljs-variable">$yazi</span> = <span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">fetch</span>();
+
+        <span class="hljs-keyword">if</span> (<span class="hljs-variable">$yazi</span>) {
+            <span class="hljs-title function_ invoke__">jsonResponse</span>(<span class="hljs-literal">true</span>, <span class="hljs-variable">$yazi</span>, <span class="hljs-string">&#x27;Yazı bulundu.&#x27;</span>);
+        } <span class="hljs-keyword">else</span> {
+            <span class="hljs-title function_ invoke__">jsonResponse</span>(<span class="hljs-literal">false</span>, <span class="hljs-literal">null</span>, <span class="hljs-string">&#x27;Yazı bulunamadı.&#x27;</span>, <span class="hljs-number">404</span>);
+        }
+    } <span class="hljs-keyword">catch</span> (PDOException <span class="hljs-variable">$e</span>) {
+        <span class="hljs-title function_ invoke__">error_log</span>(<span class="hljs-string">&quot;API yazilar.php: &quot;</span> . <span class="hljs-variable">$e</span>-&gt;<span class="hljs-title function_ invoke__">getMessage</span>() . <span class="hljs-string">&quot;\n&quot;</span>, <span class="hljs-number">3</span>, <span class="hljs-string">&#x27;../logs/error.log&#x27;</span>);
+        <span class="hljs-title function_ invoke__">jsonResponse</span>(<span class="hljs-literal">false</span>, <span class="hljs-literal">null</span>, <span class="hljs-string">&#x27;Sunucu hatası.&#x27;</span>, <span class="hljs-number">500</span>);
+    }
+    <span class="hljs-keyword">exit</span>;
+}
+
+<span class="hljs-comment">// ═══ TÜM YAZILARI LİSTELE ═══</span>
+<span class="hljs-variable">$sayfa</span> = <span class="hljs-keyword">isset</span>(<span class="hljs-variable">$_GET</span>[<span class="hljs-string">&#x27;sayfa&#x27;</span>]) ? <span class="hljs-title function_ invoke__">max</span>(<span class="hljs-number">1</span>, (<span class="hljs-keyword">int</span>) <span class="hljs-variable">$_GET</span>[<span class="hljs-string">&#x27;sayfa&#x27;</span>]) : <span class="hljs-number">1</span>;
+<span class="hljs-variable">$limit</span> = <span class="hljs-number">10</span>;
+<span class="hljs-variable">$offset</span> = (<span class="hljs-variable">$sayfa</span> - <span class="hljs-number">1</span>) * <span class="hljs-variable">$limit</span>;
+<span class="hljs-variable">$kategoriId</span> = <span class="hljs-keyword">isset</span>(<span class="hljs-variable">$_GET</span>[<span class="hljs-string">&#x27;kategori&#x27;</span>]) ? (<span class="hljs-keyword">int</span>) <span class="hljs-variable">$_GET</span>[<span class="hljs-string">&#x27;kategori&#x27;</span>] : <span class="hljs-literal">null</span>;
+
+<span class="hljs-keyword">try</span> {
+    <span class="hljs-comment">// Toplam kayıt sayısı</span>
+    <span class="hljs-keyword">if</span> (<span class="hljs-variable">$kategoriId</span>) {
+        <span class="hljs-variable">$countStmt</span> = <span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">prepare</span>(<span class="hljs-string">&quot;SELECT COUNT(*) FROM yazilar WHERE durum = &#x27;yayinda&#x27; AND kategori_id = ?&quot;</span>);
+        <span class="hljs-variable">$countStmt</span>-&gt;<span class="hljs-title function_ invoke__">execute</span>([<span class="hljs-variable">$kategoriId</span>]);
+    } <span class="hljs-keyword">else</span> {
+        <span class="hljs-variable">$countStmt</span> = <span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">query</span>(<span class="hljs-string">&quot;SELECT COUNT(*) FROM yazilar WHERE durum = &#x27;yayinda&#x27;&quot;</span>);
+    }
+    <span class="hljs-variable">$toplam</span> = (<span class="hljs-keyword">int</span>) <span class="hljs-variable">$countStmt</span>-&gt;<span class="hljs-title function_ invoke__">fetchColumn</span>();
+
+    <span class="hljs-comment">// Yazıları getir</span>
+    <span class="hljs-variable">$sql</span> = <span class="hljs-string">&quot;
+        SELECT y.id, y.baslik, LEFT(y.icerik, 200) AS ozet, y.tarih,
+               CONCAT(k.ad, &#x27; &#x27;, k.soyad) AS yazar, kat.kategori_adi
+        FROM yazilar y
+        INNER JOIN kullanicilar k ON y.yazar_id = k.id
+        INNER JOIN kategoriler kat ON y.kategori_id = kat.id
+        WHERE y.durum = &#x27;yayinda&#x27;
+    &quot;</span>;
+
+    <span class="hljs-keyword">if</span> (<span class="hljs-variable">$kategoriId</span>) {
+        <span class="hljs-variable">$sql</span> .= <span class="hljs-string">&quot; AND y.kategori_id = :kat&quot;</span>;
+    }
+    <span class="hljs-variable">$sql</span> .= <span class="hljs-string">&quot; ORDER BY y.tarih DESC LIMIT :limit OFFSET :offset&quot;</span>;
+
+    <span class="hljs-variable">$stmt</span> = <span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">prepare</span>(<span class="hljs-variable">$sql</span>);
+    <span class="hljs-keyword">if</span> (<span class="hljs-variable">$kategoriId</span>) {
+        <span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">bindValue</span>(<span class="hljs-string">&#x27;:kat&#x27;</span>, <span class="hljs-variable">$kategoriId</span>, PDO::<span class="hljs-variable constant_">PARAM_INT</span>);
+    }
+    <span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">bindValue</span>(<span class="hljs-string">&#x27;:limit&#x27;</span>, <span class="hljs-variable">$limit</span>, PDO::<span class="hljs-variable constant_">PARAM_INT</span>);
+    <span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">bindValue</span>(<span class="hljs-string">&#x27;:offset&#x27;</span>, <span class="hljs-variable">$offset</span>, PDO::<span class="hljs-variable constant_">PARAM_INT</span>);
+    <span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">execute</span>();
+    <span class="hljs-variable">$yazilar</span> = <span class="hljs-variable">$stmt</span>-&gt;<span class="hljs-title function_ invoke__">fetchAll</span>();
+
+    <span class="hljs-title function_ invoke__">jsonResponse</span>(<span class="hljs-literal">true</span>, [
+        <span class="hljs-string">&#x27;yazilar&#x27;</span> =&gt; <span class="hljs-variable">$yazilar</span>,
+        <span class="hljs-string">&#x27;meta&#x27;</span>    =&gt; [
+            <span class="hljs-string">&#x27;toplam&#x27;</span>     =&gt; <span class="hljs-variable">$toplam</span>,
+            <span class="hljs-string">&#x27;sayfa&#x27;</span>      =&gt; <span class="hljs-variable">$sayfa</span>,
+            <span class="hljs-string">&#x27;limit&#x27;</span>      =&gt; <span class="hljs-variable">$limit</span>,
+            <span class="hljs-string">&#x27;toplam_sayfa&#x27;</span> =&gt; <span class="hljs-title function_ invoke__">ceil</span>(<span class="hljs-variable">$toplam</span> / <span class="hljs-variable">$limit</span>)
+        ]
+    ], <span class="hljs-string">&#x27;Yazılar listelendi.&#x27;</span>);
+
+} <span class="hljs-keyword">catch</span> (PDOException <span class="hljs-variable">$e</span>) {
+    <span class="hljs-title function_ invoke__">error_log</span>(<span class="hljs-string">&quot;API yazilar.php liste: &quot;</span> . <span class="hljs-variable">$e</span>-&gt;<span class="hljs-title function_ invoke__">getMessage</span>() . <span class="hljs-string">&quot;\n&quot;</span>, <span class="hljs-number">3</span>, <span class="hljs-string">&#x27;../logs/error.log&#x27;</span>);
+    <span class="hljs-title function_ invoke__">jsonResponse</span>(<span class="hljs-literal">false</span>, <span class="hljs-literal">null</span>, <span class="hljs-string">&#x27;Sunucu hatası.&#x27;</span>, <span class="hljs-number">500</span>);
+}
+<span class="hljs-meta">?&gt;</span></code></pre></div><div class="code-block"><div class="code-header"><span class="code-lang">php</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-php"><span class="hljs-meta">&lt;?php</span>
+<span class="hljs-comment">// api/kategoriler.php — Blog Kategorileri API</span>
+
+<span class="hljs-keyword">require_once</span> <span class="hljs-keyword">__DIR__</span> . <span class="hljs-string">&#x27;/../config/db.php&#x27;</span>;
+
+<span class="hljs-title function_ invoke__">header</span>(<span class="hljs-string">&#x27;Content-Type: application/json; charset=utf-8&#x27;</span>);
+<span class="hljs-title function_ invoke__">header</span>(<span class="hljs-string">&#x27;Access-Control-Allow-Origin: *&#x27;</span>);
+
+<span class="hljs-keyword">try</span> {
+    <span class="hljs-variable">$kategoriler</span> = <span class="hljs-variable">$pdo</span>-&gt;<span class="hljs-title function_ invoke__">query</span>(<span class="hljs-string">&quot;
+        SELECT kat.id, kat.kategori_adi, COUNT(y.id) AS yazi_sayisi
+        FROM kategoriler kat
+        LEFT JOIN yazilar y ON kat.id = y.kategori_id AND y.durum = &#x27;yayinda&#x27;
+        GROUP BY kat.id, kat.kategori_adi
+        ORDER BY kat.kategori_adi
+    &quot;</span>)-&gt;<span class="hljs-title function_ invoke__">fetchAll</span>();
+
+    <span class="hljs-keyword">echo</span> <span class="hljs-title function_ invoke__">json_encode</span>([
+        <span class="hljs-string">&#x27;success&#x27;</span> =&gt; <span class="hljs-literal">true</span>,
+        <span class="hljs-string">&#x27;data&#x27;</span>    =&gt; <span class="hljs-variable">$kategoriler</span>,
+        <span class="hljs-string">&#x27;message&#x27;</span> =&gt; <span class="hljs-string">&#x27;Kategoriler listelendi.&#x27;</span>
+    ], JSON_UNESCAPED_UNICODE);
+
+} <span class="hljs-keyword">catch</span> (PDOException <span class="hljs-variable">$e</span>) {
+    <span class="hljs-title function_ invoke__">http_response_code</span>(<span class="hljs-number">500</span>);
+    <span class="hljs-title function_ invoke__">error_log</span>(<span class="hljs-string">&quot;API kategoriler.php: &quot;</span> . <span class="hljs-variable">$e</span>-&gt;<span class="hljs-title function_ invoke__">getMessage</span>() . <span class="hljs-string">&quot;\n&quot;</span>, <span class="hljs-number">3</span>, <span class="hljs-string">&#x27;../logs/error.log&#x27;</span>);
+    <span class="hljs-keyword">echo</span> <span class="hljs-title function_ invoke__">json_encode</span>([
+        <span class="hljs-string">&#x27;success&#x27;</span> =&gt; <span class="hljs-literal">false</span>,
+        <span class="hljs-string">&#x27;data&#x27;</span>    =&gt; <span class="hljs-literal">null</span>,
+        <span class="hljs-string">&#x27;message&#x27;</span> =&gt; <span class="hljs-string">&#x27;Sunucu hatası.&#x27;</span>
+    ], JSON_UNESCAPED_UNICODE);
+}
+<span class="hljs-meta">?&gt;</span></code></pre></div><hr>
+<h3>Özet</h3>
+<p>Bu hafta veri alışverişinin iki temel formatını öğrendik: XML (etiket tabanlı, verbose) ve JSON (anahtar-değer, compact). Modern web API&#39;lerinde JSON&#39;ın neden standart olduğunu kavradık. PHP&#39;de <code>json_encode()</code> ile veri serileştirme ve <code>json_decode()</code> ile veri ayrıştırma işlemlerini uyguladık; Türkçe karakter desteği (JSON_UNESCAPED_UNICODE) ve hata kontrolü (json_last_error) konularını öğrendik. Blog projemiz için tutarlı bir JSON API response yapısı tasarladık — başarılı/hatalı durumlar, meta bilgi ve HTTP status code kullanımı dahil.</p>
+<p>Blog projemiz açısından artık bir API katmanı oluştu. Bu API, NMS247 (İstemci Tabanlı Web Programlama) dersinde JavaScript fetch() ile tüketilecek ve blog&#39;un frontend-backend ayrımı tamamlanacak.</p>
+<p><strong>Bir sonraki hafta:</strong> Proje haftası! Tüm CRUD işlemlerini web üzerinden çalıştıracak, blog&#39;u PHP+MySQL backend ile tamamlayacak ve GitHub&#39;a push edeceğiz.</p>
+<hr>
+<h3>Ek Kaynaklar</h3>
+<ul>
+<li>JSON Resmi Sitesi: <a href="https://www.json.org/json-tr.html">https://www.json.org/json-tr.html</a></li>
+<li>PHP json_encode: <a href="https://www.php.net/manual/en/function.json-encode.php">https://www.php.net/manual/en/function.json-encode.php</a></li>
+<li>MDN JSON Rehberi: <a href="https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Objects/JSON">https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Objects/JSON</a></li>
+</ul>
+<hr>
+<h3>Kaynakça</h3>
+<p>MDN. (2025a). Working with JSON. <a href="https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Objects/JSON">https://developer.mozilla.org/en-US/docs/Learn/JavaScript/Objects/JSON</a></p>
+<p>MDN. (2025b). REST API. <a href="https://developer.mozilla.org/en-US/docs/Glossary/REST">https://developer.mozilla.org/en-US/docs/Glossary/REST</a></p>
+<p>PHP Manual. (t.y.-a). json_encode. <a href="https://www.php.net/manual/en/function.json-encode.php">https://www.php.net/manual/en/function.json-encode.php</a></p>
+<p>PHP Manual. (t.y.-b). json_decode. <a href="https://www.php.net/manual/en/function.json-decode.php">https://www.php.net/manual/en/function.json-decode.php</a></p>
+<p>W3Schools. (t.y.-a). XML Tutorial. <a href="https://www.w3schools.com/xml/">https://www.w3schools.com/xml/</a></p>
+<p>W3Schools. (t.y.-b). PHP JSON. <a href="https://www.w3schools.com/php/php_json.asp">https://www.w3schools.com/php/php_json.asp</a></p>
+<hr>
+<h3>Çalışma Soruları</h3>
+<p><strong>S1 (Çoktan Seçmeli):</strong> Aşağıdakilerden hangisi JSON&#39;ın XML&#39;e göre bir avantajıdır?</p>
+<div class="choice-list"><div class="choice-item">a) Daha güçlü şema doğrulaması sunar</div><div class="choice-item">b) Etiket tabanlı olduğu için daha okunabilirdir</div><div class="choice-item">c) Veri tiplerini (number, boolean, null) doğal olarak destekler</div><div class="choice-item">d) SOAP web servisleriyle uyumludur</div><div class="choice-item">e) Yorum satırı eklemeye izin verir</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> c — JSON doğal olarak string, number, boolean, null, array ve object tiplerini destekler. XML&#39;de tüm değerler string olarak saklanır ve ayrıştırma (parsing) gerekir.</p></div></div>
+<hr>
+<p><strong>S2 (Doğru/Yanlış):</strong> <code>json_encode()</code> fonksiyonunda <code>JSON_UNESCAPED_UNICODE</code> bayrağı kullanılmazsa Türkçe karakterler (ş, ç, ğ) Unicode escape dizileriyle kodlanır.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Doğru. Bayrak kullanılmazsa &quot;Şehir&quot; yerine &quot;\u015eehir&quot; gibi Unicode dizileri oluşur. <code>JSON_UNESCAPED_UNICODE</code> bayrağı Türkçe karakterlerin olduğu gibi kalmasını sağlar.</p></div></div>
+<hr>
+<p><strong>S3 (Boşluk Doldurma):</strong> PHP&#39;de JSON string&#39;i PHP dizisine çevirmek için ______ fonksiyonu kullanılır; ikinci parametre ______ yapılırsa nesne yerine dizi döner.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> json_decode, true</p></div></div>
+<hr>
+<p><strong>S4 (Eşleştirme):</strong> HTTP status code&#39;ları doğru açıklamalarıyla eşleştirin.</p>
+<table>
+<thead>
+<tr>
+<th>Status Code</th>
+<th>Anlam</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1. 200</td>
+<td>A. Sunucu hatası</td>
+</tr>
+<tr>
+<td>2. 201</td>
+<td>B. Kayıt bulunamadı</td>
+</tr>
+<tr>
+<td>3. 404</td>
+<td>C. Başarılı</td>
+</tr>
+<tr>
+<td>4. 500</td>
+<td>D. Kayıt oluşturuldu</td>
+</tr>
+</tbody></table>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> 1-C, 2-D, 3-B, 4-A</p></div></div>
+<hr>
+<p><strong>S5 (Kısa Cevap):</strong> Neden API response&#39;ta <code>Content-Type: application/json</code> header&#39;ı ayarlanmalıdır?</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Content-Type header&#39;ı, istemciye (tarayıcı, JavaScript, mobil uygulama) dönen verinin formatını bildirir. <code>application/json</code> ayarlanmadığında istemci yanıtı düz metin veya HTML olarak yorumlayabilir, <code>JSON.parse()</code> işlemi başarısız olabilir. Doğru Content-Type, istemcinin veriyi otomatik olarak JSON olarak ayrıştırmasını sağlar.</p></div></div>
+</article>
+    <div class="week-nav"><a href="W12.html" class="week-nav-link">&larr; W12: Web'de VT: PHP+MySQL (PDO ile CRUD)</a><a href="W14.html" class="week-nav-link">W14: Proje: blog backend entegrasyonu &rarr;</a></div>
+</main>
+
+<script>
+// Theme
+function toggleTheme(){var d=document.documentElement.classList.toggle('dark');document.documentElement.classList.toggle('light',!d);localStorage.setItem('ocw-theme',d?'dark':'light');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)}
+(function(){var d=document.documentElement.classList.contains('dark');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)})();
+
+// Zoom — CSS zoom property, 80%-200%, step 20%
+var _z=parseInt(localStorage.getItem('ocw-zoom')||'100',10);
+function applyZoom(){var m=document.getElementById('content-area');if(!m)return;m.style.zoom=(_z/100);var l=document.getElementById('zoom-level');if(l)l.textContent=_z+'%'}
+function zoomIn(){_z=Math.min(200,_z+20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomOut(){_z=Math.max(80,_z-20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomReset(){_z=100;localStorage.setItem('ocw-zoom','100');applyZoom()}
+applyZoom();
+
+// Copy code
+function copyCode(btn){try{var c=btn.closest('.code-block').querySelector('code');navigator.clipboard.writeText(c.textContent).then(function(){btn.textContent='Kopyalandi';setTimeout(function(){btn.innerHTML='<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala'},1200)})}catch(e){}}
+
+// Sidebar toggle
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebar-overlay').classList.toggle('hidden')}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.add('hidden')}
+
+// Search
+var _si=null;
+function loadSearchIndex(cb){
+    if(_si)return cb(_si);
+    var depth=document.querySelector('meta[name="depth"]');
+    var prefix=(depth&&depth.content==='1')?'../':'';
+    var s=document.createElement('script');
+    s.src=prefix+'search-index.js';
+    s.onload=function(){_si=window.SEARCH_INDEX;cb(_si)};
+    document.head.appendChild(s);
+}
+function doSearch(q){
+    var box=document.getElementById('search-results');
+    if(!q||q.length<2){box.classList.add('hidden');return}
+    loadSearchIndex(function(idx){
+        var terms=q.toLowerCase().split(/\s+/);
+        var hits=idx.filter(function(item){
+            var hay=(item.code+' '+item.week+' '+item.title+' '+item.text).toLowerCase();
+            return terms.every(function(t){return hay.indexOf(t)!==-1});
+        }).slice(0,12);
+        if(!hits.length){box.innerHTML='<div class="search-empty">Sonuç bulunamadı</div>';box.classList.remove('hidden');return}
+        box.innerHTML=hits.map(function(h){
+            return '<a href="'+h.url+'" class="search-hit" onclick="closeSearch()"><span class="search-hit-badge">'+h.code+' W'+h.week+'</span><span class="search-hit-title">'+h.title+'</span><span class="search-hit-text">'+h.text.substring(0,100)+'...</span></a>'
+        }).join('');
+        box.classList.remove('hidden');
+    });
+}
+function closeSearch(){document.getElementById('search-results').classList.add('hidden');document.getElementById('search-input').value=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSearch();if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();document.getElementById('search-input').focus()}});
+</script>
+</body>
+</html>

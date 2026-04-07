@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="tr" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="depth" content="1">
+<title>NBP134 W06 — Nallıhan MYO OCW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>(function(){var t=localStorage.getItem('ocw-theme');if(t==='dark')document.documentElement.classList.replace('light','dark')})()</script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased">
+
+<header class="header print:hidden">
+    <button type="button" class="hamburger lg:hidden" onclick="toggleSidebar()" aria-label="Menü aç/kapat"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="../index.html" class="header-brand"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Nallıhan MYO <small>OCW</small></span></a>
+
+    <div class="search-wrap">
+        <div class="search-box">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Ders notlarında ara... (Ctrl+K)" autocomplete="off" oninput="doSearch(this.value)">
+        </div>
+        <div id="search-results" class="search-results hidden"></div>
+    </div>
+
+    <div class="header-tools">
+        <button type="button" onclick="toggleTheme()" aria-label="Tema değiştir">
+            <span id="icon-sun" class="hidden"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span><span id="icon-moon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></span>
+        </button>
+        <div class="zoom-group">
+            <button type="button" onclick="zoomOut()" aria-label="Küçült" class="font-mono font-bold">&minus;</button>
+            <span id="zoom-level" class="zoom-label" onclick="zoomReset()" title="Sıfırla">100%</span>
+            <button type="button" onclick="zoomIn()" aria-label="Büyüt" class="font-mono font-bold">+</button>
+        </div>
+        <button type="button" onclick="window.print()" aria-label="Yazdır"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
+    </div>
+</header>
+
+<div id="sidebar-overlay" class="sidebar-overlay hidden" onclick="closeSidebar()"></div>
+<aside class="sidebar print:hidden" id="sidebar" role="navigation" aria-label="Ders navigasyonu">
+    <div class="sidebar-inner">
+        <a href="../index.html" class="sidebar-home"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Tüm Dersler</span></a><div class="sidebar-semester">1. Dönem</div><a href="../NBP119/index.html" class="sidebar-course">NBP119 <span class="sidebar-cname">Web Tasarım Temelleri</span></a><div class="sidebar-semester">2. Dönem</div><a href="../NBP124/index.html" class="sidebar-course">NBP124 <span class="sidebar-cname">Veri Tabanı Yönetim Sistemleri</span></a><a href="../NBP134/index.html" class="sidebar-course active">NBP134 <span class="sidebar-cname">Web Arayüz Tasarımı ve Programlama</span></a><div class="sidebar-weeks"><a href="W01.html" class="sidebar-week " onclick="closeSidebar()">W01 <span>Gelişmiş CSS seçiciler, CSS değişkenleri</span></a><a href="W02.html" class="sidebar-week " onclick="closeSidebar()">W02 <span>Flexbox: yön, hizalama, sarmalama</span></a><a href="W03.html" class="sidebar-week " onclick="closeSidebar()">W03 <span>CSS Grid: template, gap, area</span></a><a href="W04.html" class="sidebar-week " onclick="closeSidebar()">W04 <span>Responsive tasarım: media queries, mobile-first</span></a><a href="W05.html" class="sidebar-week " onclick="closeSidebar()">W05 <span>Geçişler, animasyonlar, transform</span></a><a href="W06.html" class="sidebar-week active" onclick="closeSidebar()">W06 <span>Bileşen tasarımı: navbar, card, hero</span></a><a href="W07.html" class="sidebar-week exam" onclick="closeSidebar()">W07 <span>ARA SINAV</span></a><a href="W08.html" class="sidebar-week " onclick="closeSidebar()">W08 <span>JavaScript giriş: değişkenler, veri tipleri</span></a><a href="W09.html" class="sidebar-week " onclick="closeSidebar()">W09 <span>Koşullar, döngüler, fonksiyonlar</span></a><a href="W10.html" class="sidebar-week " onclick="closeSidebar()">W10 <span>DOM: querySelector, createElement, removeChild</span></a><a href="W11.html" class="sidebar-week " onclick="closeSidebar()">W11 <span>Olay yönetimi: addEventListener, click, submit</span></a><a href="W12.html" class="sidebar-week " onclick="closeSidebar()">W12 <span>Form doğrulama, Bootstrap/Tailwind giriş</span></a><a href="W13.html" class="sidebar-week " onclick="closeSidebar()">W13 <span>Mini proje: responsive blog tasarım + kodlama</span></a><a href="W14.html" class="sidebar-week " onclick="closeSidebar()">W14 <span>Mini proje: tamamlama, test, sunum</span></a></div><div class="sidebar-semester">3. Dönem</div><a href="../NMS239/index.html" class="sidebar-course">NMS239 <span class="sidebar-cname">Veri Tabanı Uygulamaları</span></a><a href="../NMS247/index.html" class="sidebar-course">NMS247 <span class="sidebar-cname">İstemci Tabanlı Web Programlama</span></a><a href="../NMS269/index.html" class="sidebar-course">NMS269 <span class="sidebar-cname">Sunucu Tarafı Web Programlama</span></a></div></aside>
+
+<main class="main-content" id="content-area">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Ana Sayfa</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <a href="index.html">NBP134</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <span>W06</span></nav>
+    <article class="article-content"><h1>NBP134 — Web Arayüz Tasarımı ve Programlama</h1>
+<h2>W06: Bileşen Tasarımı — Navbar, Card, Footer, Hero Section</h2>
+<h3>Giriş</h3>
+<p>Son beş hafta boyunca gelişmiş seçiciler, Flexbox, Grid, responsive tasarım ve animasyonları öğrendik. Bu hafta tüm bu bilgileri birleştirerek blog&#39;un temel UI bileşenlerini profesyonel düzeyde kodluyoruz. Her bileşen tekrar kullanılabilir, responsive ve erişilebilir olacak.</p>
+<p>Bileşen tabanlı düşünce (component-based thinking), modern web geliştirmenin temelidir. Sayfayı bir bütün olarak değil, bağımsız parçalar olarak tasarlarsak kod tekrarını azaltır, bakımı kolaylaştırır ve tutarlılık sağlarız.</p>
+<p><strong>Kazanılacak kavramlar:</strong> Bileşen (component), navbar yapısı, hamburger menü, aktif sayfa vurgusu, card pattern, aspect-ratio, hero section, CTA (call-to-action), overlay, BEM adlandırma yaklaşımı, bileşen kiti (UI kit).</p>
+<p><strong>Ünitenin ilerleyişi:</strong> Önce navbar bileşenini, ardından card bileşenini, sonra hero section&#39;ı kodlayacak ve blog&#39;un tüm sayfalarına uygulayacağız.</p>
+<hr>
+<h3>D1: Tekrar Kullanılabilir Navbar Bileşeni Kodlar, Aktif Sayfa Vurgusunu Ekler</h3>
+<h4>Giriş</h4>
+<p>Navbar (navigasyon çubuğu) her sayfada tekrarlanan, kullanıcının sitede dolaşmasını sağlayan en kritik bileşendir. İyi bir navbar masaüstünde yatay, mobilde hamburger menüye dönüşür.</p>
+<h4>Konu Anlatımı</h4>
+<p>Navbar&#39;ın temel yapısı: logo/site adı + navigasyon bağlantıları. Flexbox ile yatay hizalanır, responsive breakpoint&#39;lerde düzeni değişir (MDN, 2025a).</p>
+<p><strong>Aktif sayfa vurgusu:</strong> Kullanıcının hangi sayfada olduğunu gösterir. HTML&#39;de aktif sayfanın bağlantısına <code>class=&quot;aktif&quot;</code> eklenir, CSS ile vurgulanır.</p>
+<p><strong>Erişilebilirlik:</strong> Navbar <code>&lt;nav&gt;</code> etiketinin içinde, bağlantılar <code>&lt;ul&gt;&lt;li&gt;</code> listesinde olmalıdır. <code>aria-current=&quot;page&quot;</code> niteliği ekran okuyuculara aktif sayfayı bildirir (W3Schools, t.y.-a).</p>
+<p><strong>Hamburger menü (mobil):</strong> Mobilde menü varsayılan olarak gizlenir, bir butona tıklanınca açılır. Şimdilik CSS-only çözüm kullanacağız; W09&#39;da JavaScript ile daha gelişmiş bir sürüm yazılacak.</p>
+<h4>Örnek Kod</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">html</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-html"><span class="hljs-tag">&lt;<span class="hljs-name">header</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;site-header&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">nav</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;navbar container&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;index.html&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;navbar-logo&quot;</span>&gt;</span>Blog Adım<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+        
+        <span class="hljs-tag">&lt;<span class="hljs-name">input</span> <span class="hljs-attr">type</span>=<span class="hljs-string">&quot;checkbox&quot;</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;menu-toggle&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;menu-toggle-input&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">label</span> <span class="hljs-attr">for</span>=<span class="hljs-string">&quot;menu-toggle&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;menu-toggle-label&quot;</span> <span class="hljs-attr">aria-label</span>=<span class="hljs-string">&quot;Menüyü aç/kapat&quot;</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">label</span>&gt;</span>
+
+        <span class="hljs-tag">&lt;<span class="hljs-name">ul</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;navbar-menu&quot;</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;index.html&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;aktif&quot;</span> <span class="hljs-attr">aria-current</span>=<span class="hljs-string">&quot;page&quot;</span>&gt;</span>Ana Sayfa<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;pages/hakkimda.html&quot;</span>&gt;</span>Hakkımda<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+            <span class="hljs-tag">&lt;<span class="hljs-name">li</span>&gt;</span><span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;pages/iletisim.html&quot;</span>&gt;</span>İletişim<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">li</span>&gt;</span>
+        <span class="hljs-tag">&lt;/<span class="hljs-name">ul</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">nav</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">header</span>&gt;</span></code></pre></div><div class="code-block"><div class="code-header"><span class="code-lang">css</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-css"><span class="hljs-comment">/* ═══ NAVBAR BİLEŞENİ ═══ */</span>
+
+<span class="hljs-selector-class">.navbar</span> {
+    <span class="hljs-attribute">display</span>: flex;
+    <span class="hljs-attribute">justify-content</span>: space-between;
+    <span class="hljs-attribute">align-items</span>: center;
+    <span class="hljs-attribute">padding</span>: <span class="hljs-built_in">var</span>(--bosluk-md) <span class="hljs-number">0</span>;
+    <span class="hljs-attribute">position</span>: relative;
+}
+
+<span class="hljs-selector-class">.navbar-logo</span> {
+    <span class="hljs-attribute">font-family</span>: <span class="hljs-built_in">var</span>(--font-baslik);
+    <span class="hljs-attribute">font-size</span>: <span class="hljs-number">1.5rem</span>;
+    <span class="hljs-attribute">font-weight</span>: <span class="hljs-number">700</span>;
+    <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--renk-birincil);
+    <span class="hljs-attribute">text-decoration</span>: none;
+}
+
+<span class="hljs-selector-class">.navbar-menu</span> {
+    <span class="hljs-attribute">display</span>: flex;
+    <span class="hljs-attribute">gap</span>: <span class="hljs-built_in">var</span>(--bosluk-md);
+    <span class="hljs-attribute">list-style</span>: none;
+    <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span>;
+    <span class="hljs-attribute">padding</span>: <span class="hljs-number">0</span>;
+}
+
+<span class="hljs-selector-class">.navbar-menu</span> <span class="hljs-selector-tag">a</span> {
+    <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--renk-metin);
+    <span class="hljs-attribute">text-decoration</span>: none;
+    <span class="hljs-attribute">padding</span>: <span class="hljs-built_in">var</span>(--bosluk-xs) <span class="hljs-built_in">var</span>(--bosluk-sm);
+    <span class="hljs-attribute">border-radius</span>: <span class="hljs-built_in">var</span>(--yuvarlaklık);
+    <span class="hljs-attribute">transition</span>: color <span class="hljs-number">0.2s</span> ease, background-color <span class="hljs-number">0.2s</span> ease;
+}
+
+<span class="hljs-selector-class">.navbar-menu</span> <span class="hljs-selector-tag">a</span><span class="hljs-selector-pseudo">:hover</span> {
+    <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--renk-ikincil);
+    <span class="hljs-attribute">background-color</span>: <span class="hljs-built_in">rgba</span>(<span class="hljs-number">37</span>, <span class="hljs-number">99</span>, <span class="hljs-number">235</span>, <span class="hljs-number">0.06</span>);
+}
+
+<span class="hljs-comment">/* Aktif sayfa vurgusu */</span>
+<span class="hljs-selector-class">.navbar-menu</span> <span class="hljs-selector-tag">a</span><span class="hljs-selector-class">.aktif</span> {
+    <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--renk-ikincil);
+    <span class="hljs-attribute">font-weight</span>: <span class="hljs-number">600</span>;
+    <span class="hljs-attribute">border-bottom</span>: <span class="hljs-number">2px</span> solid <span class="hljs-built_in">var</span>(--renk-ikincil);
+}
+
+<span class="hljs-comment">/* Hamburger menü: varsayılan gizli */</span>
+<span class="hljs-selector-class">.menu-toggle-input</span> { <span class="hljs-attribute">display</span>: none; }
+<span class="hljs-selector-class">.menu-toggle-label</span> { <span class="hljs-attribute">display</span>: none; <span class="hljs-attribute">cursor</span>: pointer; }
+
+<span class="hljs-comment">/* Mobilde hamburger aktif */</span>
+<span class="hljs-keyword">@media</span> (<span class="hljs-attribute">max-width</span>: <span class="hljs-number">767px</span>) {
+    <span class="hljs-selector-class">.menu-toggle-label</span> {
+        <span class="hljs-attribute">display</span>: flex;
+        <span class="hljs-attribute">flex-direction</span>: column;
+        <span class="hljs-attribute">gap</span>: <span class="hljs-number">5px</span>;
+    }
+    <span class="hljs-selector-class">.menu-toggle-label</span> <span class="hljs-selector-tag">span</span> {
+        <span class="hljs-attribute">display</span>: block;
+        <span class="hljs-attribute">width</span>: <span class="hljs-number">24px</span>;
+        <span class="hljs-attribute">height</span>: <span class="hljs-number">2px</span>;
+        <span class="hljs-attribute">background-color</span>: <span class="hljs-built_in">var</span>(--renk-metin);
+        <span class="hljs-attribute">transition</span>: transform <span class="hljs-number">0.2s</span> ease;
+    }
+
+    <span class="hljs-selector-class">.navbar-menu</span> {
+        <span class="hljs-attribute">display</span>: none;
+        <span class="hljs-attribute">flex-direction</span>: column;
+        <span class="hljs-attribute">width</span>: <span class="hljs-number">100%</span>;
+        <span class="hljs-attribute">position</span>: absolute;
+        <span class="hljs-attribute">top</span>: <span class="hljs-number">100%</span>;
+        <span class="hljs-attribute">left</span>: <span class="hljs-number">0</span>;
+        <span class="hljs-attribute">background-color</span>: <span class="hljs-built_in">var</span>(--renk-yuzey);
+        <span class="hljs-attribute">padding</span>: <span class="hljs-built_in">var</span>(--bosluk-md);
+        <span class="hljs-attribute">border</span>: <span class="hljs-number">1px</span> solid <span class="hljs-built_in">var</span>(--renk-sinir);
+        <span class="hljs-attribute">border-radius</span>: <span class="hljs-built_in">var</span>(--yuvarlaklık);
+        <span class="hljs-attribute">box-shadow</span>: <span class="hljs-built_in">var</span>(--golge);
+    }
+
+    <span class="hljs-selector-class">.menu-toggle-input</span><span class="hljs-selector-pseudo">:checked</span> ~ <span class="hljs-selector-class">.navbar-menu</span> {
+        <span class="hljs-attribute">display</span>: flex;
+    }
+}</code></pre></div><hr>
+<h3>D2: Card Bileşeni Tasarlar (Görsel, Başlık, Özet, Bağlantı)</h3>
+<h4>Giriş</h4>
+<p>Card (kart) bileşeni blog yazılarını listelemenin standart yoludur. Her kart bir kapak görseli, başlık, kısa özet ve &quot;Devamını Oku&quot; bağlantısı içerir.</p>
+<h4>Konu Anlatımı</h4>
+<p>Kart bileşeninin yapısı dikey bir Flexbox düzenidir: üstte görsel, altta içerik. İçerik alanı da kendi içinde Flexbox&#39;tır: başlık, meta bilgi, özet ve bağlantı. <code>flex: 1</code> ile içerik alanı kartın kalan boşluğunu doldurur, <code>margin-top: auto</code> ile bağlantı her zaman kart altına yerleşir — kart yükseklikleri farklı olsa bile (MDN, 2025b).</p>
+<p><strong>aspect-ratio:</strong> Kart görselinin en-boy oranını sabitler. <code>aspect-ratio: 16 / 9</code> ile görsel her zaman 16:9 oranında gösterilir, <code>object-fit: cover</code> ile kırpılarak sığdırılır.</p>
+<p><strong>Tutarlı kart yüksekliği:</strong> Grid içinde kartlar varsayılan olarak aynı yüksekliğe uzar (<code>align-items: stretch</code>). Flexbox ile içerik alanının esnekliği sayesinde bağlantılar hizalı kalır (W3Schools, t.y.-b).</p>
+<h4>Örnek Kod</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">html</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-html"><span class="hljs-tag">&lt;<span class="hljs-name">article</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;yazi-karti&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;yazi-karti-gorsel&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">img</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;images/yazi-kapak.jpg&quot;</span> <span class="hljs-attr">alt</span>=<span class="hljs-string">&quot;Yazı başlığı hakkında açıklama&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;yazi-karti-icerik&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;yazi-karti-kategori&quot;</span>&gt;</span>CSS<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">h3</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;yazi-karti-baslik&quot;</span>&gt;</span>CSS Grid ile Sayfa Düzeni<span class="hljs-tag">&lt;/<span class="hljs-name">h3</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;yazi-karti-meta&quot;</span>&gt;</span>12 Mart 2026 <span class="hljs-symbol">&amp;middot;</span> 5 dk okuma<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;yazi-karti-ozet&quot;</span>&gt;</span>CSS Grid kullanarak iki boyutlu sayfa düzenlerini nasıl oluşturacağınızı öğrenin.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;yazilar/css-grid.html&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;devamini-oku&quot;</span>&gt;</span>Devamını Oku<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">article</span>&gt;</span></code></pre></div><div class="code-block"><div class="code-header"><span class="code-lang">css</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-css"><span class="hljs-comment">/* ═══ CARD BİLEŞENİ ═══ */</span>
+
+<span class="hljs-selector-class">.yazi-karti</span> {
+    <span class="hljs-attribute">display</span>: flex;
+    <span class="hljs-attribute">flex-direction</span>: column;
+    <span class="hljs-attribute">background-color</span>: <span class="hljs-built_in">var</span>(--renk-yuzey);
+    <span class="hljs-attribute">border</span>: <span class="hljs-number">1px</span> solid <span class="hljs-built_in">var</span>(--renk-sinir);
+    <span class="hljs-attribute">border-radius</span>: <span class="hljs-built_in">var</span>(--yuvarlaklık);
+    <span class="hljs-attribute">overflow</span>: hidden;
+    <span class="hljs-attribute">transition</span>: transform <span class="hljs-number">0.3s</span> ease, box-shadow <span class="hljs-number">0.3s</span> ease;
+}
+
+<span class="hljs-selector-class">.yazi-karti</span><span class="hljs-selector-pseudo">:hover</span> {
+    <span class="hljs-attribute">transform</span>: <span class="hljs-built_in">translateY</span>(-<span class="hljs-number">4px</span>);
+    <span class="hljs-attribute">box-shadow</span>: <span class="hljs-number">0</span> <span class="hljs-number">8px</span> <span class="hljs-number">24px</span> <span class="hljs-built_in">rgba</span>(<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0.1</span>);
+}
+
+<span class="hljs-comment">/* Görsel alanı */</span>
+<span class="hljs-selector-class">.yazi-karti-gorsel</span> {
+    <span class="hljs-attribute">aspect-ratio</span>: <span class="hljs-number">16</span> / <span class="hljs-number">9</span>;
+    <span class="hljs-attribute">overflow</span>: hidden;
+}
+
+<span class="hljs-selector-class">.yazi-karti-gorsel</span> <span class="hljs-selector-tag">img</span> {
+    <span class="hljs-attribute">width</span>: <span class="hljs-number">100%</span>;
+    <span class="hljs-attribute">height</span>: <span class="hljs-number">100%</span>;
+    <span class="hljs-attribute">object-fit</span>: cover;
+    <span class="hljs-attribute">transition</span>: transform <span class="hljs-number">0.4s</span> ease;
+}
+
+<span class="hljs-selector-class">.yazi-karti</span><span class="hljs-selector-pseudo">:hover</span> <span class="hljs-selector-class">.yazi-karti-gorsel</span> <span class="hljs-selector-tag">img</span> {
+    <span class="hljs-attribute">transform</span>: <span class="hljs-built_in">scale</span>(<span class="hljs-number">1.05</span>);
+}
+
+<span class="hljs-comment">/* İçerik alanı */</span>
+<span class="hljs-selector-class">.yazi-karti-icerik</span> {
+    <span class="hljs-attribute">padding</span>: <span class="hljs-built_in">var</span>(--bosluk-md);
+    <span class="hljs-attribute">flex</span>: <span class="hljs-number">1</span>;
+    <span class="hljs-attribute">display</span>: flex;
+    <span class="hljs-attribute">flex-direction</span>: column;
+    <span class="hljs-attribute">gap</span>: <span class="hljs-built_in">var</span>(--bosluk-xs);
+}
+
+<span class="hljs-selector-class">.yazi-karti-kategori</span> {
+    <span class="hljs-attribute">font-size</span>: <span class="hljs-number">0.75rem</span>;
+    <span class="hljs-attribute">font-weight</span>: <span class="hljs-number">600</span>;
+    <span class="hljs-attribute">text-transform</span>: uppercase;
+    <span class="hljs-attribute">letter-spacing</span>: <span class="hljs-number">0.05em</span>;
+    <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--renk-ikincil);
+}
+
+<span class="hljs-selector-class">.yazi-karti-baslik</span> {
+    <span class="hljs-attribute">font-family</span>: <span class="hljs-built_in">var</span>(--font-baslik);
+    <span class="hljs-attribute">font-size</span>: <span class="hljs-number">1.125rem</span>;
+    <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--renk-birincil);
+    <span class="hljs-attribute">margin</span>: <span class="hljs-number">0</span>;
+}
+
+<span class="hljs-selector-class">.yazi-karti-meta</span> {
+    <span class="hljs-attribute">font-size</span>: <span class="hljs-number">0.8rem</span>;
+    <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--renk-metin-acik);
+}
+
+<span class="hljs-selector-class">.yazi-karti-ozet</span> {
+    <span class="hljs-attribute">font-size</span>: <span class="hljs-number">0.9rem</span>;
+    <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--renk-metin);
+    <span class="hljs-attribute">line-height</span>: <span class="hljs-number">1.5</span>;
+}
+
+<span class="hljs-selector-class">.devamini-oku</span> {
+    <span class="hljs-attribute">margin-top</span>: auto;
+    <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--renk-ikincil);
+    <span class="hljs-attribute">text-decoration</span>: none;
+    <span class="hljs-attribute">font-weight</span>: <span class="hljs-number">600</span>;
+    <span class="hljs-attribute">font-size</span>: <span class="hljs-number">0.9rem</span>;
+    <span class="hljs-attribute">transition</span>: color <span class="hljs-number">0.2s</span> ease;
+}
+
+<span class="hljs-selector-class">.devamini-oku</span><span class="hljs-selector-pseudo">::after</span> {
+    <span class="hljs-attribute">content</span>: <span class="hljs-string">&quot; \2192&quot;</span>;
+    <span class="hljs-attribute">transition</span>: margin-left <span class="hljs-number">0.2s</span> ease;
+}
+
+<span class="hljs-selector-class">.yazi-karti</span><span class="hljs-selector-pseudo">:hover</span> <span class="hljs-selector-class">.devamini-oku</span><span class="hljs-selector-pseudo">::after</span> {
+    <span class="hljs-attribute">margin-left</span>: <span class="hljs-number">6px</span>;
+}</code></pre></div><hr>
+<h3>D3: Hero Section Oluşturur (Arkaplan Görsel, Başlık, CTA Butonu)</h3>
+<h4>Giriş</h4>
+<p>Hero section sayfanın en üstünde yer alan, büyük görsel ve başlıkla dikkat çeken geniş bir alandır. Blog&#39;un ilk izlenimi burada oluşur.</p>
+<h4>Konu Anlatımı</h4>
+<p>Hero section genellikle tam genişlikte bir arkaplan görseli veya renk gradyanı, üzerinde büyük başlık metni ve bir CTA (call-to-action) butonu içerir. CTA, kullanıcıyı bir eyleme yönlendirir: &quot;Yazıları Keşfet&quot;, &quot;Hakkımda&quot; gibi (MDN, 2025c).</p>
+<p><strong>Overlay (karartma katmanı):</strong> Arkaplan görseli üzerine yarı saydam koyu bir katman eklenir. Bu, üzerindeki metnin okunabilirliğini artırır. CSS <code>::before</code> pseudo-elementi veya linear-gradient ile yapılır.</p>
+<p><strong>Dikey ortalama:</strong> Hero içeriğinin tam ortada durması için Flexbox <code>align-items: center</code> ve <code>justify-content: center</code> kullanılır. <code>min-height: 60vh</code> ile bölümün minimum yüksekliği viewport&#39;un %60&#39;ı kadar olur (W3Schools, t.y.-c).</p>
+<h4>Örnek Kod</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">html</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-html"><span class="hljs-tag">&lt;<span class="hljs-name">section</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;hero&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;hero-icerik&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">h1</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;hero-baslik&quot;</span>&gt;</span>Merhaba, Ben <span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;vurgu&quot;</span>&gt;</span>Ufuk<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">h1</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">p</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;hero-aciklama&quot;</span>&gt;</span>Web geliştirme, tasarım ve teknoloji hakkında yazıyorum.<span class="hljs-tag">&lt;/<span class="hljs-name">p</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">a</span> <span class="hljs-attr">href</span>=<span class="hljs-string">&quot;#yazilar&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;buton buton-birincil&quot;</span>&gt;</span>Yazıları Keşfet<span class="hljs-tag">&lt;/<span class="hljs-name">a</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">section</span>&gt;</span></code></pre></div><div class="code-block"><div class="code-header"><span class="code-lang">css</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-css"><span class="hljs-comment">/* ═══ HERO SECTION ═══ */</span>
+
+<span class="hljs-selector-class">.hero</span> {
+    <span class="hljs-attribute">background</span>: <span class="hljs-built_in">linear-gradient</span>(<span class="hljs-number">135deg</span>, <span class="hljs-built_in">var</span>(--renk-birincil) <span class="hljs-number">0%</span>, <span class="hljs-number">#3b5bdb</span> <span class="hljs-number">100%</span>);
+    <span class="hljs-attribute">color</span>: white;
+    <span class="hljs-attribute">min-height</span>: <span class="hljs-number">60vh</span>;
+    <span class="hljs-attribute">display</span>: flex;
+    <span class="hljs-attribute">align-items</span>: center;
+    <span class="hljs-attribute">justify-content</span>: center;
+    <span class="hljs-attribute">text-align</span>: center;
+    <span class="hljs-attribute">padding</span>: <span class="hljs-built_in">var</span>(--bosluk-xl) <span class="hljs-built_in">var</span>(--bosluk-md);
+    <span class="hljs-attribute">position</span>: relative;
+}
+
+<span class="hljs-comment">/* Alternatif: görsel arkaplan + overlay */</span>
+<span class="hljs-selector-class">.hero-gorsel</span> {
+    <span class="hljs-attribute">background-image</span>: <span class="hljs-built_in">url</span>(<span class="hljs-string">&#x27;../images/hero-bg.jpg&#x27;</span>);
+    <span class="hljs-attribute">background-size</span>: cover;
+    <span class="hljs-attribute">background-position</span>: center;
+}
+
+<span class="hljs-selector-class">.hero-gorsel</span><span class="hljs-selector-pseudo">::before</span> {
+    <span class="hljs-attribute">content</span>: <span class="hljs-string">&quot;&quot;</span>;
+    <span class="hljs-attribute">position</span>: absolute;
+    <span class="hljs-attribute">top</span>: <span class="hljs-number">0</span>; <span class="hljs-attribute">left</span>: <span class="hljs-number">0</span>; <span class="hljs-attribute">right</span>: <span class="hljs-number">0</span>; <span class="hljs-attribute">bottom</span>: <span class="hljs-number">0</span>;
+    <span class="hljs-attribute">background</span>: <span class="hljs-built_in">rgba</span>(<span class="hljs-number">30</span>, <span class="hljs-number">39</span>, <span class="hljs-number">97</span>, <span class="hljs-number">0.75</span>);
+}
+
+<span class="hljs-selector-class">.hero-gorsel</span> <span class="hljs-selector-class">.hero-icerik</span> {
+    <span class="hljs-attribute">position</span>: relative;
+    <span class="hljs-attribute">z-index</span>: <span class="hljs-number">1</span>;
+}
+
+<span class="hljs-comment">/* Hero içerik */</span>
+<span class="hljs-selector-class">.hero-icerik</span> {
+    <span class="hljs-attribute">max-width</span>: <span class="hljs-number">640px</span>;
+}
+
+<span class="hljs-selector-class">.hero-baslik</span> {
+    <span class="hljs-attribute">font-family</span>: <span class="hljs-built_in">var</span>(--font-baslik);
+    <span class="hljs-attribute">font-size</span>: <span class="hljs-built_in">clamp</span>(<span class="hljs-number">2rem</span>, <span class="hljs-number">5vw</span>, <span class="hljs-number">3.5rem</span>);
+    <span class="hljs-attribute">font-weight</span>: <span class="hljs-number">700</span>;
+    <span class="hljs-attribute">margin-bottom</span>: <span class="hljs-built_in">var</span>(--bosluk-md);
+    <span class="hljs-attribute">line-height</span>: <span class="hljs-number">1.2</span>;
+}
+
+<span class="hljs-selector-class">.hero-baslik</span> <span class="hljs-selector-class">.vurgu</span> {
+    <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--renk-vurgu);
+}
+
+<span class="hljs-selector-class">.hero-aciklama</span> {
+    <span class="hljs-attribute">font-size</span>: <span class="hljs-built_in">clamp</span>(<span class="hljs-number">1rem</span>, <span class="hljs-number">2.5vw</span>, <span class="hljs-number">1.25rem</span>);
+    <span class="hljs-attribute">opacity</span>: <span class="hljs-number">0.9</span>;
+    <span class="hljs-attribute">margin-bottom</span>: <span class="hljs-built_in">var</span>(--bosluk-lg);
+    <span class="hljs-attribute">line-height</span>: <span class="hljs-number">1.6</span>;
+}
+
+<span class="hljs-comment">/* CTA Butonu */</span>
+<span class="hljs-selector-class">.buton</span> {
+    <span class="hljs-attribute">display</span>: inline-block;
+    <span class="hljs-attribute">padding</span>: <span class="hljs-number">12px</span> <span class="hljs-number">32px</span>;
+    <span class="hljs-attribute">border-radius</span>: <span class="hljs-built_in">var</span>(--yuvarlaklık);
+    <span class="hljs-attribute">font-weight</span>: <span class="hljs-number">600</span>;
+    <span class="hljs-attribute">text-decoration</span>: none;
+    <span class="hljs-attribute">cursor</span>: pointer;
+    <span class="hljs-attribute">border</span>: none;
+    <span class="hljs-attribute">font-size</span>: <span class="hljs-number">1rem</span>;
+    <span class="hljs-attribute">transition</span>: transform <span class="hljs-number">0.2s</span> ease, box-shadow <span class="hljs-number">0.2s</span> ease;
+}
+
+<span class="hljs-selector-class">.buton-birincil</span> {
+    <span class="hljs-attribute">background-color</span>: <span class="hljs-built_in">var</span>(--renk-vurgu);
+    <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--renk-birincil);
+}
+
+<span class="hljs-selector-class">.buton-birincil</span><span class="hljs-selector-pseudo">:hover</span> {
+    <span class="hljs-attribute">transform</span>: <span class="hljs-built_in">translateY</span>(-<span class="hljs-number">2px</span>);
+    <span class="hljs-attribute">box-shadow</span>: <span class="hljs-number">0</span> <span class="hljs-number">4px</span> <span class="hljs-number">16px</span> <span class="hljs-built_in">rgba</span>(<span class="hljs-number">245</span>, <span class="hljs-number">158</span>, <span class="hljs-number">11</span>, <span class="hljs-number">0.4</span>);
+}</code></pre></div><hr>
+<h3>D4: Blog UI Bileşen Kitini Tamamlar, Tüm Sayfalara Uygular</h3>
+<h4>Giriş</h4>
+<p>Haftanın tüm bileşenlerini (navbar, card, hero, footer) birleştirip tutarlı bir UI kit oluşturuyoruz. Bu kit, blog&#39;un tüm sayfalarında aynı CSS dosyası ile çalışacak.</p>
+<h4>Konu Anlatımı</h4>
+<p>Bir UI kit şu dosya yapısıyla organize edilir:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">text</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-text">css/
+  style.css       ← <span class="hljs-built_in">t</span>üm stiller tek dosyada</code></pre></div><p><code>style.css</code> içindeki bölüm sıralaması:</p>
+<ol>
+<li>CSS değişkenleri (:root)</li>
+<li>Sıfırlama (reset) ve temel stiller (body, img, a)</li>
+<li>Tipografi (h1-h6, p)</li>
+<li>Düzen (container, sayfa grid)</li>
+<li>Bileşenler (navbar, kart, hero, footer, buton, sidebar)</li>
+<li>Yardımcı sınıflar (gizle, goster, metin-ortala)</li>
+<li>Media queries (en sonda, sıralı)</li>
+</ol>
+<p>Her bileşen bağımsızdır: kartı başka bir projede de kullanabilirsiniz. Bu modülerlik CSS framework&#39;lerinin temel felsefesidir. W12&#39;de Bootstrap/Tailwind ile karşılaştırma yapacağız (MDN, 2025a).</p>
+<h4>Örnek Kod</h4>
+<p>Footer bileşeni ve yardımcı sınıflar:</p>
+<div class="code-block"><div class="code-header"><span class="code-lang">css</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-css"><span class="hljs-comment">/* ═══ FOOTER BİLEŞENİ ═══ */</span>
+
+<span class="hljs-selector-id">#site-footer</span> {
+    <span class="hljs-attribute">background-color</span>: <span class="hljs-built_in">var</span>(--renk-birincil);
+    <span class="hljs-attribute">color</span>: <span class="hljs-built_in">rgba</span>(<span class="hljs-number">255</span>, <span class="hljs-number">255</span>, <span class="hljs-number">255</span>, <span class="hljs-number">0.8</span>);
+    <span class="hljs-attribute">margin-top</span>: auto;
+}
+
+<span class="hljs-selector-class">.footer-grid</span> {
+    <span class="hljs-attribute">display</span>: grid;
+    <span class="hljs-attribute">grid-template-columns</span>: <span class="hljs-number">1</span>fr;
+    <span class="hljs-attribute">gap</span>: <span class="hljs-built_in">var</span>(--bosluk-lg);
+    <span class="hljs-attribute">padding</span>: <span class="hljs-built_in">var</span>(--bosluk-xl) <span class="hljs-number">0</span>;
+}
+
+<span class="hljs-keyword">@media</span> (<span class="hljs-attribute">min-width</span>: <span class="hljs-number">768px</span>) {
+    <span class="hljs-selector-class">.footer-grid</span> { <span class="hljs-attribute">grid-template-columns</span>: <span class="hljs-built_in">repeat</span>(<span class="hljs-number">2</span>, <span class="hljs-number">1</span>fr); }
+}
+<span class="hljs-keyword">@media</span> (<span class="hljs-attribute">min-width</span>: <span class="hljs-number">1024px</span>) {
+    <span class="hljs-selector-class">.footer-grid</span> { <span class="hljs-attribute">grid-template-columns</span>: <span class="hljs-built_in">repeat</span>(<span class="hljs-number">3</span>, <span class="hljs-number">1</span>fr); }
+}
+
+<span class="hljs-selector-class">.footer-baslik</span> {
+    <span class="hljs-attribute">font-size</span>: <span class="hljs-number">1rem</span>;
+    <span class="hljs-attribute">font-weight</span>: <span class="hljs-number">600</span>;
+    <span class="hljs-attribute">color</span>: white;
+    <span class="hljs-attribute">margin-bottom</span>: <span class="hljs-built_in">var</span>(--bosluk-sm);
+}
+
+<span class="hljs-selector-id">#site-footer</span> <span class="hljs-selector-tag">a</span> {
+    <span class="hljs-attribute">color</span>: <span class="hljs-built_in">rgba</span>(<span class="hljs-number">255</span>, <span class="hljs-number">255</span>, <span class="hljs-number">255</span>, <span class="hljs-number">0.7</span>);
+    <span class="hljs-attribute">text-decoration</span>: none;
+    <span class="hljs-attribute">transition</span>: color <span class="hljs-number">0.2s</span> ease;
+}
+
+<span class="hljs-selector-id">#site-footer</span> <span class="hljs-selector-tag">a</span><span class="hljs-selector-pseudo">:hover</span> {
+    <span class="hljs-attribute">color</span>: <span class="hljs-built_in">var</span>(--renk-vurgu);
+}
+
+<span class="hljs-selector-class">.footer-alt</span> {
+    <span class="hljs-attribute">text-align</span>: center;
+    <span class="hljs-attribute">padding</span>: <span class="hljs-built_in">var</span>(--bosluk-md) <span class="hljs-number">0</span>;
+    <span class="hljs-attribute">border-top</span>: <span class="hljs-number">1px</span> solid <span class="hljs-built_in">rgba</span>(<span class="hljs-number">255</span>, <span class="hljs-number">255</span>, <span class="hljs-number">255</span>, <span class="hljs-number">0.15</span>);
+    <span class="hljs-attribute">font-size</span>: <span class="hljs-number">0.85rem</span>;
+}
+
+<span class="hljs-comment">/* ═══ YARDIMCI SINIFLAR ═══ */</span>
+
+<span class="hljs-selector-class">.gizle</span> { <span class="hljs-attribute">display</span>: none; }
+<span class="hljs-selector-class">.metin-ortala</span> { <span class="hljs-attribute">text-align</span>: center; }
+
+<span class="hljs-comment">/* Sadece ekran okuyucu için görünür */</span>
+<span class="hljs-selector-class">.sr-only</span> {
+    <span class="hljs-attribute">position</span>: absolute;
+    <span class="hljs-attribute">width</span>: <span class="hljs-number">1px</span>;
+    <span class="hljs-attribute">height</span>: <span class="hljs-number">1px</span>;
+    <span class="hljs-attribute">padding</span>: <span class="hljs-number">0</span>;
+    <span class="hljs-attribute">margin</span>: -<span class="hljs-number">1px</span>;
+    <span class="hljs-attribute">overflow</span>: hidden;
+    <span class="hljs-attribute">clip</span>: <span class="hljs-built_in">rect</span>(<span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>, <span class="hljs-number">0</span>);
+    <span class="hljs-attribute">border</span>: <span class="hljs-number">0</span>;
+}</code></pre></div><hr>
+<h3>Özet</h3>
+<p>Bu hafta blog&#39;un dört temel UI bileşenini profesyonel düzeyde kodladık. Navbar bileşeni masaüstünde yatay Flexbox, mobilde hamburger menüye dönüşüyor ve aktif sayfa vurgusu içeriyor. Card bileşeni görsel + içerik yapısında, hover efektli ve responsive. Hero section gradient arkaplan, overlay ve CTA butonu ile dikkat çekici. Footer üç sütunlu grid düzeninde, responsive.</p>
+<p>Tüm bileşenler W01&#39;deki CSS değişkenlerini kullanıyor, W02&#39;deki Flexbox ve W03&#39;teki Grid ile düzenleniyor, W04&#39;teki responsive yapıyla tüm ekranlara uyum sağlıyor, W05&#39;teki animasyonlarla hareket kazanıyor. Blog&#39;un CSS katmanı (v2.0 Akıllı Tasarım) ilk yarısı bu hafta ile tamamlanıyor.</p>
+<p><strong>Bir sonraki hafta:</strong> Ara sınav haftası. W01-W06 arasındaki konular (gelişmiş seçiciler, Flexbox, Grid, responsive tasarım, animasyonlar, bileşen tasarımı) sınavda yer alacak.</p>
+<hr>
+<h3>Ek Kaynaklar</h3>
+<ul>
+<li>Navbar Erişilebilirlik Rehberi: <a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/navigation_role">https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/navigation_role</a></li>
+<li>Card Pattern: <a href="https://inclusive-components.design/cards/">https://inclusive-components.design/cards/</a></li>
+<li>Hero Section Örnekleri: <a href="https://www.w3schools.com/howto/howto_css_hero_image.asp">https://www.w3schools.com/howto/howto_css_hero_image.asp</a></li>
+</ul>
+<hr>
+<h3>Kaynakça</h3>
+<p>Mozilla Developer Network [MDN]. (2025a). CSS layout. <a href="https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout">https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout</a></p>
+<p>Mozilla Developer Network [MDN]. (2025b). Flexbox. <a href="https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Flexbox">https://developer.mozilla.org/en-US/docs/Learn/CSS/CSS_layout/Flexbox</a></p>
+<p>Mozilla Developer Network [MDN]. (2025c). Backgrounds and borders. <a href="https://developer.mozilla.org/en-US/docs/Learn/CSS/Building_blocks/Backgrounds_and_borders">https://developer.mozilla.org/en-US/docs/Learn/CSS/Building_blocks/Backgrounds_and_borders</a></p>
+<p>W3Schools. (t.y.-a). CSS navigation bar. <a href="https://www.w3schools.com/css/css_navbar.asp">https://www.w3schools.com/css/css_navbar.asp</a></p>
+<p>W3Schools. (t.y.-b). CSS cards. <a href="https://www.w3schools.com/howto/howto_css_cards.asp">https://www.w3schools.com/howto/howto_css_cards.asp</a></p>
+<p>W3Schools. (t.y.-c). CSS hero image. <a href="https://www.w3schools.com/howto/howto_css_hero_image.asp">https://www.w3schools.com/howto/howto_css_hero_image.asp</a></p>
+<hr>
+<h3>Çalışma Soruları</h3>
+<p><strong>S1 (Çoktan Seçmeli):</strong> Kart bileşeninde &quot;Devamını Oku&quot; bağlantısının her zaman kartın alt kısmında kalması için hangi CSS özelliği kullanılır?</p>
+<div class="choice-list"><div class="choice-item">a) <code>position: absolute; bottom: 0</code></div><div class="choice-item">b) <code>margin-top: auto</code> (Flexbox container içinde)</div><div class="choice-item">c) <code>vertical-align: bottom</code></div><div class="choice-item">d) <code>float: bottom</code></div><div class="choice-item">e) <code>align-self: end</code> (Grid container içinde)</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> b — Flexbox column düzeninde <code>margin-top: auto</code> üstündeki tüm boşluğu alarak elementi en alta iter.</p></div></div>
+<hr>
+<p><strong>S2 (Boşluk Doldurma):</strong> Hero section&#39;da arkaplan görseli üzerine karartma katmanı eklemek için <code>______</code> pseudo-elementi veya <code>______</code> CSS fonksiyonu kullanılır.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> ::before, linear-gradient</p></div></div>
+<hr>
+<p><strong>S3 (Doğru/Yanlış):</strong> Navbar&#39;daki bağlantıları <code>&lt;div&gt;</code> etiketleri içinde sıralamak, <code>&lt;ul&gt;&lt;li&gt;</code> yapısı kullanmaktan erişilebilirlik açısından daha iyidir.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Yanlış. Ekran okuyucular <code>&lt;ul&gt;&lt;li&gt;</code> yapısını liste olarak tanır ve kullanıcıya &quot;5 öğeli liste&quot; gibi bilgi verir. <code>&lt;div&gt;</code> kullanıldığında bu bilgi kaybolur. Navigasyon bağlantıları anlamsal olarak bir listedir.</p></div></div>
+<hr>
+<p><strong>S4 (Çoktan Seçmeli):</strong> <code>aspect-ratio: 16 / 9</code> özelliği ne işe yarar?</p>
+<div class="choice-list"><div class="choice-item">a) Görselin çözünürlüğünü 1920x1080 yapar</div><div class="choice-item">b) Elementin en-boy oranını 16:9 olarak sabitler</div><div class="choice-item">c) Görseli 16px genişlik, 9px yüksekliğe ayarlar</div><div class="choice-item">d) Tarayıcı penceresini 16:9 oranına kilitler</div><div class="choice-item">e) Görselin dosya boyutunu küçültür</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> b</p></div></div>
+<hr>
+<p><strong>S5 (Kısa Cevap):</strong> Bileşen tabanlı CSS yazmanın en önemli avantajı nedir?</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Her bileşen bağımsız ve tekrar kullanılabilir olur. Kart bileşeni farklı sayfalarda veya projelerde aynı CSS ile çalışabilir. Kod tekrarı azalır, bakım kolaylaşır ve tasarım tutarlılığı sağlanır. Bir bileşendeki değişiklik diğer bileşenleri etkilemez.</p></div></div>
+</article>
+    <div class="week-nav"><a href="W05.html" class="week-nav-link">&larr; W05: Geçişler, animasyonlar, transform</a><a href="W07.html" class="week-nav-link">W07: ARA SINAV &rarr;</a></div>
+</main>
+
+<script>
+// Theme
+function toggleTheme(){var d=document.documentElement.classList.toggle('dark');document.documentElement.classList.toggle('light',!d);localStorage.setItem('ocw-theme',d?'dark':'light');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)}
+(function(){var d=document.documentElement.classList.contains('dark');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)})();
+
+// Zoom — CSS zoom property, 80%-200%, step 20%
+var _z=parseInt(localStorage.getItem('ocw-zoom')||'100',10);
+function applyZoom(){var m=document.getElementById('content-area');if(!m)return;m.style.zoom=(_z/100);var l=document.getElementById('zoom-level');if(l)l.textContent=_z+'%'}
+function zoomIn(){_z=Math.min(200,_z+20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomOut(){_z=Math.max(80,_z-20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomReset(){_z=100;localStorage.setItem('ocw-zoom','100');applyZoom()}
+applyZoom();
+
+// Copy code
+function copyCode(btn){try{var c=btn.closest('.code-block').querySelector('code');navigator.clipboard.writeText(c.textContent).then(function(){btn.textContent='Kopyalandi';setTimeout(function(){btn.innerHTML='<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala'},1200)})}catch(e){}}
+
+// Sidebar toggle
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebar-overlay').classList.toggle('hidden')}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.add('hidden')}
+
+// Search
+var _si=null;
+function loadSearchIndex(cb){
+    if(_si)return cb(_si);
+    var depth=document.querySelector('meta[name="depth"]');
+    var prefix=(depth&&depth.content==='1')?'../':'';
+    var s=document.createElement('script');
+    s.src=prefix+'search-index.js';
+    s.onload=function(){_si=window.SEARCH_INDEX;cb(_si)};
+    document.head.appendChild(s);
+}
+function doSearch(q){
+    var box=document.getElementById('search-results');
+    if(!q||q.length<2){box.classList.add('hidden');return}
+    loadSearchIndex(function(idx){
+        var terms=q.toLowerCase().split(/\s+/);
+        var hits=idx.filter(function(item){
+            var hay=(item.code+' '+item.week+' '+item.title+' '+item.text).toLowerCase();
+            return terms.every(function(t){return hay.indexOf(t)!==-1});
+        }).slice(0,12);
+        if(!hits.length){box.innerHTML='<div class="search-empty">Sonuç bulunamadı</div>';box.classList.remove('hidden');return}
+        box.innerHTML=hits.map(function(h){
+            return '<a href="'+h.url+'" class="search-hit" onclick="closeSearch()"><span class="search-hit-badge">'+h.code+' W'+h.week+'</span><span class="search-hit-title">'+h.title+'</span><span class="search-hit-text">'+h.text.substring(0,100)+'...</span></a>'
+        }).join('');
+        box.classList.remove('hidden');
+    });
+}
+function closeSearch(){document.getElementById('search-results').classList.add('hidden');document.getElementById('search-input').value=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSearch();if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();document.getElementById('search-input').focus()}});
+</script>
+</body>
+</html>

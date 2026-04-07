@@ -1,0 +1,23 @@
+{
+  "name": "ocw",
+  "version": "1.0.0",
+  "description": "",
+  "main": "build.js",
+  "scripts": {
+    "build:html": "node build.js",
+    "build:css": "npx tailwindcss -i src/input.css -o style.css --minify",
+    "build": "npm run build:html && npm run build:css",
+    "serve": "node server.js",
+    "serve:lan": "node server.js --host 0.0.0.0 --port 8080"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@tailwindcss/typography": "^0.5.19",
+    "highlight.js": "^11.11.1",
+    "marked": "^17.0.5",
+    "tailwindcss": "^3.4.19"
+  }
+}

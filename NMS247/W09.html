@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="tr" class="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="depth" content="1">
+<title>NMS247 W09 — Nallıhan MYO OCW</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<script>(function(){var t=localStorage.getItem('ocw-theme');if(t==='dark')document.documentElement.classList.replace('light','dark')})()</script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 font-sans antialiased">
+
+<header class="header print:hidden">
+    <button type="button" class="hamburger lg:hidden" onclick="toggleSidebar()" aria-label="Menü aç/kapat"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+    <a href="../index.html" class="header-brand"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Nallıhan MYO <small>OCW</small></span></a>
+
+    <div class="search-wrap">
+        <div class="search-box">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" id="search-input" class="search-input" placeholder="Ders notlarında ara... (Ctrl+K)" autocomplete="off" oninput="doSearch(this.value)">
+        </div>
+        <div id="search-results" class="search-results hidden"></div>
+    </div>
+
+    <div class="header-tools">
+        <button type="button" onclick="toggleTheme()" aria-label="Tema değiştir">
+            <span id="icon-sun" class="hidden"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></span><span id="icon-moon"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></span>
+        </button>
+        <div class="zoom-group">
+            <button type="button" onclick="zoomOut()" aria-label="Küçült" class="font-mono font-bold">&minus;</button>
+            <span id="zoom-level" class="zoom-label" onclick="zoomReset()" title="Sıfırla">100%</span>
+            <button type="button" onclick="zoomIn()" aria-label="Büyüt" class="font-mono font-bold">+</button>
+        </div>
+        <button type="button" onclick="window.print()" aria-label="Yazdır"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg></button>
+    </div>
+</header>
+
+<div id="sidebar-overlay" class="sidebar-overlay hidden" onclick="closeSidebar()"></div>
+<aside class="sidebar print:hidden" id="sidebar" role="navigation" aria-label="Ders navigasyonu">
+    <div class="sidebar-inner">
+        <a href="../index.html" class="sidebar-home"><svg class="w-6 h-6 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19.5v-15A2.5 2.5 0 016.5 2H20v20H6.5a2.5 2.5 0 010-5H20" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7h6M8 11h4" stroke-linecap="round"/></svg> <span>Tüm Dersler</span></a><div class="sidebar-semester">1. Dönem</div><a href="../NBP119/index.html" class="sidebar-course">NBP119 <span class="sidebar-cname">Web Tasarım Temelleri</span></a><div class="sidebar-semester">2. Dönem</div><a href="../NBP124/index.html" class="sidebar-course">NBP124 <span class="sidebar-cname">Veri Tabanı Yönetim Sistemleri</span></a><a href="../NBP134/index.html" class="sidebar-course">NBP134 <span class="sidebar-cname">Web Arayüz Tasarımı ve Programlama</span></a><div class="sidebar-semester">3. Dönem</div><a href="../NMS239/index.html" class="sidebar-course">NMS239 <span class="sidebar-cname">Veri Tabanı Uygulamaları</span></a><a href="../NMS247/index.html" class="sidebar-course active">NMS247 <span class="sidebar-cname">İstemci Tabanlı Web Programlama</span></a><div class="sidebar-weeks"><a href="W01.html" class="sidebar-week " onclick="closeSidebar()">W01 <span>JS tekrar: veri tipleri, operatörler, koşullar, döngüler</span></a><a href="W02.html" class="sidebar-week " onclick="closeSidebar()">W02 <span>Fonksiyonlar, scope, arrow functions, diziler</span></a><a href="W03.html" class="sidebar-week " onclick="closeSidebar()">W03 <span>DOM manipülasyonu: createElement, classList</span></a><a href="W04.html" class="sidebar-week " onclick="closeSidebar()">W04 <span>Olay yönetimi: event object, bubbling, delegation</span></a><a href="W05.html" class="sidebar-week " onclick="closeSidebar()">W05 <span>Form doğrulama: regex, gerçek zamanlı kontrol</span></a><a href="W06.html" class="sidebar-week " onclick="closeSidebar()">W06 <span>Fetch API: GET/POST, JSON parse/stringify</span></a><a href="W07.html" class="sidebar-week exam" onclick="closeSidebar()">W07 <span>ARA SINAV</span></a><a href="W08.html" class="sidebar-week " onclick="closeSidebar()">W08 <span>localStorage, sessionStorage, JSON</span></a><a href="W09.html" class="sidebar-week active" onclick="closeSidebar()">W09 <span>Dinamik arayüz: tab panel, modal, accordion</span></a><a href="W10.html" class="sidebar-week " onclick="closeSidebar()">W10 <span>API projesi: harici API'den veri çekme, arama</span></a><a href="W11.html" class="sidebar-week " onclick="closeSidebar()">W11 <span>API projesi: sayfalama, detay, favoriler</span></a><a href="W12.html" class="sidebar-week " onclick="closeSidebar()">W12 <span>ES6+: template literals, destructuring, map/filter/reduce</span></a><a href="W13.html" class="sidebar-week " onclick="closeSidebar()">W13 <span>Final projesi: API entegrasyonlu blog kodlama</span></a><a href="W14.html" class="sidebar-week " onclick="closeSidebar()">W14 <span>Final projesi: tamamlama, code review, sunum</span></a></div><a href="../NMS269/index.html" class="sidebar-course">NMS269 <span class="sidebar-cname">Sunucu Tarafı Web Programlama</span></a></div></aside>
+
+<main class="main-content" id="content-area">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Ana Sayfa</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <a href="index.html">NMS247</a> <svg class="w-3 h-3 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg> <span>W09</span></nav>
+    <article class="article-content"><h1>NMS247 — İstemci Tabanlı Web Programlama</h1>
+<h2>W09: Dinamik Arayüz — Tab Panel, Modal, Accordion</h2>
+<h3>Giriş</h3>
+<p>Geçen hafta localStorage ile istemci tarafında veri saklamayı öğrendik. Bu hafta kullanıcı arayüzünü zenginleştiren interaktif bileşenler oluşturuyoruz: tab panel, modal ve accordion. Bu bileşenler modern web uygulamalarının standart UI kalıplarıdır.</p>
+<p><strong>Kazanılacak kavramlar:</strong> Tab panel, aktif sekme yönetimi, modal dialog, overlay, ESC ile kapatma, accordion toggle, aria nitelikleri.</p>
+<p><strong>Ünitenin ilerleyişi:</strong> Önce tab panel bileşeni kodlayacak, ardından modal açma/kapama mantığını uygulayacak ve blog yazı detayını modal ile göstereceğiz.</p>
+<hr>
+<h3>D1: Tab Panel Bileşeni JS ile Kodlar, Aktif Sekme Yönetimini Yapar</h3>
+<h4>Giriş</h4>
+<p>Tab panel, aynı alanda birden fazla içeriği sekmeler ile organize eder. Kullanıcı sekmeye tıkladığında ilgili içerik gösterilir, diğerleri gizlenir.</p>
+<h4>Konu Anlatımı</h4>
+<p>Tab panel mantığı (MDN, 2025a):</p>
+<ol>
+<li>Sekme butonlarına tıklama dinleyicisi ekle.</li>
+<li>Tıklanan sekme → <code>aktif</code> sınıfı ekle, diğerlerinden kaldır.</li>
+<li>İlgili panel → <code>gizli</code> sınıfını kaldır, diğer panellere ekle.</li>
+</ol>
+<h4>Örnek Kod</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript"><span class="hljs-comment">// ═══ Tab Panel Bileşeni ═══</span>
+<span class="hljs-keyword">function</span> <span class="hljs-title function_">tabPanelBaslat</span>(<span class="hljs-params">containerId</span>) {
+    <span class="hljs-keyword">const</span> container = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(containerId);
+    <span class="hljs-keyword">if</span> (!container) <span class="hljs-keyword">return</span>;
+
+    <span class="hljs-keyword">const</span> sekmeler = container.<span class="hljs-title function_">querySelectorAll</span>(<span class="hljs-string">&quot;[data-tab]&quot;</span>);
+    <span class="hljs-keyword">const</span> paneller = container.<span class="hljs-title function_">querySelectorAll</span>(<span class="hljs-string">&quot;[data-panel]&quot;</span>);
+
+    sekmeler.<span class="hljs-title function_">forEach</span>(<span class="hljs-function"><span class="hljs-params">sekme</span> =&gt;</span> {
+        sekme.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;click&quot;</span>, <span class="hljs-function">() =&gt;</span> {
+            <span class="hljs-keyword">const</span> hedef = sekme.<span class="hljs-property">dataset</span>.<span class="hljs-property">tab</span>;
+
+            <span class="hljs-comment">// Tüm sekmeleri pasifleştir</span>
+            sekmeler.<span class="hljs-title function_">forEach</span>(<span class="hljs-function"><span class="hljs-params">s</span> =&gt;</span> s.<span class="hljs-property">classList</span>.<span class="hljs-title function_">remove</span>(<span class="hljs-string">&quot;aktif&quot;</span>));
+            sekme.<span class="hljs-property">classList</span>.<span class="hljs-title function_">add</span>(<span class="hljs-string">&quot;aktif&quot;</span>);
+
+            <span class="hljs-comment">// Tüm panelleri gizle, hedefi göster</span>
+            paneller.<span class="hljs-title function_">forEach</span>(<span class="hljs-function"><span class="hljs-params">p</span> =&gt;</span> {
+                p.<span class="hljs-property">classList</span>.<span class="hljs-title function_">toggle</span>(<span class="hljs-string">&quot;gizli&quot;</span>, p.<span class="hljs-property">dataset</span>.<span class="hljs-property">panel</span> !== hedef);
+            });
+        });
+    });
+}
+
+<span class="hljs-variable language_">document</span>.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;DOMContentLoaded&quot;</span>, <span class="hljs-function">() =&gt;</span> {
+    <span class="hljs-title function_">tabPanelBaslat</span>(<span class="hljs-string">&quot;blog-tabs&quot;</span>);
+});</code></pre></div><div class="code-block"><div class="code-header"><span class="code-lang">html</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-html"><span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">id</span>=<span class="hljs-string">&quot;blog-tabs&quot;</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;sekme-bar&quot;</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">data-tab</span>=<span class="hljs-string">&quot;son&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;aktif&quot;</span>&gt;</span>Son Yazılar<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">data-tab</span>=<span class="hljs-string">&quot;populer&quot;</span>&gt;</span>Popüler<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+        <span class="hljs-tag">&lt;<span class="hljs-name">button</span> <span class="hljs-attr">data-tab</span>=<span class="hljs-string">&quot;favoriler&quot;</span>&gt;</span>Favorilerim<span class="hljs-tag">&lt;/<span class="hljs-name">button</span>&gt;</span>
+    <span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">data-panel</span>=<span class="hljs-string">&quot;son&quot;</span>&gt;</span><span class="hljs-comment">&lt;!-- Son yazılar --&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">data-panel</span>=<span class="hljs-string">&quot;populer&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;gizli&quot;</span>&gt;</span><span class="hljs-comment">&lt;!-- Popüler yazılar --&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+    <span class="hljs-tag">&lt;<span class="hljs-name">div</span> <span class="hljs-attr">data-panel</span>=<span class="hljs-string">&quot;favoriler&quot;</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;gizli&quot;</span>&gt;</span><span class="hljs-comment">&lt;!-- Favoriler --&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span>
+<span class="hljs-tag">&lt;/<span class="hljs-name">div</span>&gt;</span></code></pre></div><hr>
+<h3>D2: Modal Açma/Kapama Mantığını Uygular, Overlay ve ESC ile Kapatma Ekler</h3>
+<h4>Giriş</h4>
+<p>Modal (dialog), ana içeriğin üzerinde açılan bir penceredir. Kullanıcının dikkatini belirli bir içeriğe odaklar.</p>
+<h4>Konu Anlatımı</h4>
+<p>Modal kapanma yolları (W3Schools, t.y.-a):</p>
+<ol>
+<li>Kapatma butonu (×).</li>
+<li>Overlay&#39;e (arka plana) tıklama.</li>
+<li>ESC tuşuna basma.</li>
+</ol>
+<h4>Örnek Kod</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript"><span class="hljs-comment">// ═══ Modal Yönetici ═══</span>
+<span class="hljs-keyword">const</span> <span class="hljs-title class_">Modal</span> = {
+    <span class="hljs-attr">overlay</span>: <span class="hljs-literal">null</span>,
+    <span class="hljs-attr">modal</span>: <span class="hljs-literal">null</span>,
+
+    <span class="hljs-title function_">init</span>(<span class="hljs-params"></span>) {
+        <span class="hljs-variable language_">this</span>.<span class="hljs-property">overlay</span> = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&quot;modal-overlay&quot;</span>);
+        <span class="hljs-variable language_">this</span>.<span class="hljs-property">modal</span> = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&quot;modal&quot;</span>);
+        <span class="hljs-keyword">if</span> (!<span class="hljs-variable language_">this</span>.<span class="hljs-property">overlay</span>) <span class="hljs-keyword">return</span>;
+
+        <span class="hljs-comment">// Overlay tıklama</span>
+        <span class="hljs-variable language_">this</span>.<span class="hljs-property">overlay</span>.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;click&quot;</span>, <span class="hljs-function">(<span class="hljs-params">e</span>) =&gt;</span> {
+            <span class="hljs-keyword">if</span> (e.<span class="hljs-property">target</span> === <span class="hljs-variable language_">this</span>.<span class="hljs-property">overlay</span>) <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">kapat</span>();
+        });
+
+        <span class="hljs-comment">// ESC tuşu</span>
+        <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;keydown&quot;</span>, <span class="hljs-function">(<span class="hljs-params">e</span>) =&gt;</span> {
+            <span class="hljs-keyword">if</span> (e.<span class="hljs-property">key</span> === <span class="hljs-string">&quot;Escape&quot;</span> &amp;&amp; <span class="hljs-variable language_">this</span>.<span class="hljs-property">overlay</span>.<span class="hljs-property">classList</span>.<span class="hljs-title function_">contains</span>(<span class="hljs-string">&quot;acik&quot;</span>)) {
+                <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">kapat</span>();
+            }
+        });
+
+        <span class="hljs-comment">// Kapatma butonu</span>
+        <span class="hljs-variable language_">this</span>.<span class="hljs-property">modal</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&quot;.modal-kapat&quot;</span>)?.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;click&quot;</span>, <span class="hljs-function">() =&gt;</span> <span class="hljs-variable language_">this</span>.<span class="hljs-title function_">kapat</span>());
+    },
+
+    <span class="hljs-title function_">ac</span>(<span class="hljs-params">baslik, icerik</span>) {
+        <span class="hljs-variable language_">this</span>.<span class="hljs-property">modal</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&quot;.modal-baslik&quot;</span>).<span class="hljs-property">textContent</span> = baslik;
+        <span class="hljs-variable language_">this</span>.<span class="hljs-property">modal</span>.<span class="hljs-title function_">querySelector</span>(<span class="hljs-string">&quot;.modal-icerik&quot;</span>).<span class="hljs-property">textContent</span> = icerik;
+        <span class="hljs-variable language_">this</span>.<span class="hljs-property">overlay</span>.<span class="hljs-property">classList</span>.<span class="hljs-title function_">add</span>(<span class="hljs-string">&quot;acik&quot;</span>);
+        <span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-property">style</span>.<span class="hljs-property">overflow</span> = <span class="hljs-string">&quot;hidden&quot;</span>; <span class="hljs-comment">// Scroll engelle</span>
+    },
+
+    <span class="hljs-title function_">kapat</span>(<span class="hljs-params"></span>) {
+        <span class="hljs-variable language_">this</span>.<span class="hljs-property">overlay</span>.<span class="hljs-property">classList</span>.<span class="hljs-title function_">remove</span>(<span class="hljs-string">&quot;acik&quot;</span>);
+        <span class="hljs-variable language_">document</span>.<span class="hljs-property">body</span>.<span class="hljs-property">style</span>.<span class="hljs-property">overflow</span> = <span class="hljs-string">&quot;&quot;</span>;
+    }
+};
+
+<span class="hljs-variable language_">document</span>.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;DOMContentLoaded&quot;</span>, <span class="hljs-function">() =&gt;</span> <span class="hljs-title class_">Modal</span>.<span class="hljs-title function_">init</span>());</code></pre></div><hr>
+<h3>D3: Blog Yazı Detayını Modal ile Gösterir</h3>
+<h4>Giriş</h4>
+<p>Blog ana sayfasında yazı kartına tıklandığında modal açılır ve yazının tam içeriği gösterilir — sayfa geçişi gerekmez.</p>
+<h4>Konu Anlatımı</h4>
+<p>Akış: Kart tıkla → event delegation ile yakala → fetch ile yazı detayı çek → modal&#39;da göster.</p>
+<h4>Örnek Kod</h4>
+<div class="code-block"><div class="code-header"><span class="code-lang">javascript</span><button type="button" class="copy-btn" onclick="copyCode(this)" title="Kopyala"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala</button></div><pre><code class="hljs language-javascript"><span class="hljs-comment">// ═══ Blog yazı detay modali ═══</span>
+<span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&quot;yazi-listesi&quot;</span>)?.<span class="hljs-title function_">addEventListener</span>(<span class="hljs-string">&quot;click&quot;</span>, <span class="hljs-title function_">async</span> (e) =&gt; {
+    <span class="hljs-keyword">const</span> link = e.<span class="hljs-property">target</span>.<span class="hljs-title function_">closest</span>(<span class="hljs-string">&quot;.devami-oku&quot;</span>);
+    <span class="hljs-keyword">if</span> (!link) <span class="hljs-keyword">return</span>;
+    e.<span class="hljs-title function_">preventDefault</span>();
+
+    <span class="hljs-keyword">const</span> yaziId = link.<span class="hljs-title function_">closest</span>(<span class="hljs-string">&quot;.yazi-karti&quot;</span>).<span class="hljs-property">dataset</span>.<span class="hljs-property">id</span>;
+
+    <span class="hljs-keyword">try</span> {
+        <span class="hljs-keyword">const</span> response = <span class="hljs-keyword">await</span> <span class="hljs-title function_">fetch</span>(<span class="hljs-string">`data/posts.json`</span>);
+        <span class="hljs-keyword">const</span> data = <span class="hljs-keyword">await</span> response.<span class="hljs-title function_">json</span>();
+        <span class="hljs-keyword">const</span> yazi = data.<span class="hljs-property">yazilar</span>.<span class="hljs-title function_">find</span>(<span class="hljs-function"><span class="hljs-params">y</span> =&gt;</span> y.<span class="hljs-property">id</span> === <span class="hljs-built_in">parseInt</span>(yaziId));
+
+        <span class="hljs-keyword">if</span> (yazi) {
+            <span class="hljs-title class_">Modal</span>.<span class="hljs-title function_">ac</span>(yazi.<span class="hljs-property">baslik</span>, yazi.<span class="hljs-property">ozet</span> + <span class="hljs-string">&quot;\n\n(Tam içerik API&#x27;den yüklenecek)&quot;</span>);
+        }
+    } <span class="hljs-keyword">catch</span> (error) {
+        <span class="hljs-variable language_">console</span>.<span class="hljs-title function_">error</span>(<span class="hljs-string">&quot;Yazı detayı yüklenemedi:&quot;</span>, error);
+    }
+});</code></pre></div><hr>
+<h3>Özet</h3>
+<p>Bu hafta üç temel UI bileşeni oluşturduk: tab panel ile içeriği sekmelerle organize etme, modal ile kullanıcı dikkatini odaklama (overlay, ESC, buton ile kapatma) ve blog yazı detayını modal&#39;da gösterme. Bu bileşenler blog&#39;un kullanıcı deneyimini önemli ölçüde zenginleştirdi.</p>
+<p><strong>Bir sonraki hafta:</strong> API projesi — harici API&#39;den veri çekme ve arama fonksiyonu oluşturma.</p>
+<hr>
+<h3>Ek Kaynaklar</h3>
+<ul>
+<li>MDN Dialog Element: <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog">https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog</a></li>
+<li>JavaScript.info Modals: <a href="https://javascript.info/popup-windows">https://javascript.info/popup-windows</a></li>
+<li>W3Schools Modal: <a href="https://www.w3schools.com/howto/howto_css_modals.asp">https://www.w3schools.com/howto/howto_css_modals.asp</a></li>
+</ul>
+<hr>
+<h3>Kaynakça</h3>
+<p>MDN. (2025a). ARIA Tab Panel Pattern. <a href="https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/tabpanel_role">https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/tabpanel_role</a></p>
+<p>W3Schools. (t.y.-a). How To — CSS/JS Modal. <a href="https://www.w3schools.com/howto/howto_css_modals.asp">https://www.w3schools.com/howto/howto_css_modals.asp</a></p>
+<hr>
+<h3>Çalışma Soruları</h3>
+<p><strong>S1 (Çoktan Seçmeli):</strong> Modal&#39;ı kapatmak için hangi yöntemler kullanılabilir?</p>
+<div class="choice-list"><div class="choice-item">a) Yalnızca kapatma butonu</div><div class="choice-item">b) Kapatma butonu ve overlay tıklaması</div><div class="choice-item">c) Kapatma butonu, overlay tıklaması ve ESC tuşu</div><div class="choice-item">d) Yalnızca ESC tuşu</div><div class="choice-item">e) Yalnızca overlay tıklaması</div></div>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> c — İyi bir modal üç farklı kapanma yolu sunar: kapatma butonu (×), overlay&#39;e (arka plana) tıklama ve ESC tuşuna basma.</p></div></div>
+<hr>
+<p><strong>S2 (Doğru/Yanlış):</strong> Tab panel&#39;de bir sekmeye tıklandığında tüm paneller aynı anda gösterilir.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> Yanlış. Tıklanan sekmenin paneli gösterilir, diğer paneller gizlenir. Her an yalnızca bir panel görünürdür.</p></div></div>
+<hr>
+<p><strong>S3 (Boşluk Doldurma):</strong> Modal açıkken arka plan scrollunu engellemek için <code>document.body.style.______</code> değeri <code>&quot;hidden&quot;</code> yapılır.</p>
+<div class="answer-block"><button type="button" class="answer-btn" onclick="this.parentElement.classList.toggle('open')">Cevap</button><div class="answer-content"><p><strong>Cevap:</strong> overflow</p></div></div>
+</article>
+    <div class="week-nav"><a href="W08.html" class="week-nav-link">&larr; W08: localStorage, sessionStorage, JSON</a><a href="W10.html" class="week-nav-link">W10: API projesi: harici API'den veri çekme, arama &rarr;</a></div>
+</main>
+
+<script>
+// Theme
+function toggleTheme(){var d=document.documentElement.classList.toggle('dark');document.documentElement.classList.toggle('light',!d);localStorage.setItem('ocw-theme',d?'dark':'light');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)}
+(function(){var d=document.documentElement.classList.contains('dark');document.getElementById('icon-sun').classList.toggle('hidden',!d);document.getElementById('icon-moon').classList.toggle('hidden',d)})();
+
+// Zoom — CSS zoom property, 80%-200%, step 20%
+var _z=parseInt(localStorage.getItem('ocw-zoom')||'100',10);
+function applyZoom(){var m=document.getElementById('content-area');if(!m)return;m.style.zoom=(_z/100);var l=document.getElementById('zoom-level');if(l)l.textContent=_z+'%'}
+function zoomIn(){_z=Math.min(200,_z+20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomOut(){_z=Math.max(80,_z-20);localStorage.setItem('ocw-zoom',String(_z));applyZoom()}
+function zoomReset(){_z=100;localStorage.setItem('ocw-zoom','100');applyZoom()}
+applyZoom();
+
+// Copy code
+function copyCode(btn){try{var c=btn.closest('.code-block').querySelector('code');navigator.clipboard.writeText(c.textContent).then(function(){btn.textContent='Kopyalandi';setTimeout(function(){btn.innerHTML='<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg> Kopyala'},1200)})}catch(e){}}
+
+// Sidebar toggle
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open');document.getElementById('sidebar-overlay').classList.toggle('hidden')}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sidebar-overlay').classList.add('hidden')}
+
+// Search
+var _si=null;
+function loadSearchIndex(cb){
+    if(_si)return cb(_si);
+    var depth=document.querySelector('meta[name="depth"]');
+    var prefix=(depth&&depth.content==='1')?'../':'';
+    var s=document.createElement('script');
+    s.src=prefix+'search-index.js';
+    s.onload=function(){_si=window.SEARCH_INDEX;cb(_si)};
+    document.head.appendChild(s);
+}
+function doSearch(q){
+    var box=document.getElementById('search-results');
+    if(!q||q.length<2){box.classList.add('hidden');return}
+    loadSearchIndex(function(idx){
+        var terms=q.toLowerCase().split(/\s+/);
+        var hits=idx.filter(function(item){
+            var hay=(item.code+' '+item.week+' '+item.title+' '+item.text).toLowerCase();
+            return terms.every(function(t){return hay.indexOf(t)!==-1});
+        }).slice(0,12);
+        if(!hits.length){box.innerHTML='<div class="search-empty">Sonuç bulunamadı</div>';box.classList.remove('hidden');return}
+        box.innerHTML=hits.map(function(h){
+            return '<a href="'+h.url+'" class="search-hit" onclick="closeSearch()"><span class="search-hit-badge">'+h.code+' W'+h.week+'</span><span class="search-hit-title">'+h.title+'</span><span class="search-hit-text">'+h.text.substring(0,100)+'...</span></a>'
+        }).join('');
+        box.classList.remove('hidden');
+    });
+}
+function closeSearch(){document.getElementById('search-results').classList.add('hidden');document.getElementById('search-input').value=''}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeSearch();if((e.ctrlKey||e.metaKey)&&e.key==='k'){e.preventDefault();document.getElementById('search-input').focus()}});
+</script>
+</body>
+</html>
